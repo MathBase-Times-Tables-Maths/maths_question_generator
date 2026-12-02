@@ -1,0 +1,465 @@
+@Tags(['cross-platform'])
+library;
+
+import 'package:maths_question_generator/src/core/answer.dart';
+import 'package:maths_question_generator/src/l10n/maths_strings.dart';
+import 'package:maths_question_generator/src/utils/fraction.dart';
+import 'package:test/test.dart';
+
+/// Checks every [accept] input matches and every [reject] input does not.
+void expectMatching(
+  Answer answer, {
+  required List<String> accept,
+  required List<String> reject,
+}) {
+  for (final input in accept) {
+    expect(answer.matches(input), isTrue,
+        reason: '"$input" should match $answer');
+  }
+  for (final input in reject) {
+    expect(
+      answer.matches(input),
+      isFalse,
+      reason: '"$input" should not match $answer',
+    );
+  }
+}
+
+void main() {
+  group('IntegerAnswer', () {
+    test('matching', () {
+      expectMatching(
+        IntegerAnswer(42),
+        accept: ['42', ' 42 ', '+42', 'x = 42', 'x=42', 'Y = 42', '042'],
+        reject: ['42.0', '4 2', '43', '', 'forty-two', '42g', 'xy = 42', '42%'],
+      );
+      expectMatching(
+        IntegerAnswer(1250),
+        accept: ['1250', '1,250', '1 250', '1\u00a0250'],
+        reject: ['1,25', '12,50', '1.250', '125,0'],
+      );
+      expectMatching(
+        IntegerAnswer(-5),
+        accept: ['-5', '\u22125', '\u2212 5', 'x = -5', '\u20135'],
+        reject: ['5', '+5', '--5'],
+      );
+      expectMatching(
+        IntegerAnswer(250, unit: 'g'),
+        accept: ['250', '250g', '250 g', '250 G'],
+        reject: ['250kg', '250 ml', '250 gg'],
+      );
+      expectMatching(
+        IntegerAnswer(15, unit: '%'),
+        accept: ['15', '15%', '15 %'],
+        reject: ['15p', '0.15'],
+      );
+    });
+
+    test('display', () {
+      expect(IntegerAnswer(42).display, '42');
+      expect(IntegerAnswer(1250).display, '1,250');
+      expect(IntegerAnswer(1234567).display, '1,234,567');
+      expect(IntegerAnswer(-5).display, '\u22125');
+      expect(IntegerAnswer(250, unit: 'g').display, '250 g');
+      expect(IntegerAnswer(15, unit: '%').display, '15%');
+    });
+
+    test('rejects an empty unit', () {
+      expect(() => IntegerAnswer(1, unit: ' '), throwsArgumentError);
+    });
+
+    test('rejects absurdly long input instead of losing precision', () {
+      expect(IntegerAnswer(1).matches('1' * 30), isFalse);
+    });
+  });
+
+  group('DecimalAnswer', () {
+    test('matching rounds half away from zero', () {
+      expectMatching(
+        DecimalAnswer(450, 2),
+        accept: [
+          '4.5',
+          '4.50',
+          '4.500',
+          '4.495',
+          '4.4950001',
+          '+4.5',
+          'x = 4.5'
+        ],
+        reject: ['4.494', '4.51', '4', '4,5', 'four', '.'],
+      );
+      expectMatching(
+        DecimalAnswer(-25, 2),
+        accept: ['-0.25', '-.25', '\u22120.25', '-0.245'],
+        reject: ['0.25', '-0.244'],
+      );
+      expectMatching(
+        DecimalAnswer(125075, 2, unit: 'kg'),
+        accept: ['1250.75', '1,250.75', '1250.75kg', '1250.75 kg'],
+        reject: ['1250.75 g', '12,50.75'],
+      );
+      expectMatching(
+        DecimalAnswer(5, 1),
+        accept: ['.5', '0.5', '0.45'],
+        reject: ['5', '0.44'],
+      );
+    });
+
+    test('display and value', () {
+      expect(DecimalAnswer(450, 2).display, '4.50');
+      expect(DecimalAnswer(5, 2).display, '0.05');
+      expect(DecimalAnswer(-125075, 2).display, '\u22121,250.75');
+      expect(DecimalAnswer(25, 1, unit: 'kg').display, '2.5 kg');
+      expect(DecimalAnswer(450, 2).value, 4.5);
+    });
+
+    test('validates decimal places', () {
+      expect(() => DecimalAnswer(1, 0), throwsArgumentError);
+      expect(() => DecimalAnswer(1, 7), throwsArgumentError);
+    });
+  });
+
+  group('FractionAnswer', () {
+    test('lenient matching accepts equivalent forms', () {
+      expectMatching(
+        FractionAnswer(3, 4),
+        accept: ['3/4', ' 3 / 4 ', '6/8', '75/100', '3/ 4'],
+        reject: ['4/3', '0.75', '3/0', '3', '3 / 4 / 5', '1 3/4'],
+      );
+      expectMatching(
+        FractionAnswer(3, 2),
+        accept: ['3/2', '1 1/2', '6/4', '1 2/4'],
+        reject: ['1 3/2', '1 0/2', '2/3', '1.5'],
+      );
+      expectMatching(
+        FractionAnswer(2, 1),
+        accept: ['2', '2/1', '4/2'],
+        reject: ['1/2'],
+      );
+      expectMatching(
+        FractionAnswer(-3, 4),
+        accept: ['-3/4', '\u22123/4', '-6/8'],
+        reject: ['3/4', '3/-4'],
+      );
+      expectMatching(
+        FractionAnswer(-7, 4),
+        accept: ['-1 3/4', '-7/4'],
+        reject: ['1 3/4', '-1 -3/4'],
+      );
+    });
+
+    test('requireSimplest accepts only the simplest form', () {
+      expectMatching(
+        FractionAnswer(3, 4, requireSimplest: true),
+        accept: ['3/4', ' 3 / 4 '],
+        reject: ['6/8', '75/100'],
+      );
+      expectMatching(
+        FractionAnswer(3, 2, requireSimplest: true),
+        accept: ['3/2', '1 1/2'],
+        reject: ['6/4', '1 2/4'],
+      );
+      expectMatching(
+        FractionAnswer(2, 1, requireSimplest: true),
+        accept: ['2'],
+        reject: ['4/2', '2/1'],
+      );
+    });
+
+    test('display', () {
+      expect(FractionAnswer(3, 4).display, '3/4');
+      expect(FractionAnswer(3, 2).display, '3/2');
+      expect(FractionAnswer(3, 2, preferMixed: true).display, '1 1/2');
+      expect(FractionAnswer(-7, 4, preferMixed: true).display, '\u22121 3/4');
+      expect(FractionAnswer(4, 2, preferMixed: true).display, '2');
+      expect(FractionAnswer(6, 8).display, '6/8');
+      expect(FractionAnswer(5, 1).display, '5');
+      expect(FractionAnswer(0, 3).display, '0/3');
+    });
+
+    test('value, of() and invariants', () {
+      expect(FractionAnswer(6, 8).value, Fraction(3, 4));
+      expect(FractionAnswer.of(Fraction(6, 8)), FractionAnswer(3, 4));
+      expect(() => FractionAnswer(1, 0), throwsArgumentError);
+      expect(() => FractionAnswer(1, -2), throwsArgumentError);
+    });
+  });
+
+  group('QuotientRemainderAnswer', () {
+    test('matching', () {
+      expectMatching(
+        QuotientRemainderAnswer(7, 2),
+        accept: [
+          '7 r 2',
+          '7r2',
+          '7 R 2',
+          '7 remainder 2',
+          '7 rem 2',
+          ' 7  r  2 '
+        ],
+        reject: ['7.2', '7 2', '7', '7 r 3', 'r 2', '7 r'],
+      );
+      expectMatching(
+        QuotientRemainderAnswer(8, 0),
+        accept: ['8', '8 r 0'],
+        reject: ['8 r 1'],
+      );
+    });
+
+    test('display and invariants', () {
+      expect(QuotientRemainderAnswer(7, 2).display, '7 r 2');
+      expect(QuotientRemainderAnswer(1250, 3).display, '1,250 r 3');
+      expect(() => QuotientRemainderAnswer(-1, 0), throwsArgumentError);
+      expect(() => QuotientRemainderAnswer(1, -1), throwsArgumentError);
+    });
+  });
+
+  group('MoneyAnswer', () {
+    test('matching pounds and pence', () {
+      expectMatching(
+        MoneyAnswer(1250),
+        accept: [
+          '£12.50',
+          '12.50',
+          '12.5',
+          '£12.5',
+          '1250p',
+          '1250 p',
+          '£ 12.50'
+        ],
+        reject: [
+          '12.505',
+          '£1250',
+          '1250',
+          '12',
+          '£12.05',
+          '12.50p',
+          '£-12.50'
+        ],
+      );
+      expectMatching(
+        MoneyAnswer(45),
+        accept: ['£0.45', '45p', '.45', '0.45', '45'],
+        reject: ['£45', '4.5', '£.4', '45c'],
+      );
+      expectMatching(
+        MoneyAnswer(1200),
+        accept: ['£12', '12', '£12.00', '1200p', '£12.0'],
+        reject: ['1200', '12p'],
+      );
+      expectMatching(
+        MoneyAnswer(125000),
+        accept: ['£1,250', '£1,250.00', '1250'],
+        reject: ['£1.250'],
+      );
+      expectMatching(
+        MoneyAnswer(-350),
+        accept: ['-£3.50', '\u2212£3.50', '-3.50', '-350p'],
+        reject: ['£3.50'],
+      );
+    });
+
+    test('other currencies', () {
+      expectMatching(
+        MoneyAnswer(1250, currency: 'EUR'),
+        accept: ['€12.50', '12.50', '1250c'],
+        reject: ['£12.50', '1250p'],
+      );
+      expect(MoneyAnswer(1250, currency: 'USD').display, r'$12.50');
+      expect(MoneyAnswer(45, currency: 'USD').display, '45c');
+      expect(() => MoneyAnswer(1, currency: 'XYZ'), throwsArgumentError);
+    });
+
+    test('display', () {
+      expect(MoneyAnswer(1250).display, '£12.50');
+      expect(MoneyAnswer(45).display, '45p');
+      expect(MoneyAnswer(100).display, '£1.00');
+      expect(MoneyAnswer(0).display, '£0.00');
+      expect(MoneyAnswer(125000).display, '£1,250.00');
+      expect(MoneyAnswer(-350).display, '\u2212£3.50');
+    });
+  });
+
+  group('DurationAnswer', () {
+    test('matching', () {
+      expectMatching(
+        DurationAnswer(80),
+        accept: [
+          '1 hour 20 minutes',
+          '1 hr 20 min',
+          '1h 20m',
+          '1h20m',
+          '1 hour and 20 minutes',
+          '1 hour 20',
+          '80 minutes',
+          '80 mins',
+          '80m',
+          '80',
+          '1 Hour 20 Minutes',
+        ],
+        reject: ['1.20', '1:20', '1 hour', '1 hour 80 minutes', '2 hours', 'm'],
+      );
+      expectMatching(
+        DurationAnswer(120),
+        accept: ['2 hours', '2h', '2 hrs', '120 minutes'],
+        reject: ['2', '2 minutes', '1 hour 60 minutes'],
+      );
+    });
+
+    test('display and invariants', () {
+      expect(DurationAnswer(80).display, '1 hour 20 minutes');
+      expect(DurationAnswer(45).display, '45 minutes');
+      expect(DurationAnswer(1).display, '1 minute');
+      expect(DurationAnswer(60).display, '1 hour');
+      expect(DurationAnswer(121).display, '2 hours 1 minute');
+      expect(DurationAnswer(0).display, '0 minutes');
+      expect(() => DurationAnswer(-1), throwsArgumentError);
+    });
+  });
+
+  group('ClockTimeAnswer', () {
+    test('matching an afternoon time', () {
+      expectMatching(
+        ClockTimeAnswer.hm(15, 45),
+        accept: [
+          '3:45 pm',
+          '3:45pm',
+          '3.45pm',
+          '3:45 p.m.',
+          '3:45 PM',
+          '15:45',
+          '15.45',
+          '3:45',
+        ],
+        reject: ['3:45 am', '03:45', '3:46 pm', '13:45 pm', '345', '3 45'],
+      );
+    });
+
+    test('bare 12-hour times can be disabled', () {
+      expectMatching(
+        ClockTimeAnswer.hm(15, 45, acceptBare12Hour: false),
+        accept: ['3:45 pm', '15:45'],
+        reject: ['3:45'],
+      );
+    });
+
+    test('midnight, noon and whole hours', () {
+      expectMatching(
+        ClockTimeAnswer(0),
+        accept: ['12:00 am', '00:00', '12 am', '0:00', '12:00'],
+        reject: ['12:00 pm', '24:00'],
+      );
+      expectMatching(
+        ClockTimeAnswer.hm(12, 0),
+        accept: ['12:00 pm', '12 pm', '12:00', '12pm'],
+        reject: ['12:00 am', '0:00 pm'],
+      );
+      expectMatching(
+        ClockTimeAnswer.hm(9, 5),
+        accept: ['9:05 am', '09:05', '9.05', '9:05'],
+        reject: ['9:5', '9:05 pm', '21:05'],
+      );
+    });
+
+    test('display and invariants', () {
+      expect(ClockTimeAnswer.hm(15, 45).display, '3:45 pm');
+      expect(ClockTimeAnswer(0).display, '12:00 am');
+      expect(ClockTimeAnswer.hm(12, 0).display, '12:00 pm');
+      expect(ClockTimeAnswer.hm(9, 5).display, '9:05 am');
+      expect(() => ClockTimeAnswer(-1), throwsArgumentError);
+      expect(() => ClockTimeAnswer(1440), throwsArgumentError);
+      expect(() => ClockTimeAnswer.hm(24, 0), throwsArgumentError);
+      expect(() => ClockTimeAnswer.hm(1, 60), throwsArgumentError);
+    });
+  });
+
+  group('JSON', () {
+    final samples = <Answer>[
+      IntegerAnswer(42),
+      IntegerAnswer(-5, unit: 'g'),
+      DecimalAnswer(450, 2, unit: 'kg'),
+      FractionAnswer(3, 4),
+      FractionAnswer(6, 8, requireSimplest: true, preferMixed: true),
+      QuotientRemainderAnswer(7, 2),
+      MoneyAnswer(1250),
+      MoneyAnswer(99, currency: 'EUR'),
+      DurationAnswer(80),
+      ClockTimeAnswer(945),
+      ClockTimeAnswer(945, acceptBare12Hour: false),
+    ];
+
+    test('round-trips every answer type', () {
+      for (final a in samples) {
+        expect(Answer.fromJson(a.toJson()), a, reason: '$a');
+        expect(Answer.fromJson(a.toJson()).hashCode, a.hashCode);
+      }
+    });
+
+    test('type comes first and defaults are omitted', () {
+      expect(IntegerAnswer(42).toJson(), {'type': 'integer', 'value': 42});
+      expect(IntegerAnswer(42).toJson().keys.first, 'type');
+      expect(MoneyAnswer(1).toJson(), {'type': 'money', 'minorUnits': 1});
+      expect(FractionAnswer(1, 2).toJson(),
+          {'type': 'fraction', 'numerator': 1, 'denominator': 2});
+      expect(ClockTimeAnswer(1).toJson(),
+          {'type': 'clock_time', 'minutesSinceMidnight': 1});
+    });
+
+    test('ignores unknown fields', () {
+      expect(
+        Answer.fromJson({'type': 'integer', 'value': 3, 'future': 'field'}),
+        IntegerAnswer(3),
+      );
+    });
+
+    test('accepts whole doubles from web JSON decoders', () {
+      expect(
+          Answer.fromJson({'type': 'integer', 'value': 3.0}), IntegerAnswer(3));
+    });
+
+    test('rejects bad input with FormatException', () {
+      final bad = <Map<String, dynamic>>[
+        {'type': 'nope'},
+        {'value': 1},
+        {'type': 'integer'},
+        {'type': 'integer', 'value': 1.5},
+        {'type': 'integer', 'value': '1'},
+        {'type': 'integer', 'value': 1, 'unit': 5},
+        {'type': 'fraction', 'numerator': 1, 'denominator': 0},
+        {
+          'type': 'fraction',
+          'numerator': 1,
+          'denominator': 2,
+          'preferMixed': 1
+        },
+        {'type': 'money', 'minorUnits': 1, 'currency': 'XYZ'},
+        {'type': 'clock_time', 'minutesSinceMidnight': 2000},
+      ];
+      for (final json in bad) {
+        expect(() => Answer.fromJson(json), throwsFormatException,
+            reason: '$json');
+      }
+    });
+  });
+
+  group('equality and display', () {
+    test('different types are never equal', () {
+      expect(IntegerAnswer(1), isNot(DecimalAnswer(10, 1)));
+      expect(FractionAnswer(1, 1), isNot(IntegerAnswer(1)));
+      expect(IntegerAnswer(1), isNot(IntegerAnswer(1, unit: 'g')));
+      expect(FractionAnswer(3, 4), isNot(FractionAnswer(6, 8)));
+    });
+
+    test('displayWith uses the given strings', () {
+      expect(IntegerAnswer(5).displayWith(const _Brackets()), '[5]');
+      expect(IntegerAnswer(5).toString(), 'IntegerAnswer(5)');
+    });
+  });
+}
+
+final class _Brackets extends EnglishMathsStrings {
+  const _Brackets();
+
+  @override
+  String formatInteger(int value) => '[$value]';
+}

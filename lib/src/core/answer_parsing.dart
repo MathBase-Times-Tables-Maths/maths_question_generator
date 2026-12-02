@@ -1,0 +1,92 @@
+/// Lenient parsing of what a learner types, used by `Answer.matches`.
+///
+/// English-only in v1 (spec §6.3). Numbers are parsed exactly from their
+/// digits; `double` is never used, so matching is identical on every platform.
+library;
+
+/// The longest run of digits accepted in one number. Longer input is
+/// rejected rather than risking precision loss on the web.
+const int _maxDigits = 15;
+
+/// Lower-cases [input], trims it, turns every run of whitespace (including
+/// non-breaking spaces) into a single space, maps Unicode minus and dashes to
+/// `-`, and removes a space after a leading sign.
+String normaliseInput(String input) => input
+    .toLowerCase()
+    .replaceAll(RegExp('[\u2212\u2013\u2014]'), '-')
+    .replaceAll(RegExp('[\\s\u00a0\u202f]+'), ' ')
+    .trim()
+    // A space typed after a leading sign ("- 5") is not meaningful.
+    .replaceFirstMapped(RegExp(r'^([+-]) '), (m) => m.group(1)!);
+
+final RegExp _plainInt = RegExp(r'^[+-]?\d+$');
+final RegExp _commaInt = RegExp(r'^[+-]?\d{1,3}(,\d{3})+$');
+final RegExp _spaceInt = RegExp(r'^[+-]?\d{1,3}( \d{3})+$');
+
+/// Parses a whole number such as `42`, `+42`, `-5`, `1,250` or `1 250`.
+///
+/// Returns `null` for anything else, including decimals such as `42.0`.
+int? parseInteger(String text) {
+  if (!_plainInt.hasMatch(text) &&
+      !_commaInt.hasMatch(text) &&
+      !_spaceInt.hasMatch(text)) {
+    return null;
+  }
+  final cleaned = text.replaceAll(RegExp('[, +]'), '');
+  if (cleaned.replaceAll('-', '').length > _maxDigits) return null;
+  return int.parse(cleaned);
+}
+
+final RegExp _decimal =
+    RegExp(r'^([+-]?)(\d{1,3}(?:,\d{3})+|\d*)(?:\.(\d+))?$');
+
+/// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75` and
+/// rounds it half away from zero to [decimalPlaces] places.
+///
+/// Returns the value scaled by 10^[decimalPlaces] (for example `4.5` with 2
+/// places gives 450), or `null` if [text] is not a number.
+int? parseScaledDecimal(String text, int decimalPlaces) {
+  final match = _decimal.firstMatch(text);
+  if (match == null) return null;
+  final negative = match.group(1) == '-';
+  final whole = match.group(2)!.replaceAll(',', '');
+  final fraction = match.group(3) ?? '';
+  if (whole.isEmpty && fraction.isEmpty) return null;
+  if (whole.length + decimalPlaces > _maxDigits ||
+      fraction.length > _maxDigits) {
+    return null;
+  }
+
+  final kept = fraction.length >= decimalPlaces
+      ? fraction.substring(0, decimalPlaces)
+      : fraction.padRight(decimalPlaces, '0');
+  var scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
+  if (fraction.length > decimalPlaces &&
+      fraction.codeUnitAt(decimalPlaces) >= 0x35 /* '5' */) {
+    scaled += 1; // half away from zero: magnitude rounds up
+  }
+  return negative ? -scaled : scaled;
+}
+
+/// Removes an optional [unit] suffix (case-insensitive) from already
+/// normalised [text]. Returns the remaining number text, or `null` if the text
+/// carries some other unit.
+///
+/// When [unit] is `null`, text containing any letters or `%` is rejected.
+String? stripUnit(String text, String? unit) {
+  var rest = text;
+  if (unit != null) {
+    final u = normaliseInput(unit);
+    if (rest.endsWith(u)) {
+      rest = rest.substring(0, rest.length - u.length).trimRight();
+    }
+  }
+  if (RegExp(r'[a-z%£$€]').hasMatch(rest)) return null;
+  return rest;
+}
+
+final RegExp _equationPrefix = RegExp(r'^[a-z] ?= ?');
+
+/// Removes an equation prefix such as `x = ` or `y=` from normalised [text].
+String stripEquationPrefix(String text) =>
+    text.replaceFirst(_equationPrefix, '');
