@@ -1,0 +1,19 @@
+# Note: when .pubignore exists, pub ignores .gitignore in this directory,
+# so the .gitignore entries are repeated here.
+.dart_tool/
+.packages
+build/
+coverage/
+pubspec.lock
+pubspec_overrides.yaml
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Repository-only files
+.github/
+.githooks/
+tool/
+CLAUDE.md
+MATHS_QUESTION_GENERATOR_SPEC.md

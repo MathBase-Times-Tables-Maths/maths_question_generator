@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Dart ${{ matrix.sdk }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.4.0 is the minimum SDK in pubspec.yaml; keep them in sync.
+        sdk: ['3.4.0', stable, beta]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Check formatting
+        if: matrix.sdk == 'stable'
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        if: matrix.sdk == 'stable'
+        run: dart analyze --fatal-infos
+
+      - name: Run tests (VM)
+        if: matrix.sdk != 'stable'
+        run: dart test
+
+      - name: Run tests with coverage (VM)
+        if: matrix.sdk == 'stable'
+        run: dart run coverage:test_with_coverage
+
+      - name: Check coverage (minimum 90%)
+        if: matrix.sdk == 'stable'
+        run: dart run tool/check_coverage.dart --min 90
+
+      - name: Run cross-platform tests (Chrome)
+        if: matrix.sdk == 'stable'
+        run: dart test -p chrome -t cross-platform
+
+      - name: Upload coverage report
+        if: matrix.sdk == 'stable'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov
+          path: coverage/lcov.info
+
+      - name: Check the example and CLI run
+        run: |
+          dart run example/example.dart
+          dart run bin/mathgen.dart --version
+
+      - name: Publish dry run
+        if: matrix.sdk == 'stable'
+        run: dart pub publish --dry-run
