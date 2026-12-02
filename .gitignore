@@ -1,0 +1,14 @@
+# Dart / pub
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+
+# Coverage
+coverage/
+
+# IDEs / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
