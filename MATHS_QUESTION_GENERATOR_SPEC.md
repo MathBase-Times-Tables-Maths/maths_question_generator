@@ -2,7 +2,7 @@
 
 > **For Claude Code:** This is the full brief for an open-source Dart package. Build it milestone by milestone (Section 15). After each milestone, run `dart format`, `dart analyze --fatal-infos` and `dart test`, and fix every issue before you move on. Ask before you add any dependency that is not listed in Section 4. Follow the branching workflow in Section 14.
 >
-> **Revision 2** folds in the design review held before M1. Section 0 records every decision. Items marked **(proposed)** were recommended in review but not yet explicitly confirmed. Confirm or change them in the review of the PR that introduces this document.
+> **Revision 2** folds in the design review held before M1. Section 0 records every decision, and all of them are confirmed. The guiding principle for anything not covered: **choose the option that supports the most use cases, fails loudly instead of silently, and can be extended later without a breaking change.**
 
 ---
 
@@ -16,12 +16,15 @@
 | D4 | New answer types `MoneyAnswer`, `DurationAnswer`, `ClockTimeAnswer`. Optional `unit` on `IntegerAnswer` and `DecimalAnswer`. `DecimalAnswer` is stored as a scaled integer. | Confirmed | §6.3 |
 | D5 | Batches avoid repeats by default (`unique: true`), by skipping indices. When a pool runs out, repeats are spread evenly. It never throws. | Confirmed | §7.6 |
 | D6 | Package `maths_question_generator`, repo `MathBase-Times-Tables-Maths/maths_question_generator`, MIT © MathBase-Times-Tables-Maths. CLI executable `mathgen`. | Confirmed | §1 |
-| D7 | Topics are identified by a **string id**. `Topic` enum and custom topics share a `TopicKey` interface. `Question` stores `topicId`. | (proposed) | §6.2, §7.2 |
-| D8 | `FractionAnswer.requireSimplest` for "simplify" questions. A distractor is invalid if `answer.matches(distractor.display)` would accept it. | (proposed) | §6.3, §9 |
-| D9 | The sign-error distractor is used only when `allowNegatives` is true. With the default (false), equations use other mistake strategies. | (proposed) | §9 |
-| D10 | Generators receive a `QuestionContext` object instead of positional parameters, so it can grow without breaking changes. Distractors are produced by a separate generator method that uses a forked RNG. | (proposed) | §7.2 |
-| D11 | Concrete number ranges per topic and difficulty are fixed in this spec (§8), so tests can assert them exactly. | (proposed) | §8 |
+| D7 | Topics are identified by a **string id**. `Topic` enum and custom topics share a `TopicKey` interface. `Question` stores `topicId`. | Confirmed | §6.2, §7.2 |
+| D8 | `FractionAnswer.requireSimplest` for "simplify" questions. A distractor is invalid if `answer.matches(distractor.display)` would accept it. | Confirmed | §6.3, §9 |
+| D9 | The sign-error distractor is used only when `allowNegatives` is true. With the default (false), equations use other mistake strategies. | Confirmed | §9 |
+| D10 | Generators receive a `QuestionContext` object instead of positional parameters, so it can grow without breaking changes. Distractors are produced by a separate generator method that uses a forked RNG. | Confirmed | §7.2 |
+| D11 | Concrete number ranges per topic and difficulty are fixed in this spec (§8), so tests can assert them exactly. | Confirmed | §8 |
 | D12 | Branching: `feature/*` → `develop` → `main`. One PR per milestone. The maintainer merges. Conventional Commits. | Confirmed | §14 |
+| D13 | **Configurable generators.** Each built-in generator takes an optional typed options object (e.g. `TimesTablesOptions(tables: {7, 8})`). §8 ranges are the defaults. A non-default configuration has a **variant** string that goes into the seed and the id, so `fromId` can never silently rebuild a different question. | Confirmed | §7.7 |
+| D14 | **Fail fast, never silently.** Invariants are checked when objects are constructed. Every generator has bounded attempts. Every built-in generator has an independent self-check that runs in tests and `assert` mode. All errors carry the question id. | Confirmed | §7.8 |
+| D15 | **Room to grow without breaking.** `QuestionGenerator` and `MathsStrings` are `abstract base class`es with default implementations for new members. JSON readers ignore unknown fields. `schemaVersion` is checked. The public surface is kept small and explicit. | Confirmed | §7.9 |
 
 ---
 
@@ -376,7 +379,7 @@ The engine calls `distractorCandidates` with a context whose `rng` is `rng.fork(
 
 ### 7.3 Determinism contract
 
-> A question is a pure function of `(seed, topicId, difficulty, index, allowNegatives)` and the package version. It does **not** depend on call order, other topics, registered custom generators, `distractorCount` (apart from the distractors themselves) or `includeLatex` (apart from the LaTeX fields).
+> A question is a pure function of `(seed, topicId, generator variant, difficulty, index, allowNegatives)` and the package version. It does **not** depend on call order, other topics, registered custom generators, `distractorCount` (apart from the distractors themselves) or `includeLatex` (apart from the LaTeX fields).
 
 - Output is identical on the Dart VM, dart2js, dart2wasm and Flutter.
 - Any change that alters output for a given seed is a **breaking change**. Before 1.0 that means a minor version bump (0.x → 0.(x+1)). It must be recorded in CHANGELOG and justified in the PR, along with the regenerated golden file.
@@ -418,9 +421,10 @@ There is deliberately no `nextDouble()`.
 ### 7.5 Per-question seeding and ids (D3)
 
 ```
-questionSeed = mix32(fnv1a32('v1|<seed>|<topicId>|<difficulty.name>|<index>'))
+topicPart    = variant.isEmpty ? topicId : '<topicId>~<variant>'      (§7.7)
+questionSeed = mix32(fnv1a32('v1|<seed>|<topicPart>|<difficulty.name>|<index>'))
 rng          = SeededRandom(questionSeed)
-id           = 'v1:<seed>:<topicId>:<difficulty.name>:<index>'   (+ ':neg' when allowNegatives)
+id           = 'v1:<seed>:<topicPart>:<difficulty.name>:<index>'   (+ ':neg' when allowNegatives)
 ```
 
 - `v1` versions the scheme. Changing it is breaking (§7.3).
@@ -441,6 +445,51 @@ id           = 'v1:<seed>:<topicId>:<difficulty.name>:<index>'   (+ ':neg' when 
 
 Default key: `prompt`. Built-in word problems override it to use only their numbers, ignoring names and items. `3 × 4` and `4 × 3` are **not** repeats.
 
+### 7.7 Generator options and variants (D13)
+
+Every built-in generator has a constructor that takes an optional, immutable options object. The defaults reproduce §8 exactly.
+
+```dart
+gen.registry.replace(TimesTablesGenerator(
+  options: TimesTablesOptions(tables: {7, 8}, maxFactor: 12, missingFactorRatio: 0.5),
+));
+```
+
+Options in v1 (more can be added later without breaking anything, because each one has a default):
+
+| Generator | Options |
+|---|---|
+| Times tables | `tables`, `maxFactor`, `missingFactorRatio` (stored as a percentage int, never a double) |
+| Addition / subtraction / multiplication / division | per-difficulty `min`/`max` operand overrides |
+| Word problems | `currency` (GBP default), `contexts` (money, time, measures), `extraNames`, `extraItems` |
+| All | none required |
+
+**Variants:** each generator exposes `String get variant`. It is `''` for default options. Otherwise it is a canonical, stable encoding of the options (for example `t7.8-m12-r50`).
+- The variant is part of the seed string: `'v1|<seed>|<topicId>~<variant>|<difficulty>|<index>'`.
+- It is part of the id: `v1:42:times_tables~t7.8-m12-r50:easy:3`.
+- `fromId` checks that the registered generator's variant equals the id's variant. If it doesn't, it throws `StateError` explaining which options are needed. It never silently returns a different question.
+- Options are validated in the constructor (for example, an empty `tables` set or `min > max` throws `ArgumentError`).
+
+`registry.register` throws if the topic id is taken. `registry.replace` swaps a generator deliberately.
+
+### 7.8 Fail-fast rules (D14)
+
+- **Constructor invariants**, checked in every build mode (not just `assert`): `Question.steps` is not empty; every distractor has the answer's runtime type; `FractionAnswer.denominator != 0`; `ClockTimeAnswer` is in 0–1439; `MoneyAnswer.pence` and `DurationAnswer.minutes` are non-negative unless negatives are allowed; ids match the §7.5 grammar.
+- **Bounded generation:** any rejection loop inside a generator stops after 1,000 draws and throws `StateError('… could not generate <id> …')`. Because generation is deterministic, the failure always reproduces from the id.
+- **Self-check:** each built-in generator implements `bool verify(Question q)`, which recomputes the answer independently of the generation code. It runs inside `assert` during generation (so debug builds of apps catch bugs) and over every sample in the test suite.
+- **Bad input** throws `ArgumentError` with the parameter name: unknown topic, `count < 0`, `distractorCount` outside 0–6, seed out of range, malformed ids (`FormatException`).
+- **No silent fallbacks** that change content. The only intended fallbacks are the documented ones: nearby-value distractors (§9) and pool-exhaustion repeats (§7.6).
+
+### 7.9 Evolving the API without breaking it (D15)
+
+- `QuestionGenerator` is an `abstract base class`. Custom generators must `extend` it, so a new member with a default implementation is never a breaking change for them.
+- `MathsStrings` is an `abstract base class`. Translations extend `EnglishMathsStrings`, so a string added later falls back to English instead of breaking every translation.
+- `QuestionContext` and `GeneratorConfig` can gain new fields with defaults. `GeneratorConfig` has `copyWith`.
+- `Answer` stays `sealed` for exhaustive `switch`es. A new answer type is a deliberate, documented minor-version change before 1.0.
+- `fromJson` ignores unknown fields (forward-compatible). It rejects unknown `schemaVersion` values and unknown answer `type`s with `FormatException`.
+- Only `lib/maths_question_generator.dart` is public API. Everything under `lib/src/` that it doesn't export may change at any time.
+- New topics, options and strategies are always additive. They never change the output of existing topics with default options.
+
 ---
 
 ## 8. Topic specifications (v1) (D11)
@@ -456,8 +505,10 @@ General rules for every generator:
 | **Addition** | a, b ∈ 1–9 | a, b ∈ 10–99; ones must carry | 3–4 digits each (100–9999); ≥ 2 carries | one operand may be negative (medium/hard) |
 | **Subtraction** | 1 ≤ b < a ≤ 9 | a ∈ 20–99, b ∈ 10–(a−1); ones must borrow | a ∈ 100–9999; must borrow across at least one 0 digit in a | result may be negative (medium/hard, about 25%) |
 | **Multiplication** | a, b ∈ 2–9 | a ∈ 11–99 (not a multiple of 10) × b ∈ 2–9 | a ∈ 11–999 × b ∈ 11–99; long multiplication steps | one factor may be negative (hard) |
-| **Division** | (d × q) ÷ d, d ∈ 2–10, q ∈ 2–10 | dividend 10–999 ÷ d ∈ 2–9, exact, q ≥ 2 | dividend 10–999 ÷ d ∈ 2–9, remainder 1…d−1 → `QuotientRemainderAnswer`; short-division steps | — |
+| **Division** | (d × q) ÷ d, d ∈ 2–10, q ∈ 2–10 | dividend 10–999 ÷ d ∈ 2–9, exact, q ≥ 2 | dividend 100–9999 ÷ d ∈ 2–12, remainder 1…d−1 → `QuotientRemainderAnswer`; short-division steps (long-division steps when d ≥ 10) | — |
 | **Times tables** | tables {1, 2, 5, 10} × 1–10 (`1 × 1` excluded) | tables 2–10 × 2–10 | tables 2–12 × 2–12; 40% missing-factor (`7 × ? = 56`, either position) | — |
+
+Times tables and other topics can be narrowed or widened per app through options (§7.7), for example practising only the 7 times table, or setting the missing-factor ratio.
 | **Fractions** | simplify a/b, b ≤ 10, not already simplest (`requireSimplest`); "identify" as text ("3 of 8 sweets are red. What fraction are red?") | add/subtract, same denominator 2–12; result simplified; subtraction result ≥ 0 | add/subtract with different denominators 2–12; multiply; divide; mixed-number operands (`preferMixed`) | subtraction may go negative (medium/hard) |
 | **Percentages** | 10%, 25%, 50% of multiples of 20 (20–400) | p ∈ 1–99% of n, with n chosen so the answer is a whole number | percentage change (old/new whole numbers, answer a whole-number `%` with direction stated in the prompt); reverse percentage (original a whole number or money) | — |
 | **Order of operations** | 2 operations, no brackets; at least one × or ÷ that must come first | 3 operations, one pair of brackets | 4–6 operations, nested brackets, powers (squares base ≤ 12, cubes base ≤ 5) | intermediate and final results may be negative |
@@ -586,6 +637,8 @@ After `dart pub global activate maths_question_generator`, the command is just `
 - **Serialisation:** `Question.fromJson(q.toJson()) == q` for every topic and every answer type.
 - **`matches()`:** a table-driven test of every accept and reject form in §6.3.
 - **Purity guard:** described in §7.4.
+- **Options and variants:** custom options produce in-range questions; the default options have an empty variant; `fromId` with a mismatched variant throws `StateError`; invalid options throw `ArgumentError`.
+- **Fail-fast:** every invariant in §7.8 has a test that triggers it.
 - **Localisation guard:** described in §10.
 - **CLI:** through `run()` with sinks: exit code 64 cases, valid markdown with an answer key, JSON that parses back into questions.
 
@@ -648,8 +701,8 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 0. **M0: Spec revision.** This document, plus `.githooks/pre-push`.
 1. **M1: Scaffold.** `pubspec.yaml` (deps per §4, `executables`, topics), folder structure, `analysis_options.yaml` (recommended + `public_member_api_docs`), `dart_test.yaml`, CI workflow, `tool/check_coverage.dart`, README skeleton, `.gitignore` additions (`pubspec.lock` is not committed for packages).
 2. **M2: Core model and PRNG.** `Difficulty`, `TopicKey`/`Topic`/`CustomTopic`, all 7 `Answer` types with `matches()` and JSON, `Fraction`, `SolutionStep`, `Question` (JSON, deep equality, `choices`), `GeneratorConfig`, `SeededRandom` with the known-answer test, `MathsStrings` skeleton, purity guard test.
-3. **M3: Engine.** `QuestionGenerator`, `QuestionContext`, `GeneratorRegistry`, `MathsGenerator` (`generate`, `generateMany`, `generateQuiz`, `generateAt`, `fromId`), seeding and id scheme, repeat removal, the distractor validation and top-up pipeline (strategies come in M5), isolation tests using a fake generator.
-4. **M4: Arithmetic generators.** Addition, subtraction, multiplication, division, times tables, each with steps, `describe()` and tests.
+3. **M3: Engine.** `QuestionGenerator` (with `variant` and `verify`), `QuestionContext`, `GeneratorRegistry` (`register`/`replace`), `MathsGenerator` (`generate`, `generateMany`, `generateQuiz`, `generateAt`, `fromId`), seeding and id scheme with variants, repeat removal, bounded generation, the distractor validation and top-up pipeline (strategies come in M5), isolation tests using a fake generator.
+4. **M4: Arithmetic generators.** Addition, subtraction, multiplication, division, times tables, each with steps, `describe()`, options, `verify()` and tests.
 5. **M5: Distractors.** All §9 strategies for the M4 topics, plus the money and time strategies (ready for M6), wired in and tested.
 6. **M6: Advanced generators.** Fractions, percentages, order of operations, linear equations, word problems (including money, time and measures), with their distractor strategies.
 7. **M7: CLI.** `lib/src/cli/cli.dart` and `bin/mathgen.dart` with text, JSON and markdown output, plus tests.
@@ -663,6 +716,8 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 - [ ] Every generated answer is verified correct by the tests (1,000+ samples per topic, difficulty and negatives setting).
 - [ ] Same seed gives identical output on the VM and in Chrome (golden and known-answer tests pass on both).
 - [ ] Isolation tests pass (order, config, `fromId`).
+- [ ] Generator options work, and variant mismatches are rejected by `fromId`.
+- [ ] Every fail-fast invariant is covered by a test; `verify()` passes for every sampled question.
 - [ ] No repeats within batches; exhausted pools are handled without errors.
 - [ ] Distractors are unique, plausible, of the correct type and never match the answer.
 - [ ] `dart analyze --fatal-infos` is clean; `dart format` makes no changes; the purity and localisation guards pass.
