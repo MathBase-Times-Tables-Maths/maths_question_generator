@@ -15,3 +15,5 @@ questions generated for a given seed is breaking and bumps the minor version.
   `QuestionId`, `GeneratorConfig` and `MathsStrings` / `EnglishMathsStrings`.
 - `SeededRandom`: xoshiro128** seeded by splitmix32, identical on the VM and
   the web, checked against reference vectors.
+- `QuotientRemainderAnswer.matches` accepts thousands separators, such as
+  `30,342 r 28` (found by property-based tests).
