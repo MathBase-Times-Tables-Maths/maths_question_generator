@@ -18,6 +18,7 @@ dart format .                              # CI checks: dart format --output=non
 dart analyze --fatal-infos
 dart test                                  # VM
 dart test -p chrome -t cross-platform      # determinism on the web
+dart test -p chrome -c dart2wasm -t cross-platform   # and with Wasm
 dart run coverage:test_with_coverage && dart run tool/check_coverage.dart --min 90
 dart pub publish --dry-run
 ```
