@@ -231,7 +231,7 @@ sealed class Answer {
 | `DecimalAnswer` | `int scaledValue`, `int decimalPlaces`, `String? unit` | `decimal` | `4.50` (dp=2) |
 | `FractionAnswer` | `int numerator`, `int denominator`, `bool requireSimplest`, `bool preferMixed` | `fraction` | `3/4`, `1 1/2` |
 | `QuotientRemainderAnswer` | `int quotient`, `int remainder` | `quotient_remainder` | `7 r 2` |
-| `MoneyAnswer` | `int pence`, `String currency` (default `GBP`) | `money` | `£12.50`, `45p` |
+| `MoneyAnswer` | `int minorUnits` (pence for GBP), `String currency` (`GBP` default; `EUR`, `USD`) | `money` | `£12.50`, `45p` |
 | `DurationAnswer` | `int minutes` | `duration` | `1 hour 20 minutes` |
 | `ClockTimeAnswer` | `int minutesSinceMidnight` (0–1439) | `clock_time` | `3:45 pm` |
 
@@ -250,7 +250,7 @@ All types first trim the input, collapse internal whitespace, ignore case, and t
 | Decimal | any decimal string parsed **exactly** (no `double`), rounded half away from zero to `decimalPlaces`, then compared as scaled integers; optional unit | — |
 | Fraction | `3/4`, ` 3 / 4 `, mixed `1 1/2`, whole numbers for whole values (`2`). If `requireSimplest == false`, equivalent forms (`6/8`). If `requireSimplest == true`, **only** the simplest form, in mixed or improper notation (`3/2` or `1 1/2`) | zero denominators; unsimplified forms when `requireSimplest` |
 | QuotientRemainder | `7 r 2`, `7r2`, `7 R 2`, `7 remainder 2`, `7 rem 2` | `7.2`, `7 2` |
-| Money | `£12.50`, `12.50`, `12.5`, `£12.5`, `1250p`, `£0.45`, `45p`, `.45` | `12.505`, `£1250` (that is a different value) |
+| Money | `£12.50`, `12.50`, `12.5`, `£12.5`, `1250p`, `£0.45`, `45p`, `.45`; a bare whole number means pounds (`12` = £12), and also pence when the answer is under £1 (`45` = 45p) | `12.505`, `£1250` (that is a different value) |
 | Duration | `1 hour 20 minutes`, `1 hr 20 min`, `1h 20m`, `1h20m`, `80 minutes`, `80 mins`, `80m`; a bare `80` | `1.20`, `1:20` (ambiguous) |
 | ClockTime | `3:45 pm`, `3:45pm`, `3.45pm`, `3:45 p.m.`, `15:45`, `15.45`. A bare 12-hour `3:45` is accepted only when the answer has no counterpart 12 hours away on the same day that the question could mean. Generators set `ambiguousBareTimeOk` in metadata (default: accept) | `3:45 am` for `15:45` |
 
@@ -278,7 +278,7 @@ class Question {
   final Answer answer;
   final List<SolutionStep> steps;     // never empty
   final List<Answer> distractors;     // same runtime type as answer; empty unless requested
-  final Map<String, Object> metadata; // JSON-safe values only (num, String, bool, List, Map)
+  final Map<String, Object> metadata; // int, String, bool, List, Map only: no doubles, no nulls
 
   Topic? get topic;                   // built-in topic, or null for custom ones
 
@@ -292,7 +292,7 @@ class Question {
 ```
 
 - Equality is deep, including `metadata`, `steps` and `distractors`. It is written by hand, with no `collection` dependency.
-- `metadata` values are checked to be JSON-safe in an `assert` when the question is constructed.
+- `metadata` values are checked when the question is constructed, in every build mode. Doubles are not allowed, because `1.0` encodes as `1.0` on the VM but `1` on the web. Store decimals as scaled integers.
 - `choices` uses `SeededRandom(hash('${id}|choices'))`, so it works the same after `fromJson`.
 
 ### 6.6 GeneratorConfig
@@ -405,7 +405,7 @@ final class SeededRandom {
   bool nextBool();
   T pick<T>(List<T> items);
   void shuffle<T>(List<T> items);         // own Fisher–Yates; never List.shuffle
-  SeededRandom fork(String label);        // SeededRandom(mix(nextState ^ fnv1a(label)))
+  SeededRandom fork(String label);        // from the current state and the label; does NOT advance this stream
 }
 
 int fnv1a32(String s);                    // over UTF-16 code units, using _mul32
