@@ -62,6 +62,9 @@ jobs:
 
       - name: Run cross-platform tests (Firefox, dart2js)
         if: matrix.sdk == 'stable'
+        # CI machines have no display; this makes Firefox run headless.
+        env:
+          MOZ_HEADLESS: '1'
         run: dart test -p firefox -t cross-platform
 
       - name: Upload coverage report
