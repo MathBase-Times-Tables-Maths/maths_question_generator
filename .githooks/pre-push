@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# pre-push hook: block direct pushes to protected branches.
+# All changes to these branches must go through a feature branch + PR.
+# Bypassable with `git push --no-verify` (use only when you really mean it).
+#
+# This hook is version-controlled. Enable it once per clone with:
+#     git config core.hooksPath .githooks
+
+protected_branches="main develop"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+	# remote_ref looks like refs/heads/main
+	branch="${remote_ref#refs/heads/}"
+	for p in $protected_branches; do
+		if [ "$branch" = "$p" ]; then
+			echo "" >&2
+			echo "  ✋ Direct push to '$p' is blocked." >&2
+			echo "     Push a feature branch and open a pull request instead:" >&2
+			echo "" >&2
+			echo "       git switch -c feature/my-change" >&2
+			echo "       git push -u origin feature/my-change" >&2
+			echo "" >&2
+			echo "     (Override with --no-verify if you are certain.)" >&2
+			echo "" >&2
+			exit 1
+		fi
+	done
+done
+
+exit 0
