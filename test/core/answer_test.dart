@@ -204,6 +204,18 @@ void main() {
         accept: ['8', '8 r 0'],
         reject: ['8 r 1'],
       );
+      // Regression: found by property tests. Large quotients display with a
+      // thousands separator, and that display must be accepted.
+      expectMatching(
+        QuotientRemainderAnswer(30342, 28),
+        accept: ['30,342 r 28', '30342 r 28', '30,342r28'],
+        reject: ['30,34 r 28', '3,0342 r 28'],
+      );
+      expectMatching(
+        QuotientRemainderAnswer(1000, 0),
+        accept: ['1,000', '1000 r 0'],
+        reject: ['8 r 1'],
+      );
     });
 
     test('display and invariants', () {

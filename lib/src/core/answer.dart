@@ -335,7 +335,7 @@ final class FractionAnswer extends Answer {
 }
 
 final RegExp _quotientRemainder =
-    RegExp(r'^(\d+) ?(?:r|rem|remainder) ?(\d+)$');
+    RegExp(r'^(\d[\d,]*) ?(?:r|rem|remainder) ?(\d[\d,]*)$');
 
 /// A division answer with a remainder, for example `7 r 2`.
 final class QuotientRemainderAnswer extends Answer {
