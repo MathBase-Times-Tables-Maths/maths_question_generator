@@ -12,3 +12,6 @@ coverage/
 *.iml
 .vscode/
 .DS_Store
+
+# Packages do not commit their lockfile
+pubspec.lock

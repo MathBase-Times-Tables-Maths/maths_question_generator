@@ -1,0 +1,4 @@
+tags:
+  # Tests that must give identical results on the VM and on the web.
+  # CI runs them again with `dart test -p chrome -t cross-platform`.
+  cross-platform:

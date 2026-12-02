@@ -1,0 +1,12 @@
+/// Deterministic maths question generator for Dart and Flutter.
+///
+/// Generates maths questions by topic and difficulty, each with the correct
+/// answer, step-by-step worked solutions written for children and optional
+/// multiple-choice distractors built from common mistakes. The same seed and
+/// configuration always produce the same questions on every platform.
+///
+/// This is the only public entry point of the package. Everything under
+/// `lib/src/` that is not exported here is private and may change at any time.
+library;
+
+export 'src/version.dart' show packageVersion;
