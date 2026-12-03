@@ -383,9 +383,22 @@ void main() {
           throwsArgumentError);
     });
 
-    test('built-in generators are not registered yet', () {
-      expect(builtInGenerators(), isEmpty);
-      expect(MathsGenerator().registry.topicIds, isEmpty);
+    test('the arithmetic generators are registered by default', () {
+      const arithmetic = [
+        'addition',
+        'subtraction',
+        'multiplication',
+        'division',
+        'times_tables',
+      ];
+      expect(builtInGenerators().map((g) => g.topic.id), arithmetic);
+      expect(MathsGenerator().registry.topicIds, arithmetic);
+      expect(
+        builtInGenerators().map((g) => g.variant),
+        everyElement(isEmpty),
+      );
+      // Each call gives a fresh list, so registries never share state.
+      expect(builtInGenerators(), isNot(same(builtInGenerators())));
     });
   });
 

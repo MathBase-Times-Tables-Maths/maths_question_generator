@@ -9,6 +9,11 @@ import '../core/question_generator.dart';
 import '../core/seeded_random.dart';
 import '../core/solution_step.dart';
 import '../core/topic.dart';
+import '../generators/addition_generator.dart';
+import '../generators/division_generator.dart';
+import '../generators/multiplication_generator.dart';
+import '../generators/subtraction_generator.dart';
+import '../generators/times_tables_generator.dart';
 import '../l10n/maths_strings.dart';
 import 'distractor_pipeline.dart';
 import 'generator_registry.dart';
@@ -302,8 +307,15 @@ final class MathsGenerator {
   }
 }
 
-/// The generators registered by default: one per built-in [Topic].
+/// The generators registered by default, with default options: one per
+/// built-in [Topic] that is available so far.
 ///
-/// Built-in generators are added in later milestones (M4 and M6); until then
-/// this list is empty and custom generators must be registered.
-List<QuestionGenerator> builtInGenerators() => const [];
+/// The arithmetic topics are available; fractions, percentages, order of
+/// operations, linear equations and word problems arrive in M6.
+List<QuestionGenerator> builtInGenerators() => [
+      const AdditionGenerator(),
+      SubtractionGenerator(),
+      MultiplicationGenerator(),
+      DivisionGenerator(),
+      TimesTablesGenerator(),
+    ];
