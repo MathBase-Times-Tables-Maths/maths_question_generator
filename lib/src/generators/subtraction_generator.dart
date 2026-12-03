@@ -56,10 +56,10 @@ final class SubtractionGenerator extends QuestionGenerator {
   @override
   String get variant => options.variant;
 
-  /// Negative answers are possible only where spec §8 allows them.
+  /// A negative choice is offered only when the question involves a
+  /// negative number.
   @override
-  bool negativeAnswersPossible(Difficulty difficulty) =>
-      difficulty != Difficulty.easy;
+  bool negativeAnswersPossible(Question question) => involvesNegative(question);
 
   @override
   String describe(Difficulty difficulty) =>

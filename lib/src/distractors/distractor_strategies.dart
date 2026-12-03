@@ -8,6 +8,7 @@
 library;
 
 import '../core/answer.dart';
+import '../core/question.dart';
 import '../core/seeded_random.dart';
 import '../utils/number_utils.dart';
 
@@ -229,6 +230,16 @@ int? droppedZero(int n) {
   if (kept.length == digits.length) return null;
   final v = _fromDigits(kept);
   return n < 0 ? -v : v;
+}
+
+/// Whether [question] involves a negative number: a negative answer, or a
+/// negative whole number in its `operands` metadata. Used by the
+/// arithmetic generators for `negativeAnswersPossible` (D33).
+bool involvesNegative(Question question) {
+  final answer = question.answer;
+  if (answer is IntegerAnswer && answer.value < 0) return true;
+  final operands = question.metadata['operands'];
+  return operands is List && operands.any((o) => o is int && o < 0);
 }
 
 /// Wraps whole-number candidates as [IntegerAnswer]s with [unit], skipping

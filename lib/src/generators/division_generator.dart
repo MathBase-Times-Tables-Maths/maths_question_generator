@@ -62,7 +62,7 @@ final class DivisionGenerator extends QuestionGenerator {
 
   /// Answers are never negative (spec §8).
   @override
-  bool negativeAnswersPossible(Difficulty difficulty) => false;
+  bool negativeAnswersPossible(Question question) => false;
 
   @override
   String describe(Difficulty difficulty) =>

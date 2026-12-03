@@ -30,11 +30,11 @@ final class PercentagesGenerator extends QuestionGenerator {
 
   /// Answers are never negative (spec §8).
   @override
-  bool negativeAnswersPossible(Difficulty difficulty) => false;
+  bool negativeAnswersPossible(Question question) => false;
 
   /// Answers are never zero, so zero is never offered as a distractor.
   @override
-  bool zeroAnswersPossible(Difficulty difficulty) => false;
+  bool zeroAnswersPossible(Question question) => false;
 
   @override
   String describe(Difficulty difficulty) =>

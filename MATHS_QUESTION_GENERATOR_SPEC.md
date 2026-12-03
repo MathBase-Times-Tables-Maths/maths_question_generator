@@ -42,7 +42,7 @@
 | D30 | Percentages: a percentage-change answer is a whole-number `%` with the direction stated in the prompt; a reverse-percentage answer is money (`MoneyAnswer`, whole-pound original) in the money context and a whole number otherwise. | Confirmed (before M6) | §8 |
 | D31 | New topics add entries to the golden file without changing existing ones; that is recorded in the CHANGELOG as an addition, not a breaking change. | Confirmed (before M6) | §12 |
 | D32 | More fraction mistakes (§9): numerators not converted over a common denominator (1/2 + 1/3 → 2/6), denominators multiplied without scaling the numerators, part over the rest (3 of 8 → 3/5), the answer upside down (3/4 → 4/3), simplified on the top only or the bottom only (6/8 → 3/8, 6/4), whole parts of mixed numbers dropped. The §9 wrong operation also applies to fraction + and −. | Confirmed (M6a review) | §9 |
-| D33 | `QuestionGenerator.negativeAnswersPossible(difficulty)` and `zeroAnswersPossible(difficulty)` (both default `true`): the pipeline offers negative distractors only when `allowNegatives` is on **and** the topic's answers can be negative at that difficulty (§8), and never offers zero when the answer cannot be zero (fractions, percentages). A negative or zero choice that the answer cannot be gives the answer away. | Confirmed (M6a review; zero added before the PR) | §7.2, §9 |
+| D33 | `QuestionGenerator.negativeAnswersPossible(question)` and `zeroAnswersPossible(question)` (both default `true`): the pipeline offers negative distractors only when `allowNegatives` is on **and** a negative answer is plausible for that question (built-ins: the question involves a negative number; never for division, times tables and percentages), and never offers zero when the answer cannot be zero (fractions, percentages). A negative or zero choice that the answer cannot be gives the answer away. Decided per question, not per difficulty, because only some questions at a difficulty can be negative (fraction subtraction, not addition). | Confirmed (M6a review; zero and per-question added in the D33 review) | §7.2, §9 |
 | D34 | The §9 rule "at least 90% of medium and hard questions get all three distractors from strategies" applies to the arithmetic topics. Where real mistakes are scarce (a/d − b/d has about two), lower tested minimums apply: fractions 40% (medium) and 75% (hard), percentages 95% and 60%, just below the measured 48%, 82%, 99% and 70%. Reverse percentages add "divided by p instead of 100 ± p". | Confirmed (M6a review) | §9 |
 
 ---
@@ -390,10 +390,10 @@ abstract base class QuestionGenerator {
   /// Two questions with the same key count as repeats within a batch (§7.6).
   String dedupeKey(Question q) => q.prompt;
 
-  /// Whether answers can be negative (with allowNegatives) or zero at this
-  /// difficulty; distractors follow (D33). Defaults: true.
-  bool negativeAnswersPossible(Difficulty difficulty) => true;
-  bool zeroAnswersPossible(Difficulty difficulty) => true;
+  /// Whether a negative (with allowNegatives) or zero answer is plausible
+  /// for this question; distractors follow (D33). Defaults: true.
+  bool negativeAnswersPossible(Question question) => true;
+  bool zeroAnswersPossible(Question question) => true;
 
   /// Recomputes the answer independently (§7.8). Default: true.
   bool verify(Question q) => true;
@@ -636,8 +636,8 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 - A candidate is dropped if it has a different runtime type from the answer.
 - A candidate is dropped if `answer.matches(candidate.display)` is true. This one rule covers equal values, equivalent fractions and the `requireSimplest` exception.
 - A candidate is dropped if it duplicates an earlier candidate's `display`.
-- A candidate is dropped if it is negative and `allowNegatives` is false, or the generator's `negativeAnswersPossible(difficulty)` is false (D33).
-- A candidate is dropped if it is zero and the generator's `zeroAnswersPossible(difficulty)` is false (D33).
+- A candidate is dropped if it is negative and `allowNegatives` is false, or the generator's `negativeAnswersPossible(question)` is false (D33).
+- A candidate is dropped if it is zero and the generator's `zeroAnswersPossible(question)` is false (D33).
 - Candidates are tried in strategy order, then in order of the forked RNG. If fewer than `distractorCount` remain, the rest are filled with **plausible nearby values** of the same type: integers ±1…±10, nearby fractions with the same denominator, ±1p/±10p/±£1, ±5/±10/±60 minutes.
 - A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions). Values are compared, not displays, so `4/8` and `1/2` (or `8.5` and `8.50`) count as the same. Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
 - The result has exactly `distractorCount` items.

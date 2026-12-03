@@ -79,22 +79,22 @@ abstract base class QuestionGenerator {
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) =>
       const [];
 
-  /// Whether this topic's answers can be negative at [difficulty] when
-  /// `allowNegatives` is on (spec D33).
+  /// Whether a negative answer is plausible for [question] when
+  /// `allowNegatives` is on (spec D33): for the built-in generators, when
+  /// the question involves a negative number.
   ///
   /// When it returns `false`, the engine never offers a negative
-  /// distractor at that difficulty, because a negative choice for a
-  /// question whose answer cannot be negative gives the answer away. The
-  /// default is `true`, so negative distractors follow `allowNegatives`
-  /// alone.
-  bool negativeAnswersPossible(Difficulty difficulty) => true;
+  /// distractor for [question], because a negative choice for a question
+  /// whose answer cannot be negative gives the answer away. The default is
+  /// `true`, so negative distractors follow `allowNegatives` alone.
+  bool negativeAnswersPossible(Question question) => true;
 
-  /// Whether this topic's answers can be zero at [difficulty] (spec D33).
+  /// Whether zero is a plausible answer for [question] (spec D33).
   ///
   /// When it returns `false`, the engine never offers zero as a distractor
   /// (no `0`, `0%` or `£0.00` for a question whose answer cannot be zero).
   /// The default is `true`.
-  bool zeroAnswersPossible(Difficulty difficulty) => true;
+  bool zeroAnswersPossible(Question question) => true;
 
   /// Two questions with the same key count as repeats within a batch
   /// (spec §7.6). Defaults to the prompt.

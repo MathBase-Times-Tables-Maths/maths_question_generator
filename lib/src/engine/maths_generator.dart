@@ -261,8 +261,8 @@ final class MathsGenerator {
           candidates: generator.distractorCandidates(question, distractorCtx),
           count: config.distractorCount,
           allowNegatives: config.allowNegatives &&
-              generator.negativeAnswersPossible(ctx.difficulty),
-          allowZero: generator.zeroAnswersPossible(ctx.difficulty),
+              generator.negativeAnswersPossible(question),
+          allowZero: generator.zeroAnswersPossible(question),
           rng: distractorCtx.rng,
         ),
       );

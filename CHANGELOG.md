@@ -79,12 +79,12 @@ questions generated for a given seed is breaking and bumps the minor version.
   and decimal terms.
 - The golden file gains the fractions and percentages questions; existing
   questions are unchanged (D31).
-- `QuestionGenerator.negativeAnswersPossible(difficulty)` and
-  `zeroAnswersPossible(difficulty)` (D33, both default `true`): negative
-  distractors appear only where the topic's answers can be negative (spec
-  §8), and zero is never offered where the answer cannot be zero (fractions,
-  percentages). **Output change:** with `allowNegatives: true`, some easy
-  addition, subtraction and division questions lose a negative distractor
-  that gave the answer away (4 of the 210 golden questions; only their
-  distractors change). The fraction-only zero filter in nearby values
-  is replaced by this rule.
+- `QuestionGenerator.negativeAnswersPossible(question)` and
+  `zeroAnswersPossible(question)` (D33, both default `true`): negative
+  distractors appear only for questions that involve a negative number, and
+  never for division, times tables or percentages; zero is never offered
+  where the answer cannot be zero (fractions, percentages). **Output
+  change:** with `allowNegatives: true`, 5 of the 210 golden questions (easy
+  addition, subtraction and division, and one hard fraction question) lose
+  a negative distractor that gave the answer away; only their distractors
+  change.

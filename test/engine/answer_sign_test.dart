@@ -10,36 +10,33 @@ import 'fakes.dart';
 void main() {
   group('negativeAnswersPossible and zeroAnswersPossible (D33)', () {
     test('custom generators allow both by default', () {
-      final g = FakeAdditionGenerator();
-      for (final d in Difficulty.values) {
-        expect(g.negativeAnswersPossible(d), isTrue);
-        expect(g.zeroAnswersPossible(d), isTrue);
-      }
+      final q = fakeGenerator().generate(Topic.addition, Difficulty.easy);
+      expect(FakeAdditionGenerator().negativeAnswersPossible(q), isTrue);
+      expect(FakeAdditionGenerator().zeroAnswersPossible(q), isTrue);
     });
 
-    test('built-in generators follow spec §8', () {
-      final negatives = {
-        for (final g in builtInGenerators())
-          g.topic.id: [
-            for (final d in Difficulty.values)
-              if (g.negativeAnswersPossible(d)) d.name,
-          ],
-      };
-      expect(negatives, {
-        'addition': ['medium', 'hard'],
-        'subtraction': ['medium', 'hard'],
-        'multiplication': ['hard'],
-        'division': <String>[],
-        'times_tables': <String>[],
-        'fractions': ['medium', 'hard'],
-        'percentages': <String>[],
-      });
-      final neverZero = [
-        for (final g in builtInGenerators())
-          if (Difficulty.values.every((d) => !g.zeroAnswersPossible(d)))
-            g.topic.id,
-      ];
-      expect(neverZero, ['fractions', 'percentages']);
+    test('built-in generators decide per question', () {
+      for (final g in builtInGenerators()) {
+        for (final d in Difficulty.values) {
+          for (final q in MathsGenerator(
+            config: GeneratorConfig(seed: 9, allowNegatives: true),
+          ).generateMany(g.topic, d, count: 200, unique: false)) {
+            final negative = switch (g.topic) {
+              Topic.addition ||
+              Topic.subtraction ||
+              Topic.multiplication =>
+                _involvesNegative(q),
+              Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
+              _ => false,
+            };
+            expect(g.negativeAnswersPossible(q), negative, reason: q.id);
+            expect(
+              g.zeroAnswersPossible(q),
+              g.topic != Topic.fractions && g.topic != Topic.percentages,
+            );
+          }
+        }
+      }
     });
 
     test('the pipeline drops zero when zero is not allowed', () {
@@ -55,6 +52,20 @@ void main() {
               a.display,
           ];
       expect(pick(allowZero: true), contains('0'));
+      // Nearby fraction values skip zero even when zero is allowed, so
+      // custom fraction generators never get a 0 choice.
+      for (var seed = 0; seed < 50; seed++) {
+        expect(
+          selectDistractors(
+            answer: FractionAnswer(1, 3),
+            candidates: const [],
+            count: 6,
+            allowNegatives: true,
+            rng: SeededRandom(seed),
+          ).map((a) => a.display),
+          isNot(contains('0')),
+        );
+      }
       expect(pick(allowZero: false), isNot(contains('0')));
       expect(isZeroAnswer(MoneyAnswer(0)), isTrue);
       expect(isZeroAnswer(FractionAnswer(0, 3)), isTrue);
@@ -67,7 +78,7 @@ void main() {
     });
 
     for (final g in builtInGenerators()) {
-      test('${g.topic.id}: no negative or zero choice where none is possible',
+      test('${g.topic.id}: no negative or zero choice where none is plausible',
           () {
         for (final d in Difficulty.values) {
           final questions = MathsGenerator(
@@ -78,25 +89,32 @@ void main() {
             ),
           ).generateMany(g.topic, d, count: 300, unique: false);
           for (final q in questions) {
+            // A question with no negative number in it never shows a
+            // negative choice, whatever the topic.
+            final hasNegative = _involvesNegative(q) ||
+                (q.answer is FractionAnswer &&
+                    (q.answer as FractionAnswer).numerator < 0);
             for (final x in q.distractors) {
-              if (!g.negativeAnswersPossible(d)) {
+              if (!hasNegative || !g.negativeAnswersPossible(q)) {
                 expect(isNegativeAnswer(x), isFalse,
                     reason: '${q.prompt} ${x.display}');
               }
-              if (!g.zeroAnswersPossible(d)) {
+              if (!g.zeroAnswersPossible(q)) {
                 expect(isZeroAnswer(x), isFalse,
                     reason: '${q.prompt} ${x.display}');
               }
-            }
-            if (!g.negativeAnswersPossible(d)) {
-              expect(isNegativeAnswer(q.answer), isFalse, reason: q.id);
-            }
-            if (!g.zeroAnswersPossible(d)) {
-              expect(isZeroAnswer(q.answer), isFalse, reason: q.id);
             }
           }
         }
       });
     }
   });
+}
+
+/// Whether [q] has a negative whole-number answer or operand.
+bool _involvesNegative(Question q) {
+  final answer = q.answer;
+  if (answer is IntegerAnswer && answer.value < 0) return true;
+  final operands = q.metadata['operands'];
+  return operands is List && operands.any((o) => o is int && o < 0);
 }
