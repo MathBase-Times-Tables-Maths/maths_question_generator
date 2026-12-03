@@ -1,0 +1,70 @@
+@Tags(['cross-platform'])
+library;
+
+import 'package:maths_question_generator/maths_question_generator.dart';
+import 'package:maths_question_generator/src/generators/expression.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('Expr', () {
+    const strings = EnglishMathsStrings();
+
+    test('renders plain text and LaTeX', () {
+      final e = Expr([1234, Op.plus, -38]).equals(1196);
+      expect(e.plain(strings), '1,234 + (−38) = 1,196');
+      expect(e.latex(), '1{,}234 + (-38) = 1{,}196');
+    });
+
+    test('a leading negative number has no brackets', () {
+      expect(Expr([-5, Op.times, 3]).plain(strings), '−5 × 3');
+    });
+
+    test('missing numbers and remainders', () {
+      final e = Expr([Op.missing, Op.times, 7, Op.equals, 56]);
+      expect(e.plain(strings), '? × 7 = 56');
+      expect(e.latex(), r'\square \times 7 = 56');
+      final qr = Expr([23, Op.divide, 7]).equals((3, 2));
+      expect(qr.plain(strings), '23 ÷ 7 = 3 r 2');
+      expect(qr.latex(), r'23 \div 7 = 3 \text{ r } 2');
+    });
+
+    test('rejects unsupported tokens', () {
+      expect(() => Expr(['x']), throwsArgumentError);
+      expect(() => Expr([1.5]), throwsArgumentError);
+    });
+  });
+
+  group('options', () {
+    test('equality, hash codes and toString', () {
+      final a = OperandRanges(OperandRange(1, 5), OperandRange(2, 6));
+      final b = OperandRanges(OperandRange(1, 5), OperandRange(2, 6));
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(a.toString(), '1-5.2-6');
+      expect(OperandRange(1, 5).hashCode, OperandRange(1, 5).hashCode);
+      expect(a, isNot(OperandRanges.both(OperandRange(1, 5))));
+
+      final o1 = ArithmeticOptions(medium: a);
+      final o2 = ArithmeticOptions(medium: b);
+      expect(o1, o2);
+      expect(o1.hashCode, o2.hashCode);
+      expect(o1.toString(), 'ArithmeticOptions(m1-5.2-6)');
+      expect(o1, isNot(ArithmeticOptions(hard: a)));
+
+      final t1 = TimesTablesOptions(tables: {3}, maxFactor: 5);
+      final t2 = TimesTablesOptions(tables: {3}, maxFactor: 5);
+      expect(t1.hashCode, t2.hashCode);
+      expect(t1.toString(), 'TimesTablesOptions(t3-m5)');
+      expect(t1.tables, [3]);
+      expect(() => t1.tables!.add(4), throwsUnsupportedError);
+    });
+
+    test('ranges per difficulty', () {
+      final r = OperandRanges.both(OperandRange(1, 5));
+      final o = ArithmeticOptions(easy: r);
+      expect(o.rangesFor(Difficulty.easy), r);
+      expect(o.rangesFor(Difficulty.medium), isNull);
+      expect(o.rangesFor(Difficulty.hard), isNull);
+    });
+  });
+}
