@@ -201,7 +201,8 @@ void main() {
         IntegerAnswer(50),
       );
       expect(generator.verify(q), isTrue);
-      expect(distractors(q).first, '48');
+      // Then 60 treated as 20% of the original: 300.
+      expect(distractors(q).take(2), ['48', '300']);
     });
 
     test('zero and negative candidates are left out', () {
@@ -216,7 +217,8 @@ void main() {
         },
         MoneyAnswer(10400),
       );
-      expect(distractors(q), ['£10,400.00', '£1.04']);
+      // Divided by 100 instead of 200 gives the new price itself.
+      expect(distractors(q), ['£208.00', '£10,400.00', '£1.04']);
       for (final d in Difficulty.values) {
         for (final q in sample(Topic.percentages, d, count: 500)) {
           for (final x in distractors(q)) {
@@ -246,7 +248,8 @@ void main() {
         MoneyAnswer(4500),
       );
       expect(generator.verify(q), isTrue);
-      expect(distractors(q), ['£43.20', '£4,500.00', '45p']);
+      // Then £36 treated as 20%, and pounds and pence confusion.
+      expect(distractors(q), ['£43.20', '£180.00', '£4,500.00', '45p']);
     });
   });
 }

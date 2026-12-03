@@ -43,6 +43,7 @@
 | D31 | New topics add entries to the golden file without changing existing ones; that is recorded in the CHANGELOG as an addition, not a breaking change. | Confirmed (before M6) | §12 |
 | D32 | More fraction mistakes (§9): numerators not converted over a common denominator (1/2 + 1/3 → 2/6), denominators multiplied without scaling the numerators, part over the rest (3 of 8 → 3/5), the answer upside down (3/4 → 4/3), simplified on the top only or the bottom only (6/8 → 3/8, 6/4), whole parts of mixed numbers dropped. The §9 wrong operation also applies to fraction + and −. | Confirmed (M6a review) | §9 |
 | D33 | `QuestionGenerator.negativeAnswersPossible(difficulty)` (default `true`): the pipeline offers negative distractors only when `allowNegatives` is on **and** the topic's answers can be negative, so never-negative topics (division, times tables, percentages) never show a negative choice. | Confirmed (M6a review) | §7.2, §9 |
+| D34 | The §9 rule "at least 90% of medium and hard questions get all three distractors from strategies" applies to the arithmetic topics. Where real mistakes are scarce (a/d − b/d has about two), lower tested minimums apply: fractions 40% (medium) and 75% (hard), percentages 95% and 60%, just below the measured 48%, 82%, 99% and 70%. Reverse percentages add "divided by p instead of 100 ± p". | Confirmed (M6a review) | §9 |
 
 ---
 
@@ -646,9 +647,9 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Division, remainder | remainder errors |
 | Times tables | neighbours, wrong operation, digit swap, the other neighbours, off by one; missing factor: product, subtracted, off by one, known factor, product + known factor |
 | Fractions (M6a, D32) | simplify: partially simplified; "what fraction?": part over the rest; + and −: added (or subtracted) denominators, whole parts kept separate for mixed numbers; numerators not converted; denominators multiplied without scaling; whole parts dropped; wrong operation; ×: numerators only (as-is, with each denominator); ÷: not inverted; then for all: upside down, simplified on the top only or the bottom only, sign error for a negative answer. Wrong values are simplified except the forms that are the mistake itself |
-| Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
+| Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
 
-Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of questions with `distractorCount: 3` get all three from strategies (tested). Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
+Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
 ---
 

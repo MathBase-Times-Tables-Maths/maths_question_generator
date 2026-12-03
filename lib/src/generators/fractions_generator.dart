@@ -377,7 +377,8 @@ final class FractionsGenerator extends QuestionGenerator {
   ///   scaling the numerators, dropped the whole parts of mixed numbers,
   ///   the wrong operation;
   /// - ×: numerators only (shown as-is);
-  /// - ÷: not inverted;
+  /// - ÷: not inverted (flipping the first fraction instead of the second
+  ///   gives the answer upside down, which comes later);
   /// - then, for every kind: the answer upside down (3/4 → 4/3), a result
   ///   simplified on the top only or the bottom only, and a sign error for
   ///   a negative answer.

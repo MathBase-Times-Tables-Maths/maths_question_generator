@@ -204,7 +204,7 @@ final class PercentagesGenerator extends QuestionGenerator {
   /// - Percentage change: the change on the wrong base (divided by the new
   ///   amount), the change itself as a percentage, digit swap, off by one.
   /// - Reverse percentage: the change applied to the wrong base (the new
-  ///   amount), then digit swap, place-value error and off by one, or
+  ///   amount), the new amount divided by p instead of 100 ± p, then digit swap, place-value error and off by one, or
   ///   pounds and pence confusion for money.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) => [
@@ -254,16 +254,20 @@ final class PercentagesGenerator extends QuestionGenerator {
         final wrongBase = change % 100 == 0
             ? (increase ? after - change ~/ 100 : after + change ~/ 100)
             : null;
+        // Treated the new amount as p% instead of (100 ± p)%.
+        final byPercent = after * 100 % p == 0 ? after * 100 ~/ p : null;
         final answer = question.answer;
         if (answer is MoneyAnswer) {
           return [
             if (wrongBase != null) MoneyAnswer(wrongBase, currency: currency),
+            if (byPercent != null) MoneyAnswer(byPercent, currency: currency),
             ...poundsPenceConfusion(answer),
           ];
         }
         final original = (answer as IntegerAnswer).value;
         return integerCandidates([
           wrongBase,
+          byPercent,
           digitSwap(original),
           placeValueError(original),
           offByOne(original, ctx.rng),

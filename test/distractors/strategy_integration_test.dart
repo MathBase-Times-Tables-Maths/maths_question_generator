@@ -89,8 +89,19 @@ void main() {
     );
   });
 
+  // The share of medium and hard questions whose three distractors all come
+  // from mistake strategies: 90% for arithmetic (spec §9) and the tested
+  // minimums of D34, a little below the levels measured over 2,000
+  // questions (fractions 48% and 82%, percentages 99% and 70%).
+  const minimumPercent = {
+    (Topic.fractions, Difficulty.medium): 40,
+    (Topic.fractions, Difficulty.hard): 75,
+    (Topic.percentages, Difficulty.medium): 95,
+    (Topic.percentages, Difficulty.hard): 60,
+  };
+
   group('medium and hard distractors come from mistake strategies', () {
-    for (final topic in _arithmetic) {
+    for (final topic in [..._arithmetic, Topic.fractions, Topic.percentages]) {
       for (final d in [Difficulty.medium, Difficulty.hard]) {
         test('${topic.id} ${d.name}', () {
           final questions = _sample(topic, d);
@@ -98,15 +109,18 @@ void main() {
             final displays = _strategyDisplays(q, false);
             return q.distractors.every((x) => displays.contains(x.display));
           }).length;
+          final percent = minimumPercent[(topic, d)] ?? 90;
           expect(
-              fromStrategies, greaterThanOrEqualTo(questions.length * 9 ~/ 10));
+            fromStrategies,
+            greaterThanOrEqualTo(questions.length * percent ~/ 100),
+          );
         });
       }
     }
   });
 
   group('the answer is never halfway between two distractors', () {
-    for (final topic in _arithmetic) {
+    for (final topic in [..._arithmetic, Topic.fractions, Topic.percentages]) {
       test(topic.id, () {
         for (final d in Difficulty.values) {
           for (final count in [3, 6]) {
@@ -120,7 +134,9 @@ void main() {
               final values = q.distractors.map(valueKey).toSet();
               for (final x in q.distractors) {
                 final mirror = mirrorKey(q.answer, x);
-                if (mirror == null) continue;
+                // A distractor equal in value to the answer (2/4 for a
+                // simplest-form 1/2) mirrors itself, which is no middle.
+                if (mirror == null || mirror == valueKey(x)) continue;
                 expect(values.contains(mirror), isFalse,
                     reason: '${q.prompt} ${q.answer.display}: $values');
               }
