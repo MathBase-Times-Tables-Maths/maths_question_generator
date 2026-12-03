@@ -68,8 +68,11 @@ questions generated for a given seed is breaking and bumps the minor version.
 - `PercentagesGenerator` (spec §8, D30): percentages of amounts (by the
   fraction, by 1%, or × p ÷ 100), percentage increase and decrease, and
   reverse percentages for numbers and prices in pounds.
-- Distractors for both: added (or subtracted) denominators, numerators only,
-  division without inverting, partially simplified, sign error; the
+- Distractors for both: added (or subtracted) denominators, numerators not
+  converted, denominators multiplied without scaling, whole parts dropped,
+  wrong operation, numerators only, division without inverting, partially
+  simplified, part over the rest, upside down, simplified on one side only
+  and sign error (D32); the
   percentage as a number, change on the wrong base, and pounds and pence
   confusion. Nearby fraction values never include zero.
 - `integerCandidates` takes an optional `unit`, and `Expr` gains fraction

@@ -367,10 +367,24 @@ final class FractionsGenerator extends QuestionGenerator {
     }
   }
 
-  /// Mistake-based distractors (spec §9): partially simplified (simplify
-  /// questions only); added (or subtracted) the denominators too; multiplied
-  /// the numerators only; divided without inverting; and a sign error for a
-  /// negative answer.
+  /// Mistake-based distractors (spec §9, D32), most instructive first:
+  ///
+  /// - simplify: partially simplified, simplified the top only or the
+  ///   bottom only;
+  /// - "what fraction?": part over the rest (3 of 8 → 3/5);
+  /// - + and −: added (or subtracted) the denominators too, did not convert
+  ///   the numerators (1/2 + 1/3 → 2/6), multiplied the denominators without
+  ///   scaling the numerators, dropped the whole parts of mixed numbers,
+  ///   the wrong operation;
+  /// - ×: numerators only (shown as-is);
+  /// - ÷: not inverted;
+  /// - then, for every kind: the answer upside down (3/4 → 4/3), a result
+  ///   simplified on the top only or the bottom only, and a sign error for
+  ///   a negative answer.
+  ///
+  /// Wrong values are simplified like the answer, except the forms that are
+  /// the mistake itself (partially simplified, numerators only, top or
+  /// bottom only). Zero is never offered.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final answer = question.answer as FractionAnswer;
@@ -385,7 +399,21 @@ final class FractionsGenerator extends QuestionGenerator {
           requireSimplest: answer.requireSimplest,
           preferMixed: answer.preferMixed,
         );
+    FractionAnswer simplified(Fraction f) => raw(f.numerator, f.denominator);
     final candidates = <FractionAnswer>[];
+
+    /// Simplifying [n]/[d] on the top only or the bottom only.
+    void halfSimplified(int n, int d) {
+      final h = gcd(n, d);
+      if (h > 1) {
+        candidates
+          ..add(raw(n ~/ h, d))
+          ..add(raw(n, d ~/ h));
+      }
+    }
+
+    // The unsimplified result, for the top-only and bottom-only mistakes.
+    var (rawTop, rawBottom) = (answer.numerator, answer.denominator);
     switch (kind) {
       case 'simplify':
         final [n, d] = operands.single;
@@ -393,34 +421,60 @@ final class FractionsGenerator extends QuestionGenerator {
         for (var f = h - 1; f > 1; f--) {
           if (h % f == 0) candidates.add(raw(n ~/ f, d ~/ f));
         }
+        (rawTop, rawBottom) = (n, d);
+      case 'identify':
+        final [part, whole] = operands.single;
+        candidates.add(simplified(Fraction(part, whole - part)));
+        (rawTop, rawBottom) = (part, whole);
       case 'add' || 'subtract':
         final [n1, d1] = operands[0];
         final [n2, d2] = operands[1];
+        final add = kind == 'add';
         final mixed = question.metadata['mixed'] == true;
         // Whole parts and fraction parts handled separately, with the
         // numerators and denominators both added (or subtracted).
         final (w1, f1) = mixed ? (n1 ~/ d1, n1 % d1) : (0, n1);
         final (w2, f2) = mixed ? (n2 ~/ d2, n2 % d2) : (0, n2);
-        final add = kind == 'add';
+        final whole = add ? w1 + w2 : w1 - w2;
         final top = add ? f1 + f2 : f1 - f2;
         final bottom = add ? d1 + d2 : d1 - d2;
-        final whole = add ? w1 + w2 : w1 - w2;
         if (bottom > 0) {
-          // Simplified, so it does not stand out from the simplified answer.
-          final wrong = Fraction(whole * bottom + top, bottom);
-          candidates.add(raw(wrong.numerator, wrong.denominator));
+          candidates.add(simplified(Fraction(whole * bottom + top, bottom)));
         }
+        final lcd = lcm(d1, d2);
+        if (d1 != d2) {
+          // The numerators kept as they were over a common denominator.
+          candidates
+            ..add(simplified(Fraction(whole * lcd + top, lcd)))
+            ..add(simplified(Fraction(whole * d1 * d2 + top, d1 * d2)));
+        }
+        final parts = add
+            ? Fraction(f1, d1) + Fraction(f2, d2)
+            : Fraction(f1, d1) - Fraction(f2, d2);
+        if (mixed) candidates.add(simplified(parts));
+        final left = Fraction(n1, d1);
+        final right = Fraction(n2, d2);
+        candidates.add(simplified(add ? left - right : left + right));
+        final a = n1 * lcd ~/ d1;
+        final b = n2 * lcd ~/ d2;
+        (rawTop, rawBottom) = (add ? a + b : a - b, lcd);
       case 'multiply':
         final [a, b] = operands[0];
         final [c, d] = operands[1];
         candidates.add(raw(a * c, d));
         if (b != d) candidates.add(raw(a * c, b));
+        (rawTop, rawBottom) = (a * c, b * d);
       case 'divide':
         final [a, b] = operands[0];
         final [c, d] = operands[1];
-        final wrong = Fraction(a * c, b * d);
-        candidates.add(raw(wrong.numerator, wrong.denominator));
+        candidates.add(simplified(Fraction(a * c, b * d)));
+        (rawTop, rawBottom) = (a * d, b * c);
     }
+    if (answer.numerator != 0) {
+      final upsideDown = Fraction(answer.denominator, answer.numerator);
+      if (upsideDown != answer.value) candidates.add(simplified(upsideDown));
+    }
+    halfSimplified(rawTop, rawBottom);
     if (answer.numerator < 0) {
       candidates.add(raw(-answer.numerator, answer.denominator));
     }

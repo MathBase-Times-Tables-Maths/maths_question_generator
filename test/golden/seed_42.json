@@ -7636,14 +7636,14 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
+          "numerator": 2,
           "denominator": 1,
           "requireSimplest": true
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 2,
+          "numerator": 1,
+          "denominator": 8,
           "requireSimplest": true
         }
       ],
@@ -7689,18 +7689,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 3
+          "numerator": 1,
+          "denominator": 2
         },
         {
           "type": "fraction",
-          "numerator": 1,
+          "numerator": 3,
           "denominator": 1
         },
         {
           "type": "fraction",
-          "numerator": 4,
-          "denominator": 3
+          "numerator": 1,
+          "denominator": 9
         }
       ],
       "metadata": {
@@ -7733,17 +7733,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 4,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
           "numerator": 6,
-          "denominator": 5
-        },
-        {
-          "type": "fraction",
-          "numerator": 3,
-          "denominator": 5
-        },
-        {
-          "type": "fraction",
-          "numerator": 7,
           "denominator": 5
         }
       ],
@@ -7777,17 +7777,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 3,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
           "numerator": 2,
-          "denominator": 7
-        },
-        {
-          "type": "fraction",
-          "numerator": 1,
-          "denominator": 7
-        },
-        {
-          "type": "fraction",
-          "numerator": 6,
           "denominator": 7
         }
       ],
@@ -7833,20 +7833,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 2,
+          "numerator": 2,
+          "denominator": 1,
           "requireSimplest": true
         },
         {
           "type": "fraction",
           "numerator": 1,
-          "denominator": 1,
+          "denominator": 4,
           "requireSimplest": true
         },
         {
           "type": "fraction",
           "numerator": 2,
-          "denominator": 1,
+          "denominator": 2,
           "requireSimplest": true
         }
       ],
@@ -7897,14 +7897,14 @@
         },
         {
           "type": "fraction",
-          "numerator": -1,
-          "denominator": 2,
+          "numerator": 2,
+          "denominator": 1,
           "requireSimplest": true
         },
         {
           "type": "fraction",
           "numerator": 1,
-          "denominator": 1,
+          "denominator": 8,
           "requireSimplest": true
         }
       ],
@@ -7950,18 +7950,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 3
+          "numerator": 1,
+          "denominator": 2
         },
         {
           "type": "fraction",
-          "numerator": -1,
-          "denominator": 3
+          "numerator": 3,
+          "denominator": 1
         },
         {
           "type": "fraction",
-          "numerator": 4,
-          "denominator": 3
+          "numerator": 1,
+          "denominator": 9
         }
       ],
       "metadata": {
@@ -7994,17 +7994,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 4,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
           "numerator": 6,
-          "denominator": 5
-        },
-        {
-          "type": "fraction",
-          "numerator": 3,
-          "denominator": 5
-        },
-        {
-          "type": "fraction",
-          "numerator": 7,
           "denominator": 5
         }
       ],
@@ -8038,17 +8038,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 3,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
           "numerator": 2,
-          "denominator": 7
-        },
-        {
-          "type": "fraction",
-          "numerator": 1,
-          "denominator": 7
-        },
-        {
-          "type": "fraction",
-          "numerator": 6,
           "denominator": 7
         }
       ],
@@ -8094,20 +8094,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": -1,
-          "denominator": 2,
+          "numerator": 2,
+          "denominator": 1,
           "requireSimplest": true
         },
         {
           "type": "fraction",
           "numerator": 1,
-          "denominator": 1,
+          "denominator": 4,
           "requireSimplest": true
         },
         {
           "type": "fraction",
           "numerator": 2,
-          "denominator": 1,
+          "denominator": 2,
           "requireSimplest": true
         }
       ],
@@ -8148,17 +8148,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 14,
+          "denominator": 9
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
           "numerator": 4,
-          "denominator": 9
-        },
-        {
-          "type": "fraction",
-          "numerator": 1,
-          "denominator": 9
-        },
-        {
-          "type": "fraction",
-          "numerator": 5,
           "denominator": 9
         }
       ],
@@ -8203,17 +8203,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 12,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 6
+        },
+        {
+          "type": "fraction",
           "numerator": 4,
-          "denominator": 11
-        },
-        {
-          "type": "fraction",
-          "numerator": 5,
-          "denominator": 11
-        },
-        {
-          "type": "fraction",
-          "numerator": 9,
           "denominator": 11
         }
       ],
@@ -8263,12 +8263,12 @@
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 9
+          "numerator": 9,
+          "denominator": 1
         },
         {
           "type": "fraction",
-          "numerator": 4,
+          "numerator": 2,
           "denominator": 9
         }
       ],
@@ -8313,18 +8313,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 4
-        },
-        {
-          "type": "fraction",
-          "numerator": 3,
+          "numerator": 11,
           "denominator": 8
         },
         {
           "type": "fraction",
+          "numerator": 8,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
           "numerator": 1,
-          "denominator": 2
+          "denominator": 4
         }
       ],
       "metadata": {
@@ -8368,17 +8368,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 9
-        },
-        {
-          "type": "fraction",
           "numerator": 1,
-          "denominator": 3
+          "denominator": 1
         },
         {
           "type": "fraction",
-          "numerator": 4,
+          "numerator": 9,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
           "denominator": 9
         }
       ],
@@ -8423,17 +8423,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 2,
+          "numerator": 14,
           "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": -1,
-          "denominator": 3
+          "numerator": -9,
+          "denominator": 2
         },
         {
           "type": "fraction",
-          "numerator": -4,
+          "numerator": 2,
           "denominator": 9
         }
       ],
@@ -8478,17 +8478,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": -1,
+          "numerator": 3,
           "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 1
         },
         {
           "type": "fraction",
           "numerator": 2,
-          "denominator": 11
-        },
-        {
-          "type": "fraction",
-          "numerator": 4,
           "denominator": 11
         }
       ],
@@ -8533,17 +8533,17 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 5
+        },
+        {
+          "type": "fraction",
           "numerator": 7,
-          "denominator": 9
-        },
-        {
-          "type": "fraction",
-          "numerator": 2,
-          "denominator": 3
-        },
-        {
-          "type": "fraction",
-          "numerator": 8,
           "denominator": 9
         }
       ],
@@ -8588,18 +8588,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 2
-        },
-        {
-          "type": "fraction",
-          "numerator": 1,
+          "numerator": 5,
           "denominator": 8
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 4
+          "numerator": 8,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2
         }
       ],
       "metadata": {
@@ -8643,17 +8643,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 2,
+          "numerator": 5,
           "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 3
+          "numerator": 9,
+          "denominator": 1
         },
         {
           "type": "fraction",
-          "numerator": 4,
+          "numerator": 2,
           "denominator": 9
         }
       ],
@@ -8712,20 +8712,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 7,
+          "numerator": 1,
           "denominator": 12,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 3,
+          "numerator": 11,
+          "denominator": 12,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 3,
+          "numerator": 12,
+          "denominator": 5,
           "preferMixed": true
         }
       ],
@@ -8790,14 +8790,14 @@
         },
         {
           "type": "fraction",
-          "numerator": 22,
-          "denominator": 35,
+          "numerator": 1,
+          "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 9,
-          "denominator": 14,
+          "numerator": 83,
+          "denominator": 70,
           "preferMixed": true
         }
       ],
@@ -8851,20 +8851,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 2,
+          "numerator": 3,
+          "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 4,
-          "denominator": 5,
+          "numerator": 3,
+          "denominator": 50,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 1,
+          "numerator": 9,
+          "denominator": 10,
           "preferMixed": true
         }
       ],
@@ -8923,20 +8923,20 @@
       "distractors": [
         {
           "type": "fraction",
+          "numerator": 71,
+          "denominator": 63,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 63,
+          "denominator": 1,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
           "numerator": 1,
           "denominator": 21,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
-          "numerator": 2,
-          "denominator": 63,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
-          "numerator": 4,
-          "denominator": 63,
           "preferMixed": true
         }
       ],
@@ -8994,8 +8994,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 4,
+          "numerator": 12,
+          "denominator": 5,
           "preferMixed": true
         }
       ],
@@ -9054,20 +9054,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 7,
+          "numerator": 1,
           "denominator": 12,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 3,
+          "numerator": 11,
+          "denominator": 12,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 3,
+          "numerator": 12,
+          "denominator": 5,
           "preferMixed": true
         }
       ],
@@ -9132,14 +9132,14 @@
         },
         {
           "type": "fraction",
-          "numerator": 22,
-          "denominator": 35,
+          "numerator": 1,
+          "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 9,
-          "denominator": 14,
+          "numerator": 83,
+          "denominator": 70,
           "preferMixed": true
         }
       ],
@@ -9193,20 +9193,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 2,
+          "numerator": 3,
+          "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 4,
-          "denominator": 5,
+          "numerator": 3,
+          "denominator": 50,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 1,
+          "numerator": 9,
+          "denominator": 10,
           "preferMixed": true
         }
       ],
@@ -9265,20 +9265,20 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 21,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
-          "numerator": 2,
+          "numerator": -1,
           "denominator": 63,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 4,
+          "numerator": 71,
           "denominator": 63,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 63,
+          "denominator": 1,
           "preferMixed": true
         }
       ],
@@ -9336,8 +9336,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 4,
+          "numerator": 12,
+          "denominator": 5,
           "preferMixed": true
         }
       ],

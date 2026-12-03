@@ -247,7 +247,9 @@ void main() {
           ],
           FractionAnswer(5, 6, preferMixed: true));
       expect(generator.verify(q), isTrue);
-      expect(distractors(q), ['2/5']);
+      // Added denominators, numerators not converted (2/6 → 1/3), the
+      // wrong operation, upside down.
+      expect(distractors(q), ['2/5', '1/3', '1/3', '1/6', '1 1/5']);
     });
 
     test('added denominators, simplified: 1/4 + 1/2 → 2/6 → 1/3', () {
@@ -258,7 +260,7 @@ void main() {
             [1, 2],
           ],
           FractionAnswer(3, 4, preferMixed: true));
-      expect(distractors(q), ['1/3']);
+      expect(distractors(q).first, '1/3');
     });
 
     test('subtracted denominators: 5/12 − 1/4 → 4/8 → 1/2', () {
@@ -269,7 +271,10 @@ void main() {
             [1, 4],
           ],
           FractionAnswer(1, 6, preferMixed: true));
-      expect(distractors(q), ['1/2']);
+      // Subtracted denominators, numerators not converted (4/12),
+      // denominators multiplied (4/48), the wrong operation (8/12), upside
+      // down, then 2/12 simplified on the top only and the bottom only.
+      expect(distractors(q), ['1/2', '1/3', '1/12', '2/3', '6', '1/12', '2/6']);
       // Equal denominators would give a zero denominator: no candidate.
       final same = make(
           'subtract',
@@ -278,7 +283,8 @@ void main() {
             [1, 8],
           ],
           FractionAnswer(1, 4));
-      expect(distractors(same), isEmpty);
+      expect(distractors(same).first, isNot(contains('/0')));
+      expect(distractors(same), ['1/2', '4', '1/8', '2/4']);
     });
 
     test('mixed numbers: whole parts and fraction parts added separately', () {
@@ -292,7 +298,8 @@ void main() {
         FractionAnswer(23, 6, preferMixed: true),
         mixed: true,
       );
-      expect(distractors(q), ['3 2/5']);
+      // Then the fraction parts only (dropped the whole parts): 5/6.
+      expect(distractors(q).take(4), ['3 2/5', '3 1/3', '3 1/3', '5/6']);
     });
 
     test('multiplied the numerators only: 2/3 × 3/4 → 6/4, shown as-is', () {
@@ -304,7 +311,7 @@ void main() {
           ],
           FractionAnswer(1, 2, preferMixed: true));
       // 6/4 in the answer's mixed style, then 6/3.
-      expect(distractors(q), ['1 2/4', '2']);
+      expect(distractors(q).take(2), ['1 2/4', '2']);
     });
 
     test('divided without inverting: 1/2 ÷ 1/4 → 1/8', () {
@@ -316,7 +323,8 @@ void main() {
           ],
           FractionAnswer(2, 1, preferMixed: true));
       expect(generator.verify(q), isTrue);
-      expect(distractors(q), ['1/8']);
+      // Not inverted, upside down, 4/2 simplified on one side only.
+      expect(distractors(q), ['1/8', '1/2', '2/2', '4']);
     });
 
     test('partially simplified: 4/8 → 2/4 (simplify questions only)', () {
@@ -326,7 +334,8 @@ void main() {
             [4, 8],
           ],
           FractionAnswer(1, 2, requireSimplest: true));
-      expect(distractors(q), ['2/4']);
+      // Partially simplified, upside down, top only, bottom only.
+      expect(distractors(q), ['2/4', '2', '1/8', '4/2']);
       expect(q.answer.matches('2/4'), isFalse);
       expect(
         distractors(make(
@@ -335,7 +344,33 @@ void main() {
               [4, 8],
             ],
             FractionAnswer(1, 2))),
-        isEmpty,
+        ['1', '2', '1/8', '4/2'],
+        reason: 'part over the rest is 4/4, then upside down and 4/8 '
+            'simplified on one side only',
+      );
+    });
+
+    test('part over the rest: 3 of 8 → 3/5', () {
+      expect(
+        distractors(make(
+            'identify',
+            [
+              [3, 8],
+            ],
+            FractionAnswer(3, 8))),
+        ['3/5', '8/3'],
+      );
+    });
+
+    test('simplified on the top only or the bottom only: 6/8 → 3/8, 6/4', () {
+      expect(
+        distractors(make(
+            'simplify',
+            [
+              [6, 8],
+            ],
+            FractionAnswer(3, 4, requireSimplest: true))),
+        ['4/3', '3/8', '6/4'],
       );
     });
 
@@ -350,7 +385,8 @@ void main() {
         FractionAnswer(7, 12, preferMixed: true),
         mixed: true,
       );
-      expect(distractors(q), isEmpty);
+      expect(distractors(q), isNot(contains('0')));
+      expect(distractors(q), isNot(contains('1')));
     });
 
     test('sign error for a negative answer', () {
