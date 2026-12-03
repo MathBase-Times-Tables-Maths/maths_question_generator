@@ -217,8 +217,9 @@ void main() {
         },
         MoneyAnswer(10400),
       );
-      // Divided by 100 instead of 200 gives the new price itself.
-      expect(distractors(q), ['£208.00', '£10,400.00', '£1.04']);
+      // Dividing by 100 instead of 200 would give the new price itself,
+      // so it is left out too.
+      expect(distractors(q), ['£10,400.00', '£1.04']);
       for (final d in Difficulty.values) {
         for (final q in sample(Topic.percentages, d, count: 500)) {
           for (final x in distractors(q)) {

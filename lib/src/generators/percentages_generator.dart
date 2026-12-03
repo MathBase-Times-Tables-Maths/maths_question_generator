@@ -255,7 +255,9 @@ final class PercentagesGenerator extends QuestionGenerator {
             ? (increase ? after - change ~/ 100 : after + change ~/ 100)
             : null;
         // Treated the new amount as p% instead of (100 ± p)%.
-        final byPercent = after * 100 % p == 0 ? after * 100 ~/ p : null;
+        // At 100% this is the new amount itself, which is no mistake.
+        final byPercent =
+            after * 100 % p == 0 && p != 100 ? after * 100 ~/ p : null;
         final answer = question.answer;
         if (answer is MoneyAnswer) {
           return [

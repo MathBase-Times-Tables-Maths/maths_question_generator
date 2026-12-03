@@ -275,7 +275,9 @@ void main() {
       // denominators multiplied (4/48), the wrong operation (8/12), upside
       // down, then 2/12 simplified on the top only and the bottom only.
       expect(distractors(q), ['1/2', '1/3', '1/12', '2/3', '6', '1/12', '2/6']);
-      // Equal denominators would give a zero denominator: no candidate.
+      // Equal denominators would give a zero denominator, so there is no
+      // added-denominators candidate: the list starts with the wrong
+      // operation (4/8).
       final same = make(
           'subtract',
           [
@@ -283,7 +285,6 @@ void main() {
             [1, 8],
           ],
           FractionAnswer(1, 4));
-      expect(distractors(same).first, isNot(contains('/0')));
       expect(distractors(same), ['1/2', '4', '1/8', '2/4']);
     });
 

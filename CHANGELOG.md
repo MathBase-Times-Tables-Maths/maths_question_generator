@@ -74,7 +74,8 @@ questions generated for a given seed is breaking and bumps the minor version.
   simplified, part over the rest, upside down, simplified on one side only
   and sign error (D32); the
   percentage as a number, change on the wrong base, dividing by p instead of
-  100 ± p, and pounds and pence confusion. Nearby fraction values never include zero.
+  100 ± p, and pounds and pence confusion. Fraction distractors are never zero; percentage strategies never offer zero or
+  negatives.
 - `integerCandidates` takes an optional `unit`, and `Expr` gains fraction
   and decimal terms.
 - The golden file gains the fractions and percentages questions; existing
