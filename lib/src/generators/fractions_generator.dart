@@ -34,6 +34,7 @@ final class FractionsGenerator extends QuestionGenerator {
   /// subtraction with `allowNegatives`).
   @override
   bool negativeAnswersPossible(Question question) =>
+      question.answer is FractionAnswer &&
       (question.answer as FractionAnswer).numerator < 0;
 
   /// Answers are never zero, so zero is never offered as a distractor.

@@ -22,7 +22,8 @@ questions generated for a given seed is breaking and bumps the minor version.
   and difficulty; repeat removal within a batch (`unique: true`) that never
   loops forever; a random seed exposed through `seed` when none is given.
 - Extension points: `QuestionGenerator` (with `variant`, `distractorCandidates`,
-  `dedupeKey` and `verify`), `QuestionContext` (with `fork`, `retry` and
+  `dedupeKey`, `verify`, and `negativeAnswersPossible` and
+  `zeroAnswersPossible` from D33), `QuestionContext` (with `fork`, `retry` and
   `question`) and `GeneratorRegistry` (`register`, `replace`, `unregister`).
 - Distractor pipeline: mistake-based candidates are checked (type, sign,
   duplicates, accepted by `matches`) and topped up with nearby values.

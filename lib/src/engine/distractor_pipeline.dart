@@ -123,8 +123,9 @@ int _toMillionths(int scaledValue, int decimalPlaces) {
 
 String _fractionKey(Fraction f) => 'f${f.numerator}/${f.denominator}';
 
-/// Whether [answer] is zero. Durations and clock times count as zero at 0
-/// minutes; a quotient and remainder at 0 r 0.
+/// Whether [answer] is zero. A duration is zero at 0 minutes and a
+/// quotient and remainder at 0 r 0; a clock time is never zero (midnight is
+/// a time of day).
 bool isZeroAnswer(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => value == 0,
       DecimalAnswer(:final scaledValue) => scaledValue == 0,

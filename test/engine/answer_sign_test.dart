@@ -2,6 +2,7 @@
 library;
 
 import 'package:maths_question_generator/maths_question_generator.dart';
+import 'package:maths_question_generator/src/distractors/distractor_strategies.dart';
 import 'package:maths_question_generator/src/engine/distractor_pipeline.dart';
 import 'package:test/test.dart';
 
@@ -13,6 +14,25 @@ void main() {
       final q = fakeGenerator().generate(Topic.addition, Difficulty.easy);
       expect(FakeAdditionGenerator().negativeAnswersPossible(q), isTrue);
       expect(FakeAdditionGenerator().zeroAnswersPossible(q), isTrue);
+    });
+
+    test('involvesNegative on hand-written questions', () {
+      Question q(List<int> operands, int answer) => Question(
+            id: 'v1:1:addition:medium:1',
+            topicId: 'addition',
+            difficulty: Difficulty.medium,
+            prompt: '?',
+            answer: IntegerAnswer(answer),
+            steps: [SolutionStep('.')],
+            metadata: {'operands': operands},
+          );
+      expect(involvesNegative(q([-3, 10], 7)), isTrue);
+      expect(involvesNegative(q([3, 4], 7)), isFalse);
+      expect(involvesNegative(q([3, 7], -4)), isTrue, reason: '3 − 7');
+      expect(involvesNegative(q([0, 4], 4)), isFalse, reason: 'zero is not');
+      const fractions = FractionsGenerator();
+      expect(fractions.negativeAnswersPossible(q([3, 4], 7)), isFalse,
+          reason: 'not a fraction answer, so no crash');
     });
 
     test('built-in generators decide per question', () {
