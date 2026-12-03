@@ -7598,6 +7598,3064 @@
         ],
         "missing": -1
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:0",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "Write 4/8 in its simplest form.",
+      "latex": "\\frac{4}{8}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2,
+        "requireSimplest": true
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 4 and 8 is 4."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 4.",
+          "expression": "4/8 = 1/2",
+          "latex": "\\frac{4}{8} = \\frac{1}{2}"
+        },
+        {
+          "explanation": "So 4/8 = 1/2.",
+          "expression": "4/8 = 1/2",
+          "latex": "\\frac{4}{8} = \\frac{1}{2}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 4,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 1,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 8,
+          "requireSimplest": true
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "operands": [
+          [
+            4,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:1",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "3 of the 9 marbles in a jar are green. What fraction of the marbles are green?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 3
+      },
+      "steps": [
+        {
+          "explanation": "3 out of 9 is 3/9."
+        },
+        {
+          "explanation": "The highest common factor of 3 and 9 is 3."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 3.",
+          "expression": "3/9 = 1/3",
+          "latex": "\\frac{3}{9} = \\frac{1}{3}"
+        },
+        {
+          "explanation": "So 3/9 = 1/3.",
+          "expression": "3/9 = 1/3",
+          "latex": "\\frac{3}{9} = \\frac{1}{3}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 2,
+        "operands": [
+          [
+            3,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:2",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "4 of the 5 sweets in a bag are red. What fraction of the sweets are red?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 4,
+        "denominator": 5
+      },
+      "steps": [
+        {
+          "explanation": "4 out of 5 is 4/5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 4,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 0,
+        "operands": [
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:3",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "3 of the 7 cars in a car park are white. What fraction of the cars are white?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 7
+      },
+      "steps": [
+        {
+          "explanation": "3 out of 7 is 3/7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 7
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 4,
+        "operands": [
+          [
+            3,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:4",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "Write 2/4 in its simplest form.",
+      "latex": "\\frac{2}{4}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2,
+        "requireSimplest": true
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 2 and 4 is 2."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 2.",
+          "expression": "2/4 = 1/2",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        },
+        {
+          "explanation": "So 2/4 = 1/2.",
+          "expression": "2/4 = 1/2",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 1,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 4,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 2,
+          "requireSimplest": true
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "operands": [
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:0:neg",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "Write 4/8 in its simplest form.",
+      "latex": "\\frac{4}{8}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2,
+        "requireSimplest": true
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 4 and 8 is 4."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 4.",
+          "expression": "4/8 = 1/2",
+          "latex": "\\frac{4}{8} = \\frac{1}{2}"
+        },
+        {
+          "explanation": "So 4/8 = 1/2.",
+          "expression": "4/8 = 1/2",
+          "latex": "\\frac{4}{8} = \\frac{1}{2}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 4,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 1,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 8,
+          "requireSimplest": true
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "operands": [
+          [
+            4,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:1:neg",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "3 of the 9 marbles in a jar are green. What fraction of the marbles are green?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 3
+      },
+      "steps": [
+        {
+          "explanation": "3 out of 9 is 3/9."
+        },
+        {
+          "explanation": "The highest common factor of 3 and 9 is 3."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 3.",
+          "expression": "3/9 = 1/3",
+          "latex": "\\frac{3}{9} = \\frac{1}{3}"
+        },
+        {
+          "explanation": "So 3/9 = 1/3.",
+          "expression": "3/9 = 1/3",
+          "latex": "\\frac{3}{9} = \\frac{1}{3}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 2,
+        "operands": [
+          [
+            3,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:2:neg",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "4 of the 5 sweets in a bag are red. What fraction of the sweets are red?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 4,
+        "denominator": 5
+      },
+      "steps": [
+        {
+          "explanation": "4 out of 5 is 4/5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 4,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 0,
+        "operands": [
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:3:neg",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "3 of the 7 cars in a car park are white. What fraction of the cars are white?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 7
+      },
+      "steps": [
+        {
+          "explanation": "3 out of 7 is 3/7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 4
+        },
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 7
+        }
+      ],
+      "metadata": {
+        "kind": "identify",
+        "story": 4,
+        "operands": [
+          [
+            3,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:easy:4:neg",
+      "topicId": "fractions",
+      "difficulty": "easy",
+      "prompt": "Write 2/4 in its simplest form.",
+      "latex": "\\frac{2}{4}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2,
+        "requireSimplest": true
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 2 and 4 is 2."
+        },
+        {
+          "explanation": "Divide the numerator and the denominator by 2.",
+          "expression": "2/4 = 1/2",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        },
+        {
+          "explanation": "So 2/4 = 1/2.",
+          "expression": "2/4 = 1/2",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 1,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 4,
+          "requireSimplest": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 2,
+          "requireSimplest": true
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "operands": [
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:0",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 8/9 − 6/9?",
+      "latex": "\\frac{8}{9} - \\frac{6}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 2,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "8/9 − 6/9 = 2/9",
+          "latex": "\\frac{8}{9} - \\frac{6}{9} = \\frac{2}{9}"
+        },
+        {
+          "explanation": "So 8/9 − 6/9 = 2/9.",
+          "expression": "8/9 − 6/9 = 2/9",
+          "latex": "\\frac{8}{9} - \\frac{6}{9} = \\frac{2}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 14,
+          "denominator": 9
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 4,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            8,
+            9
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:1",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 9/11 − 3/11?",
+      "latex": "\\frac{9}{11} - \\frac{3}{11}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 6,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "9/11 − 3/11 = 6/11",
+          "latex": "\\frac{9}{11} - \\frac{3}{11} = \\frac{6}{11}"
+        },
+        {
+          "explanation": "So 9/11 − 3/11 = 6/11.",
+          "expression": "9/11 − 3/11 = 6/11",
+          "latex": "\\frac{9}{11} - \\frac{3}{11} = \\frac{6}{11}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 12,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 6
+        },
+        {
+          "type": "fraction",
+          "numerator": 4,
+          "denominator": 11
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            9,
+            11
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:2",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 2/9 − 1/9?",
+      "latex": "\\frac{2}{9} - \\frac{1}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "2/9 − 1/9 = 1/9",
+          "latex": "\\frac{2}{9} - \\frac{1}{9} = \\frac{1}{9}"
+        },
+        {
+          "explanation": "So 2/9 − 1/9 = 1/9.",
+          "expression": "2/9 − 1/9 = 1/9",
+          "latex": "\\frac{2}{9} - \\frac{1}{9} = \\frac{1}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:3",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 6/8 − 5/8?",
+      "latex": "\\frac{6}{8} - \\frac{5}{8}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 8
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "6/8 − 5/8 = 1/8",
+          "latex": "\\frac{6}{8} - \\frac{5}{8} = \\frac{1}{8}"
+        },
+        {
+          "explanation": "So 6/8 − 5/8 = 1/8.",
+          "expression": "6/8 − 5/8 = 1/8",
+          "latex": "\\frac{6}{8} - \\frac{5}{8} = \\frac{1}{8}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 8
+        },
+        {
+          "type": "fraction",
+          "numerator": 8,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 4
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:4",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 5/9 − 4/9?",
+      "latex": "\\frac{5}{9} - \\frac{4}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "5/9 − 4/9 = 1/9",
+          "latex": "\\frac{5}{9} - \\frac{4}{9} = \\frac{1}{9}"
+        },
+        {
+          "explanation": "So 5/9 − 4/9 = 1/9.",
+          "expression": "5/9 − 4/9 = 1/9",
+          "latex": "\\frac{5}{9} - \\frac{4}{9} = \\frac{1}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            5,
+            9
+          ],
+          [
+            4,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:0:neg",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 6/9 − 8/9?",
+      "latex": "\\frac{6}{9} - \\frac{8}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": -2,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "6/9 − 8/9 = −2/9",
+          "latex": "\\frac{6}{9} - \\frac{8}{9} = -\\frac{2}{9}"
+        },
+        {
+          "explanation": "So 6/9 − 8/9 = −2/9.",
+          "expression": "6/9 − 8/9 = −2/9",
+          "latex": "\\frac{6}{9} - \\frac{8}{9} = -\\frac{2}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 14,
+          "denominator": 9
+        },
+        {
+          "type": "fraction",
+          "numerator": -9,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            6,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:1:neg",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 2/11 − 1/11?",
+      "latex": "\\frac{2}{11} - \\frac{1}{11}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "2/11 − 1/11 = 1/11",
+          "latex": "\\frac{2}{11} - \\frac{1}{11} = \\frac{1}{11}"
+        },
+        {
+          "explanation": "So 2/11 − 1/11 = 1/11.",
+          "expression": "2/11 − 1/11 = 1/11",
+          "latex": "\\frac{2}{11} - \\frac{1}{11} = \\frac{1}{11}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 11
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            2,
+            11
+          ],
+          [
+            1,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:2:neg",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 7/9 − 2/9?",
+      "latex": "\\frac{7}{9} - \\frac{2}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "7/9 − 2/9 = 5/9",
+          "latex": "\\frac{7}{9} - \\frac{2}{9} = \\frac{5}{9}"
+        },
+        {
+          "explanation": "So 7/9 − 2/9 = 5/9.",
+          "expression": "7/9 − 2/9 = 5/9",
+          "latex": "\\frac{7}{9} - \\frac{2}{9} = \\frac{5}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 5
+        },
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            7,
+            9
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:3:neg",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 4/8 − 1/8?",
+      "latex": "\\frac{4}{8} - \\frac{1}{8}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 8
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "4/8 − 1/8 = 3/8",
+          "latex": "\\frac{4}{8} - \\frac{1}{8} = \\frac{3}{8}"
+        },
+        {
+          "explanation": "So 4/8 − 1/8 = 3/8.",
+          "expression": "4/8 − 1/8 = 3/8",
+          "latex": "\\frac{4}{8} - \\frac{1}{8} = \\frac{3}{8}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 8
+        },
+        {
+          "type": "fraction",
+          "numerator": 8,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            4,
+            8
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:medium:4:neg",
+      "topicId": "fractions",
+      "difficulty": "medium",
+      "prompt": "What is 3/9 − 2/9?",
+      "latex": "\\frac{3}{9} - \\frac{2}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 9
+      },
+      "steps": [
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "3/9 − 2/9 = 1/9",
+          "latex": "\\frac{3}{9} - \\frac{2}{9} = \\frac{1}{9}"
+        },
+        {
+          "explanation": "So 3/9 − 2/9 = 1/9.",
+          "expression": "3/9 − 2/9 = 1/9",
+          "latex": "\\frac{3}{9} - \\frac{2}{9} = \\frac{1}{9}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 9
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 1
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            3,
+            9
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:0",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 2/3 − 1/4?",
+      "latex": "\\frac{2}{3} - \\frac{1}{4}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 12,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 3 and 4 is 12."
+        },
+        {
+          "explanation": "Write 2/3 with a denominator of 12: multiply the numerator and the denominator by 4.",
+          "expression": "2/3 = 8/12",
+          "latex": "\\frac{2}{3} = \\frac{8}{12}"
+        },
+        {
+          "explanation": "Write 1/4 with a denominator of 12: multiply the numerator and the denominator by 3.",
+          "expression": "1/4 = 3/12",
+          "latex": "\\frac{1}{4} = \\frac{3}{12}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "8/12 − 3/12 = 5/12",
+          "latex": "\\frac{8}{12} - \\frac{3}{12} = \\frac{5}{12}"
+        },
+        {
+          "explanation": "So 2/3 − 1/4 = 5/12.",
+          "expression": "2/3 − 1/4 = 5/12",
+          "latex": "\\frac{2}{3} - \\frac{1}{4} = \\frac{5}{12}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 12,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 12,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 12,
+          "denominator": 5,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:1",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 9/10 − 2/7?",
+      "latex": "\\frac{9}{10} - \\frac{2}{7}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 43,
+        "denominator": 70,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 10 and 7 is 70."
+        },
+        {
+          "explanation": "Write 9/10 with a denominator of 70: multiply the numerator and the denominator by 7.",
+          "expression": "9/10 = 63/70",
+          "latex": "\\frac{9}{10} = \\frac{63}{70}"
+        },
+        {
+          "explanation": "Write 2/7 with a denominator of 70: multiply the numerator and the denominator by 10.",
+          "expression": "2/7 = 20/70",
+          "latex": "\\frac{2}{7} = \\frac{20}{70}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "63/70 − 20/70 = 43/70",
+          "latex": "\\frac{63}{70} - \\frac{20}{70} = \\frac{43}{70}"
+        },
+        {
+          "explanation": "So 9/10 − 2/7 = 43/70.",
+          "expression": "9/10 − 2/7 = 43/70",
+          "latex": "\\frac{9}{10} - \\frac{2}{7} = \\frac{43}{70}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 10,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 83,
+          "denominator": 70,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            9,
+            10
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:2",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 4/5 − 1/10?",
+      "latex": "\\frac{4}{5} - \\frac{1}{10}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 7,
+        "denominator": 10,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 5 and 10 is 10."
+        },
+        {
+          "explanation": "Write 4/5 with a denominator of 10: multiply the numerator and the denominator by 2.",
+          "expression": "4/5 = 8/10",
+          "latex": "\\frac{4}{5} = \\frac{8}{10}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "8/10 − 1/10 = 7/10",
+          "latex": "\\frac{8}{10} - \\frac{1}{10} = \\frac{7}{10}"
+        },
+        {
+          "explanation": "So 4/5 − 1/10 = 7/10.",
+          "expression": "4/5 − 1/10 = 7/10",
+          "latex": "\\frac{4}{5} - \\frac{1}{10} = \\frac{7}{10}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 10,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 50,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 10,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:3",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 4/7 − 5/9?",
+      "latex": "\\frac{4}{7} - \\frac{5}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 63,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 7 and 9 is 63."
+        },
+        {
+          "explanation": "Write 4/7 with a denominator of 63: multiply the numerator and the denominator by 9.",
+          "expression": "4/7 = 36/63",
+          "latex": "\\frac{4}{7} = \\frac{36}{63}"
+        },
+        {
+          "explanation": "Write 5/9 with a denominator of 63: multiply the numerator and the denominator by 7.",
+          "expression": "5/9 = 35/63",
+          "latex": "\\frac{5}{9} = \\frac{35}{63}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "36/63 − 35/63 = 1/63",
+          "latex": "\\frac{36}{63} - \\frac{35}{63} = \\frac{1}{63}"
+        },
+        {
+          "explanation": "So 4/7 − 5/9 = 1/63.",
+          "expression": "4/7 − 5/9 = 1/63",
+          "latex": "\\frac{4}{7} - \\frac{5}{9} = \\frac{1}{63}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 71,
+          "denominator": 63,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 63,
+          "denominator": 1,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 21,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:4",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 5/6 × 1/2?",
+      "latex": "\\frac{5}{6} \\times \\frac{1}{2}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 12,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the numerators together and the denominators together.",
+          "expression": "5/6 × 1/2 = 5/12",
+          "latex": "\\frac{5}{6} \\times \\frac{1}{2} = \\frac{5}{12}"
+        },
+        {
+          "explanation": "So 5/6 × 1/2 = 5/12.",
+          "expression": "5/6 × 1/2 = 5/12",
+          "latex": "\\frac{5}{6} \\times \\frac{1}{2} = \\frac{5}{12}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 2,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 6,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 12,
+          "denominator": 5,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:0:neg",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 2/3 − 1/4?",
+      "latex": "\\frac{2}{3} - \\frac{1}{4}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 12,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 3 and 4 is 12."
+        },
+        {
+          "explanation": "Write 2/3 with a denominator of 12: multiply the numerator and the denominator by 4.",
+          "expression": "2/3 = 8/12",
+          "latex": "\\frac{2}{3} = \\frac{8}{12}"
+        },
+        {
+          "explanation": "Write 1/4 with a denominator of 12: multiply the numerator and the denominator by 3.",
+          "expression": "1/4 = 3/12",
+          "latex": "\\frac{1}{4} = \\frac{3}{12}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "8/12 − 3/12 = 5/12",
+          "latex": "\\frac{8}{12} - \\frac{3}{12} = \\frac{5}{12}"
+        },
+        {
+          "explanation": "So 2/3 − 1/4 = 5/12.",
+          "expression": "2/3 − 1/4 = 5/12",
+          "latex": "\\frac{2}{3} - \\frac{1}{4} = \\frac{5}{12}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 12,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 12,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 12,
+          "denominator": 5,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:1:neg",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 9/10 − 2/7?",
+      "latex": "\\frac{9}{10} - \\frac{2}{7}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 43,
+        "denominator": 70,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 10 and 7 is 70."
+        },
+        {
+          "explanation": "Write 9/10 with a denominator of 70: multiply the numerator and the denominator by 7.",
+          "expression": "9/10 = 63/70",
+          "latex": "\\frac{9}{10} = \\frac{63}{70}"
+        },
+        {
+          "explanation": "Write 2/7 with a denominator of 70: multiply the numerator and the denominator by 10.",
+          "expression": "2/7 = 20/70",
+          "latex": "\\frac{2}{7} = \\frac{20}{70}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "63/70 − 20/70 = 43/70",
+          "latex": "\\frac{63}{70} - \\frac{20}{70} = \\frac{43}{70}"
+        },
+        {
+          "explanation": "So 9/10 − 2/7 = 43/70.",
+          "expression": "9/10 − 2/7 = 43/70",
+          "latex": "\\frac{9}{10} - \\frac{2}{7} = \\frac{43}{70}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 7,
+          "denominator": 3,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 10,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 83,
+          "denominator": 70,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            9,
+            10
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:2:neg",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 4/5 − 1/10?",
+      "latex": "\\frac{4}{5} - \\frac{1}{10}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 7,
+        "denominator": 10,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 5 and 10 is 10."
+        },
+        {
+          "explanation": "Write 4/5 with a denominator of 10: multiply the numerator and the denominator by 2.",
+          "expression": "4/5 = 8/10",
+          "latex": "\\frac{4}{5} = \\frac{8}{10}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "8/10 − 1/10 = 7/10",
+          "latex": "\\frac{8}{10} - \\frac{1}{10} = \\frac{7}{10}"
+        },
+        {
+          "explanation": "So 4/5 − 1/10 = 7/10.",
+          "expression": "4/5 − 1/10 = 7/10",
+          "latex": "\\frac{4}{5} - \\frac{1}{10} = \\frac{7}{10}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 10,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 50,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 9,
+          "denominator": 10,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:3:neg",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 4/7 − 5/9?",
+      "latex": "\\frac{4}{7} - \\frac{5}{9}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 63,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "The lowest common denominator of 7 and 9 is 63."
+        },
+        {
+          "explanation": "Write 4/7 with a denominator of 63: multiply the numerator and the denominator by 9.",
+          "expression": "4/7 = 36/63",
+          "latex": "\\frac{4}{7} = \\frac{36}{63}"
+        },
+        {
+          "explanation": "Write 5/9 with a denominator of 63: multiply the numerator and the denominator by 7.",
+          "expression": "5/9 = 35/63",
+          "latex": "\\frac{5}{9} = \\frac{35}{63}"
+        },
+        {
+          "explanation": "The denominators are the same, so subtract the numerators.",
+          "expression": "36/63 − 35/63 = 1/63",
+          "latex": "\\frac{36}{63} - \\frac{35}{63} = \\frac{1}{63}"
+        },
+        {
+          "explanation": "So 4/7 − 5/9 = 1/63.",
+          "expression": "4/7 − 5/9 = 1/63",
+          "latex": "\\frac{4}{7} - \\frac{5}{9} = \\frac{1}{63}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": -1,
+          "denominator": 63,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 71,
+          "denominator": 63,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 63,
+          "denominator": 1,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:fractions:hard:4:neg",
+      "topicId": "fractions",
+      "difficulty": "hard",
+      "prompt": "What is 5/6 × 1/2?",
+      "latex": "\\frac{5}{6} \\times \\frac{1}{2}",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 12,
+        "preferMixed": true
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the numerators together and the denominators together.",
+          "expression": "5/6 × 1/2 = 5/12",
+          "latex": "\\frac{5}{6} \\times \\frac{1}{2} = \\frac{5}{12}"
+        },
+        {
+          "explanation": "So 5/6 × 1/2 = 5/12.",
+          "expression": "5/6 × 1/2 = 5/12",
+          "latex": "\\frac{5}{6} \\times \\frac{1}{2} = \\frac{5}{12}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 2,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 6,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 12,
+          "denominator": 5,
+          "preferMixed": true
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:0",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 50% of 380?",
+      "answer": {
+        "type": "integer",
+        "value": 190
+      },
+      "steps": [
+        {
+          "explanation": "50% is 1/2, so divide by 2.",
+          "expression": "380 ÷ 2 = 190",
+          "latex": "380 \\div 2 = 190"
+        },
+        {
+          "explanation": "So 50% of 380 is 190."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 430
+        },
+        {
+          "type": "integer",
+          "value": 1900
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 50,
+        "amount": 380
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:1",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 50% of 80?",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "50% is 1/2, so divide by 2.",
+          "expression": "80 ÷ 2 = 40",
+          "latex": "80 \\div 2 = 40"
+        },
+        {
+          "explanation": "So 50% of 80 is 40."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 130
+        },
+        {
+          "type": "integer",
+          "value": 400
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 50,
+        "amount": 80
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:2",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 25% of 280?",
+      "answer": {
+        "type": "integer",
+        "value": 70
+      },
+      "steps": [
+        {
+          "explanation": "25% is 1/4, so divide by 4.",
+          "expression": "280 ÷ 4 = 70",
+          "latex": "280 \\div 4 = 70"
+        },
+        {
+          "explanation": "So 25% of 280 is 70."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 305
+        },
+        {
+          "type": "integer",
+          "value": 700
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 25,
+        "amount": 280
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:3",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 10% of 200?",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "10% is 1/10, so divide by 10.",
+          "expression": "200 ÷ 10 = 20",
+          "latex": "200 \\div 10 = 20"
+        },
+        {
+          "explanation": "So 10% of 200 is 20."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 210
+        },
+        {
+          "type": "integer",
+          "value": 200
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 10,
+        "amount": 200
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:4",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 25% of 160?",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "25% is 1/4, so divide by 4.",
+          "expression": "160 ÷ 4 = 40",
+          "latex": "160 \\div 4 = 40"
+        },
+        {
+          "explanation": "So 25% of 160 is 40."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 185
+        },
+        {
+          "type": "integer",
+          "value": 400
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 25,
+        "amount": 160
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:0:neg",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 50% of 380?",
+      "answer": {
+        "type": "integer",
+        "value": 190
+      },
+      "steps": [
+        {
+          "explanation": "50% is 1/2, so divide by 2.",
+          "expression": "380 ÷ 2 = 190",
+          "latex": "380 \\div 2 = 190"
+        },
+        {
+          "explanation": "So 50% of 380 is 190."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 430
+        },
+        {
+          "type": "integer",
+          "value": 1900
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 50,
+        "amount": 380
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:1:neg",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 50% of 80?",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "50% is 1/2, so divide by 2.",
+          "expression": "80 ÷ 2 = 40",
+          "latex": "80 \\div 2 = 40"
+        },
+        {
+          "explanation": "So 50% of 80 is 40."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 130
+        },
+        {
+          "type": "integer",
+          "value": 400
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 50,
+        "amount": 80
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:2:neg",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 25% of 280?",
+      "answer": {
+        "type": "integer",
+        "value": 70
+      },
+      "steps": [
+        {
+          "explanation": "25% is 1/4, so divide by 4.",
+          "expression": "280 ÷ 4 = 70",
+          "latex": "280 \\div 4 = 70"
+        },
+        {
+          "explanation": "So 25% of 280 is 70."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 305
+        },
+        {
+          "type": "integer",
+          "value": 700
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 25,
+        "amount": 280
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:3:neg",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 10% of 200?",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "10% is 1/10, so divide by 10.",
+          "expression": "200 ÷ 10 = 20",
+          "latex": "200 \\div 10 = 20"
+        },
+        {
+          "explanation": "So 10% of 200 is 20."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 210
+        },
+        {
+          "type": "integer",
+          "value": 200
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 10,
+        "amount": 200
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:easy:4:neg",
+      "topicId": "percentages",
+      "difficulty": "easy",
+      "prompt": "What is 25% of 160?",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "25% is 1/4, so divide by 4.",
+          "expression": "160 ÷ 4 = 40",
+          "latex": "160 \\div 4 = 40"
+        },
+        {
+          "explanation": "So 25% of 160 is 40."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 185
+        },
+        {
+          "type": "integer",
+          "value": 400
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 25,
+        "amount": 160
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:0",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 37% of 400?",
+      "answer": {
+        "type": "integer",
+        "value": 148
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "400 ÷ 100 = 4",
+          "latex": "400 \\div 100 = 4"
+        },
+        {
+          "explanation": "Multiply by 37 to find 37%.",
+          "expression": "4 × 37 = 148",
+          "latex": "4 \\times 37 = 148"
+        },
+        {
+          "explanation": "So 37% of 400 is 148."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 37
+        },
+        {
+          "type": "integer",
+          "value": 437
+        },
+        {
+          "type": "integer",
+          "value": 1408
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 37,
+        "amount": 400
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:1",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 23% of 200?",
+      "answer": {
+        "type": "integer",
+        "value": 46
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "200 ÷ 100 = 2",
+          "latex": "200 \\div 100 = 2"
+        },
+        {
+          "explanation": "Multiply by 23 to find 23%.",
+          "expression": "2 × 23 = 46",
+          "latex": "2 \\times 23 = 46"
+        },
+        {
+          "explanation": "So 23% of 200 is 46."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23
+        },
+        {
+          "type": "integer",
+          "value": 223
+        },
+        {
+          "type": "integer",
+          "value": 406
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 23,
+        "amount": 200
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:2",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 74% of 950?",
+      "answer": {
+        "type": "integer",
+        "value": 703
+      },
+      "steps": [
+        {
+          "explanation": "Multiply by 74, then divide by 100.",
+          "expression": "950 × 74 ÷ 100 = 703",
+          "latex": "950 \\times 74 \\div 100 = 703"
+        },
+        {
+          "explanation": "So 74% of 950 is 703."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 74
+        },
+        {
+          "type": "integer",
+          "value": 1024
+        },
+        {
+          "type": "integer",
+          "value": 7003
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 74,
+        "amount": 950
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:3",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 65% of 540?",
+      "answer": {
+        "type": "integer",
+        "value": 351
+      },
+      "steps": [
+        {
+          "explanation": "Multiply by 65, then divide by 100.",
+          "expression": "540 × 65 ÷ 100 = 351",
+          "latex": "540 \\times 65 \\div 100 = 351"
+        },
+        {
+          "explanation": "So 65% of 540 is 351."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 65
+        },
+        {
+          "type": "integer",
+          "value": 605
+        },
+        {
+          "type": "integer",
+          "value": 3501
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 65,
+        "amount": 540
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:4",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 63% of 300?",
+      "answer": {
+        "type": "integer",
+        "value": 189
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "300 ÷ 100 = 3",
+          "latex": "300 \\div 100 = 3"
+        },
+        {
+          "explanation": "Multiply by 63 to find 63%.",
+          "expression": "3 × 63 = 189",
+          "latex": "3 \\times 63 = 189"
+        },
+        {
+          "explanation": "So 63% of 300 is 189."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 363
+        },
+        {
+          "type": "integer",
+          "value": 1809
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 63,
+        "amount": 300
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:0:neg",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 37% of 400?",
+      "answer": {
+        "type": "integer",
+        "value": 148
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "400 ÷ 100 = 4",
+          "latex": "400 \\div 100 = 4"
+        },
+        {
+          "explanation": "Multiply by 37 to find 37%.",
+          "expression": "4 × 37 = 148",
+          "latex": "4 \\times 37 = 148"
+        },
+        {
+          "explanation": "So 37% of 400 is 148."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 37
+        },
+        {
+          "type": "integer",
+          "value": 437
+        },
+        {
+          "type": "integer",
+          "value": 1408
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 37,
+        "amount": 400
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:1:neg",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 23% of 200?",
+      "answer": {
+        "type": "integer",
+        "value": 46
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "200 ÷ 100 = 2",
+          "latex": "200 \\div 100 = 2"
+        },
+        {
+          "explanation": "Multiply by 23 to find 23%.",
+          "expression": "2 × 23 = 46",
+          "latex": "2 \\times 23 = 46"
+        },
+        {
+          "explanation": "So 23% of 200 is 46."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23
+        },
+        {
+          "type": "integer",
+          "value": 223
+        },
+        {
+          "type": "integer",
+          "value": 406
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 23,
+        "amount": 200
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:2:neg",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 74% of 950?",
+      "answer": {
+        "type": "integer",
+        "value": 703
+      },
+      "steps": [
+        {
+          "explanation": "Multiply by 74, then divide by 100.",
+          "expression": "950 × 74 ÷ 100 = 703",
+          "latex": "950 \\times 74 \\div 100 = 703"
+        },
+        {
+          "explanation": "So 74% of 950 is 703."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 74
+        },
+        {
+          "type": "integer",
+          "value": 1024
+        },
+        {
+          "type": "integer",
+          "value": 7003
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 74,
+        "amount": 950
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:3:neg",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 65% of 540?",
+      "answer": {
+        "type": "integer",
+        "value": 351
+      },
+      "steps": [
+        {
+          "explanation": "Multiply by 65, then divide by 100.",
+          "expression": "540 × 65 ÷ 100 = 351",
+          "latex": "540 \\times 65 \\div 100 = 351"
+        },
+        {
+          "explanation": "So 65% of 540 is 351."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 65
+        },
+        {
+          "type": "integer",
+          "value": 605
+        },
+        {
+          "type": "integer",
+          "value": 3501
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 65,
+        "amount": 540
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:medium:4:neg",
+      "topicId": "percentages",
+      "difficulty": "medium",
+      "prompt": "What is 63% of 300?",
+      "answer": {
+        "type": "integer",
+        "value": 189
+      },
+      "steps": [
+        {
+          "explanation": "Find 1% by dividing by 100.",
+          "expression": "300 ÷ 100 = 3",
+          "latex": "300 \\div 100 = 3"
+        },
+        {
+          "explanation": "Multiply by 63 to find 63%.",
+          "expression": "3 × 63 = 189",
+          "latex": "3 \\times 63 = 189"
+        },
+        {
+          "explanation": "So 63% of 300 is 189."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 363
+        },
+        {
+          "type": "integer",
+          "value": 1809
+        }
+      ],
+      "metadata": {
+        "kind": "of",
+        "percent": 63,
+        "amount": 300
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:0",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes down from 200 to 62. What is the percentage decrease?",
+      "answer": {
+        "type": "integer",
+        "value": 69,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "200 − 62 = 138",
+          "latex": "200 - 62 = 138"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "138 ÷ 200 × 100 = 69",
+          "latex": "138 \\div 200 \\times 100 = 69"
+        },
+        {
+          "explanation": "So the percentage decrease is 69%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 138,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 96,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 200,
+        "to": 62
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:1",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "After a 70% increase, a number is 1,581. What was the number before the increase?",
+      "answer": {
+        "type": "integer",
+        "value": 930
+      },
+      "steps": [
+        {
+          "explanation": "1,581 is 170% of the original amount."
+        },
+        {
+          "explanation": "Divide by 170, then multiply by 100.",
+          "expression": "1,581 ÷ 170 × 100 = 930",
+          "latex": "1{,}581 \\div 170 \\times 100 = 930"
+        },
+        {
+          "explanation": "So the original amount was 930."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 9300
+        },
+        {
+          "type": "integer",
+          "value": 931
+        },
+        {
+          "type": "integer",
+          "value": 940
+        }
+      ],
+      "metadata": {
+        "kind": "reverse",
+        "percent": 70,
+        "increase": true,
+        "after": 1581
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:2",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes down from 200 to 14. What is the percentage decrease?",
+      "answer": {
+        "type": "integer",
+        "value": 93,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "200 − 14 = 186",
+          "latex": "200 - 14 = 186"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "186 ÷ 200 × 100 = 93",
+          "latex": "186 \\div 200 \\times 100 = 93"
+        },
+        {
+          "explanation": "So the percentage decrease is 93%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 186,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 39,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 94,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 200,
+        "to": 14
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:3",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes up from 600 to 1,122. What is the percentage increase?",
+      "answer": {
+        "type": "integer",
+        "value": 87,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "1,122 − 600 = 522",
+          "latex": "1{,}122 - 600 = 522"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "522 ÷ 600 × 100 = 87",
+          "latex": "522 \\div 600 \\times 100 = 87"
+        },
+        {
+          "explanation": "So the percentage increase is 87%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 522,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 78,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 86,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 600,
+        "to": 1122
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:4",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "After a 95% price rise, a bike costs £360.75. What did it cost before the rise?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 18500
+      },
+      "steps": [
+        {
+          "explanation": "£360.75 is 195% of the original amount."
+        },
+        {
+          "explanation": "Divide by 195, then multiply by 100.",
+          "expression": "360.75 ÷ 195 × 100 = 185.00",
+          "latex": "360.75 \\div 195 \\times 100 = 185.00"
+        },
+        {
+          "explanation": "So the original amount was £185.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1850000
+        },
+        {
+          "type": "money",
+          "minorUnits": 185
+        },
+        {
+          "type": "money",
+          "minorUnits": 18400
+        }
+      ],
+      "metadata": {
+        "kind": "reverse",
+        "percent": 95,
+        "increase": true,
+        "after": 36075,
+        "money": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:0:neg",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes down from 200 to 62. What is the percentage decrease?",
+      "answer": {
+        "type": "integer",
+        "value": 69,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "200 − 62 = 138",
+          "latex": "200 - 62 = 138"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "138 ÷ 200 × 100 = 69",
+          "latex": "138 \\div 200 \\times 100 = 69"
+        },
+        {
+          "explanation": "So the percentage decrease is 69%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 138,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 96,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 200,
+        "to": 62
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:1:neg",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "After a 70% increase, a number is 1,581. What was the number before the increase?",
+      "answer": {
+        "type": "integer",
+        "value": 930
+      },
+      "steps": [
+        {
+          "explanation": "1,581 is 170% of the original amount."
+        },
+        {
+          "explanation": "Divide by 170, then multiply by 100.",
+          "expression": "1,581 ÷ 170 × 100 = 930",
+          "latex": "1{,}581 \\div 170 \\times 100 = 930"
+        },
+        {
+          "explanation": "So the original amount was 930."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 9300
+        },
+        {
+          "type": "integer",
+          "value": 931
+        },
+        {
+          "type": "integer",
+          "value": 940
+        }
+      ],
+      "metadata": {
+        "kind": "reverse",
+        "percent": 70,
+        "increase": true,
+        "after": 1581
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:2:neg",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes down from 200 to 14. What is the percentage decrease?",
+      "answer": {
+        "type": "integer",
+        "value": 93,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "200 − 14 = 186",
+          "latex": "200 - 14 = 186"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "186 ÷ 200 × 100 = 93",
+          "latex": "186 \\div 200 \\times 100 = 93"
+        },
+        {
+          "explanation": "So the percentage decrease is 93%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 186,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 39,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 94,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 200,
+        "to": 14
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:3:neg",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "A number goes up from 600 to 1,122. What is the percentage increase?",
+      "answer": {
+        "type": "integer",
+        "value": 87,
+        "unit": "%"
+      },
+      "steps": [
+        {
+          "explanation": "Work out the change.",
+          "expression": "1,122 − 600 = 522",
+          "latex": "1{,}122 - 600 = 522"
+        },
+        {
+          "explanation": "Divide the change by the original amount, then multiply by 100.",
+          "expression": "522 ÷ 600 × 100 = 87",
+          "latex": "522 \\div 600 \\times 100 = 87"
+        },
+        {
+          "explanation": "So the percentage increase is 87%."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 522,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 78,
+          "unit": "%"
+        },
+        {
+          "type": "integer",
+          "value": 86,
+          "unit": "%"
+        }
+      ],
+      "metadata": {
+        "kind": "change",
+        "from": 600,
+        "to": 1122
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:percentages:hard:4:neg",
+      "topicId": "percentages",
+      "difficulty": "hard",
+      "prompt": "After a 95% price rise, a bike costs £360.75. What did it cost before the rise?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 18500
+      },
+      "steps": [
+        {
+          "explanation": "£360.75 is 195% of the original amount."
+        },
+        {
+          "explanation": "Divide by 195, then multiply by 100.",
+          "expression": "360.75 ÷ 195 × 100 = 185.00",
+          "latex": "360.75 \\div 195 \\times 100 = 185.00"
+        },
+        {
+          "explanation": "So the original amount was £185.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1850000
+        },
+        {
+          "type": "money",
+          "minorUnits": 185
+        },
+        {
+          "type": "money",
+          "minorUnits": 18400
+        }
+      ],
+      "metadata": {
+        "kind": "reverse",
+        "percent": 95,
+        "increase": true,
+        "after": 36075,
+        "money": true
+      }
     }
   ]
 }

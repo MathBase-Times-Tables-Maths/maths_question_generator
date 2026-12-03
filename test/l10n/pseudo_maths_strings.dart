@@ -219,6 +219,135 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
 
   @override
   String get remainderWord => _w(super.remainderWord);
+  @override
+  String promptSimplifyFraction(String fraction) =>
+      _w(super.promptSimplifyFraction(fraction));
+
+  @override
+  String promptIdentifyFraction(int story, int part, int whole) =>
+      _w(super.promptIdentifyFraction(story, part, whole));
+
+  @override
+  String stepPartOfWhole(String part, String whole, String fraction) =>
+      _w(super.stepPartOfWhole(part, whole, fraction));
+
+  @override
+  String stepHighestCommonFactor(String a, String b, String hcf) =>
+      _w(super.stepHighestCommonFactor(a, b, hcf));
+
+  @override
+  String stepDivideByHcf(String hcf) => _w(super.stepDivideByHcf(hcf));
+
+  @override
+  String stepSameDenominator({required bool add}) =>
+      _w(super.stepSameDenominator(add: add));
+
+  @override
+  String stepCommonDenominator(String a, String b, String lcd) =>
+      _w(super.stepCommonDenominator(a, b, lcd));
+
+  @override
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  ) =>
+      _w(super.stepEquivalentFraction(fraction, denominator, factor));
+
+  @override
+  String stepMultiplyFractions() => _w(super.stepMultiplyFractions());
+
+  @override
+  String stepDivideByFraction(String divisor, String reciprocal) =>
+      _w(super.stepDivideByFraction(divisor, reciprocal));
+
+  @override
+  String stepMixedToImproper(String mixed) =>
+      _w(super.stepMixedToImproper(mixed));
+
+  @override
+  String stepImproperToMixed(String fraction) =>
+      _w(super.stepImproperToMixed(fraction));
+
+  @override
+  String describeFractions(Difficulty difficulty) =>
+      _w(super.describeFractions(difficulty));
+
+  @override
+  String promptPercentOf(String percent, String amount) =>
+      _w(super.promptPercentOf(percent, amount));
+
+  @override
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  }) =>
+      _w(super.promptPercentageChange(from, to, increase: increase));
+
+  @override
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      _w(super.promptReversePercentage(percent, after, increase: increase));
+
+  @override
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      _w(super.promptReversePrice(percent, after, increase: increase));
+
+  @override
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  ) =>
+      _w(super.stepPercentIsFraction(percent, fraction, divisor));
+
+  @override
+  String stepFindOnePercent() => _w(super.stepFindOnePercent());
+
+  @override
+  String stepScaleOnePercent(String count, String percent) =>
+      _w(super.stepScaleOnePercent(count, percent));
+
+  @override
+  String stepMultiplyThenDivideBy100(String count) =>
+      _w(super.stepMultiplyThenDivideBy100(count));
+
+  @override
+  String stepPercentOfIs(String percent, String amount, String result) =>
+      _w(super.stepPercentOfIs(percent, amount, result));
+
+  @override
+  String stepFindChange() => _w(super.stepFindChange());
+
+  @override
+  String stepChangeOverOriginal() => _w(super.stepChangeOverOriginal());
+
+  @override
+  String stepPercentageChangeIs(String percent, {required bool increase}) =>
+      _w(super.stepPercentageChangeIs(percent, increase: increase));
+
+  @override
+  String stepAmountIsPercentOfOriginal(String amount, String percent) =>
+      _w(super.stepAmountIsPercentOfOriginal(amount, percent));
+
+  @override
+  String stepDivideThenMultiplyBy100(String divisor) =>
+      _w(super.stepDivideThenMultiplyBy100(divisor));
+
+  @override
+  String stepOriginalWas(String amount) => _w(super.stepOriginalWas(amount));
+
+  @override
+  String describePercentages(Difficulty difficulty) =>
+      _w(super.describePercentages(difficulty));
 }
 
 /// [text] with every ⟦…⟧ section, including nested ones, removed.

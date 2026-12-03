@@ -40,8 +40,8 @@ final again = gen.fromId(q.id); // equal to q
 ```
 
 The arithmetic topics (addition, subtraction, multiplication, division and
-times tables) are built in. Fractions, percentages, order of operations,
-linear equations and word problems arrive in M6. See
+times tables), fractions and percentages are built in. Order of operations,
+linear equations and word problems arrive later in M6. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -53,11 +53,13 @@ linear equations and word problems arrive in M6. See
 | `multiplication` | Two numbers from 2 to 9 | 2-digit × 1-digit | Long multiplication, up to 3 digits × 2 digits |
 | `division` | Facts from the 2–10 times tables | Up to 999 ÷ 2–9, exact | Up to 9,999 ÷ 2–12 with a remainder |
 | `times_tables` | 1, 2, 5 and 10 tables | 2–10 tables | 2–12 tables, 40% missing factor (`7 × ? = 56`) |
+| `fractions` | Simplify (denominators up to 10); "what fraction?" stories | Add and subtract with the same denominator | Different denominators, ×, ÷ and mixed numbers |
+| `percentages` | 10%, 25% or 50% of multiples of 20 | Any whole percentage of an amount | Percentage change; reverse percentages (numbers and prices) |
 
-With `allowNegatives: true`, addition, subtraction (medium and hard) and
-multiplication (hard) sometimes use negative numbers.
+With `allowNegatives: true`, addition, subtraction and fraction subtraction
+(medium and hard) and multiplication (hard) sometimes use negative numbers.
 
-Every built-in generator takes options. For example, to practise only the 7
+The arithmetic and times-tables generators take options. For example, to practise only the 7
 and 8 times tables:
 
 ```dart
@@ -69,8 +71,8 @@ gen.registry.replace(TimesTablesGenerator(
 Options change the question ids (for example `times_tables~t7.8-r50`), so a
 question can only be rebuilt by a generator with the same options.
 
-_Fractions, percentages, order of operations, linear equations and word
-problems arrive in M6._
+_Order of operations, linear equations and word problems arrive later in
+M6._
 
 ## Determinism
 

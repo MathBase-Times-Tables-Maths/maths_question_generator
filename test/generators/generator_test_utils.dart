@@ -28,13 +28,18 @@ List<Question> sample(
 
 /// Checks the rules every question must follow (spec §8, §12): steps exist,
 /// the last step states the answer, verify() passes, the answer accepts its
-/// own display, and LaTeX is present.
-void expectWellFormed(Question q, QuestionGenerator generator) {
+/// own display, and LaTeX is present unless the prompt is in words
+/// ([wordPrompt]).
+void expectWellFormed(
+  Question q,
+  QuestionGenerator generator, {
+  bool wordPrompt = false,
+}) {
   expect(q.steps, isNotEmpty, reason: q.id);
   expect(q.steps.last.explanation, contains(q.answer.display), reason: q.id);
   expect(generator.verify(q), isTrue, reason: q.id);
   expect(q.answer.matches(q.answer.display), isTrue, reason: q.id);
-  expect(q.latex, isNotNull, reason: q.id);
+  expect(q.latex, wordPrompt ? isNull : isNotNull, reason: q.id);
   for (final s in q.steps) {
     expect(s.explanation.trim(), isNotEmpty);
     if (s.expression != null) expect(s.latex, isNotNull, reason: q.id);
@@ -53,12 +58,14 @@ int intAnswer(Question q) => (q.answer as IntegerAnswer).value;
 /// Runs the shared tests for a built-in [topic]: well-formed questions at
 /// every difficulty with and without negatives, multiple-choice rules,
 /// fromId round trips and determinism. [check] adds the topic's own rules
-/// for each question.
+/// for each question. [wordPrompt] tells which questions have a prompt in
+/// words, with no LaTeX.
 void sharedGeneratorTests(
   TopicKey topic,
   QuestionGenerator generator, {
   required void Function(Question q, Difficulty d, bool negatives) check,
   required bool Function(Difficulty d) negativesPossible,
+  bool Function(Question q) wordPrompt = _never,
 }) {
   for (final d in Difficulty.values) {
     for (final negatives in [false, true]) {
@@ -66,7 +73,7 @@ void sharedGeneratorTests(
         final questions = sample(topic, d, allowNegatives: negatives);
         var sawNegative = false;
         for (final q in questions) {
-          expectWellFormed(q, generator);
+          expectWellFormed(q, generator, wordPrompt: wordPrompt(q));
           check(q, d, negatives);
           if (q.prompt.contains('(−') ||
               q.prompt.contains('What is −') ||
@@ -132,3 +139,5 @@ void sharedGeneratorTests(
   });
   // Repeats across 1,000 batches are checked in builtin_isolation_test.dart.
 }
+
+bool _never(Question q) => false;

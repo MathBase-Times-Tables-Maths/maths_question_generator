@@ -221,6 +221,127 @@ sealed class MathsStrings {
     String? missingPercent,
     String? missingExample,
   });
+
+  // ---------------------------------------------------------------------
+  // Fractions
+
+  /// Asks for [fraction] in its simplest form.
+  String promptSimplifyFraction(String fraction);
+
+  /// A counting story for "what fraction?" questions: [part] of [whole]
+  /// things have some property. [story] is 0 to 4 and picks the things and
+  /// the property (in English: red sweets, blue counters, green marbles,
+  /// yellow flowers, white cars).
+  String promptIdentifyFraction(int story, int part, int whole);
+
+  /// [part] out of [whole] is the [fraction] `part/whole`.
+  String stepPartOfWhole(String part, String whole, String fraction);
+
+  /// The highest common factor of [a] and [b] is [hcf].
+  String stepHighestCommonFactor(String a, String b, String hcf);
+
+  /// Divide the numerator and the denominator by [hcf].
+  String stepDivideByHcf(String hcf);
+
+  /// The denominators are the same, so add (or, when [add] is false,
+  /// subtract) the numerators.
+  String stepSameDenominator({required bool add});
+
+  /// The lowest common denominator of [a] and [b] is [lcd].
+  String stepCommonDenominator(String a, String b, String lcd);
+
+  /// Write [fraction] with the [denominator] by multiplying its numerator
+  /// and denominator by [factor].
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  );
+
+  /// Multiply the numerators together and the denominators together.
+  String stepMultiplyFractions();
+
+  /// Dividing by [divisor] is the same as multiplying by its [reciprocal].
+  String stepDivideByFraction(String divisor, String reciprocal);
+
+  /// Write the mixed number [mixed] as an improper fraction.
+  String stepMixedToImproper(String mixed);
+
+  /// Write the improper fraction [fraction] as a mixed number.
+  String stepImproperToMixed(String fraction);
+
+  /// Describes default fractions questions at [difficulty].
+  String describeFractions(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Percentages
+
+  /// Asks for [percent] of [amount], for example `What is 25% of 80?`.
+  String promptPercentOf(String percent, String amount);
+
+  /// Asks for the percentage increase (or decrease) from [from] to [to].
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  });
+
+  /// After a [percent] increase (or decrease) a number is [after]; asks
+  /// for the number before the change.
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  });
+
+  /// After a [percent] increase (or, in a sale, a decrease) a price is
+  /// [after]; asks for the price before the change.
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  });
+
+  /// [percent] is the [fraction] `1/divisor`, so divide by [divisor].
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  );
+
+  /// Find 1% by dividing by 100.
+  String stepFindOnePercent();
+
+  /// Multiply 1% by [count] to find [percent].
+  String stepScaleOnePercent(String count, String percent);
+
+  /// Multiply by [count], then divide by 100.
+  String stepMultiplyThenDivideBy100(String count);
+
+  /// The closing step of a "percentage of" question: [percent] of [amount]
+  /// is [result].
+  String stepPercentOfIs(String percent, String amount, String result);
+
+  /// Work out the change.
+  String stepFindChange();
+
+  /// Divide the change by the original amount, then multiply by 100.
+  String stepChangeOverOriginal();
+
+  /// The closing step of a percentage-change question.
+  String stepPercentageChangeIs(String percent, {required bool increase});
+
+  /// [amount] is [percent] of the original amount.
+  String stepAmountIsPercentOfOriginal(String amount, String percent);
+
+  /// Divide by [divisor], then multiply by 100.
+  String stepDivideThenMultiplyBy100(String divisor);
+
+  /// The closing step of a reverse-percentage question.
+  String stepOriginalWas(String amount);
+
+  /// Describes default percentages questions at [difficulty].
+  String describePercentages(Difficulty difficulty);
 }
 
 /// UK English text. This is the default everywhere.
@@ -564,4 +685,188 @@ base class EnglishMathsStrings extends MathsStrings {
         '${tables.length == 1 ? '' : 's'} \u00d7 $minFactor to $maxFactor'
         '$missing.';
   }
+
+  // Fractions
+
+  static const List<(String, String, String)> _fractionStories = [
+    ('sweets in a bag', 'sweets', 'red'),
+    ('counters on a table', 'counters', 'blue'),
+    ('marbles in a jar', 'marbles', 'green'),
+    ('flowers in a vase', 'flowers', 'yellow'),
+    ('cars in a car park', 'cars', 'white'),
+  ];
+
+  @override
+  String promptSimplifyFraction(String fraction) =>
+      'Write $fraction in its simplest form.';
+
+  @override
+  String promptIdentifyFraction(int story, int part, int whole) {
+    final (place, things, colour) = _fractionStories[story];
+    return '${formatInteger(part)} of the ${formatInteger(whole)} $place '
+        '${part == 1 ? 'is' : 'are'} $colour. '
+        'What fraction of the $things ${part == 1 ? 'is' : 'are'} $colour?';
+  }
+
+  @override
+  String stepPartOfWhole(String part, String whole, String fraction) =>
+      '$part out of $whole is $fraction.';
+
+  @override
+  String stepHighestCommonFactor(String a, String b, String hcf) =>
+      'The highest common factor of $a and $b is $hcf.';
+
+  @override
+  String stepDivideByHcf(String hcf) =>
+      'Divide the numerator and the denominator by $hcf.';
+
+  @override
+  String stepSameDenominator({required bool add}) =>
+      'The denominators are the same, so '
+      '${add ? 'add' : 'subtract'} the numerators.';
+
+  @override
+  String stepCommonDenominator(String a, String b, String lcd) =>
+      'The lowest common denominator of $a and $b is $lcd.';
+
+  @override
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  ) =>
+      'Write $fraction with a denominator of $denominator: multiply the '
+      'numerator and the denominator by $factor.';
+
+  @override
+  String stepMultiplyFractions() =>
+      'Multiply the numerators together and the denominators together.';
+
+  @override
+  String stepDivideByFraction(String divisor, String reciprocal) =>
+      'Dividing by $divisor is the same as multiplying by $reciprocal.';
+
+  @override
+  String stepMixedToImproper(String mixed) =>
+      'Write $mixed as an improper fraction.';
+
+  @override
+  String stepImproperToMixed(String fraction) =>
+      'Write $fraction as a mixed number.';
+
+  @override
+  String describeFractions(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Simplify fractions with denominators up to 10, '
+            'and say what fraction of a group has a property.',
+        Difficulty.medium =>
+          'Add and subtract fractions with the same denominator (2 to 12).',
+        Difficulty.hard =>
+          'Add, subtract, multiply and divide fractions with different '
+              'denominators (2 to 12), including mixed numbers.',
+      };
+
+  // Percentages
+
+  /// "a" or "an" before a number written in figures, by how it is said:
+  /// an 8, an 11, an 18, an 80.
+  static String _article(String number) {
+    final digits = number.replaceAll(RegExp('[^0-9]'), '');
+    final an = digits.startsWith('8') ||
+        ((digits.length == 2 || digits.length == 5) &&
+            (digits.startsWith('11') || digits.startsWith('18')));
+    return an ? 'an' : 'a';
+  }
+
+  @override
+  String promptPercentOf(String percent, String amount) =>
+      'What is $percent of $amount?';
+
+  @override
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  }) =>
+      'A number ${increase ? 'goes up' : 'goes down'} from $from to $to. '
+      'What is the percentage ${increase ? 'increase' : 'decrease'}?';
+
+  @override
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      'After ${_article(percent)} $percent '
+      '${increase ? 'increase' : 'decrease'}, a number is '
+      '$after. What was the number before the '
+      '${increase ? 'increase' : 'decrease'}?';
+
+  @override
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      increase
+          ? 'After ${_article(percent)} $percent price rise, a bike costs '
+              '$after. '
+              'What did it cost before the rise?'
+          : 'In a sale with $percent off, a coat costs $after. '
+              'What did it cost before the sale?';
+
+  @override
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  ) =>
+      '$percent is $fraction, so divide by $divisor.';
+
+  @override
+  String stepFindOnePercent() => 'Find 1% by dividing by 100.';
+
+  @override
+  String stepScaleOnePercent(String count, String percent) =>
+      'Multiply by $count to find $percent.';
+
+  @override
+  String stepMultiplyThenDivideBy100(String count) =>
+      'Multiply by $count, then divide by 100.';
+
+  @override
+  String stepPercentOfIs(String percent, String amount, String result) =>
+      'So $percent of $amount is $result.';
+
+  @override
+  String stepFindChange() => 'Work out the change.';
+
+  @override
+  String stepChangeOverOriginal() =>
+      'Divide the change by the original amount, then multiply by 100.';
+
+  @override
+  String stepPercentageChangeIs(String percent, {required bool increase}) =>
+      'So the percentage ${increase ? 'increase' : 'decrease'} is $percent.';
+
+  @override
+  String stepAmountIsPercentOfOriginal(String amount, String percent) =>
+      '$amount is $percent of the original amount.';
+
+  @override
+  String stepDivideThenMultiplyBy100(String divisor) =>
+      'Divide by $divisor, then multiply by 100.';
+
+  @override
+  String stepOriginalWas(String amount) =>
+      'So the original amount was $amount.';
+
+  @override
+  String describePercentages(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Find 10%, 25% or 50% of a multiple of 20.',
+        Difficulty.medium =>
+          'Find any whole-number percentage of an amount (7% of 300).',
+        Difficulty.hard =>
+          'Percentage increase and decrease, and finding the original '
+              'amount after a change (including prices).',
+      };
 }

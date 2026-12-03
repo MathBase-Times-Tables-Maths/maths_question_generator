@@ -34,6 +34,39 @@ void main() {
     });
   });
 
+  group('FractionTerm and DecimalTerm', () {
+    const en = EnglishMathsStrings();
+
+    test('fractions in plain text and LaTeX', () {
+      final e = Expr([
+        FractionTerm(7, 4, mixed: true),
+        Op.minus,
+        FractionTerm(-1, 2),
+      ]).equals(FractionTerm.of(Fraction(9, 4), mixed: true));
+      expect(e.plain(en), '1 3/4 − (−1/2) = 2 1/4');
+      expect(e.latex(en), r'1\frac{3}{4} - (-\frac{1}{2}) = 2\frac{1}{4}');
+      expect(
+        Expr([FractionTerm(8, 4, mixed: true), Op.equals, FractionTerm(2, 1)])
+            .latex(en),
+        '2 = 2',
+      );
+      expect(() => FractionTerm(1, 0), throwsArgumentError);
+    });
+
+    test('decimals in plain text and LaTeX', () {
+      final e = Expr([
+        DecimalTerm(123465, 2),
+        Op.times,
+        DecimalTerm(-5, 1),
+        Op.equals,
+        DecimalTerm(7, 0),
+      ]);
+      expect(e.plain(en), '1,234.65 × (−0.5) = 7');
+      expect(e.latex(en), '1{,}234.65 \\times (-0.5) = 7');
+      expect(() => DecimalTerm(5, -2), throwsArgumentError);
+    });
+  });
+
   group('options', () {
     test('equality, hash codes and toString', () {
       final a = OperandRanges(OperandRange(1, 5), OperandRange(2, 6));

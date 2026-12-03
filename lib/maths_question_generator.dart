@@ -32,10 +32,12 @@ export 'src/engine/maths_generator.dart' show MathsGenerator, builtInGenerators;
 export 'src/engine/question_id.dart' show QuestionId;
 export 'src/generators/addition_generator.dart' show AdditionGenerator;
 export 'src/generators/division_generator.dart' show DivisionGenerator;
+export 'src/generators/fractions_generator.dart' show FractionsGenerator;
 export 'src/generators/multiplication_generator.dart'
     show MultiplicationGenerator;
 export 'src/generators/options.dart'
     show ArithmeticOptions, OperandRange, OperandRanges, TimesTablesOptions;
+export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;
 export 'src/l10n/maths_strings.dart' show EnglishMathsStrings, MathsStrings;

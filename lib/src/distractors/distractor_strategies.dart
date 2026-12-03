@@ -231,8 +231,9 @@ int? droppedZero(int n) {
   return n < 0 ? -v : v;
 }
 
-/// Wraps whole-number candidates as [IntegerAnswer]s, skipping `null`s.
-List<Answer> integerCandidates(Iterable<int?> values) => [
+/// Wraps whole-number candidates as [IntegerAnswer]s with [unit], skipping
+/// `null`s.
+List<Answer> integerCandidates(Iterable<int?> values, {String? unit}) => [
       for (final v in values)
-        if (v != null) IntegerAnswer(v),
+        if (v != null) IntegerAnswer(v, unit: unit),
     ];

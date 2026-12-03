@@ -60,3 +60,23 @@ questions generated for a given seed is breaking and bumps the minor version.
 - Golden file (`test/golden/seed_42.json`, regenerated with
   `dart run tool/generate_golden.dart`) and a localisation guard, so changes
   to generated output or hard-coded English are caught from now on.
+- `FractionsGenerator` (spec §8, D26, D27): simplifying, "what fraction?"
+  stories, adding and subtracting with the same or different denominators,
+  multiplying, dividing and mixed numbers, with worked steps (highest common
+  factor, lowest common denominator, equivalent fractions, improper and
+  mixed numbers) and LaTeX `\frac`.
+- `PercentagesGenerator` (spec §8, D30): percentages of amounts (by the
+  fraction, by 1%, or × p ÷ 100), percentage increase and decrease, and
+  reverse percentages for numbers and prices in pounds.
+- Distractors for both: added (or subtracted) denominators, numerators not
+  converted, denominators multiplied without scaling, whole parts dropped,
+  wrong operation, numerators only, division without inverting, partially
+  simplified, part over the rest, upside down, simplified on one side only
+  and sign error (D32); the
+  percentage as a number, change on the wrong base, dividing by p instead of
+  100 ± p, and pounds and pence confusion. Fraction distractors are never zero; percentage strategies never offer zero or
+  negatives.
+- `integerCandidates` takes an optional `unit`, and `Expr` gains fraction
+  and decimal terms.
+- The golden file gains the fractions and percentages questions; existing
+  questions are unchanged (D31).

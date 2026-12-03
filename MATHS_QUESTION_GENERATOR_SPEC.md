@@ -32,6 +32,18 @@
 | D20 | `QuestionGenerator.describeWith(difficulty, strings)` (default: `describe`) gives translated descriptions without breaking custom generators. Built-ins take all description text from `MathsStrings`. | Confirmed (guards PR) | §7.2, §10 |
 | D21 | The golden file and localisation guard are introduced after M5 instead of M8, so every later change to generated output is caught. Browsers check a generated digest (`seed_42_digest.dart`); the VM compares the file line by line. | Confirmed (guards PR) | §12, §15 |
 | D22 | Process: spec deviations are agreed with the maintainer **before** they are built, and every PR gets a code review (`/code-review`) with findings fixed before merge is requested. | Confirmed (guards PR) | §14 |
+| D23 | M6 is delivered as three PRs: **M6a** fractions and percentages, **M6b** order of operations and linear equations, **M6c** word problems. | Confirmed (before M6) | §15 |
+| D24 | Word-problem templates and item names (singular and plural) are `MathsStrings` members, so they can be translated and the localisation guard applies. People's names are proper nouns: plain data, not translated, and allowed through by the guard. | Confirmed (before M6) | §8, §10 |
+| D25 | Free-text word-problem options (`extraNames`, `extraItems`) enter the variant as a fixed-length FNV-1a fingerprint of their canonical form, so ids stay short and valid while `fromId` still rejects a generator with different lists. | Confirmed (before M6) | §7.7 |
+| D26 | Fractions, easy "identify" questions show the answer simplified (`1/2`) but also accept equivalent forms (`4/8`). Only "simplify" questions set `requireSimplest`. | Confirmed (before M6) | §8 |
+| D27 | Fraction answers greater than 1 (hard) are shown as mixed numbers (`preferMixed`); mixed and improper forms are both accepted. Distractors use the answer's display style. | Confirmed (before M6) | §8 |
+| D28 | Order of operations: plain text uses round brackets at every level and `²`/`³` for powers; LaTeX uses `^2`/`^3`. Without `allowNegatives`, every intermediate result is also non-negative. | Confirmed (before M6) | §8 |
+| D29 | Linear equations display the answer as `x = 5`; a bare `5` is also accepted. | Confirmed (before M6) | §6.3, §8 |
+| D30 | Percentages: a percentage-change answer is a whole-number `%` with the direction stated in the prompt; a reverse-percentage answer is money (`MoneyAnswer`, whole-pound original) in the money context and a whole number otherwise. | Confirmed (before M6) | §8 |
+| D31 | New topics add entries to the golden file without changing existing ones; that is recorded in the CHANGELOG as an addition, not a breaking change. | Confirmed (before M6) | §12 |
+| D32 | More fraction mistakes (§9): numerators not converted over a common denominator (1/2 + 1/3 → 2/6), denominators multiplied without scaling the numerators, part over the rest (3 of 8 → 3/5), the answer upside down (3/4 → 4/3), simplified on the top only or the bottom only (6/8 → 3/8, 6/4), whole parts of mixed numbers dropped. The §9 wrong operation also applies to fraction + and −. | Confirmed (M6a review) | §9 |
+| D33 | `QuestionGenerator.negativeAnswersPossible(difficulty)` (default `true`): the pipeline offers negative distractors only when `allowNegatives` is on **and** the topic's answers can be negative, so never-negative topics (division, times tables, percentages) never show a negative choice. | Confirmed (M6a review) | §7.2, §9 |
+| D34 | The §9 rule "at least 90% of medium and hard questions get all three distractors from strategies" applies to the arithmetic topics. Where real mistakes are scarce (a/d − b/d has about two), lower tested minimums apply: fractions 40% (medium) and 75% (hard), percentages 95% and 60%, just below the measured 48%, 82%, 99% and 70%. Reverse percentages add "divided by p instead of 100 ± p". | Confirmed (M6a review) | §9 |
 
 ---
 
@@ -634,8 +646,10 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Division, exact | dropped zero, wrong operation, digit swap, place-value error, off by one |
 | Division, remainder | remainder errors |
 | Times tables | neighbours, wrong operation, digit swap, the other neighbours, off by one; missing factor: product, subtracted, off by one, known factor, product + known factor |
+| Fractions (M6a, D32) | simplify: partially simplified; "what fraction?": part over the rest; + and −: added (or subtracted) denominators, whole parts kept separate for mixed numbers; numerators not converted; denominators multiplied without scaling; whole parts dropped; wrong operation; ×: numerators only (as-is, with each denominator); ÷: not inverted; then for all: upside down, simplified on the top only or the bottom only, sign error for a negative answer. Wrong values are simplified except the forms that are the mistake itself |
+| Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
 
-Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of questions with `distractorCount: 3` get all three from strategies (tested). Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
+Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
 ---
 
@@ -764,7 +778,10 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 4. **M4: Arithmetic generators.** Addition, subtraction, multiplication, division, times tables, each with steps, `describe()`, options, `verify()` and tests.
 5. **M5: Distractors.** All §9 strategies for the M4 topics, plus the money and time strategies (ready for M6), wired in and tested.
    **M5.1: Guards** (added after a process review, D21). Golden file and digest, localisation guard and `describeWith`, isolation and repeat tests on the built-in generators, decision log D16–D22.
-6. **M6: Advanced generators.** Fractions, percentages, order of operations, linear equations, word problems (including money, time and measures), with their distractor strategies.
+6. **M6: Advanced generators** (three PRs, D23), each with its distractor strategies:
+   - **M6a:** fractions and percentages.
+   - **M6b:** order of operations and linear equations.
+   - **M6c:** word problems (including money, time and measures).
 7. **M7: CLI.** `lib/src/cli/cli.dart` and `bin/mathgen.dart` with text, JSON and markdown output, plus tests.
 8. **M8: Polish and release prep.** Full dartdoc, README, CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), issue and PR templates, CHANGELOG `0.1.0`, `dart pub publish --dry-run` clean. Then a release PR `develop` → `main`.
 
