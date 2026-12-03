@@ -1,8 +1,6 @@
 import 'package:maths_question_generator/maths_question_generator.dart';
 
 /// A custom generator: "What is double n?".
-///
-/// Built-in topics arrive in later releases; until then, register your own.
 final class DoublingGenerator extends QuestionGenerator {
   const DoublingGenerator();
 
@@ -34,23 +32,52 @@ final class DoublingGenerator extends QuestionGenerator {
 }
 
 void main() {
-  print('maths_question_generator $packageVersion');
+  print('maths_question_generator $packageVersion\n');
 
   final gen = MathsGenerator(
     config: GeneratorConfig(seed: 42, distractorCount: 3),
-    registry: GeneratorRegistry([const DoublingGenerator()]),
   );
-  const doubling = CustomTopic('doubling');
 
-  // A batch of questions with multiple-choice options.
-  for (final q in gen.generateMany(doubling, Difficulty.easy, count: 3)) {
-    print('${q.id}  ${q.prompt}');
-    print('  choices: ${q.choices.map((c) => c.display).join(' | ')}');
-    print('  answer: ${q.answer.display}; "${q.answer.display}" is '
-        '${q.answer.matches(q.answer.display) ? 'right' : 'wrong'}');
+  // A single question with worked steps.
+  final q = gen.generate(Topic.addition, Difficulty.medium);
+  print(q.prompt);
+  for (final step in q.steps) {
+    print('  ${step.explanation}');
   }
 
+  // Checking answers: lenient about spaces and thousands separators.
+  print(
+      'Is "${q.answer.display}" right? ${q.answer.matches(q.answer.display)}');
+
+  // Multiple choice.
+  final d = gen.generate(Topic.division, Difficulty.hard);
+  print('\n${d.prompt}');
+  for (final (i, choice) in d.choices.indexed) {
+    print('  ${'ABCD'[i]}) ${choice.display}');
+  }
+  print('  Answer: ${'ABCD'[d.correctChoiceIndex]}');
+
+  // A mixed quiz.
+  print('');
+  final quiz = gen.generateQuiz(
+    {Topic.timesTables: 3, Topic.subtraction: 2},
+    difficulty: Difficulty.easy,
+  );
+  for (final question in quiz) {
+    print('${question.prompt}  (${question.answer.display})');
+  }
+
+  // Options: practise only the 7 times table.
+  gen.registry.replace(
+    TimesTablesGenerator(options: TimesTablesOptions(tables: {7})),
+  );
+  print('\n${gen.generate(Topic.timesTables, Difficulty.medium).prompt}');
+
+  // A custom topic.
+  gen.registry.register(const DoublingGenerator());
+  print(gen.generate(const CustomTopic('doubling'), Difficulty.easy).prompt);
+
   // Any question can be rebuilt from its id.
-  final q = gen.generateAt(doubling, Difficulty.easy, index: 7);
-  print('rebuilt from id: ${gen.fromId(q.id) == q}');
+  final q7 = gen.generateAt(Topic.multiplication, Difficulty.hard, index: 7);
+  print('\n${q7.id} rebuilt: ${gen.fromId(q7.id) == q7}');
 }

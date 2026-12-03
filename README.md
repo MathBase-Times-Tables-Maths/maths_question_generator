@@ -31,20 +31,46 @@ print(q.prompt);               // the question
 print(q.answer.matches('42')); // lenient answer checking
 print(q.choices);              // answer plus distractors, in a fixed order
 
-final batch = gen.generateMany(Topic.fractions, Difficulty.medium, count: 20);
+final batch = gen.generateMany(Topic.division, Difficulty.medium, count: 20);
 final quiz = gen.generateQuiz(
-  {Topic.addition: 5, Topic.fractions: 5},
+  {Topic.addition: 5, Topic.timesTables: 5},
   difficulty: Difficulty.medium,
 );
 final again = gen.fromId(q.id); // equal to q
 ```
 
-Built-in topics arrive in M4–M6. Until then, register a custom generator
-(see below and [`example/example.dart`](example/example.dart)).
+The arithmetic topics (addition, subtraction, multiplication, division and
+times tables) are built in. Fractions, percentages, order of operations,
+linear equations and word problems arrive in M6. See
+[`example/example.dart`](example/example.dart) for more.
 
 ## Topics
 
-_Coming in M4–M6: a table of all 10 topics and what each difficulty means._
+| Topic | Easy | Medium | Hard |
+|---|---|---|---|
+| `addition` | Two numbers from 1 to 9 | Two 2-digit numbers, carrying from the ones | 3- and 4-digit numbers, at least two carries |
+| `subtraction` | Numbers up to 9 | 2-digit numbers, exchanging in the ones | 3- and 4-digit numbers, exchanging across a zero |
+| `multiplication` | Two numbers from 2 to 9 | 2-digit × 1-digit | Long multiplication, up to 3 digits × 2 digits |
+| `division` | Facts from the 2–10 times tables | Up to 999 ÷ 2–9, exact | Up to 9,999 ÷ 2–12 with a remainder |
+| `times_tables` | 1, 2, 5 and 10 tables | 2–10 tables | 2–12 tables, 40% missing factor (`7 × ? = 56`) |
+
+With `allowNegatives: true`, addition, subtraction (medium and hard) and
+multiplication (hard) sometimes use negative numbers.
+
+Every built-in generator takes options. For example, to practise only the 7
+and 8 times tables:
+
+```dart
+gen.registry.replace(TimesTablesGenerator(
+  options: TimesTablesOptions(tables: {7, 8}, missingFactorPercent: 50),
+));
+```
+
+Options change the question ids (for example `times_tables~t7.8-r50`), so a
+question can only be rebuilt by a generator with the same options.
+
+_Fractions, percentages, order of operations, linear equations and word
+problems arrive in M6._
 
 ## Determinism
 

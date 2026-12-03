@@ -30,6 +30,14 @@ export 'src/core/topic.dart' show CustomTopic, Topic, TopicKey, isValidTopicId;
 export 'src/engine/generator_registry.dart' show GeneratorRegistry;
 export 'src/engine/maths_generator.dart' show MathsGenerator, builtInGenerators;
 export 'src/engine/question_id.dart' show QuestionId;
+export 'src/generators/addition_generator.dart' show AdditionGenerator;
+export 'src/generators/division_generator.dart' show DivisionGenerator;
+export 'src/generators/multiplication_generator.dart'
+    show MultiplicationGenerator;
+export 'src/generators/options.dart'
+    show ArithmeticOptions, OperandRange, OperandRanges, TimesTablesOptions;
+export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
+export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;
 export 'src/l10n/maths_strings.dart' show EnglishMathsStrings, MathsStrings;
 export 'src/utils/fraction.dart' show Fraction;
 export 'src/version.dart' show packageVersion;

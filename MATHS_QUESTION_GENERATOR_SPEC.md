@@ -407,7 +407,7 @@ gen.registry.register(MyCustomGenerator());
 
 The engine calls `distractorCandidates` with `ctx.withForkedRng('distractors')`, and only when `distractorCount > 0`. The engine, not the generator, enforces the §9 rules. The engine also checks that the returned question has the context's id (`StateError` otherwise), runs `verify` inside `assert`, and strips LaTeX when `includeLatex` is false.
 
-`MathsGenerator` also exposes `seed` (the configured seed, or the random one chosen when none was given), `nextIndexFor(topic, difficulty)` and `maxConsecutiveRepeats` (50). `builtInGenerators()` returns the default generators; it is empty until M4.
+`MathsGenerator` also exposes `seed` (the configured seed, or the random one chosen when none was given), `nextIndexFor(topic, difficulty)` and `maxConsecutiveRepeats` (50). `builtInGenerators()` returns a fresh list of the default generators (the five arithmetic topics from M4; the rest arrive in M6).
 
 ### 7.3 Determinism contract
 
@@ -483,7 +483,7 @@ Every built-in generator has a constructor that takes an optional, immutable opt
 
 ```dart
 gen.registry.replace(TimesTablesGenerator(
-  options: TimesTablesOptions(tables: {7, 8}, maxFactor: 12, missingFactorRatio: 0.5),
+  options: TimesTablesOptions(tables: {7, 8}, maxFactor: 12, missingFactorPercent: 50),
 ));
 ```
 
@@ -491,8 +491,8 @@ Options in v1 (more can be added later without breaking anything, because each o
 
 | Generator | Options |
 |---|---|
-| Times tables | `tables`, `maxFactor`, `missingFactorRatio` (stored as a percentage int, never a double) |
-| Addition / subtraction / multiplication / division | per-difficulty `min`/`max` operand overrides |
+| Times tables | `tables`, `maxFactor` (2–100), `missingFactorPercent` (0–100, a whole percentage, never a double). Each applies to every difficulty; `null` keeps the difficulty's default. |
+| Addition / subtraction / multiplication / division | `ArithmeticOptions(easy:, medium:, hard:)`, each an optional `OperandRanges(first, second)` of `OperandRange(min, max)` (1–999,999). First/second are a and b for +, −, ×, and the divisor and quotient for ÷ (hard adds a remainder 1…d − 1). A custom range **replaces** that difficulty's default numbers, including its carrying, borrowing or exchanging rule. The sensible-question rules still apply: b < a for subtraction and, above easy, no `× 1`, no `÷ 1`, quotient ≥ 2 and no answer equal to an operand. Ranges that cannot meet them throw `ArgumentError` in the constructor. Variant: `e1-20.1-20_h100-999.2-9`. |
 | Word problems | `currency` (GBP default), `contexts` (money, time, measures), `extraNames`, `extraItems` |
 | All | none required |
 

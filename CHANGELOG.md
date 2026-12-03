@@ -28,3 +28,12 @@ questions generated for a given seed is breaking and bumps the minor version.
   duplicates, accepted by `matches`) and topped up with nearby values.
 - Fail-fast checks: wrong ids, exhausted retries, variant mismatches in
   `fromId` and failed `verify` (in debug builds) all throw.
+- Built-in arithmetic generators: `AdditionGenerator`, `SubtractionGenerator`,
+  `MultiplicationGenerator`, `DivisionGenerator` and `TimesTablesGenerator`,
+  with child-friendly worked steps (column addition and subtraction with
+  exchanging, partitioning, long multiplication, short and long division),
+  LaTeX, `verify()` and negative numbers where the spec allows them.
+- Options: `ArithmeticOptions` / `OperandRanges` / `OperandRange` for custom
+  number ranges per difficulty, and `TimesTablesOptions` (`tables`,
+  `maxFactor`, `missingFactorPercent`), encoded in question ids as variants.
+- `MathsStrings` gains the prompt and step text for these topics.
