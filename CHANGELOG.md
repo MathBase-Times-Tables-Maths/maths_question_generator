@@ -17,3 +17,14 @@ questions generated for a given seed is breaking and bumps the minor version.
   the web, checked against reference vectors.
 - `QuotientRemainderAnswer.matches` accepts thousands separators, such as
   `30,342 r 28` (found by property-based tests).
+- Engine: `MathsGenerator` with `generate`, `generateMany`, `generateQuiz`,
+  `generateAt` and `fromId`; per-question seeding with one counter per topic
+  and difficulty; repeat removal within a batch (`unique: true`) that never
+  loops forever; a random seed exposed through `seed` when none is given.
+- Extension points: `QuestionGenerator` (with `variant`, `distractorCandidates`,
+  `dedupeKey` and `verify`), `QuestionContext` (with `fork`, `retry` and
+  `question`) and `GeneratorRegistry` (`register`, `replace`, `unregister`).
+- Distractor pipeline: mistake-based candidates are checked (type, sign,
+  duplicates, accepted by `matches`) and topped up with nearby values.
+- Fail-fast checks: wrong ids, exhausted retries, variant mismatches in
+  `fromId` and failed `verify` (in debug builds) all throw.

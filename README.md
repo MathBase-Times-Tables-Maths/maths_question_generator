@@ -19,7 +19,28 @@ _Coming with the first release._
 
 ## Quick start
 
-_Coming in M3._
+```dart
+import 'package:maths_question_generator/maths_question_generator.dart';
+
+final gen = MathsGenerator(
+  config: GeneratorConfig(seed: 42, distractorCount: 3),
+);
+
+final q = gen.generate(Topic.addition, Difficulty.easy);
+print(q.prompt);               // the question
+print(q.answer.matches('42')); // lenient answer checking
+print(q.choices);              // answer plus distractors, in a fixed order
+
+final batch = gen.generateMany(Topic.fractions, Difficulty.medium, count: 20);
+final quiz = gen.generateQuiz(
+  {Topic.addition: 5, Topic.fractions: 5},
+  difficulty: Difficulty.medium,
+);
+final again = gen.fromId(q.id); // equal to q
+```
+
+Built-in topics arrive in M4–M6. Until then, register a custom generator
+(see below and [`example/example.dart`](example/example.dart)).
 
 ## Topics
 
@@ -27,7 +48,19 @@ _Coming in M4–M6: a table of all 10 topics and what each difficulty means._
 
 ## Determinism
 
-_Coming in M3._
+A question is a pure function of the seed, topic, generator options,
+difficulty, index and `allowNegatives`. It does not depend on call order,
+other topics, `distractorCount` or `includeLatex`, and it is identical on the
+Dart VM, the web (dart2js and Wasm) and Flutter.
+
+- Every question has an id such as `v1:42:addition:easy:7`. `gen.fromId(id)`
+  rebuilds it exactly, and `gen.generateAt(topic, difficulty, index: 7)` jumps
+  straight to it.
+- Without a seed, a random one is chosen; read it from `gen.seed` to
+  reproduce the output later.
+- `generateMany` and `generateQuiz` skip repeats within a call by default
+  (`unique: true`). If a topic runs out of distinct questions, repeats come
+  back evenly instead of failing.
 
 ## CLI
 
@@ -35,7 +68,40 @@ _Coming in M7._
 
 ## Writing a custom generator
 
-_Coming in M3._
+```dart
+final class DoublingGenerator extends QuestionGenerator {
+  const DoublingGenerator();
+
+  @override
+  TopicKey get topic => const CustomTopic('doubling');
+
+  @override
+  String describe(Difficulty difficulty) => 'Double a number up to 100.';
+
+  @override
+  Question generate(QuestionContext ctx) {
+    final n = ctx.rng.nextIntInRange(2, 100); // only ever use ctx.rng
+    return ctx.question(
+      prompt: 'What is double $n?',
+      answer: IntegerAnswer(2 * n),
+      steps: [SolutionStep('Double $n is $n + $n = ${2 * n}.')],
+    );
+  }
+
+  // Optional: mistake-based distractors, best first. The engine checks them
+  // and tops up with nearby values.
+  @override
+  List<Answer> distractorCandidates(Question q, QuestionContext ctx) =>
+      [IntegerAnswer((q.answer as IntegerAnswer).value ~/ 2 * 3)];
+}
+
+gen.registry.register(const DoublingGenerator());
+```
+
+Rules: draw every random number from `ctx.rng`, never let `distractorCount`
+or `includeLatex` change what you draw, use `ctx.retry` for rejection
+sampling (it stops after 1,000 attempts), and override `verify` to recompute
+the answer independently (checked in debug builds).
 
 ## How this compares
 
