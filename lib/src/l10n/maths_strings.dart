@@ -1,12 +1,15 @@
+import '../core/difficulty.dart';
+
 /// All user-facing text, so that other languages can be added without
 /// touching generator logic (spec §10).
 ///
 /// To translate, extend [EnglishMathsStrings] and override what you need.
 /// Members added in later versions then fall back to English instead of
-/// breaking your translation.
+/// breaking your translation. This class is `sealed`, so translations
+/// cannot extend it directly and miss those defaults (spec D15).
 ///
 /// Changing the active strings changes text only, never numbers.
-abstract base class MathsStrings {
+sealed class MathsStrings {
   /// Allows subclasses to be constant.
   const MathsStrings();
 
@@ -30,6 +33,9 @@ abstract base class MathsStrings {
 
   /// Formats a quotient with a remainder, for example `7 r 2`.
   String formatQuotientRemainder(int quotient, int remainder);
+
+  /// The word or symbol between a quotient and its remainder, such as `r`.
+  String get remainderWord;
 
   /// Formats an amount of money in minor units, for example `£12.50` or
   /// `45p`. [currency] is an ISO 4217 code such as `GBP`.
@@ -166,6 +172,55 @@ abstract base class MathsStrings {
     String remainder, {
     String? next,
   });
+
+  /// Formats an inclusive range of whole numbers, for example `10 to 20`.
+  String formatRange(int min, int max);
+
+  /// Joins [items] into a list, for example `1, 2, 5 and 10`.
+  String formatList(List<String> items);
+
+  /// Describes default addition questions at [difficulty].
+  String describeAddition(Difficulty difficulty);
+
+  /// Describes addition with custom ranges ([first] and [second] are
+  /// formatted ranges).
+  String describeAdditionRanges(String first, String second);
+
+  /// Describes default subtraction questions at [difficulty].
+  String describeSubtraction(Difficulty difficulty);
+
+  /// Describes subtraction with custom ranges for the first number and the
+  /// number taken away.
+  String describeSubtractionRanges(String first, String second);
+
+  /// Describes default multiplication questions at [difficulty].
+  String describeMultiplication(Difficulty difficulty);
+
+  /// Describes multiplication with custom ranges.
+  String describeMultiplicationRanges(String first, String second);
+
+  /// Describes default division questions at [difficulty].
+  String describeDivision(Difficulty difficulty);
+
+  /// Describes division with custom [divisors] and [quotients] ranges, with
+  /// a remainder when [remainder] is true.
+  String describeDivisionRanges(
+    String divisors,
+    String quotients, {
+    required bool remainder,
+  });
+
+  /// Describes times-tables questions: the [tables] (formatted numbers)
+  /// times [minFactor] to [maxFactor]. When some questions have a missing
+  /// factor, [missingPercent] is their formatted percentage and
+  /// [missingExample] an example equation such as `7 × ? = 56`.
+  String describeTimesTables(
+    List<String> tables,
+    String minFactor,
+    String maxFactor, {
+    String? missingPercent,
+    String? missingExample,
+  });
 }
 
 /// UK English text. This is the default everywhere.
@@ -225,7 +280,10 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String formatQuotientRemainder(int quotient, int remainder) =>
-      '${formatInteger(quotient)} r ${formatInteger(remainder)}';
+      '${formatInteger(quotient)} $remainderWord ${formatInteger(remainder)}';
+
+  @override
+  String get remainderWord => 'r';
 
   @override
   String formatMoney(int minorUnits, String currency) {
@@ -423,5 +481,87 @@ base class EnglishMathsStrings extends MathsStrings {
     return 'How many ${divisor}s go into $working? $quotient. '
         '$quotient \u00d7 $divisor = $product, and '
         '$working \u2212 $product = $remainder.$bringDown';
+  }
+
+  @override
+  String formatRange(int min, int max) =>
+      '${formatInteger(min)} to ${formatInteger(max)}';
+
+  @override
+  String formatList(List<String> items) => items.length <= 1
+      ? items.join()
+      : '${items.sublist(0, items.length - 1).join(', ')} and ${items.last}';
+
+  @override
+  String describeAddition(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Add two numbers from 1 to 9.',
+        Difficulty.medium =>
+          'Add two 2-digit numbers, carrying from the ones (47 + 38).',
+        Difficulty.hard =>
+          'Add 3- and 4-digit numbers with at least two carries.',
+      };
+
+  @override
+  String describeAdditionRanges(String first, String second) =>
+      'Add a number from $first to a number from $second.';
+
+  @override
+  String describeSubtraction(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Subtract numbers up to 9.',
+        Difficulty.medium =>
+          'Subtract 2-digit numbers, exchanging in the ones (52 \u2212 17).',
+        Difficulty.hard =>
+          'Subtract from 3- and 4-digit numbers, exchanging across a zero '
+              '(503 \u2212 128).',
+      };
+
+  @override
+  String describeSubtractionRanges(String first, String second) =>
+      'Take a number from $second away from a number from $first.';
+
+  @override
+  String describeMultiplication(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Multiply two numbers from 2 to 9.',
+        Difficulty.medium => 'Multiply a 2-digit number by a 1-digit number.',
+        Difficulty.hard =>
+          'Long multiplication: up to 3 digits \u00d7 2 digits (347 \u00d7 26).',
+      };
+
+  @override
+  String describeMultiplicationRanges(String first, String second) =>
+      'Multiply a number from $first by a number from $second.';
+
+  @override
+  String describeDivision(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Division facts from the 2 to 10 times tables.',
+        Difficulty.medium => 'Divide up to 999 by 2 to 9 exactly.',
+        Difficulty.hard =>
+          'Divide up to 9,999 by 2 to 12 with a remainder (1,234 \u00f7 7).',
+      };
+
+  @override
+  String describeDivisionRanges(
+    String divisors,
+    String quotients, {
+    required bool remainder,
+  }) =>
+      'Divide by a number from $divisors, with an answer from $quotients'
+      '${remainder ? ' and a remainder' : ''}.';
+
+  @override
+  String describeTimesTables(
+    List<String> tables,
+    String minFactor,
+    String maxFactor, {
+    String? missingPercent,
+    String? missingExample,
+  }) {
+    final missing = missingPercent == null
+        ? ''
+        : '; $missingPercent missing factor'
+            '${missingExample == null ? '' : ' ($missingExample)'}';
+    return 'The ${formatList(tables)} times table'
+        '${tables.length == 1 ? '' : 's'} \u00d7 $minFactor to $maxFactor'
+        '$missing.';
   }
 }

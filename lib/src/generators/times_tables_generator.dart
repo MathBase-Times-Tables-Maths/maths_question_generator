@@ -5,6 +5,7 @@ import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
 import '../distractors/distractor_strategies.dart';
+import '../l10n/maths_strings.dart';
 import 'expression.dart';
 import 'options.dart';
 
@@ -57,12 +58,28 @@ final class TimesTablesGenerator extends QuestionGenerator {
       options.missingFactorPercent ?? (difficulty == Difficulty.hard ? 40 : 0);
 
   @override
-  String describe(Difficulty difficulty) {
+  String describe(Difficulty difficulty) =>
+      describeWith(difficulty, const EnglishMathsStrings());
+
+  @override
+  String describeWith(Difficulty difficulty, MathsStrings strings) {
     final tables = tablesFor(difficulty);
-    final missing = missingPercentFor(difficulty);
-    return 'The ${tables.join(', ')} times tables × '
-        '${minFactorFor(difficulty)} to ${maxFactorFor(difficulty)}'
-        '${missing > 0 ? '; $missing% missing factor (7 × ? = 56)' : ''}.';
+    final percent = missingPercentFor(difficulty);
+    // An example built from the tables in use, such as 7 × ? = 56.
+    final table = tables.last;
+    final factor = maxFactorFor(difficulty) < 8 ? maxFactorFor(difficulty) : 8;
+    return strings.describeTimesTables(
+      [for (final t in tables) strings.formatInteger(t)],
+      strings.formatInteger(minFactorFor(difficulty)),
+      strings.formatInteger(maxFactorFor(difficulty)),
+      missingPercent: percent == 0
+          ? null
+          : strings.withUnit(strings.formatInteger(percent), '%'),
+      missingExample: percent == 0
+          ? null
+          : Expr([table, Op.times, Op.missing, Op.equals, table * factor])
+              .plain(strings),
+    );
   }
 
   @override
@@ -89,7 +106,7 @@ final class TimesTablesGenerator extends QuestionGenerator {
       w.so(fact);
       return ctx.question(
         prompt: ctx.strings.promptCalculate(question.plain(ctx.strings)),
-        latex: ctx.includeLatex ? question.latex() : null,
+        latex: ctx.includeLatex ? question.latex(ctx.strings) : null,
         answer: IntegerAnswer(product),
         steps: w.steps,
         metadata: {
@@ -112,7 +129,7 @@ final class TimesTablesGenerator extends QuestionGenerator {
     w.add(w.strings.stepMissingNumberIs(w.n(answer)));
     return ctx.question(
       prompt: ctx.strings.promptMissingNumber(equation.plain(ctx.strings)),
-      latex: ctx.includeLatex ? equation.latex() : null,
+      latex: ctx.includeLatex ? equation.latex(ctx.strings) : null,
       answer: IntegerAnswer(answer),
       steps: w.steps,
       metadata: {

@@ -5,6 +5,7 @@ import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
 import '../distractors/distractor_strategies.dart';
+import '../l10n/maths_strings.dart';
 import '../utils/number_utils.dart';
 import 'expression.dart';
 import 'options.dart';
@@ -41,17 +42,18 @@ final class AdditionGenerator extends QuestionGenerator {
   String get variant => options.variant;
 
   @override
-  String describe(Difficulty difficulty) {
+  String describe(Difficulty difficulty) =>
+      describeWith(difficulty, const EnglishMathsStrings());
+
+  @override
+  String describeWith(Difficulty difficulty, MathsStrings strings) {
     if (options.rangesFor(difficulty) case final r?) {
-      return 'Add a number from ${r.first} to a number from ${r.second}.';
+      return strings.describeAdditionRanges(
+        strings.formatRange(r.first.min, r.first.max),
+        strings.formatRange(r.second.min, r.second.max),
+      );
     }
-    return switch (difficulty) {
-      Difficulty.easy => 'Add two numbers from 1 to 9.',
-      Difficulty.medium =>
-        'Add two 2-digit numbers, carrying from the ones (47 + 38).',
-      Difficulty.hard =>
-        'Add 3- and 4-digit numbers with at least two carries.',
-    };
+    return strings.describeAddition(difficulty);
   }
 
   @override
@@ -115,7 +117,7 @@ final class AdditionGenerator extends QuestionGenerator {
 
     return ctx.question(
       prompt: ctx.strings.promptCalculate(question.plain(ctx.strings)),
-      latex: ctx.includeLatex ? question.latex() : null,
+      latex: ctx.includeLatex ? question.latex(ctx.strings) : null,
       answer: IntegerAnswer(sum),
       steps: w.steps,
       metadata: {

@@ -5,6 +5,7 @@ import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
 import '../distractors/distractor_strategies.dart';
+import '../l10n/maths_strings.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -54,16 +55,18 @@ final class MultiplicationGenerator extends QuestionGenerator {
   String get variant => options.variant;
 
   @override
-  String describe(Difficulty difficulty) {
+  String describe(Difficulty difficulty) =>
+      describeWith(difficulty, const EnglishMathsStrings());
+
+  @override
+  String describeWith(Difficulty difficulty, MathsStrings strings) {
     if (options.rangesFor(difficulty) case final r?) {
-      return 'Multiply a number from ${r.first} by a number from ${r.second}.';
+      return strings.describeMultiplicationRanges(
+        strings.formatRange(r.first.min, r.first.max),
+        strings.formatRange(r.second.min, r.second.max),
+      );
     }
-    return switch (difficulty) {
-      Difficulty.easy => 'Multiply two numbers from 2 to 9.',
-      Difficulty.medium => 'Multiply a 2-digit number by a 1-digit number.',
-      Difficulty.hard =>
-        'Long multiplication: up to 3 digits × 2 digits (347 × 26).',
-    };
+    return strings.describeMultiplication(difficulty);
   }
 
   @override
@@ -112,7 +115,7 @@ final class MultiplicationGenerator extends QuestionGenerator {
 
     return ctx.question(
       prompt: ctx.strings.promptCalculate(question.plain(ctx.strings)),
-      latex: ctx.includeLatex ? question.latex() : null,
+      latex: ctx.includeLatex ? question.latex(ctx.strings) : null,
       answer: IntegerAnswer(product),
       steps: w.steps,
       metadata: {

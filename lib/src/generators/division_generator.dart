@@ -5,6 +5,7 @@ import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
 import '../distractors/distractor_strategies.dart';
+import '../l10n/maths_strings.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -60,17 +61,19 @@ final class DivisionGenerator extends QuestionGenerator {
   String get variant => options.variant;
 
   @override
-  String describe(Difficulty difficulty) {
+  String describe(Difficulty difficulty) =>
+      describeWith(difficulty, const EnglishMathsStrings());
+
+  @override
+  String describeWith(Difficulty difficulty, MathsStrings strings) {
     if (options.rangesFor(difficulty) case final r?) {
-      return 'Divide by a number from ${r.first}, with a quotient from '
-          '${r.second}${difficulty == Difficulty.hard ? ' and a remainder' : ''}.';
+      return strings.describeDivisionRanges(
+        strings.formatRange(r.first.min, r.first.max),
+        strings.formatRange(r.second.min, r.second.max),
+        remainder: difficulty == Difficulty.hard,
+      );
     }
-    return switch (difficulty) {
-      Difficulty.easy => 'Division facts from the 2 to 10 times tables.',
-      Difficulty.medium => 'Divide up to 999 by 2 to 9 exactly.',
-      Difficulty.hard =>
-        'Divide up to 9,999 by 2 to 12 with a remainder (1,234 ÷ 7).',
-    };
+    return strings.describeDivision(difficulty);
   }
 
   @override
@@ -133,7 +136,7 @@ final class DivisionGenerator extends QuestionGenerator {
       prompt: d == Difficulty.hard
           ? ctx.strings.promptDivideWithRemainder(plain)
           : ctx.strings.promptCalculate(plain),
-      latex: ctx.includeLatex ? question.latex() : null,
+      latex: ctx.includeLatex ? question.latex(ctx.strings) : null,
       answer: d == Difficulty.hard
           ? QuotientRemainderAnswer(quotient, remainder)
           : IntegerAnswer(quotient),

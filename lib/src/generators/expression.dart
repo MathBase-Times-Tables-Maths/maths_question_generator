@@ -62,11 +62,13 @@ final class Expr {
         qr: (q, r) => strings.formatQuotientRemainder(q, r),
       );
 
-  /// The expression as LaTeX.
-  String latex() => _render(
+  /// The expression as LaTeX. Words (the remainder marker) come from
+  /// [strings].
+  String latex(MathsStrings strings) => _render(
         number: _latexNumber,
         op: (o) => o.latex,
-        qr: (q, r) => '${_latexNumber(q)} \\text{ r } ${_latexNumber(r)}',
+        qr: (q, r) => '${_latexNumber(q)} '
+            '\\text{ ${strings.remainderWord} } ${_latexNumber(r)}',
       );
 
   String _render({
@@ -123,7 +125,7 @@ final class StepWriter {
         SolutionStep(
           explanation,
           expression: expr?.plain(strings),
-          latex: ctx.includeLatex ? expr?.latex() : null,
+          latex: ctx.includeLatex ? expr?.latex(strings) : null,
         ),
       );
 

@@ -48,3 +48,15 @@ questions generated for a given seed is breaking and bumps the minor version.
 - Fixed: a generator returning a typed list such as
   `List<QuotientRemainderAnswer>` from `distractorCandidates` made the
   pipeline throw.
+- `QuestionGenerator.describeWith(difficulty, strings)`: descriptions in the
+  language of a `MathsStrings`. Built-in descriptions now come from
+  `MathsStrings`, with small wording changes: custom ranges read "from 10 to
+  20", table lists read "1, 2, 5 and 10", a single table reads "times table",
+  and the missing-factor example uses the configured tables.
+- `MathsStrings` is now `sealed`: translations extend `EnglishMathsStrings`,
+  so new members (`remainderWord`, `formatRange`, `formatList`, the
+  `describe…` members) always have an English default. The remainder marker
+  in LaTeX now comes from `remainderWord`.
+- Golden file (`test/golden/seed_42.json`, regenerated with
+  `dart run tool/generate_golden.dart`) and a localisation guard, so changes
+  to generated output or hard-coded English are caught from now on.

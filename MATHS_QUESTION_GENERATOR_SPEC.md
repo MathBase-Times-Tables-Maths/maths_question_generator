@@ -24,7 +24,14 @@
 | D12 | Branching: `feature/*` → `develop` → `main`. One PR per milestone. The maintainer merges. Conventional Commits. | Confirmed | §14 |
 | D13 | **Configurable generators.** Each built-in generator takes an optional typed options object (e.g. `TimesTablesOptions(tables: {7, 8})`). §8 ranges are the defaults. A non-default configuration has a **variant** string that goes into the seed and the id, so `fromId` can never silently rebuild a different question. | Confirmed | §7.7 |
 | D14 | **Fail fast, never silently.** Invariants are checked when objects are constructed. Every generator has bounded attempts. Every built-in generator has an independent self-check that runs in tests and `assert` mode. All errors carry the question id. | Confirmed | §7.8 |
-| D15 | **Room to grow without breaking.** `QuestionGenerator` and `MathsStrings` are `abstract base class`es with default implementations for new members. JSON readers ignore unknown fields. `schemaVersion` is checked. The public surface is kept small and explicit. | Confirmed | §7.9 |
+| D15 | **Room to grow without breaking.** `QuestionGenerator` is an `abstract base class` with default implementations for new members. `MathsStrings` is `sealed`, so translations must extend `EnglishMathsStrings` and inherit an English default for every new member. JSON readers ignore unknown fields. `schemaVersion` is checked. The public surface is kept small and explicit. | Confirmed | §7.9 |
+| D16 | Times-tables option `missingFactorPercent` (whole percentage 0–100) replaces `missingFactorRatio: 0.5`, which contradicted "never a double". | Adopted in M4 (PR #5); confirmed after review | §7.7 |
+| D17 | A custom `OperandRange` **replaces** the difficulty's carrying/exchanging rule. The sensible-question rules still apply (b < a, no × 1 / ÷ 1 above easy, quotient ≥ 2, no answer equal to an operand). Ranges that cannot meet them throw `ArgumentError` in the constructor. | Adopted in M4 (PR #5); confirmed after review | §7.7 |
+| D18 | Distractors never put the answer exactly halfway between two of them, compared by value (`4/8` = `1/2`). Off by one offers one direction only. | Adopted in M5 (PR #6); confirmed after review | §9 |
+| D19 | §9 refinements: remainder + 1 only below the divisor; "12.5p" only as whole pounds → pence; sign error also for arithmetic with negatives (still only with `allowNegatives`); added dropped-zero and missing-factor mistakes; 100-minute hour only when the minutes need an exchange. | Adopted in M5 (PR #6); confirmed after review | §9 |
+| D20 | `QuestionGenerator.describeWith(difficulty, strings)` (default: `describe`) gives translated descriptions without breaking custom generators. Built-ins take all description text from `MathsStrings`. | Confirmed (guards PR) | §7.2, §10 |
+| D21 | The golden file and localisation guard are introduced after M5 instead of M8, so every later change to generated output is caught. Browsers check a generated digest (`seed_42_digest.dart`); the VM compares the file line by line. | Confirmed (guards PR) | §12, §15 |
+| D22 | Process: spec deviations are agreed with the maintainer **before** they are built, and every PR gets a code review (`/code-review`) with findings fixed before merge is requested. | Confirmed (guards PR) | §14 |
 
 ---
 
@@ -356,6 +363,9 @@ abstract base class QuestionGenerator {
   /// One line per difficulty, used by `mathgen --list-topics` and the README.
   String describe(Difficulty difficulty);
 
+  /// describe() in the language of [strings] (D20). Default: describe().
+  String describeWith(Difficulty difficulty, MathsStrings strings) => describe(difficulty);
+
   /// Builds the question (without distractors) from ctx.rng only, using
   /// ctx.question(...) so the id, topic and difficulty are filled in.
   Question generate(QuestionContext ctx);
@@ -515,7 +525,7 @@ Options in v1 (more can be added later without breaking anything, because each o
 ### 7.9 Evolving the API without breaking it (D15)
 
 - `QuestionGenerator` is an `abstract base class`. Custom generators must `extend` it, so a new member with a default implementation is never a breaking change for them.
-- `MathsStrings` is an `abstract base class`. Translations extend `EnglishMathsStrings`, so a string added later falls back to English instead of breaking every translation.
+- `MathsStrings` is `sealed`. Translations extend `EnglishMathsStrings` (the compiler enforces it), so a string added later falls back to English instead of breaking every translation.
 - `QuestionContext` and `GeneratorConfig` can gain new fields with defaults. `GeneratorConfig` has `copyWith`.
 - `Answer` stays `sealed` for exhaustive `switch`es. A new answer type is a deliberate, documented minor-version change before 1.0.
 - `fromJson` ignores unknown fields (forward-compatible). It rejects unknown `schemaVersion` values and unknown answer `type`s with `FormatException`.
@@ -637,7 +647,7 @@ All user-facing text goes through `MathsStrings`: prompts, step explanations, wo
 MathsGenerator(config: ..., strings: const EnglishMathsStrings());
 ```
 
-Generators must not contain literal user-facing English. The test suite checks this by running every generator with a `PseudoMathsStrings` that wraps every string in `⟦…⟧` and asserting that no unwrapped words appear in prompts or steps.
+Generators must not contain literal user-facing English. The test suite checks this by running every generator with a `PseudoMathsStrings` that wraps every string in `⟦…⟧` and asserting that no unwrapped letters appear in prompts, steps or `describeWith` descriptions (`test/l10n/localisation_guard_test.dart`). It also checks that switching strings never changes ids, answers, metadata or distractors.
 
 Changing the active `MathsStrings` changes text but never numbers. It does not affect the RNG.
 
@@ -675,7 +685,7 @@ After `dart pub global activate maths_question_generator`, the command is just `
   - 1,000 questions per difficulty with fixed seeds, both with and without `allowNegatives`. Assert that every answer is correct (recomputed independently in the test), that number ranges match §8, and that no question is trivial.
   - Every question has at least one step, and the last step contains the answer's display.
   - With `distractorCount` from 1 to 6: distractors are unique, the count matches, the type matches, and none matches the answer.
-- **Determinism (`cross-platform` tag):** the same seed gives identical JSON. **Golden file** `test/golden/seed_42.json`, generated by a documented script. It covers every topic × difficulty × {negatives off, on} × 5 questions, with `distractorCount: 3` and `includeLatex: true`.
+- **Determinism (`cross-platform` tag):** the same seed gives identical JSON. **Golden file** `test/golden/seed_42.json`, generated by `dart run tool/generate_golden.dart` (D21). The VM compares it line by line; every platform compares the generated digest `test/golden/seed_42_digest.dart`. It covers every topic × difficulty × {negatives off, on} × 5 questions, with `distractorCount: 3` and `includeLatex: true`.
 - **PRNG known-answer test (`cross-platform`).**
 - **Property-based tests (`cross-platform`):** thousands of reproducible random cases per rule, drawn from `SeededRandom`. Every answer accepts its own display; equivalent forms are accepted; JSON round trips are exact; `Fraction` obeys the laws of arithmetic; PRNG ranges hold; `matches()` never throws on arbitrary input (fuzzing).
 - **Isolation:**
@@ -736,7 +746,7 @@ After `dart pub global activate maths_question_generator`, the command is just `
 
 - **Branches:** `main` (releases only) ← `develop` (integration) ← `feature/*` (one per milestone or fix).
 - **Feature branch names:** `feature/spec-revision`, `feature/m1-scaffold`, `feature/m2-core-model`, … `feature/m8-release-prep`.
-- **PRs:** every feature branch is opened as a PR into `develop`. The maintainer reviews and merges. The next milestone starts from the updated `develop`.
+- **PRs:** every feature branch is opened as a PR into `develop`. Before merge is requested, the PR gets a code review (`/code-review`) and its findings are fixed or answered in the PR. Any deviation from this spec is agreed with the maintainer before it is built and recorded in §0 (D22). The maintainer merges. The next milestone starts from the updated `develop`.
 - **Releases:** a PR from `develop` → `main`, then tag `vX.Y.Z` on `main`, then `dart pub publish`. Before the first publish, the repo is made public.
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`, `ci:`). Output-changing commits are marked `feat!:` / `fix!:` with a `BREAKING CHANGE:` footer.
 - **Local guard:** `.githooks/pre-push` blocks direct pushes to `main` and `develop`. Enable it once per clone with `git config core.hooksPath .githooks`. GitHub branch protection should also be turned on once the repo is public (or on a paid plan).
@@ -753,9 +763,10 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 3. **M3: Engine.** `QuestionGenerator` (with `variant` and `verify`), `QuestionContext`, `GeneratorRegistry` (`register`/`replace`), `MathsGenerator` (`generate`, `generateMany`, `generateQuiz`, `generateAt`, `fromId`), seeding and id scheme with variants, repeat removal, bounded generation, the distractor validation and top-up pipeline (strategies come in M5), isolation tests using a fake generator.
 4. **M4: Arithmetic generators.** Addition, subtraction, multiplication, division, times tables, each with steps, `describe()`, options, `verify()` and tests.
 5. **M5: Distractors.** All §9 strategies for the M4 topics, plus the money and time strategies (ready for M6), wired in and tested.
+   **M5.1: Guards** (added after a process review, D21). Golden file and digest, localisation guard and `describeWith`, isolation and repeat tests on the built-in generators, decision log D16–D22.
 6. **M6: Advanced generators.** Fractions, percentages, order of operations, linear equations, word problems (including money, time and measures), with their distractor strategies.
 7. **M7: CLI.** `lib/src/cli/cli.dart` and `bin/mathgen.dart` with text, JSON and markdown output, plus tests.
-8. **M8: Polish and release prep.** Golden file, localisation guard, full dartdoc, README, CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), issue and PR templates, CHANGELOG `0.1.0`, `dart pub publish --dry-run` clean. Then a release PR `develop` → `main`.
+8. **M8: Polish and release prep.** Full dartdoc, README, CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), issue and PR templates, CHANGELOG `0.1.0`, `dart pub publish --dry-run` clean. Then a release PR `develop` → `main`.
 
 ---
 
