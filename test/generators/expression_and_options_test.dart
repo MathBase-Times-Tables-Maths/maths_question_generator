@@ -12,7 +12,7 @@ void main() {
     test('renders plain text and LaTeX', () {
       final e = Expr([1234, Op.plus, -38]).equals(1196);
       expect(e.plain(strings), '1,234 + (−38) = 1,196');
-      expect(e.latex(), '1{,}234 + (-38) = 1{,}196');
+      expect(e.latex(strings), '1{,}234 + (-38) = 1{,}196');
     });
 
     test('a leading negative number has no brackets', () {
@@ -22,10 +22,10 @@ void main() {
     test('missing numbers and remainders', () {
       final e = Expr([Op.missing, Op.times, 7, Op.equals, 56]);
       expect(e.plain(strings), '? × 7 = 56');
-      expect(e.latex(), r'\square \times 7 = 56');
+      expect(e.latex(strings), r'\square \times 7 = 56');
       final qr = Expr([23, Op.divide, 7]).equals((3, 2));
       expect(qr.plain(strings), '23 ÷ 7 = 3 r 2');
-      expect(qr.latex(), r'23 \div 7 = 3 \text{ r } 2');
+      expect(qr.latex(strings), r'23 \div 7 = 3 \text{ r } 2');
     });
 
     test('rejects unsupported tokens', () {

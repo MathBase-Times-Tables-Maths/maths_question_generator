@@ -5,6 +5,7 @@ import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
 import '../distractors/distractor_strategies.dart';
+import '../l10n/maths_strings.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -56,19 +57,18 @@ final class SubtractionGenerator extends QuestionGenerator {
   String get variant => options.variant;
 
   @override
-  String describe(Difficulty difficulty) {
+  String describe(Difficulty difficulty) =>
+      describeWith(difficulty, const EnglishMathsStrings());
+
+  @override
+  String describeWith(Difficulty difficulty, MathsStrings strings) {
     if (options.rangesFor(difficulty) case final r?) {
-      return 'Take a number from ${r.second} away from a number from '
-          '${r.first}.';
+      return strings.describeSubtractionRanges(
+        strings.formatRange(r.first.min, r.first.max),
+        strings.formatRange(r.second.min, r.second.max),
+      );
     }
-    return switch (difficulty) {
-      Difficulty.easy => 'Subtract numbers up to 9.',
-      Difficulty.medium =>
-        'Subtract 2-digit numbers, exchanging in the ones (52 − 17).',
-      Difficulty.hard =>
-        'Subtract from 3- and 4-digit numbers, exchanging across a zero '
-            '(503 − 128).',
-    };
+    return strings.describeSubtraction(difficulty);
   }
 
   @override
@@ -130,7 +130,7 @@ final class SubtractionGenerator extends QuestionGenerator {
 
     return ctx.question(
       prompt: ctx.strings.promptCalculate(question.plain(ctx.strings)),
-      latex: ctx.includeLatex ? question.latex() : null,
+      latex: ctx.includeLatex ? question.latex(ctx.strings) : null,
       answer: IntegerAnswer(difference),
       steps: w.steps,
       metadata: {

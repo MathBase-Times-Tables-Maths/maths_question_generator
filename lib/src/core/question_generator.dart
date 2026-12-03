@@ -1,3 +1,4 @@
+import '../l10n/maths_strings.dart';
 import 'answer.dart';
 import 'difficulty.dart';
 import 'question.dart';
@@ -52,6 +53,15 @@ abstract base class QuestionGenerator {
   /// One line describing what [difficulty] means for this topic, for example
   /// "2-digit + 2-digit, with carrying". Used by `mathgen --list-topics`.
   String describe(Difficulty difficulty);
+
+  /// [describe] in the language of [strings]. Used by `mathgen
+  /// --list-topics` and anything else that shows descriptions to learners.
+  ///
+  /// Built-in generators take their text from [strings]. The default
+  /// returns [describe], so custom generators only need to override this
+  /// if they want translated descriptions.
+  String describeWith(Difficulty difficulty, MathsStrings strings) =>
+      describe(difficulty);
 
   /// Builds one question, without distractors, using only `ctx.rng` for
   /// random choices. Use [QuestionContext.question] to build the result.

@@ -116,7 +116,10 @@ void main() {
           ArithmeticOptions(easy: OperandRanges.both(OperandRange(1, 5))),
         );
         expect(ArithmeticOptions.defaults.variant, isEmpty);
-        expect(custom.describe(Difficulty.easy), contains('10-20'));
+        expect(
+          custom.describe(Difficulty.easy),
+          'Add a number from 10 to 20 to a number from 1 to 5.',
+        );
         expect(OperandRange(2, 4).contains(3), isTrue);
         expect(OperandRange(2, 4).contains(5), isFalse);
       });
