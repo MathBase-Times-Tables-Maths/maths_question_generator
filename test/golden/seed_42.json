@@ -1,0 +1,7603 @@
+{
+  "seed": 42,
+  "questions": [
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:0",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 6 + 4?",
+      "latex": "6 + 4",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 4.",
+          "expression": "6 + 4 = 10",
+          "latex": "6 + 4 = 10"
+        },
+        {
+          "explanation": "So 6 + 4 = 10.",
+          "expression": "6 + 4 = 10",
+          "latex": "6 + 4 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 100
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:1",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 6 + 5?",
+      "latex": "6 + 5",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 5.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        },
+        {
+          "explanation": "So 6 + 5 = 11.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 101
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:2",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 6?",
+      "latex": "1 + 6",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 1.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        },
+        {
+          "explanation": "So 1 + 6 = 7.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:3",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 2 + 2?",
+      "latex": "2 + 2",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Start at 2 and count on 2.",
+          "expression": "2 + 2 = 4",
+          "latex": "2 + 2 = 4"
+        },
+        {
+          "explanation": "So 2 + 2 = 4.",
+          "expression": "2 + 2 = 4",
+          "latex": "2 + 2 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "operands": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:4",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 1?",
+      "latex": "1 + 1",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 1 and count on 1.",
+          "expression": "1 + 1 = 2",
+          "latex": "1 + 1 = 2"
+        },
+        {
+          "explanation": "So 1 + 1 = 2.",
+          "expression": "1 + 1 = 2",
+          "latex": "1 + 1 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:0:neg",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 6 + 4?",
+      "latex": "6 + 4",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 4.",
+          "expression": "6 + 4 = 10",
+          "latex": "6 + 4 = 10"
+        },
+        {
+          "explanation": "So 6 + 4 = 10.",
+          "expression": "6 + 4 = 10",
+          "latex": "6 + 4 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 100
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:1:neg",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 6 + 5?",
+      "latex": "6 + 5",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 5.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        },
+        {
+          "explanation": "So 6 + 5 = 11.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 101
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:2:neg",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 6?",
+      "latex": "1 + 6",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count on 1.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        },
+        {
+          "explanation": "So 1 + 6 = 7.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": -3
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:3:neg",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 2 + 2?",
+      "latex": "2 + 2",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Start at 2 and count on 2.",
+          "expression": "2 + 2 = 4",
+          "latex": "2 + 2 = 4"
+        },
+        {
+          "explanation": "So 2 + 2 = 4.",
+          "expression": "2 + 2 = 4",
+          "latex": "2 + 2 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "operands": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:easy:4:neg",
+      "topicId": "addition",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 1?",
+      "latex": "1 + 1",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 1 and count on 1.",
+          "expression": "1 + 1 = 2",
+          "latex": "1 + 1 = 2"
+        },
+        {
+          "explanation": "So 1 + 1 = 2.",
+          "expression": "1 + 1 = 2",
+          "latex": "1 + 1 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:0",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 15 + 56?",
+      "latex": "15 + 56",
+      "answer": {
+        "type": "integer",
+        "value": 71
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 6 = 11. Write 1 and carry 1.",
+          "expression": "5 + 6 = 11",
+          "latex": "5 + 6 = 11"
+        },
+        {
+          "explanation": "Add the tens: 1 + 5 + 1 (carried) = 7.",
+          "expression": "10 + 50 + 10 = 70",
+          "latex": "10 + 50 + 10 = 70"
+        },
+        {
+          "explanation": "So 15 + 56 = 71.",
+          "expression": "15 + 56 = 71",
+          "latex": "15 + 56 = 71"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 61
+        },
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 17
+        }
+      ],
+      "metadata": {
+        "operands": [
+          15,
+          56
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:1",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 99 + 96?",
+      "latex": "99 + 96",
+      "answer": {
+        "type": "integer",
+        "value": 195
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "9 + 6 = 15",
+          "latex": "9 + 6 = 15"
+        },
+        {
+          "explanation": "Add the tens: 9 + 9 + 1 (carried) = 19.",
+          "expression": "90 + 90 + 10 = 190",
+          "latex": "90 + 90 + 10 = 190"
+        },
+        {
+          "explanation": "So 99 + 96 = 195.",
+          "expression": "99 + 96 = 195",
+          "latex": "99 + 96 = 195"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 85
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 591
+        }
+      ],
+      "metadata": {
+        "operands": [
+          99,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:2",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 96 + 16?",
+      "latex": "96 + 16",
+      "answer": {
+        "type": "integer",
+        "value": 112
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 6 + 6 = 12. Write 2 and carry 1.",
+          "expression": "6 + 6 = 12",
+          "latex": "6 + 6 = 12"
+        },
+        {
+          "explanation": "Add the tens: 9 + 1 + 1 (carried) = 11.",
+          "expression": "90 + 10 + 10 = 110",
+          "latex": "90 + 10 + 10 = 110"
+        },
+        {
+          "explanation": "So 96 + 16 = 112.",
+          "expression": "96 + 16 = 112",
+          "latex": "96 + 16 = 112"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 80
+        },
+        {
+          "type": "integer",
+          "value": 211
+        }
+      ],
+      "metadata": {
+        "operands": [
+          96,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:3",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 51 + 29?",
+      "latex": "51 + 29",
+      "answer": {
+        "type": "integer",
+        "value": 80
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 1 + 9 = 10. Write 0 and carry 1.",
+          "expression": "1 + 9 = 10",
+          "latex": "1 + 9 = 10"
+        },
+        {
+          "explanation": "Add the tens: 5 + 2 + 1 (carried) = 8.",
+          "expression": "50 + 20 + 10 = 80",
+          "latex": "50 + 20 + 10 = 80"
+        },
+        {
+          "explanation": "So 51 + 29 = 80.",
+          "expression": "51 + 29 = 80",
+          "latex": "51 + 29 = 80"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70
+        },
+        {
+          "type": "integer",
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 800
+        }
+      ],
+      "metadata": {
+        "operands": [
+          51,
+          29
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:4",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 77 + 66?",
+      "latex": "77 + 66",
+      "answer": {
+        "type": "integer",
+        "value": 143
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 7 + 6 = 13. Write 3 and carry 1.",
+          "expression": "7 + 6 = 13",
+          "latex": "7 + 6 = 13"
+        },
+        {
+          "explanation": "Add the tens: 7 + 6 + 1 (carried) = 14.",
+          "expression": "70 + 60 + 10 = 140",
+          "latex": "70 + 60 + 10 = 140"
+        },
+        {
+          "explanation": "So 77 + 66 = 143.",
+          "expression": "77 + 66 = 143",
+          "latex": "77 + 66 = 143"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 33
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 341
+        }
+      ],
+      "metadata": {
+        "operands": [
+          77,
+          66
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:0:neg",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 15 + 56?",
+      "latex": "15 + 56",
+      "answer": {
+        "type": "integer",
+        "value": 71
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 6 = 11. Write 1 and carry 1.",
+          "expression": "5 + 6 = 11",
+          "latex": "5 + 6 = 11"
+        },
+        {
+          "explanation": "Add the tens: 1 + 5 + 1 (carried) = 7.",
+          "expression": "10 + 50 + 10 = 70",
+          "latex": "10 + 50 + 10 = 70"
+        },
+        {
+          "explanation": "So 15 + 56 = 71.",
+          "expression": "15 + 56 = 71",
+          "latex": "15 + 56 = 71"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 61
+        },
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 17
+        }
+      ],
+      "metadata": {
+        "operands": [
+          15,
+          56
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:1:neg",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 99 + 96?",
+      "latex": "99 + 96",
+      "answer": {
+        "type": "integer",
+        "value": 195
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "9 + 6 = 15",
+          "latex": "9 + 6 = 15"
+        },
+        {
+          "explanation": "Add the tens: 9 + 9 + 1 (carried) = 19.",
+          "expression": "90 + 90 + 10 = 190",
+          "latex": "90 + 90 + 10 = 190"
+        },
+        {
+          "explanation": "So 99 + 96 = 195.",
+          "expression": "99 + 96 = 195",
+          "latex": "99 + 96 = 195"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 85
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 591
+        }
+      ],
+      "metadata": {
+        "operands": [
+          99,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:2:neg",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 96 + 16?",
+      "latex": "96 + 16",
+      "answer": {
+        "type": "integer",
+        "value": 112
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 6 + 6 = 12. Write 2 and carry 1.",
+          "expression": "6 + 6 = 12",
+          "latex": "6 + 6 = 12"
+        },
+        {
+          "explanation": "Add the tens: 9 + 1 + 1 (carried) = 11.",
+          "expression": "90 + 10 + 10 = 110",
+          "latex": "90 + 10 + 10 = 110"
+        },
+        {
+          "explanation": "So 96 + 16 = 112.",
+          "expression": "96 + 16 = 112",
+          "latex": "96 + 16 = 112"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 80
+        },
+        {
+          "type": "integer",
+          "value": 211
+        }
+      ],
+      "metadata": {
+        "operands": [
+          96,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:3:neg",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 51 + 29?",
+      "latex": "51 + 29",
+      "answer": {
+        "type": "integer",
+        "value": 80
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 1 + 9 = 10. Write 0 and carry 1.",
+          "expression": "1 + 9 = 10",
+          "latex": "1 + 9 = 10"
+        },
+        {
+          "explanation": "Add the tens: 5 + 2 + 1 (carried) = 8.",
+          "expression": "50 + 20 + 10 = 80",
+          "latex": "50 + 20 + 10 = 80"
+        },
+        {
+          "explanation": "So 51 + 29 = 80.",
+          "expression": "51 + 29 = 80",
+          "latex": "51 + 29 = 80"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70
+        },
+        {
+          "type": "integer",
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 800
+        }
+      ],
+      "metadata": {
+        "operands": [
+          51,
+          29
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:medium:4:neg",
+      "topicId": "addition",
+      "difficulty": "medium",
+      "prompt": "What is 77 + 66?",
+      "latex": "77 + 66",
+      "answer": {
+        "type": "integer",
+        "value": 143
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 7 + 6 = 13. Write 3 and carry 1.",
+          "expression": "7 + 6 = 13",
+          "latex": "7 + 6 = 13"
+        },
+        {
+          "explanation": "Add the tens: 7 + 6 + 1 (carried) = 14.",
+          "expression": "70 + 60 + 10 = 140",
+          "latex": "70 + 60 + 10 = 140"
+        },
+        {
+          "explanation": "So 77 + 66 = 143.",
+          "expression": "77 + 66 = 143",
+          "latex": "77 + 66 = 143"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 33
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 341
+        }
+      ],
+      "metadata": {
+        "operands": [
+          77,
+          66
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:0",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 8,441 + 6,996?",
+      "latex": "8{,}441 + 6{,}996",
+      "answer": {
+        "type": "integer",
+        "value": 15437
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 1 + 6 = 7.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        },
+        {
+          "explanation": "Add the tens: 4 + 9 = 13. Write 3 and carry 1.",
+          "expression": "40 + 90 = 130",
+          "latex": "40 + 90 = 130"
+        },
+        {
+          "explanation": "Add the hundreds: 4 + 9 + 1 (carried) = 14. Write 4 and carry 1.",
+          "expression": "400 + 900 + 100 = 1,400",
+          "latex": "400 + 900 + 100 = 1{,}400"
+        },
+        {
+          "explanation": "Add the thousands: 8 + 6 + 1 (carried) = 15.",
+          "expression": "8,000 + 6,000 + 1,000 = 15,000",
+          "latex": "8{,}000 + 6{,}000 + 1{,}000 = 15{,}000"
+        },
+        {
+          "explanation": "So 8,441 + 6,996 = 15,437.",
+          "expression": "8,441 + 6,996 = 15,437",
+          "latex": "8{,}441 + 6{,}996 = 15{,}437"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4337
+        },
+        {
+          "type": "integer",
+          "value": 1445
+        },
+        {
+          "type": "integer",
+          "value": 73451
+        }
+      ],
+      "metadata": {
+        "operands": [
+          8441,
+          6996
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:1",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 6,095 + 8,462?",
+      "latex": "6{,}095 + 8{,}462",
+      "answer": {
+        "type": "integer",
+        "value": 14557
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 2 = 7.",
+          "expression": "5 + 2 = 7",
+          "latex": "5 + 2 = 7"
+        },
+        {
+          "explanation": "Add the tens: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "90 + 60 = 150",
+          "latex": "90 + 60 = 150"
+        },
+        {
+          "explanation": "Add the hundreds: 0 + 4 + 1 (carried) = 5.",
+          "expression": "0 + 400 + 100 = 500",
+          "latex": "0 + 400 + 100 = 500"
+        },
+        {
+          "explanation": "Add the thousands: 6 + 8 = 14.",
+          "expression": "6,000 + 8,000 = 14,000",
+          "latex": "6{,}000 + 8{,}000 = 14{,}000"
+        },
+        {
+          "explanation": "So 6,095 + 8,462 = 14,557.",
+          "expression": "6,095 + 8,462 = 14,557",
+          "latex": "6{,}095 + 8{,}462 = 14{,}557"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4457
+        },
+        {
+          "type": "integer",
+          "value": 2367
+        },
+        {
+          "type": "integer",
+          "value": 75541
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6095,
+          8462
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:2",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 4,557 + 767?",
+      "latex": "4{,}557 + 767",
+      "answer": {
+        "type": "integer",
+        "value": 5324
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 7 + 7 = 14. Write 4 and carry 1.",
+          "expression": "7 + 7 = 14",
+          "latex": "7 + 7 = 14"
+        },
+        {
+          "explanation": "Add the tens: 5 + 6 + 1 (carried) = 12. Write 2 and carry 1.",
+          "expression": "50 + 60 + 10 = 120",
+          "latex": "50 + 60 + 10 = 120"
+        },
+        {
+          "explanation": "Add the hundreds: 5 + 7 + 1 (carried) = 13. Write 3 and carry 1.",
+          "expression": "500 + 700 + 100 = 1,300",
+          "latex": "500 + 700 + 100 = 1{,}300"
+        },
+        {
+          "explanation": "Add the thousands: 4 + 1 (carried) = 5.",
+          "expression": "4,000 + 1,000 = 5,000",
+          "latex": "4{,}000 + 1{,}000 = 5{,}000"
+        },
+        {
+          "explanation": "So 4,557 + 767 = 5,324.",
+          "expression": "4,557 + 767 = 5,324",
+          "latex": "4{,}557 + 767 = 5{,}324"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4214
+        },
+        {
+          "type": "integer",
+          "value": 3790
+        },
+        {
+          "type": "integer",
+          "value": 4235
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4557,
+          767
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:3",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 7,395 + 4,363?",
+      "latex": "7{,}395 + 4{,}363",
+      "answer": {
+        "type": "integer",
+        "value": 11758
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 3 = 8.",
+          "expression": "5 + 3 = 8",
+          "latex": "5 + 3 = 8"
+        },
+        {
+          "explanation": "Add the tens: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "90 + 60 = 150",
+          "latex": "90 + 60 = 150"
+        },
+        {
+          "explanation": "Add the hundreds: 3 + 3 + 1 (carried) = 7.",
+          "expression": "300 + 300 + 100 = 700",
+          "latex": "300 + 300 + 100 = 700"
+        },
+        {
+          "explanation": "Add the thousands: 7 + 4 = 11.",
+          "expression": "7,000 + 4,000 = 11,000",
+          "latex": "7{,}000 + 4{,}000 = 11{,}000"
+        },
+        {
+          "explanation": "So 7,395 + 4,363 = 11,758.",
+          "expression": "7,395 + 4,363 = 11,758",
+          "latex": "7{,}395 + 4{,}363 = 11{,}758"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1658
+        },
+        {
+          "type": "integer",
+          "value": 3032
+        },
+        {
+          "type": "integer",
+          "value": 85711
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7395,
+          4363
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:4",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 7,595 + 3,881?",
+      "latex": "7{,}595 + 3{,}881",
+      "answer": {
+        "type": "integer",
+        "value": 11476
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 1 = 6.",
+          "expression": "5 + 1 = 6",
+          "latex": "5 + 1 = 6"
+        },
+        {
+          "explanation": "Add the tens: 9 + 8 = 17. Write 7 and carry 1.",
+          "expression": "90 + 80 = 170",
+          "latex": "90 + 80 = 170"
+        },
+        {
+          "explanation": "Add the hundreds: 5 + 8 + 1 (carried) = 14. Write 4 and carry 1.",
+          "expression": "500 + 800 + 100 = 1,400",
+          "latex": "500 + 800 + 100 = 1{,}400"
+        },
+        {
+          "explanation": "Add the thousands: 7 + 3 + 1 (carried) = 11.",
+          "expression": "7,000 + 3,000 + 1,000 = 11,000",
+          "latex": "7{,}000 + 3{,}000 + 1{,}000 = 11{,}000"
+        },
+        {
+          "explanation": "So 7,595 + 3,881 = 11,476.",
+          "expression": "7,595 + 3,881 = 11,476",
+          "latex": "7{,}595 + 3{,}881 = 11{,}476"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 376
+        },
+        {
+          "type": "integer",
+          "value": 3714
+        },
+        {
+          "type": "integer",
+          "value": 67411
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7595,
+          3881
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:0:neg",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 8,441 + 6,996?",
+      "latex": "8{,}441 + 6{,}996",
+      "answer": {
+        "type": "integer",
+        "value": 15437
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 1 + 6 = 7.",
+          "expression": "1 + 6 = 7",
+          "latex": "1 + 6 = 7"
+        },
+        {
+          "explanation": "Add the tens: 4 + 9 = 13. Write 3 and carry 1.",
+          "expression": "40 + 90 = 130",
+          "latex": "40 + 90 = 130"
+        },
+        {
+          "explanation": "Add the hundreds: 4 + 9 + 1 (carried) = 14. Write 4 and carry 1.",
+          "expression": "400 + 900 + 100 = 1,400",
+          "latex": "400 + 900 + 100 = 1{,}400"
+        },
+        {
+          "explanation": "Add the thousands: 8 + 6 + 1 (carried) = 15.",
+          "expression": "8,000 + 6,000 + 1,000 = 15,000",
+          "latex": "8{,}000 + 6{,}000 + 1{,}000 = 15{,}000"
+        },
+        {
+          "explanation": "So 8,441 + 6,996 = 15,437.",
+          "expression": "8,441 + 6,996 = 15,437",
+          "latex": "8{,}441 + 6{,}996 = 15{,}437"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4337
+        },
+        {
+          "type": "integer",
+          "value": 1445
+        },
+        {
+          "type": "integer",
+          "value": 73451
+        }
+      ],
+      "metadata": {
+        "operands": [
+          8441,
+          6996
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:1:neg",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 6,095 + 8,462?",
+      "latex": "6{,}095 + 8{,}462",
+      "answer": {
+        "type": "integer",
+        "value": 14557
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 2 = 7.",
+          "expression": "5 + 2 = 7",
+          "latex": "5 + 2 = 7"
+        },
+        {
+          "explanation": "Add the tens: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "90 + 60 = 150",
+          "latex": "90 + 60 = 150"
+        },
+        {
+          "explanation": "Add the hundreds: 0 + 4 + 1 (carried) = 5.",
+          "expression": "0 + 400 + 100 = 500",
+          "latex": "0 + 400 + 100 = 500"
+        },
+        {
+          "explanation": "Add the thousands: 6 + 8 = 14.",
+          "expression": "6,000 + 8,000 = 14,000",
+          "latex": "6{,}000 + 8{,}000 = 14{,}000"
+        },
+        {
+          "explanation": "So 6,095 + 8,462 = 14,557.",
+          "expression": "6,095 + 8,462 = 14,557",
+          "latex": "6{,}095 + 8{,}462 = 14{,}557"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4457
+        },
+        {
+          "type": "integer",
+          "value": 2367
+        },
+        {
+          "type": "integer",
+          "value": 75541
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6095,
+          8462
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:2:neg",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 4,557 + 767?",
+      "latex": "4{,}557 + 767",
+      "answer": {
+        "type": "integer",
+        "value": 5324
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 7 + 7 = 14. Write 4 and carry 1.",
+          "expression": "7 + 7 = 14",
+          "latex": "7 + 7 = 14"
+        },
+        {
+          "explanation": "Add the tens: 5 + 6 + 1 (carried) = 12. Write 2 and carry 1.",
+          "expression": "50 + 60 + 10 = 120",
+          "latex": "50 + 60 + 10 = 120"
+        },
+        {
+          "explanation": "Add the hundreds: 5 + 7 + 1 (carried) = 13. Write 3 and carry 1.",
+          "expression": "500 + 700 + 100 = 1,300",
+          "latex": "500 + 700 + 100 = 1{,}300"
+        },
+        {
+          "explanation": "Add the thousands: 4 + 1 (carried) = 5.",
+          "expression": "4,000 + 1,000 = 5,000",
+          "latex": "4{,}000 + 1{,}000 = 5{,}000"
+        },
+        {
+          "explanation": "So 4,557 + 767 = 5,324.",
+          "expression": "4,557 + 767 = 5,324",
+          "latex": "4{,}557 + 767 = 5{,}324"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4214
+        },
+        {
+          "type": "integer",
+          "value": 3790
+        },
+        {
+          "type": "integer",
+          "value": 4235
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4557,
+          767
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:3:neg",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 7,395 + 4,363?",
+      "latex": "7{,}395 + 4{,}363",
+      "answer": {
+        "type": "integer",
+        "value": 11758
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 3 = 8.",
+          "expression": "5 + 3 = 8",
+          "latex": "5 + 3 = 8"
+        },
+        {
+          "explanation": "Add the tens: 9 + 6 = 15. Write 5 and carry 1.",
+          "expression": "90 + 60 = 150",
+          "latex": "90 + 60 = 150"
+        },
+        {
+          "explanation": "Add the hundreds: 3 + 3 + 1 (carried) = 7.",
+          "expression": "300 + 300 + 100 = 700",
+          "latex": "300 + 300 + 100 = 700"
+        },
+        {
+          "explanation": "Add the thousands: 7 + 4 = 11.",
+          "expression": "7,000 + 4,000 = 11,000",
+          "latex": "7{,}000 + 4{,}000 = 11{,}000"
+        },
+        {
+          "explanation": "So 7,395 + 4,363 = 11,758.",
+          "expression": "7,395 + 4,363 = 11,758",
+          "latex": "7{,}395 + 4{,}363 = 11{,}758"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1658
+        },
+        {
+          "type": "integer",
+          "value": 3032
+        },
+        {
+          "type": "integer",
+          "value": 85711
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7395,
+          4363
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:addition:hard:4:neg",
+      "topicId": "addition",
+      "difficulty": "hard",
+      "prompt": "What is 7,595 + 3,881?",
+      "latex": "7{,}595 + 3{,}881",
+      "answer": {
+        "type": "integer",
+        "value": 11476
+      },
+      "steps": [
+        {
+          "explanation": "Add the ones: 5 + 1 = 6.",
+          "expression": "5 + 1 = 6",
+          "latex": "5 + 1 = 6"
+        },
+        {
+          "explanation": "Add the tens: 9 + 8 = 17. Write 7 and carry 1.",
+          "expression": "90 + 80 = 170",
+          "latex": "90 + 80 = 170"
+        },
+        {
+          "explanation": "Add the hundreds: 5 + 8 + 1 (carried) = 14. Write 4 and carry 1.",
+          "expression": "500 + 800 + 100 = 1,400",
+          "latex": "500 + 800 + 100 = 1{,}400"
+        },
+        {
+          "explanation": "Add the thousands: 7 + 3 + 1 (carried) = 11.",
+          "expression": "7,000 + 3,000 + 1,000 = 11,000",
+          "latex": "7{,}000 + 3{,}000 + 1{,}000 = 11{,}000"
+        },
+        {
+          "explanation": "So 7,595 + 3,881 = 11,476.",
+          "expression": "7,595 + 3,881 = 11,476",
+          "latex": "7{,}595 + 3{,}881 = 11{,}476"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 376
+        },
+        {
+          "type": "integer",
+          "value": 3714
+        },
+        {
+          "type": "integer",
+          "value": 67411
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7595,
+          3881
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:0",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 9 − 8?",
+      "latex": "9 - 8",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 9 and count back 8.",
+          "expression": "9 − 8 = 1",
+          "latex": "9 - 8 = 1"
+        },
+        {
+          "explanation": "So 9 − 8 = 1.",
+          "expression": "9 − 8 = 1",
+          "latex": "9 - 8 = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:1",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 5 − 1?",
+      "latex": "5 - 1",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Start at 5 and count back 1.",
+          "expression": "5 − 1 = 4",
+          "latex": "5 - 1 = 4"
+        },
+        {
+          "explanation": "So 5 − 1 = 4.",
+          "expression": "5 − 1 = 4",
+          "latex": "5 - 1 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "operands": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:2",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 6 − 5?",
+      "latex": "6 - 5",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count back 5.",
+          "expression": "6 − 5 = 1",
+          "latex": "6 - 5 = 1"
+        },
+        {
+          "explanation": "So 6 − 5 = 1.",
+          "expression": "6 − 5 = 1",
+          "latex": "6 - 5 = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 3
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:3",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 3 − 1?",
+      "latex": "3 - 1",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 3 and count back 1.",
+          "expression": "3 − 1 = 2",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "explanation": "So 3 − 1 = 2.",
+          "expression": "3 − 1 = 2",
+          "latex": "3 - 1 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "operands": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:4",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 6 − 4?",
+      "latex": "6 - 4",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count back 4.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "explanation": "So 6 − 4 = 2.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:0:neg",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 9 − 8?",
+      "latex": "9 - 8",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 9 and count back 8.",
+          "expression": "9 − 8 = 1",
+          "latex": "9 - 8 = 1"
+        },
+        {
+          "explanation": "So 9 − 8 = 1.",
+          "expression": "9 − 8 = 1",
+          "latex": "9 - 8 = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:1:neg",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 5 − 1?",
+      "latex": "5 - 1",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Start at 5 and count back 1.",
+          "expression": "5 − 1 = 4",
+          "latex": "5 - 1 = 4"
+        },
+        {
+          "explanation": "So 5 − 1 = 4.",
+          "expression": "5 − 1 = 4",
+          "latex": "5 - 1 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "operands": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:2:neg",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 6 − 5?",
+      "latex": "6 - 5",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count back 5.",
+          "expression": "6 − 5 = 1",
+          "latex": "6 - 5 = 1"
+        },
+        {
+          "explanation": "So 6 − 5 = 1.",
+          "expression": "6 − 5 = 1",
+          "latex": "6 - 5 = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 3
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:3:neg",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 3 − 1?",
+      "latex": "3 - 1",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 3 and count back 1.",
+          "expression": "3 − 1 = 2",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "explanation": "So 3 − 1 = 2.",
+          "expression": "3 − 1 = 2",
+          "latex": "3 - 1 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "operands": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:easy:4:neg",
+      "topicId": "subtraction",
+      "difficulty": "easy",
+      "prompt": "What is 6 − 4?",
+      "latex": "6 - 4",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Start at 6 and count back 4.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "explanation": "So 6 − 4 = 2.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": -8
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:0",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 93 − 28?",
+      "latex": "93 - 28",
+      "answer": {
+        "type": "integer",
+        "value": 65
+      },
+      "steps": [
+        {
+          "explanation": "3 is smaller than 8, so exchange 1 ten for 10 ones.",
+          "expression": "93 = 80 + 13",
+          "latex": "93 = 80 + 13"
+        },
+        {
+          "explanation": "Subtract the ones: 13 − 8 = 5.",
+          "expression": "13 − 8 = 5",
+          "latex": "13 - 8 = 5"
+        },
+        {
+          "explanation": "Subtract the tens: 8 − 2 = 6.",
+          "expression": "80 − 20 = 60",
+          "latex": "80 - 20 = 60"
+        },
+        {
+          "explanation": "So 93 − 28 = 65.",
+          "expression": "93 − 28 = 65",
+          "latex": "93 - 28 = 65"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 75
+        },
+        {
+          "type": "integer",
+          "value": 121
+        },
+        {
+          "type": "integer",
+          "value": 56
+        }
+      ],
+      "metadata": {
+        "operands": [
+          93,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:1",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 62 − 15?",
+      "latex": "62 - 15",
+      "answer": {
+        "type": "integer",
+        "value": 47
+      },
+      "steps": [
+        {
+          "explanation": "2 is smaller than 5, so exchange 1 ten for 10 ones.",
+          "expression": "62 = 50 + 12",
+          "latex": "62 = 50 + 12"
+        },
+        {
+          "explanation": "Subtract the ones: 12 − 5 = 7.",
+          "expression": "12 − 5 = 7",
+          "latex": "12 - 5 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 5 − 1 = 4.",
+          "expression": "50 − 10 = 40",
+          "latex": "50 - 10 = 40"
+        },
+        {
+          "explanation": "So 62 − 15 = 47.",
+          "expression": "62 − 15 = 47",
+          "latex": "62 - 15 = 47"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 53
+        },
+        {
+          "type": "integer",
+          "value": 77
+        },
+        {
+          "type": "integer",
+          "value": 74
+        }
+      ],
+      "metadata": {
+        "operands": [
+          62,
+          15
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:2",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 85 − 18?",
+      "latex": "85 - 18",
+      "answer": {
+        "type": "integer",
+        "value": 67
+      },
+      "steps": [
+        {
+          "explanation": "5 is smaller than 8, so exchange 1 ten for 10 ones.",
+          "expression": "85 = 70 + 15",
+          "latex": "85 = 70 + 15"
+        },
+        {
+          "explanation": "Subtract the ones: 15 − 8 = 7.",
+          "expression": "15 − 8 = 7",
+          "latex": "15 - 8 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 7 − 1 = 6.",
+          "expression": "70 − 10 = 60",
+          "latex": "70 - 10 = 60"
+        },
+        {
+          "explanation": "So 85 − 18 = 67.",
+          "expression": "85 − 18 = 67",
+          "latex": "85 - 18 = 67"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 73
+        },
+        {
+          "type": "integer",
+          "value": 103
+        },
+        {
+          "type": "integer",
+          "value": 76
+        }
+      ],
+      "metadata": {
+        "operands": [
+          85,
+          18
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:3",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 93 − 54?",
+      "latex": "93 - 54",
+      "answer": {
+        "type": "integer",
+        "value": 39
+      },
+      "steps": [
+        {
+          "explanation": "3 is smaller than 4, so exchange 1 ten for 10 ones.",
+          "expression": "93 = 80 + 13",
+          "latex": "93 = 80 + 13"
+        },
+        {
+          "explanation": "Subtract the ones: 13 − 4 = 9.",
+          "expression": "13 − 4 = 9",
+          "latex": "13 - 4 = 9"
+        },
+        {
+          "explanation": "Subtract the tens: 8 − 5 = 3.",
+          "expression": "80 − 50 = 30",
+          "latex": "80 - 50 = 30"
+        },
+        {
+          "explanation": "So 93 − 54 = 39.",
+          "expression": "93 − 54 = 39",
+          "latex": "93 - 54 = 39"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 147
+        },
+        {
+          "type": "integer",
+          "value": 93
+        }
+      ],
+      "metadata": {
+        "operands": [
+          93,
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:4",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 51 − 33?",
+      "latex": "51 - 33",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "1 is smaller than 3, so exchange 1 ten for 10 ones.",
+          "expression": "51 = 40 + 11",
+          "latex": "51 = 40 + 11"
+        },
+        {
+          "explanation": "Subtract the ones: 11 − 3 = 8.",
+          "expression": "11 − 3 = 8",
+          "latex": "11 - 3 = 8"
+        },
+        {
+          "explanation": "Subtract the tens: 4 − 3 = 1.",
+          "expression": "40 − 30 = 10",
+          "latex": "40 - 30 = 10"
+        },
+        {
+          "explanation": "So 51 − 33 = 18.",
+          "expression": "51 − 33 = 18",
+          "latex": "51 - 33 = 18"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 81
+        }
+      ],
+      "metadata": {
+        "operands": [
+          51,
+          33
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:0:neg",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 93 − 28?",
+      "latex": "93 - 28",
+      "answer": {
+        "type": "integer",
+        "value": 65
+      },
+      "steps": [
+        {
+          "explanation": "3 is smaller than 8, so exchange 1 ten for 10 ones.",
+          "expression": "93 = 80 + 13",
+          "latex": "93 = 80 + 13"
+        },
+        {
+          "explanation": "Subtract the ones: 13 − 8 = 5.",
+          "expression": "13 − 8 = 5",
+          "latex": "13 - 8 = 5"
+        },
+        {
+          "explanation": "Subtract the tens: 8 − 2 = 6.",
+          "expression": "80 − 20 = 60",
+          "latex": "80 - 20 = 60"
+        },
+        {
+          "explanation": "So 93 − 28 = 65.",
+          "expression": "93 − 28 = 65",
+          "latex": "93 - 28 = 65"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 75
+        },
+        {
+          "type": "integer",
+          "value": 121
+        },
+        {
+          "type": "integer",
+          "value": 56
+        }
+      ],
+      "metadata": {
+        "operands": [
+          93,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:1:neg",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 62 − 15?",
+      "latex": "62 - 15",
+      "answer": {
+        "type": "integer",
+        "value": 47
+      },
+      "steps": [
+        {
+          "explanation": "2 is smaller than 5, so exchange 1 ten for 10 ones.",
+          "expression": "62 = 50 + 12",
+          "latex": "62 = 50 + 12"
+        },
+        {
+          "explanation": "Subtract the ones: 12 − 5 = 7.",
+          "expression": "12 − 5 = 7",
+          "latex": "12 - 5 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 5 − 1 = 4.",
+          "expression": "50 − 10 = 40",
+          "latex": "50 - 10 = 40"
+        },
+        {
+          "explanation": "So 62 − 15 = 47.",
+          "expression": "62 − 15 = 47",
+          "latex": "62 - 15 = 47"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 53
+        },
+        {
+          "type": "integer",
+          "value": 77
+        },
+        {
+          "type": "integer",
+          "value": 74
+        }
+      ],
+      "metadata": {
+        "operands": [
+          62,
+          15
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:2:neg",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 85 − 18?",
+      "latex": "85 - 18",
+      "answer": {
+        "type": "integer",
+        "value": 67
+      },
+      "steps": [
+        {
+          "explanation": "5 is smaller than 8, so exchange 1 ten for 10 ones.",
+          "expression": "85 = 70 + 15",
+          "latex": "85 = 70 + 15"
+        },
+        {
+          "explanation": "Subtract the ones: 15 − 8 = 7.",
+          "expression": "15 − 8 = 7",
+          "latex": "15 - 8 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 7 − 1 = 6.",
+          "expression": "70 − 10 = 60",
+          "latex": "70 - 10 = 60"
+        },
+        {
+          "explanation": "So 85 − 18 = 67.",
+          "expression": "85 − 18 = 67",
+          "latex": "85 - 18 = 67"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 73
+        },
+        {
+          "type": "integer",
+          "value": 103
+        },
+        {
+          "type": "integer",
+          "value": 76
+        }
+      ],
+      "metadata": {
+        "operands": [
+          85,
+          18
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:3:neg",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 54 − 93?",
+      "latex": "54 - 93",
+      "answer": {
+        "type": "integer",
+        "value": -39
+      },
+      "steps": [
+        {
+          "explanation": "93 is bigger than 54, so work out 93 − 54 and make the answer negative."
+        },
+        {
+          "explanation": "3 is smaller than 4, so exchange 1 ten for 10 ones.",
+          "expression": "93 = 80 + 13",
+          "latex": "93 = 80 + 13"
+        },
+        {
+          "explanation": "Subtract the ones: 13 − 4 = 9.",
+          "expression": "13 − 4 = 9",
+          "latex": "13 - 4 = 9"
+        },
+        {
+          "explanation": "Subtract the tens: 8 − 5 = 3.",
+          "expression": "80 − 50 = 30",
+          "latex": "80 - 50 = 30"
+        },
+        {
+          "explanation": "So 54 − 93 = −39.",
+          "expression": "54 − 93 = −39",
+          "latex": "54 - 93 = -39"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 39
+        },
+        {
+          "type": "integer",
+          "value": -41
+        },
+        {
+          "type": "integer",
+          "value": 147
+        }
+      ],
+      "metadata": {
+        "operands": [
+          54,
+          93
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:medium:4:neg",
+      "topicId": "subtraction",
+      "difficulty": "medium",
+      "prompt": "What is 51 − 33?",
+      "latex": "51 - 33",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "1 is smaller than 3, so exchange 1 ten for 10 ones.",
+          "expression": "51 = 40 + 11",
+          "latex": "51 = 40 + 11"
+        },
+        {
+          "explanation": "Subtract the ones: 11 − 3 = 8.",
+          "expression": "11 − 3 = 8",
+          "latex": "11 - 3 = 8"
+        },
+        {
+          "explanation": "Subtract the tens: 4 − 3 = 1.",
+          "expression": "40 − 30 = 10",
+          "latex": "40 - 30 = 10"
+        },
+        {
+          "explanation": "So 51 − 33 = 18.",
+          "expression": "51 − 33 = 18",
+          "latex": "51 - 33 = 18"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 81
+        }
+      ],
+      "metadata": {
+        "operands": [
+          51,
+          33
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:0",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 6,050 − 495?",
+      "latex": "6{,}050 - 495",
+      "answer": {
+        "type": "integer",
+        "value": 5555
+      },
+      "steps": [
+        {
+          "explanation": "0 is smaller than 5, so exchange 1 ten for 10 ones.",
+          "expression": "6,050 = 6,000 + 40 + 10",
+          "latex": "6{,}050 = 6{,}000 + 40 + 10"
+        },
+        {
+          "explanation": "Subtract the ones: 10 − 5 = 5.",
+          "expression": "10 − 5 = 5",
+          "latex": "10 - 5 = 5"
+        },
+        {
+          "explanation": "4 is smaller than 9, but there are no hundreds, so exchange 1 thousand for 10 hundreds, then 1 hundred for 10 tens.",
+          "expression": "6,050 = 5,000 + 900 + 140 + 10",
+          "latex": "6{,}050 = 5{,}000 + 900 + 140 + 10"
+        },
+        {
+          "explanation": "Subtract the tens: 14 − 9 = 5.",
+          "expression": "140 − 90 = 50",
+          "latex": "140 - 90 = 50"
+        },
+        {
+          "explanation": "Subtract the hundreds: 9 − 4 = 5.",
+          "expression": "900 − 400 = 500",
+          "latex": "900 - 400 = 500"
+        },
+        {
+          "explanation": "Only 5 is in the thousands, so write 5."
+        },
+        {
+          "explanation": "So 6,050 − 495 = 5,555.",
+          "expression": "6,050 − 495 = 5,555",
+          "latex": "6{,}050 - 495 = 5{,}555"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6445
+        },
+        {
+          "type": "integer",
+          "value": 6545
+        },
+        {
+          "type": "integer",
+          "value": 55505
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6050,
+          495
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:1",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 7,607 − 218?",
+      "latex": "7{,}607 - 218",
+      "answer": {
+        "type": "integer",
+        "value": 7389
+      },
+      "steps": [
+        {
+          "explanation": "7 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "7,607 = 7,000 + 500 + 90 + 17",
+          "latex": "7{,}607 = 7{,}000 + 500 + 90 + 17"
+        },
+        {
+          "explanation": "Subtract the ones: 17 − 8 = 9.",
+          "expression": "17 − 8 = 9",
+          "latex": "17 - 8 = 9"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 1 = 8.",
+          "expression": "90 − 10 = 80",
+          "latex": "90 - 10 = 80"
+        },
+        {
+          "explanation": "Subtract the hundreds: 5 − 2 = 3.",
+          "expression": "500 − 200 = 300",
+          "latex": "500 - 200 = 300"
+        },
+        {
+          "explanation": "Only 7 is in the thousands, so write 7."
+        },
+        {
+          "explanation": "So 7,607 − 218 = 7,389.",
+          "expression": "7,607 − 218 = 7,389",
+          "latex": "7{,}607 - 218 = 7{,}389"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7411
+        },
+        {
+          "type": "integer",
+          "value": 7825
+        },
+        {
+          "type": "integer",
+          "value": 9837
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7607,
+          218
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:2",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 4,902 − 3,098?",
+      "latex": "4{,}902 - 3{,}098",
+      "answer": {
+        "type": "integer",
+        "value": 1804
+      },
+      "steps": [
+        {
+          "explanation": "2 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "4,902 = 4,000 + 800 + 90 + 12",
+          "latex": "4{,}902 = 4{,}000 + 800 + 90 + 12"
+        },
+        {
+          "explanation": "Subtract the ones: 12 − 8 = 4.",
+          "expression": "12 − 8 = 4",
+          "latex": "12 - 8 = 4"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 9 = 0.",
+          "expression": "90 − 90 = 0",
+          "latex": "90 - 90 = 0"
+        },
+        {
+          "explanation": "Subtract the hundreds: 8 − 0 = 8.",
+          "expression": "800 − 0 = 800",
+          "latex": "800 - 0 = 800"
+        },
+        {
+          "explanation": "Subtract the thousands: 4 − 3 = 1.",
+          "expression": "4,000 − 3,000 = 1,000",
+          "latex": "4{,}000 - 3{,}000 = 1{,}000"
+        },
+        {
+          "explanation": "So 4,902 − 3,098 = 1,804.",
+          "expression": "4,902 − 3,098 = 1,804",
+          "latex": "4{,}902 - 3{,}098 = 1{,}804"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1996
+        },
+        {
+          "type": "integer",
+          "value": 8000
+        },
+        {
+          "type": "integer",
+          "value": 4081
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4902,
+          3098
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:3",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 9,604 − 7,177?",
+      "latex": "9{,}604 - 7{,}177",
+      "answer": {
+        "type": "integer",
+        "value": 2427
+      },
+      "steps": [
+        {
+          "explanation": "4 is smaller than 7, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "9,604 = 9,000 + 500 + 90 + 14",
+          "latex": "9{,}604 = 9{,}000 + 500 + 90 + 14"
+        },
+        {
+          "explanation": "Subtract the ones: 14 − 7 = 7.",
+          "expression": "14 − 7 = 7",
+          "latex": "14 - 7 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 7 = 2.",
+          "expression": "90 − 70 = 20",
+          "latex": "90 - 70 = 20"
+        },
+        {
+          "explanation": "Subtract the hundreds: 5 − 1 = 4.",
+          "expression": "500 − 100 = 400",
+          "latex": "500 - 100 = 400"
+        },
+        {
+          "explanation": "Subtract the thousands: 9 − 7 = 2.",
+          "expression": "9,000 − 7,000 = 2,000",
+          "latex": "9{,}000 - 7{,}000 = 2{,}000"
+        },
+        {
+          "explanation": "So 9,604 − 7,177 = 2,427.",
+          "expression": "9,604 − 7,177 = 2,427",
+          "latex": "9{,}604 - 7{,}177 = 2{,}427"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2573
+        },
+        {
+          "type": "integer",
+          "value": 16781
+        },
+        {
+          "type": "integer",
+          "value": 7242
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9604,
+          7177
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:4",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 4,101 − 248?",
+      "latex": "4{,}101 - 248",
+      "answer": {
+        "type": "integer",
+        "value": 3853
+      },
+      "steps": [
+        {
+          "explanation": "1 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "4,101 = 4,000 + 90 + 11",
+          "latex": "4{,}101 = 4{,}000 + 90 + 11"
+        },
+        {
+          "explanation": "Subtract the ones: 11 − 8 = 3.",
+          "expression": "11 − 8 = 3",
+          "latex": "11 - 8 = 3"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 4 = 5.",
+          "expression": "90 − 40 = 50",
+          "latex": "90 - 40 = 50"
+        },
+        {
+          "explanation": "0 is smaller than 2, so exchange 1 thousand for 10 hundreds.",
+          "expression": "4,101 = 3,000 + 1,000 + 90 + 11",
+          "latex": "4{,}101 = 3{,}000 + 1{,}000 + 90 + 11"
+        },
+        {
+          "explanation": "Subtract the hundreds: 10 − 2 = 8.",
+          "expression": "1,000 − 200 = 800",
+          "latex": "1{,}000 - 200 = 800"
+        },
+        {
+          "explanation": "Only 3 is in the thousands, so write 3."
+        },
+        {
+          "explanation": "So 4,101 − 248 = 3,853.",
+          "expression": "4,101 − 248 = 3,853",
+          "latex": "4{,}101 - 248 = 3{,}853"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4147
+        },
+        {
+          "type": "integer",
+          "value": 4349
+        },
+        {
+          "type": "integer",
+          "value": 3583
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4101,
+          248
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:0:neg",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 6,050 − 495?",
+      "latex": "6{,}050 - 495",
+      "answer": {
+        "type": "integer",
+        "value": 5555
+      },
+      "steps": [
+        {
+          "explanation": "0 is smaller than 5, so exchange 1 ten for 10 ones.",
+          "expression": "6,050 = 6,000 + 40 + 10",
+          "latex": "6{,}050 = 6{,}000 + 40 + 10"
+        },
+        {
+          "explanation": "Subtract the ones: 10 − 5 = 5.",
+          "expression": "10 − 5 = 5",
+          "latex": "10 - 5 = 5"
+        },
+        {
+          "explanation": "4 is smaller than 9, but there are no hundreds, so exchange 1 thousand for 10 hundreds, then 1 hundred for 10 tens.",
+          "expression": "6,050 = 5,000 + 900 + 140 + 10",
+          "latex": "6{,}050 = 5{,}000 + 900 + 140 + 10"
+        },
+        {
+          "explanation": "Subtract the tens: 14 − 9 = 5.",
+          "expression": "140 − 90 = 50",
+          "latex": "140 - 90 = 50"
+        },
+        {
+          "explanation": "Subtract the hundreds: 9 − 4 = 5.",
+          "expression": "900 − 400 = 500",
+          "latex": "900 - 400 = 500"
+        },
+        {
+          "explanation": "Only 5 is in the thousands, so write 5."
+        },
+        {
+          "explanation": "So 6,050 − 495 = 5,555.",
+          "expression": "6,050 − 495 = 5,555",
+          "latex": "6{,}050 - 495 = 5{,}555"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6445
+        },
+        {
+          "type": "integer",
+          "value": 6545
+        },
+        {
+          "type": "integer",
+          "value": 55505
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6050,
+          495
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:1:neg",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 7,607 − 218?",
+      "latex": "7{,}607 - 218",
+      "answer": {
+        "type": "integer",
+        "value": 7389
+      },
+      "steps": [
+        {
+          "explanation": "7 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "7,607 = 7,000 + 500 + 90 + 17",
+          "latex": "7{,}607 = 7{,}000 + 500 + 90 + 17"
+        },
+        {
+          "explanation": "Subtract the ones: 17 − 8 = 9.",
+          "expression": "17 − 8 = 9",
+          "latex": "17 - 8 = 9"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 1 = 8.",
+          "expression": "90 − 10 = 80",
+          "latex": "90 - 10 = 80"
+        },
+        {
+          "explanation": "Subtract the hundreds: 5 − 2 = 3.",
+          "expression": "500 − 200 = 300",
+          "latex": "500 - 200 = 300"
+        },
+        {
+          "explanation": "Only 7 is in the thousands, so write 7."
+        },
+        {
+          "explanation": "So 7,607 − 218 = 7,389.",
+          "expression": "7,607 − 218 = 7,389",
+          "latex": "7{,}607 - 218 = 7{,}389"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7411
+        },
+        {
+          "type": "integer",
+          "value": 7825
+        },
+        {
+          "type": "integer",
+          "value": 9837
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7607,
+          218
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:2:neg",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 4,902 − 3,098?",
+      "latex": "4{,}902 - 3{,}098",
+      "answer": {
+        "type": "integer",
+        "value": 1804
+      },
+      "steps": [
+        {
+          "explanation": "2 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "4,902 = 4,000 + 800 + 90 + 12",
+          "latex": "4{,}902 = 4{,}000 + 800 + 90 + 12"
+        },
+        {
+          "explanation": "Subtract the ones: 12 − 8 = 4.",
+          "expression": "12 − 8 = 4",
+          "latex": "12 - 8 = 4"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 9 = 0.",
+          "expression": "90 − 90 = 0",
+          "latex": "90 - 90 = 0"
+        },
+        {
+          "explanation": "Subtract the hundreds: 8 − 0 = 8.",
+          "expression": "800 − 0 = 800",
+          "latex": "800 - 0 = 800"
+        },
+        {
+          "explanation": "Subtract the thousands: 4 − 3 = 1.",
+          "expression": "4,000 − 3,000 = 1,000",
+          "latex": "4{,}000 - 3{,}000 = 1{,}000"
+        },
+        {
+          "explanation": "So 4,902 − 3,098 = 1,804.",
+          "expression": "4,902 − 3,098 = 1,804",
+          "latex": "4{,}902 - 3{,}098 = 1{,}804"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1996
+        },
+        {
+          "type": "integer",
+          "value": 8000
+        },
+        {
+          "type": "integer",
+          "value": 4081
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4902,
+          3098
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:3:neg",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 9,604 − 7,177?",
+      "latex": "9{,}604 - 7{,}177",
+      "answer": {
+        "type": "integer",
+        "value": 2427
+      },
+      "steps": [
+        {
+          "explanation": "4 is smaller than 7, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "9,604 = 9,000 + 500 + 90 + 14",
+          "latex": "9{,}604 = 9{,}000 + 500 + 90 + 14"
+        },
+        {
+          "explanation": "Subtract the ones: 14 − 7 = 7.",
+          "expression": "14 − 7 = 7",
+          "latex": "14 - 7 = 7"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 7 = 2.",
+          "expression": "90 − 70 = 20",
+          "latex": "90 - 70 = 20"
+        },
+        {
+          "explanation": "Subtract the hundreds: 5 − 1 = 4.",
+          "expression": "500 − 100 = 400",
+          "latex": "500 - 100 = 400"
+        },
+        {
+          "explanation": "Subtract the thousands: 9 − 7 = 2.",
+          "expression": "9,000 − 7,000 = 2,000",
+          "latex": "9{,}000 - 7{,}000 = 2{,}000"
+        },
+        {
+          "explanation": "So 9,604 − 7,177 = 2,427.",
+          "expression": "9,604 − 7,177 = 2,427",
+          "latex": "9{,}604 - 7{,}177 = 2{,}427"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2573
+        },
+        {
+          "type": "integer",
+          "value": 16781
+        },
+        {
+          "type": "integer",
+          "value": 7242
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9604,
+          7177
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:subtraction:hard:4:neg",
+      "topicId": "subtraction",
+      "difficulty": "hard",
+      "prompt": "What is 248 − 4,101?",
+      "latex": "248 - 4{,}101",
+      "answer": {
+        "type": "integer",
+        "value": -3853
+      },
+      "steps": [
+        {
+          "explanation": "4,101 is bigger than 248, so work out 4,101 − 248 and make the answer negative."
+        },
+        {
+          "explanation": "1 is smaller than 8, but there are no tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones.",
+          "expression": "4,101 = 4,000 + 90 + 11",
+          "latex": "4{,}101 = 4{,}000 + 90 + 11"
+        },
+        {
+          "explanation": "Subtract the ones: 11 − 8 = 3.",
+          "expression": "11 − 8 = 3",
+          "latex": "11 - 8 = 3"
+        },
+        {
+          "explanation": "Subtract the tens: 9 − 4 = 5.",
+          "expression": "90 − 40 = 50",
+          "latex": "90 - 40 = 50"
+        },
+        {
+          "explanation": "0 is smaller than 2, so exchange 1 thousand for 10 hundreds.",
+          "expression": "4,101 = 3,000 + 1,000 + 90 + 11",
+          "latex": "4{,}101 = 3{,}000 + 1{,}000 + 90 + 11"
+        },
+        {
+          "explanation": "Subtract the hundreds: 10 − 2 = 8.",
+          "expression": "1,000 − 200 = 800",
+          "latex": "1{,}000 - 200 = 800"
+        },
+        {
+          "explanation": "Only 3 is in the thousands, so write 3."
+        },
+        {
+          "explanation": "So 248 − 4,101 = −3,853.",
+          "expression": "248 − 4,101 = −3,853",
+          "latex": "248 - 4{,}101 = -3{,}853"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3853
+        },
+        {
+          "type": "integer",
+          "value": -4147
+        },
+        {
+          "type": "integer",
+          "value": 4349
+        }
+      ],
+      "metadata": {
+        "operands": [
+          248,
+          4101
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:0",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 7?",
+      "latex": "9 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 63
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "9 × 7 = 63",
+          "latex": "9 \\times 7 = 63"
+        },
+        {
+          "explanation": "So 9 × 7 = 63.",
+          "expression": "9 × 7 = 63",
+          "latex": "9 \\times 7 = 63"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 56
+        },
+        {
+          "type": "integer",
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:1",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 7 × 7?",
+      "latex": "7 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 49
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "7 × 7 = 49",
+          "latex": "7 \\times 7 = 49"
+        },
+        {
+          "explanation": "So 7 × 7 = 49.",
+          "expression": "7 × 7 = 49",
+          "latex": "7 \\times 7 = 49"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42
+        },
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 94
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:2",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 3?",
+      "latex": "9 \\times 3",
+      "answer": {
+        "type": "integer",
+        "value": 27
+      },
+      "steps": [
+        {
+          "explanation": "Use the 3 times table.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        },
+        {
+          "explanation": "So 9 × 3 = 27.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:3",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 5 × 9?",
+      "latex": "5 \\times 9",
+      "answer": {
+        "type": "integer",
+        "value": 45
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "So 5 × 9 = 45.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "operands": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:4",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 3 × 4?",
+      "latex": "3 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Use the 4 times table.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "explanation": "So 3 × 4 = 12.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "operands": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:0:neg",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 7?",
+      "latex": "9 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 63
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "9 × 7 = 63",
+          "latex": "9 \\times 7 = 63"
+        },
+        {
+          "explanation": "So 9 × 7 = 63.",
+          "expression": "9 × 7 = 63",
+          "latex": "9 \\times 7 = 63"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 56
+        },
+        {
+          "type": "integer",
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:1:neg",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 7 × 7?",
+      "latex": "7 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 49
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "7 × 7 = 49",
+          "latex": "7 \\times 7 = 49"
+        },
+        {
+          "explanation": "So 7 × 7 = 49.",
+          "expression": "7 × 7 = 49",
+          "latex": "7 \\times 7 = 49"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42
+        },
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 94
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:2:neg",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 3?",
+      "latex": "9 \\times 3",
+      "answer": {
+        "type": "integer",
+        "value": 27
+      },
+      "steps": [
+        {
+          "explanation": "Use the 3 times table.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        },
+        {
+          "explanation": "So 9 × 3 = 27.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:3:neg",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 5 × 9?",
+      "latex": "5 \\times 9",
+      "answer": {
+        "type": "integer",
+        "value": 45
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "So 5 × 9 = 45.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "operands": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:easy:4:neg",
+      "topicId": "multiplication",
+      "difficulty": "easy",
+      "prompt": "What is 3 × 4?",
+      "latex": "3 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Use the 4 times table.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "explanation": "So 3 × 4 = 12.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "operands": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:0",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 69 × 5?",
+      "latex": "69 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 345
+      },
+      "steps": [
+        {
+          "explanation": "Split 69 into 60 + 9.",
+          "expression": "69 = 60 + 9",
+          "latex": "69 = 60 + 9"
+        },
+        {
+          "explanation": "Multiply 60 by 5.",
+          "expression": "60 × 5 = 300",
+          "latex": "60 \\times 5 = 300"
+        },
+        {
+          "explanation": "Multiply 9 by 5.",
+          "expression": "9 × 5 = 45",
+          "latex": "9 \\times 5 = 45"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "300 + 45 = 345",
+          "latex": "300 + 45 = 345"
+        },
+        {
+          "explanation": "So 69 × 5 = 345.",
+          "expression": "69 × 5 = 345",
+          "latex": "69 \\times 5 = 345"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 340
+        },
+        {
+          "type": "integer",
+          "value": 414
+        },
+        {
+          "type": "integer",
+          "value": 74
+        }
+      ],
+      "metadata": {
+        "operands": [
+          69,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:1",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 33 × 4?",
+      "latex": "33 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 132
+      },
+      "steps": [
+        {
+          "explanation": "Split 33 into 30 + 3.",
+          "expression": "33 = 30 + 3",
+          "latex": "33 = 30 + 3"
+        },
+        {
+          "explanation": "Multiply 30 by 4.",
+          "expression": "30 × 4 = 120",
+          "latex": "30 \\times 4 = 120"
+        },
+        {
+          "explanation": "Multiply 3 by 4.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "120 + 12 = 132",
+          "latex": "120 + 12 = 132"
+        },
+        {
+          "explanation": "So 33 × 4 = 132.",
+          "expression": "33 × 4 = 132",
+          "latex": "33 \\times 4 = 132"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 128
+        },
+        {
+          "type": "integer",
+          "value": 165
+        },
+        {
+          "type": "integer",
+          "value": 37
+        }
+      ],
+      "metadata": {
+        "operands": [
+          33,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:2",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 85 × 7?",
+      "latex": "85 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 595
+      },
+      "steps": [
+        {
+          "explanation": "Split 85 into 80 + 5.",
+          "expression": "85 = 80 + 5",
+          "latex": "85 = 80 + 5"
+        },
+        {
+          "explanation": "Multiply 80 by 7.",
+          "expression": "80 × 7 = 560",
+          "latex": "80 \\times 7 = 560"
+        },
+        {
+          "explanation": "Multiply 5 by 7.",
+          "expression": "5 × 7 = 35",
+          "latex": "5 \\times 7 = 35"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "560 + 35 = 595",
+          "latex": "560 + 35 = 595"
+        },
+        {
+          "explanation": "So 85 × 7 = 595.",
+          "expression": "85 × 7 = 595",
+          "latex": "85 \\times 7 = 595"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 588
+        },
+        {
+          "type": "integer",
+          "value": 680
+        },
+        {
+          "type": "integer",
+          "value": 92
+        }
+      ],
+      "metadata": {
+        "operands": [
+          85,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:3",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 33 × 2?",
+      "latex": "33 \\times 2",
+      "answer": {
+        "type": "integer",
+        "value": 66
+      },
+      "steps": [
+        {
+          "explanation": "Split 33 into 30 + 3.",
+          "expression": "33 = 30 + 3",
+          "latex": "33 = 30 + 3"
+        },
+        {
+          "explanation": "Multiply 30 by 2.",
+          "expression": "30 × 2 = 60",
+          "latex": "30 \\times 2 = 60"
+        },
+        {
+          "explanation": "Multiply 3 by 2.",
+          "expression": "3 × 2 = 6",
+          "latex": "3 \\times 2 = 6"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "60 + 6 = 66",
+          "latex": "60 + 6 = 66"
+        },
+        {
+          "explanation": "So 33 × 2 = 66.",
+          "expression": "33 × 2 = 66",
+          "latex": "33 \\times 2 = 66"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 99
+        },
+        {
+          "type": "integer",
+          "value": 35
+        }
+      ],
+      "metadata": {
+        "operands": [
+          33,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:4",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 63 × 6?",
+      "latex": "63 \\times 6",
+      "answer": {
+        "type": "integer",
+        "value": 378
+      },
+      "steps": [
+        {
+          "explanation": "Split 63 into 60 + 3.",
+          "expression": "63 = 60 + 3",
+          "latex": "63 = 60 + 3"
+        },
+        {
+          "explanation": "Multiply 60 by 6.",
+          "expression": "60 × 6 = 360",
+          "latex": "60 \\times 6 = 360"
+        },
+        {
+          "explanation": "Multiply 3 by 6.",
+          "expression": "3 × 6 = 18",
+          "latex": "3 \\times 6 = 18"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "360 + 18 = 378",
+          "latex": "360 + 18 = 378"
+        },
+        {
+          "explanation": "So 63 × 6 = 378.",
+          "expression": "63 × 6 = 378",
+          "latex": "63 \\times 6 = 378"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 372
+        },
+        {
+          "type": "integer",
+          "value": 441
+        },
+        {
+          "type": "integer",
+          "value": 69
+        }
+      ],
+      "metadata": {
+        "operands": [
+          63,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:0:neg",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 69 × 5?",
+      "latex": "69 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 345
+      },
+      "steps": [
+        {
+          "explanation": "Split 69 into 60 + 9.",
+          "expression": "69 = 60 + 9",
+          "latex": "69 = 60 + 9"
+        },
+        {
+          "explanation": "Multiply 60 by 5.",
+          "expression": "60 × 5 = 300",
+          "latex": "60 \\times 5 = 300"
+        },
+        {
+          "explanation": "Multiply 9 by 5.",
+          "expression": "9 × 5 = 45",
+          "latex": "9 \\times 5 = 45"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "300 + 45 = 345",
+          "latex": "300 + 45 = 345"
+        },
+        {
+          "explanation": "So 69 × 5 = 345.",
+          "expression": "69 × 5 = 345",
+          "latex": "69 \\times 5 = 345"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 340
+        },
+        {
+          "type": "integer",
+          "value": 414
+        },
+        {
+          "type": "integer",
+          "value": 74
+        }
+      ],
+      "metadata": {
+        "operands": [
+          69,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:1:neg",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 33 × 4?",
+      "latex": "33 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 132
+      },
+      "steps": [
+        {
+          "explanation": "Split 33 into 30 + 3.",
+          "expression": "33 = 30 + 3",
+          "latex": "33 = 30 + 3"
+        },
+        {
+          "explanation": "Multiply 30 by 4.",
+          "expression": "30 × 4 = 120",
+          "latex": "30 \\times 4 = 120"
+        },
+        {
+          "explanation": "Multiply 3 by 4.",
+          "expression": "3 × 4 = 12",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "120 + 12 = 132",
+          "latex": "120 + 12 = 132"
+        },
+        {
+          "explanation": "So 33 × 4 = 132.",
+          "expression": "33 × 4 = 132",
+          "latex": "33 \\times 4 = 132"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 128
+        },
+        {
+          "type": "integer",
+          "value": 165
+        },
+        {
+          "type": "integer",
+          "value": 37
+        }
+      ],
+      "metadata": {
+        "operands": [
+          33,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:2:neg",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 85 × 7?",
+      "latex": "85 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 595
+      },
+      "steps": [
+        {
+          "explanation": "Split 85 into 80 + 5.",
+          "expression": "85 = 80 + 5",
+          "latex": "85 = 80 + 5"
+        },
+        {
+          "explanation": "Multiply 80 by 7.",
+          "expression": "80 × 7 = 560",
+          "latex": "80 \\times 7 = 560"
+        },
+        {
+          "explanation": "Multiply 5 by 7.",
+          "expression": "5 × 7 = 35",
+          "latex": "5 \\times 7 = 35"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "560 + 35 = 595",
+          "latex": "560 + 35 = 595"
+        },
+        {
+          "explanation": "So 85 × 7 = 595.",
+          "expression": "85 × 7 = 595",
+          "latex": "85 \\times 7 = 595"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 588
+        },
+        {
+          "type": "integer",
+          "value": 680
+        },
+        {
+          "type": "integer",
+          "value": 92
+        }
+      ],
+      "metadata": {
+        "operands": [
+          85,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:3:neg",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 33 × 2?",
+      "latex": "33 \\times 2",
+      "answer": {
+        "type": "integer",
+        "value": 66
+      },
+      "steps": [
+        {
+          "explanation": "Split 33 into 30 + 3.",
+          "expression": "33 = 30 + 3",
+          "latex": "33 = 30 + 3"
+        },
+        {
+          "explanation": "Multiply 30 by 2.",
+          "expression": "30 × 2 = 60",
+          "latex": "30 \\times 2 = 60"
+        },
+        {
+          "explanation": "Multiply 3 by 2.",
+          "expression": "3 × 2 = 6",
+          "latex": "3 \\times 2 = 6"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "60 + 6 = 66",
+          "latex": "60 + 6 = 66"
+        },
+        {
+          "explanation": "So 33 × 2 = 66.",
+          "expression": "33 × 2 = 66",
+          "latex": "33 \\times 2 = 66"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 99
+        },
+        {
+          "type": "integer",
+          "value": 35
+        }
+      ],
+      "metadata": {
+        "operands": [
+          33,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:medium:4:neg",
+      "topicId": "multiplication",
+      "difficulty": "medium",
+      "prompt": "What is 63 × 6?",
+      "latex": "63 \\times 6",
+      "answer": {
+        "type": "integer",
+        "value": 378
+      },
+      "steps": [
+        {
+          "explanation": "Split 63 into 60 + 3.",
+          "expression": "63 = 60 + 3",
+          "latex": "63 = 60 + 3"
+        },
+        {
+          "explanation": "Multiply 60 by 6.",
+          "expression": "60 × 6 = 360",
+          "latex": "60 \\times 6 = 360"
+        },
+        {
+          "explanation": "Multiply 3 by 6.",
+          "expression": "3 × 6 = 18",
+          "latex": "3 \\times 6 = 18"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "360 + 18 = 378",
+          "latex": "360 + 18 = 378"
+        },
+        {
+          "explanation": "So 63 × 6 = 378.",
+          "expression": "63 × 6 = 378",
+          "latex": "63 \\times 6 = 378"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 372
+        },
+        {
+          "type": "integer",
+          "value": 441
+        },
+        {
+          "type": "integer",
+          "value": 69
+        }
+      ],
+      "metadata": {
+        "operands": [
+          63,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:0",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 272 × 14?",
+      "latex": "272 \\times 14",
+      "answer": {
+        "type": "integer",
+        "value": 3808
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 272 by 4 (the ones).",
+          "expression": "272 × 4 = 1,088",
+          "latex": "272 \\times 4 = 1{,}088"
+        },
+        {
+          "explanation": "Multiply 272 by 10 (the tens).",
+          "expression": "272 × 10 = 2,720",
+          "latex": "272 \\times 10 = 2{,}720"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "1,088 + 2,720 = 3,808",
+          "latex": "1{,}088 + 2{,}720 = 3{,}808"
+        },
+        {
+          "explanation": "So 272 × 14 = 3,808.",
+          "expression": "272 × 14 = 3,808",
+          "latex": "272 \\times 14 = 3{,}808"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3794
+        },
+        {
+          "type": "integer",
+          "value": 4080
+        },
+        {
+          "type": "integer",
+          "value": 286
+        }
+      ],
+      "metadata": {
+        "operands": [
+          272,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:1",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 654 × 23?",
+      "latex": "654 \\times 23",
+      "answer": {
+        "type": "integer",
+        "value": 15042
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 654 by 3 (the ones).",
+          "expression": "654 × 3 = 1,962",
+          "latex": "654 \\times 3 = 1{,}962"
+        },
+        {
+          "explanation": "Multiply 654 by 20 (the tens).",
+          "expression": "654 × 20 = 13,080",
+          "latex": "654 \\times 20 = 13{,}080"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "1,962 + 13,080 = 15,042",
+          "latex": "1{,}962 + 13{,}080 = 15{,}042"
+        },
+        {
+          "explanation": "So 654 × 23 = 15,042.",
+          "expression": "654 × 23 = 15,042",
+          "latex": "654 \\times 23 = 15{,}042"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 15019
+        },
+        {
+          "type": "integer",
+          "value": 15696
+        },
+        {
+          "type": "integer",
+          "value": 677
+        }
+      ],
+      "metadata": {
+        "operands": [
+          654,
+          23
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:2",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 60 × 97?",
+      "latex": "60 \\times 97",
+      "answer": {
+        "type": "integer",
+        "value": 5820
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 60 by 7 (the ones).",
+          "expression": "60 × 7 = 420",
+          "latex": "60 \\times 7 = 420"
+        },
+        {
+          "explanation": "Multiply 60 by 90 (the tens).",
+          "expression": "60 × 90 = 5,400",
+          "latex": "60 \\times 90 = 5{,}400"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "420 + 5,400 = 5,820",
+          "latex": "420 + 5{,}400 = 5{,}820"
+        },
+        {
+          "explanation": "So 60 × 97 = 5,820.",
+          "expression": "60 × 97 = 5,820",
+          "latex": "60 \\times 97 = 5{,}820"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5723
+        },
+        {
+          "type": "integer",
+          "value": 5880
+        },
+        {
+          "type": "integer",
+          "value": 157
+        }
+      ],
+      "metadata": {
+        "operands": [
+          60,
+          97
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:3",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 25 × 53?",
+      "latex": "25 \\times 53",
+      "answer": {
+        "type": "integer",
+        "value": 1325
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 25 by 3 (the ones).",
+          "expression": "25 × 3 = 75",
+          "latex": "25 \\times 3 = 75"
+        },
+        {
+          "explanation": "Multiply 25 by 50 (the tens).",
+          "expression": "25 × 50 = 1,250",
+          "latex": "25 \\times 50 = 1{,}250"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "75 + 1,250 = 1,325",
+          "latex": "75 + 1{,}250 = 1{,}325"
+        },
+        {
+          "explanation": "So 25 × 53 = 1,325.",
+          "expression": "25 × 53 = 1,325",
+          "latex": "25 \\times 53 = 1{,}325"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1272
+        },
+        {
+          "type": "integer",
+          "value": 1350
+        },
+        {
+          "type": "integer",
+          "value": 78
+        }
+      ],
+      "metadata": {
+        "operands": [
+          25,
+          53
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:4",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 552 × 41?",
+      "latex": "552 \\times 41",
+      "answer": {
+        "type": "integer",
+        "value": 22632
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 552 by 1 (the ones).",
+          "expression": "552 × 1 = 552",
+          "latex": "552 \\times 1 = 552"
+        },
+        {
+          "explanation": "Multiply 552 by 40 (the tens).",
+          "expression": "552 × 40 = 22,080",
+          "latex": "552 \\times 40 = 22{,}080"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "552 + 22,080 = 22,632",
+          "latex": "552 + 22{,}080 = 22{,}632"
+        },
+        {
+          "explanation": "So 552 × 41 = 22,632.",
+          "expression": "552 × 41 = 22,632",
+          "latex": "552 \\times 41 = 22{,}632"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 22591
+        },
+        {
+          "type": "integer",
+          "value": 23184
+        },
+        {
+          "type": "integer",
+          "value": 593
+        }
+      ],
+      "metadata": {
+        "operands": [
+          552,
+          41
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:0:neg",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is −272 × 14?",
+      "latex": "-272 \\times 14",
+      "answer": {
+        "type": "integer",
+        "value": -3808
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first."
+        },
+        {
+          "explanation": "Multiply 272 by 4 (the ones).",
+          "expression": "272 × 4 = 1,088",
+          "latex": "272 \\times 4 = 1{,}088"
+        },
+        {
+          "explanation": "Multiply 272 by 10 (the tens).",
+          "expression": "272 × 10 = 2,720",
+          "latex": "272 \\times 10 = 2{,}720"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "1,088 + 2,720 = 3,808",
+          "latex": "1{,}088 + 2{,}720 = 3{,}808"
+        },
+        {
+          "explanation": "One of the numbers is negative, so the answer is negative."
+        },
+        {
+          "explanation": "So −272 × 14 = −3,808.",
+          "expression": "−272 × 14 = −3,808",
+          "latex": "-272 \\times 14 = -3{,}808"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3808
+        },
+        {
+          "type": "integer",
+          "value": -3794
+        },
+        {
+          "type": "integer",
+          "value": -4080
+        }
+      ],
+      "metadata": {
+        "operands": [
+          -272,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:1:neg",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 654 × 23?",
+      "latex": "654 \\times 23",
+      "answer": {
+        "type": "integer",
+        "value": 15042
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 654 by 3 (the ones).",
+          "expression": "654 × 3 = 1,962",
+          "latex": "654 \\times 3 = 1{,}962"
+        },
+        {
+          "explanation": "Multiply 654 by 20 (the tens).",
+          "expression": "654 × 20 = 13,080",
+          "latex": "654 \\times 20 = 13{,}080"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "1,962 + 13,080 = 15,042",
+          "latex": "1{,}962 + 13{,}080 = 15{,}042"
+        },
+        {
+          "explanation": "So 654 × 23 = 15,042.",
+          "expression": "654 × 23 = 15,042",
+          "latex": "654 \\times 23 = 15{,}042"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 15019
+        },
+        {
+          "type": "integer",
+          "value": 15696
+        },
+        {
+          "type": "integer",
+          "value": 677
+        }
+      ],
+      "metadata": {
+        "operands": [
+          654,
+          23
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:2:neg",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 60 × 97?",
+      "latex": "60 \\times 97",
+      "answer": {
+        "type": "integer",
+        "value": 5820
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 60 by 7 (the ones).",
+          "expression": "60 × 7 = 420",
+          "latex": "60 \\times 7 = 420"
+        },
+        {
+          "explanation": "Multiply 60 by 90 (the tens).",
+          "expression": "60 × 90 = 5,400",
+          "latex": "60 \\times 90 = 5{,}400"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "420 + 5,400 = 5,820",
+          "latex": "420 + 5{,}400 = 5{,}820"
+        },
+        {
+          "explanation": "So 60 × 97 = 5,820.",
+          "expression": "60 × 97 = 5,820",
+          "latex": "60 \\times 97 = 5{,}820"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5723
+        },
+        {
+          "type": "integer",
+          "value": 5880
+        },
+        {
+          "type": "integer",
+          "value": 157
+        }
+      ],
+      "metadata": {
+        "operands": [
+          60,
+          97
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:3:neg",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 25 × 53?",
+      "latex": "25 \\times 53",
+      "answer": {
+        "type": "integer",
+        "value": 1325
+      },
+      "steps": [
+        {
+          "explanation": "Multiply 25 by 3 (the ones).",
+          "expression": "25 × 3 = 75",
+          "latex": "25 \\times 3 = 75"
+        },
+        {
+          "explanation": "Multiply 25 by 50 (the tens).",
+          "expression": "25 × 50 = 1,250",
+          "latex": "25 \\times 50 = 1{,}250"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "75 + 1,250 = 1,325",
+          "latex": "75 + 1{,}250 = 1{,}325"
+        },
+        {
+          "explanation": "So 25 × 53 = 1,325.",
+          "expression": "25 × 53 = 1,325",
+          "latex": "25 \\times 53 = 1{,}325"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1272
+        },
+        {
+          "type": "integer",
+          "value": 1350
+        },
+        {
+          "type": "integer",
+          "value": 78
+        }
+      ],
+      "metadata": {
+        "operands": [
+          25,
+          53
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:multiplication:hard:4:neg",
+      "topicId": "multiplication",
+      "difficulty": "hard",
+      "prompt": "What is 552 × (−41)?",
+      "latex": "552 \\times (-41)",
+      "answer": {
+        "type": "integer",
+        "value": -22632
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first."
+        },
+        {
+          "explanation": "Multiply 552 by 1 (the ones).",
+          "expression": "552 × 1 = 552",
+          "latex": "552 \\times 1 = 552"
+        },
+        {
+          "explanation": "Multiply 552 by 40 (the tens).",
+          "expression": "552 × 40 = 22,080",
+          "latex": "552 \\times 40 = 22{,}080"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "552 + 22,080 = 22,632",
+          "latex": "552 + 22{,}080 = 22{,}632"
+        },
+        {
+          "explanation": "One of the numbers is negative, so the answer is negative."
+        },
+        {
+          "explanation": "So 552 × (−41) = −22,632.",
+          "expression": "552 × (−41) = −22,632",
+          "latex": "552 \\times (-41) = -22{,}632"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 22632
+        },
+        {
+          "type": "integer",
+          "value": -22591
+        },
+        {
+          "type": "integer",
+          "value": -23184
+        }
+      ],
+      "metadata": {
+        "operands": [
+          552,
+          -41
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:0",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 30 ÷ 3?",
+      "latex": "30 \\div 3",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Use the 3 times table.",
+          "expression": "10 × 3 = 30",
+          "latex": "10 \\times 3 = 30"
+        },
+        {
+          "explanation": "So 30 ÷ 3 = 10.",
+          "expression": "30 ÷ 3 = 10",
+          "latex": "30 \\div 3 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 100
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "dividend": 30,
+        "divisor": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:1",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 42 ÷ 6?",
+      "latex": "42 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Use the 6 times table.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So 42 ÷ 6 = 7.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "dividend": 42,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:2",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 24 ÷ 4?",
+      "latex": "24 \\div 4",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Use the 4 times table.",
+          "expression": "6 × 4 = 24",
+          "latex": "6 \\times 4 = 24"
+        },
+        {
+          "explanation": "So 24 ÷ 4 = 6.",
+          "expression": "24 ÷ 4 = 6",
+          "latex": "24 \\div 4 = 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "dividend": 24,
+        "divisor": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:3",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 21 ÷ 7?",
+      "latex": "21 \\div 7",
+      "answer": {
+        "type": "integer",
+        "value": 3
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        },
+        {
+          "explanation": "So 21 ÷ 7 = 3.",
+          "expression": "21 ÷ 7 = 3",
+          "latex": "21 \\div 7 = 3"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 13
+        }
+      ],
+      "metadata": {
+        "dividend": 21,
+        "divisor": 7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:4",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 81 ÷ 9?",
+      "latex": "81 \\div 9",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "9 × 9 = 81",
+          "latex": "9 \\times 9 = 81"
+        },
+        {
+          "explanation": "So 81 ÷ 9 = 9.",
+          "expression": "81 ÷ 9 = 9",
+          "latex": "81 \\div 9 = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "dividend": 81,
+        "divisor": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:0:neg",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 30 ÷ 3?",
+      "latex": "30 \\div 3",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Use the 3 times table.",
+          "expression": "10 × 3 = 30",
+          "latex": "10 \\times 3 = 30"
+        },
+        {
+          "explanation": "So 30 ÷ 3 = 10.",
+          "expression": "30 ÷ 3 = 10",
+          "latex": "30 \\div 3 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 100
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "dividend": 30,
+        "divisor": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:1:neg",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 42 ÷ 6?",
+      "latex": "42 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Use the 6 times table.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So 42 ÷ 6 = 7.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": -3
+        }
+      ],
+      "metadata": {
+        "dividend": 42,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:2:neg",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 24 ÷ 4?",
+      "latex": "24 \\div 4",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Use the 4 times table.",
+          "expression": "6 × 4 = 24",
+          "latex": "6 \\times 4 = 24"
+        },
+        {
+          "explanation": "So 24 ÷ 4 = 6.",
+          "expression": "24 ÷ 4 = 6",
+          "latex": "24 \\div 4 = 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": -4
+        }
+      ],
+      "metadata": {
+        "dividend": 24,
+        "divisor": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:3:neg",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 21 ÷ 7?",
+      "latex": "21 \\div 7",
+      "answer": {
+        "type": "integer",
+        "value": 3
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        },
+        {
+          "explanation": "So 21 ÷ 7 = 3.",
+          "expression": "21 ÷ 7 = 3",
+          "latex": "21 \\div 7 = 3"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 13
+        }
+      ],
+      "metadata": {
+        "dividend": 21,
+        "divisor": 7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:easy:4:neg",
+      "topicId": "division",
+      "difficulty": "easy",
+      "prompt": "What is 81 ÷ 9?",
+      "latex": "81 \\div 9",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "9 × 9 = 81",
+          "latex": "9 \\times 9 = 81"
+        },
+        {
+          "explanation": "So 81 ÷ 9 = 9.",
+          "expression": "81 ÷ 9 = 9",
+          "latex": "81 \\div 9 = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "dividend": 81,
+        "divisor": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:0",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 515 ÷ 5?",
+      "latex": "515 \\div 5",
+      "answer": {
+        "type": "integer",
+        "value": 103
+      },
+      "steps": [
+        {
+          "explanation": "How many 5s go into 5? 1 exactly.",
+          "expression": "5 ÷ 5 = 1",
+          "latex": "5 \\div 5 = 1"
+        },
+        {
+          "explanation": "How many 5s go into 1? 0, with 1 left over. Carry the 1.",
+          "expression": "1 ÷ 5 = 0 r 1",
+          "latex": "1 \\div 5 = 0 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 15? 3 exactly.",
+          "expression": "15 ÷ 5 = 3",
+          "latex": "15 \\div 5 = 3"
+        },
+        {
+          "explanation": "So 515 ÷ 5 = 103.",
+          "expression": "515 ÷ 5 = 103",
+          "latex": "515 \\div 5 = 103"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 510
+        },
+        {
+          "type": "integer",
+          "value": 301
+        }
+      ],
+      "metadata": {
+        "dividend": 515,
+        "divisor": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:1",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 944 ÷ 8?",
+      "latex": "944 \\div 8",
+      "answer": {
+        "type": "integer",
+        "value": 118
+      },
+      "steps": [
+        {
+          "explanation": "How many 8s go into 9? 1, with 1 left over. Carry the 1.",
+          "expression": "9 ÷ 8 = 1 r 1",
+          "latex": "9 \\div 8 = 1 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 8s go into 14? 1, with 6 left over. Carry the 6.",
+          "expression": "14 ÷ 8 = 1 r 6",
+          "latex": "14 \\div 8 = 1 \\text{ r } 6"
+        },
+        {
+          "explanation": "How many 8s go into 64? 8 exactly.",
+          "expression": "64 ÷ 8 = 8",
+          "latex": "64 \\div 8 = 8"
+        },
+        {
+          "explanation": "So 944 ÷ 8 = 118.",
+          "expression": "944 ÷ 8 = 118",
+          "latex": "944 \\div 8 = 118"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 936
+        },
+        {
+          "type": "integer",
+          "value": 811
+        },
+        {
+          "type": "integer",
+          "value": 1108
+        }
+      ],
+      "metadata": {
+        "dividend": 944,
+        "divisor": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:2",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 522 ÷ 6?",
+      "latex": "522 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 87
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 5, so start with 52."
+        },
+        {
+          "explanation": "How many 6s go into 52? 8, with 4 left over. Carry the 4.",
+          "expression": "52 ÷ 6 = 8 r 4",
+          "latex": "52 \\div 6 = 8 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 6s go into 42? 7 exactly.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So 522 ÷ 6 = 87.",
+          "expression": "522 ÷ 6 = 87",
+          "latex": "522 \\div 6 = 87"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 516
+        },
+        {
+          "type": "integer",
+          "value": 78
+        },
+        {
+          "type": "integer",
+          "value": 807
+        }
+      ],
+      "metadata": {
+        "dividend": 522,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:3",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 684 ÷ 4?",
+      "latex": "684 \\div 4",
+      "answer": {
+        "type": "integer",
+        "value": 171
+      },
+      "steps": [
+        {
+          "explanation": "How many 4s go into 6? 1, with 2 left over. Carry the 2.",
+          "expression": "6 ÷ 4 = 1 r 2",
+          "latex": "6 \\div 4 = 1 \\text{ r } 2"
+        },
+        {
+          "explanation": "How many 4s go into 28? 7 exactly.",
+          "expression": "28 ÷ 4 = 7",
+          "latex": "28 \\div 4 = 7"
+        },
+        {
+          "explanation": "How many 4s go into 4? 1 exactly.",
+          "expression": "4 ÷ 4 = 1",
+          "latex": "4 \\div 4 = 1"
+        },
+        {
+          "explanation": "So 684 ÷ 4 = 171.",
+          "expression": "684 ÷ 4 = 171",
+          "latex": "684 \\div 4 = 171"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 680
+        },
+        {
+          "type": "integer",
+          "value": 1701
+        },
+        {
+          "type": "integer",
+          "value": 170
+        }
+      ],
+      "metadata": {
+        "dividend": 684,
+        "divisor": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:4",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 354 ÷ 6?",
+      "latex": "354 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 59
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 3, so start with 35."
+        },
+        {
+          "explanation": "How many 6s go into 35? 5, with 5 left over. Carry the 5.",
+          "expression": "35 ÷ 6 = 5 r 5",
+          "latex": "35 \\div 6 = 5 \\text{ r } 5"
+        },
+        {
+          "explanation": "How many 6s go into 54? 9 exactly.",
+          "expression": "54 ÷ 6 = 9",
+          "latex": "54 \\div 6 = 9"
+        },
+        {
+          "explanation": "So 354 ÷ 6 = 59.",
+          "expression": "354 ÷ 6 = 59",
+          "latex": "354 \\div 6 = 59"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 348
+        },
+        {
+          "type": "integer",
+          "value": 95
+        },
+        {
+          "type": "integer",
+          "value": 509
+        }
+      ],
+      "metadata": {
+        "dividend": 354,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:0:neg",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 515 ÷ 5?",
+      "latex": "515 \\div 5",
+      "answer": {
+        "type": "integer",
+        "value": 103
+      },
+      "steps": [
+        {
+          "explanation": "How many 5s go into 5? 1 exactly.",
+          "expression": "5 ÷ 5 = 1",
+          "latex": "5 \\div 5 = 1"
+        },
+        {
+          "explanation": "How many 5s go into 1? 0, with 1 left over. Carry the 1.",
+          "expression": "1 ÷ 5 = 0 r 1",
+          "latex": "1 \\div 5 = 0 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 15? 3 exactly.",
+          "expression": "15 ÷ 5 = 3",
+          "latex": "15 \\div 5 = 3"
+        },
+        {
+          "explanation": "So 515 ÷ 5 = 103.",
+          "expression": "515 ÷ 5 = 103",
+          "latex": "515 \\div 5 = 103"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 510
+        },
+        {
+          "type": "integer",
+          "value": 301
+        }
+      ],
+      "metadata": {
+        "dividend": 515,
+        "divisor": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:1:neg",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 944 ÷ 8?",
+      "latex": "944 \\div 8",
+      "answer": {
+        "type": "integer",
+        "value": 118
+      },
+      "steps": [
+        {
+          "explanation": "How many 8s go into 9? 1, with 1 left over. Carry the 1.",
+          "expression": "9 ÷ 8 = 1 r 1",
+          "latex": "9 \\div 8 = 1 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 8s go into 14? 1, with 6 left over. Carry the 6.",
+          "expression": "14 ÷ 8 = 1 r 6",
+          "latex": "14 \\div 8 = 1 \\text{ r } 6"
+        },
+        {
+          "explanation": "How many 8s go into 64? 8 exactly.",
+          "expression": "64 ÷ 8 = 8",
+          "latex": "64 \\div 8 = 8"
+        },
+        {
+          "explanation": "So 944 ÷ 8 = 118.",
+          "expression": "944 ÷ 8 = 118",
+          "latex": "944 \\div 8 = 118"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 936
+        },
+        {
+          "type": "integer",
+          "value": 811
+        },
+        {
+          "type": "integer",
+          "value": 1108
+        }
+      ],
+      "metadata": {
+        "dividend": 944,
+        "divisor": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:2:neg",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 522 ÷ 6?",
+      "latex": "522 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 87
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 5, so start with 52."
+        },
+        {
+          "explanation": "How many 6s go into 52? 8, with 4 left over. Carry the 4.",
+          "expression": "52 ÷ 6 = 8 r 4",
+          "latex": "52 \\div 6 = 8 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 6s go into 42? 7 exactly.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So 522 ÷ 6 = 87.",
+          "expression": "522 ÷ 6 = 87",
+          "latex": "522 \\div 6 = 87"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 516
+        },
+        {
+          "type": "integer",
+          "value": 78
+        },
+        {
+          "type": "integer",
+          "value": 807
+        }
+      ],
+      "metadata": {
+        "dividend": 522,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:3:neg",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 684 ÷ 4?",
+      "latex": "684 \\div 4",
+      "answer": {
+        "type": "integer",
+        "value": 171
+      },
+      "steps": [
+        {
+          "explanation": "How many 4s go into 6? 1, with 2 left over. Carry the 2.",
+          "expression": "6 ÷ 4 = 1 r 2",
+          "latex": "6 \\div 4 = 1 \\text{ r } 2"
+        },
+        {
+          "explanation": "How many 4s go into 28? 7 exactly.",
+          "expression": "28 ÷ 4 = 7",
+          "latex": "28 \\div 4 = 7"
+        },
+        {
+          "explanation": "How many 4s go into 4? 1 exactly.",
+          "expression": "4 ÷ 4 = 1",
+          "latex": "4 \\div 4 = 1"
+        },
+        {
+          "explanation": "So 684 ÷ 4 = 171.",
+          "expression": "684 ÷ 4 = 171",
+          "latex": "684 \\div 4 = 171"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 680
+        },
+        {
+          "type": "integer",
+          "value": 1701
+        },
+        {
+          "type": "integer",
+          "value": 170
+        }
+      ],
+      "metadata": {
+        "dividend": 684,
+        "divisor": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:medium:4:neg",
+      "topicId": "division",
+      "difficulty": "medium",
+      "prompt": "What is 354 ÷ 6?",
+      "latex": "354 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 59
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 3, so start with 35."
+        },
+        {
+          "explanation": "How many 6s go into 35? 5, with 5 left over. Carry the 5.",
+          "expression": "35 ÷ 6 = 5 r 5",
+          "latex": "35 \\div 6 = 5 \\text{ r } 5"
+        },
+        {
+          "explanation": "How many 6s go into 54? 9 exactly.",
+          "expression": "54 ÷ 6 = 9",
+          "latex": "54 \\div 6 = 9"
+        },
+        {
+          "explanation": "So 354 ÷ 6 = 59.",
+          "expression": "354 ÷ 6 = 59",
+          "latex": "354 \\div 6 = 59"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 348
+        },
+        {
+          "type": "integer",
+          "value": 95
+        },
+        {
+          "type": "integer",
+          "value": 509
+        }
+      ],
+      "metadata": {
+        "dividend": 354,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:0",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 671 ÷ 2? Give your answer with a remainder.",
+      "latex": "671 \\div 2",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 335,
+        "remainder": 1
+      },
+      "steps": [
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 7? 3, with 1 left over. Carry the 1.",
+          "expression": "7 ÷ 2 = 3 r 1",
+          "latex": "7 \\div 2 = 3 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 11? 5, with 1 left over.",
+          "expression": "11 ÷ 2 = 5 r 1",
+          "latex": "11 \\div 2 = 5 \\text{ r } 1"
+        },
+        {
+          "explanation": "So 671 ÷ 2 = 335 r 1.",
+          "expression": "671 ÷ 2 = 335 r 1",
+          "latex": "671 \\div 2 = 335 \\text{ r } 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 336,
+          "remainder": 1
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1,
+          "remainder": 335
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 335,
+          "remainder": 0
+        }
+      ],
+      "metadata": {
+        "dividend": 671,
+        "divisor": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:1",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 9,167 ÷ 5? Give your answer with a remainder.",
+      "latex": "9{,}167 \\div 5",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 1833,
+        "remainder": 2
+      },
+      "steps": [
+        {
+          "explanation": "How many 5s go into 9? 1, with 4 left over. Carry the 4.",
+          "expression": "9 ÷ 5 = 1 r 4",
+          "latex": "9 \\div 5 = 1 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 5s go into 41? 8, with 1 left over. Carry the 1.",
+          "expression": "41 ÷ 5 = 8 r 1",
+          "latex": "41 \\div 5 = 8 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 16? 3, with 1 left over. Carry the 1.",
+          "expression": "16 ÷ 5 = 3 r 1",
+          "latex": "16 \\div 5 = 3 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 17? 3, with 2 left over.",
+          "expression": "17 ÷ 5 = 3 r 2",
+          "latex": "17 \\div 5 = 3 \\text{ r } 2"
+        },
+        {
+          "explanation": "So 9,167 ÷ 5 = 1,833 r 2.",
+          "expression": "9,167 ÷ 5 = 1,833 r 2",
+          "latex": "9{,}167 \\div 5 = 1{,}833 \\text{ r } 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 1833,
+          "remainder": 3
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1834,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 2,
+          "remainder": 1833
+        }
+      ],
+      "metadata": {
+        "dividend": 9167,
+        "divisor": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:2",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 2,038 ÷ 8? Give your answer with a remainder.",
+      "latex": "2{,}038 \\div 8",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 254,
+        "remainder": 6
+      },
+      "steps": [
+        {
+          "explanation": "8 does not go into 2, so start with 20."
+        },
+        {
+          "explanation": "How many 8s go into 20? 2, with 4 left over. Carry the 4.",
+          "expression": "20 ÷ 8 = 2 r 4",
+          "latex": "20 \\div 8 = 2 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 8s go into 43? 5, with 3 left over. Carry the 3.",
+          "expression": "43 ÷ 8 = 5 r 3",
+          "latex": "43 \\div 8 = 5 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 8s go into 38? 4, with 6 left over.",
+          "expression": "38 ÷ 8 = 4 r 6",
+          "latex": "38 \\div 8 = 4 \\text{ r } 6"
+        },
+        {
+          "explanation": "So 2,038 ÷ 8 = 254 r 6.",
+          "expression": "2,038 ÷ 8 = 254 r 6",
+          "latex": "2{,}038 \\div 8 = 254 \\text{ r } 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 254,
+          "remainder": 7
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 255,
+          "remainder": 6
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 6,
+          "remainder": 254
+        }
+      ],
+      "metadata": {
+        "dividend": 2038,
+        "divisor": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:3",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 2,432 ÷ 6? Give your answer with a remainder.",
+      "latex": "2{,}432 \\div 6",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 405,
+        "remainder": 2
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 2, so start with 24."
+        },
+        {
+          "explanation": "How many 6s go into 24? 4 exactly.",
+          "expression": "24 ÷ 6 = 4",
+          "latex": "24 \\div 6 = 4"
+        },
+        {
+          "explanation": "How many 6s go into 3? 0, with 3 left over. Carry the 3.",
+          "expression": "3 ÷ 6 = 0 r 3",
+          "latex": "3 \\div 6 = 0 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 6s go into 32? 5, with 2 left over.",
+          "expression": "32 ÷ 6 = 5 r 2",
+          "latex": "32 \\div 6 = 5 \\text{ r } 2"
+        },
+        {
+          "explanation": "So 2,432 ÷ 6 = 405 r 2.",
+          "expression": "2,432 ÷ 6 = 405 r 2",
+          "latex": "2{,}432 \\div 6 = 405 \\text{ r } 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 405,
+          "remainder": 3
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 406,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 2,
+          "remainder": 405
+        }
+      ],
+      "metadata": {
+        "dividend": 2432,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:4",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 6,266 ÷ 7? Give your answer with a remainder.",
+      "latex": "6{,}266 \\div 7",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 895,
+        "remainder": 1
+      },
+      "steps": [
+        {
+          "explanation": "7 does not go into 6, so start with 62."
+        },
+        {
+          "explanation": "How many 7s go into 62? 8, with 6 left over. Carry the 6.",
+          "expression": "62 ÷ 7 = 8 r 6",
+          "latex": "62 \\div 7 = 8 \\text{ r } 6"
+        },
+        {
+          "explanation": "How many 7s go into 66? 9, with 3 left over. Carry the 3.",
+          "expression": "66 ÷ 7 = 9 r 3",
+          "latex": "66 \\div 7 = 9 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 7s go into 36? 5, with 1 left over.",
+          "expression": "36 ÷ 7 = 5 r 1",
+          "latex": "36 \\div 7 = 5 \\text{ r } 1"
+        },
+        {
+          "explanation": "So 6,266 ÷ 7 = 895 r 1.",
+          "expression": "6,266 ÷ 7 = 895 r 1",
+          "latex": "6{,}266 \\div 7 = 895 \\text{ r } 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 895,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 896,
+          "remainder": 1
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1,
+          "remainder": 895
+        }
+      ],
+      "metadata": {
+        "dividend": 6266,
+        "divisor": 7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:0:neg",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 671 ÷ 2? Give your answer with a remainder.",
+      "latex": "671 \\div 2",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 335,
+        "remainder": 1
+      },
+      "steps": [
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 7? 3, with 1 left over. Carry the 1.",
+          "expression": "7 ÷ 2 = 3 r 1",
+          "latex": "7 \\div 2 = 3 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 11? 5, with 1 left over.",
+          "expression": "11 ÷ 2 = 5 r 1",
+          "latex": "11 \\div 2 = 5 \\text{ r } 1"
+        },
+        {
+          "explanation": "So 671 ÷ 2 = 335 r 1.",
+          "expression": "671 ÷ 2 = 335 r 1",
+          "latex": "671 \\div 2 = 335 \\text{ r } 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 336,
+          "remainder": 1
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1,
+          "remainder": 335
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 335,
+          "remainder": 0
+        }
+      ],
+      "metadata": {
+        "dividend": 671,
+        "divisor": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:1:neg",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 9,167 ÷ 5? Give your answer with a remainder.",
+      "latex": "9{,}167 \\div 5",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 1833,
+        "remainder": 2
+      },
+      "steps": [
+        {
+          "explanation": "How many 5s go into 9? 1, with 4 left over. Carry the 4.",
+          "expression": "9 ÷ 5 = 1 r 4",
+          "latex": "9 \\div 5 = 1 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 5s go into 41? 8, with 1 left over. Carry the 1.",
+          "expression": "41 ÷ 5 = 8 r 1",
+          "latex": "41 \\div 5 = 8 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 16? 3, with 1 left over. Carry the 1.",
+          "expression": "16 ÷ 5 = 3 r 1",
+          "latex": "16 \\div 5 = 3 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 5s go into 17? 3, with 2 left over.",
+          "expression": "17 ÷ 5 = 3 r 2",
+          "latex": "17 \\div 5 = 3 \\text{ r } 2"
+        },
+        {
+          "explanation": "So 9,167 ÷ 5 = 1,833 r 2.",
+          "expression": "9,167 ÷ 5 = 1,833 r 2",
+          "latex": "9{,}167 \\div 5 = 1{,}833 \\text{ r } 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 1833,
+          "remainder": 3
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1834,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 2,
+          "remainder": 1833
+        }
+      ],
+      "metadata": {
+        "dividend": 9167,
+        "divisor": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:2:neg",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 2,038 ÷ 8? Give your answer with a remainder.",
+      "latex": "2{,}038 \\div 8",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 254,
+        "remainder": 6
+      },
+      "steps": [
+        {
+          "explanation": "8 does not go into 2, so start with 20."
+        },
+        {
+          "explanation": "How many 8s go into 20? 2, with 4 left over. Carry the 4.",
+          "expression": "20 ÷ 8 = 2 r 4",
+          "latex": "20 \\div 8 = 2 \\text{ r } 4"
+        },
+        {
+          "explanation": "How many 8s go into 43? 5, with 3 left over. Carry the 3.",
+          "expression": "43 ÷ 8 = 5 r 3",
+          "latex": "43 \\div 8 = 5 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 8s go into 38? 4, with 6 left over.",
+          "expression": "38 ÷ 8 = 4 r 6",
+          "latex": "38 \\div 8 = 4 \\text{ r } 6"
+        },
+        {
+          "explanation": "So 2,038 ÷ 8 = 254 r 6.",
+          "expression": "2,038 ÷ 8 = 254 r 6",
+          "latex": "2{,}038 \\div 8 = 254 \\text{ r } 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 254,
+          "remainder": 7
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 255,
+          "remainder": 6
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 6,
+          "remainder": 254
+        }
+      ],
+      "metadata": {
+        "dividend": 2038,
+        "divisor": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:3:neg",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 2,432 ÷ 6? Give your answer with a remainder.",
+      "latex": "2{,}432 \\div 6",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 405,
+        "remainder": 2
+      },
+      "steps": [
+        {
+          "explanation": "6 does not go into 2, so start with 24."
+        },
+        {
+          "explanation": "How many 6s go into 24? 4 exactly.",
+          "expression": "24 ÷ 6 = 4",
+          "latex": "24 \\div 6 = 4"
+        },
+        {
+          "explanation": "How many 6s go into 3? 0, with 3 left over. Carry the 3.",
+          "expression": "3 ÷ 6 = 0 r 3",
+          "latex": "3 \\div 6 = 0 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 6s go into 32? 5, with 2 left over.",
+          "expression": "32 ÷ 6 = 5 r 2",
+          "latex": "32 \\div 6 = 5 \\text{ r } 2"
+        },
+        {
+          "explanation": "So 2,432 ÷ 6 = 405 r 2.",
+          "expression": "2,432 ÷ 6 = 405 r 2",
+          "latex": "2{,}432 \\div 6 = 405 \\text{ r } 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 405,
+          "remainder": 3
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 406,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 2,
+          "remainder": 405
+        }
+      ],
+      "metadata": {
+        "dividend": 2432,
+        "divisor": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:division:hard:4:neg",
+      "topicId": "division",
+      "difficulty": "hard",
+      "prompt": "What is 6,266 ÷ 7? Give your answer with a remainder.",
+      "latex": "6{,}266 \\div 7",
+      "answer": {
+        "type": "quotient_remainder",
+        "quotient": 895,
+        "remainder": 1
+      },
+      "steps": [
+        {
+          "explanation": "7 does not go into 6, so start with 62."
+        },
+        {
+          "explanation": "How many 7s go into 62? 8, with 6 left over. Carry the 6.",
+          "expression": "62 ÷ 7 = 8 r 6",
+          "latex": "62 \\div 7 = 8 \\text{ r } 6"
+        },
+        {
+          "explanation": "How many 7s go into 66? 9, with 3 left over. Carry the 3.",
+          "expression": "66 ÷ 7 = 9 r 3",
+          "latex": "66 \\div 7 = 9 \\text{ r } 3"
+        },
+        {
+          "explanation": "How many 7s go into 36? 5, with 1 left over.",
+          "expression": "36 ÷ 7 = 5 r 1",
+          "latex": "36 \\div 7 = 5 \\text{ r } 1"
+        },
+        {
+          "explanation": "So 6,266 ÷ 7 = 895 r 1.",
+          "expression": "6,266 ÷ 7 = 895 r 1",
+          "latex": "6{,}266 \\div 7 = 895 \\text{ r } 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quotient_remainder",
+          "quotient": 895,
+          "remainder": 2
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 896,
+          "remainder": 1
+        },
+        {
+          "type": "quotient_remainder",
+          "quotient": 1,
+          "remainder": 895
+        }
+      ],
+      "metadata": {
+        "dividend": 6266,
+        "divisor": 7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:0",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 4 × 1?",
+      "latex": "4 \\times 1",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Use the 1 times table.",
+          "expression": "4 × 1 = 4",
+          "latex": "4 \\times 1 = 4"
+        },
+        {
+          "explanation": "So 4 × 1 = 4.",
+          "expression": "4 × 1 = 4",
+          "latex": "4 \\times 1 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "factors": [
+          4,
+          1
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:1",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 2 × 5?",
+      "latex": "2 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "2 × 5 = 10",
+          "latex": "2 \\times 5 = 10"
+        },
+        {
+          "explanation": "So 2 × 5 = 10.",
+          "expression": "2 × 5 = 10",
+          "latex": "2 \\times 5 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "factors": [
+          2,
+          5
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:2",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 3 × 5?",
+      "latex": "3 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 15
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "explanation": "So 3 × 5 = 15.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "factors": [
+          3,
+          5
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:3",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 5 × 10?",
+      "latex": "5 \\times 10",
+      "answer": {
+        "type": "integer",
+        "value": 50
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "5 × 10 = 50",
+          "latex": "5 \\times 10 = 50"
+        },
+        {
+          "explanation": "So 5 × 10 = 50.",
+          "expression": "5 × 10 = 50",
+          "latex": "5 \\times 10 = 50"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40
+        },
+        {
+          "type": "integer",
+          "value": 55
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "factors": [
+          5,
+          10
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:4",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 10?",
+      "latex": "9 \\times 10",
+      "answer": {
+        "type": "integer",
+        "value": 90
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        },
+        {
+          "explanation": "So 9 × 10 = 90.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 80
+        },
+        {
+          "type": "integer",
+          "value": 99
+        },
+        {
+          "type": "integer",
+          "value": 19
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          10
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:0:neg",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 4 × 1?",
+      "latex": "4 \\times 1",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Use the 1 times table.",
+          "expression": "4 × 1 = 4",
+          "latex": "4 \\times 1 = 4"
+        },
+        {
+          "explanation": "So 4 × 1 = 4.",
+          "expression": "4 × 1 = 4",
+          "latex": "4 \\times 1 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "factors": [
+          4,
+          1
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:1:neg",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 2 × 5?",
+      "latex": "2 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "2 × 5 = 10",
+          "latex": "2 \\times 5 = 10"
+        },
+        {
+          "explanation": "So 2 × 5 = 10.",
+          "expression": "2 × 5 = 10",
+          "latex": "2 \\times 5 = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "factors": [
+          2,
+          5
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:2:neg",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 3 × 5?",
+      "latex": "3 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": 15
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "explanation": "So 3 × 5 = 15.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "factors": [
+          3,
+          5
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:3:neg",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 5 × 10?",
+      "latex": "5 \\times 10",
+      "answer": {
+        "type": "integer",
+        "value": 50
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "5 × 10 = 50",
+          "latex": "5 \\times 10 = 50"
+        },
+        {
+          "explanation": "So 5 × 10 = 50.",
+          "expression": "5 × 10 = 50",
+          "latex": "5 \\times 10 = 50"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40
+        },
+        {
+          "type": "integer",
+          "value": 55
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "factors": [
+          5,
+          10
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:easy:4:neg",
+      "topicId": "times_tables",
+      "difficulty": "easy",
+      "prompt": "What is 9 × 10?",
+      "latex": "9 \\times 10",
+      "answer": {
+        "type": "integer",
+        "value": 90
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        },
+        {
+          "explanation": "So 9 × 10 = 90.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 80
+        },
+        {
+          "type": "integer",
+          "value": 99
+        },
+        {
+          "type": "integer",
+          "value": 19
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          10
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:0",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 5 × 9?",
+      "latex": "5 \\times 9",
+      "answer": {
+        "type": "integer",
+        "value": 45
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "So 5 × 9 = 45.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          5,
+          9
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:1",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 9 × 3?",
+      "latex": "9 \\times 3",
+      "answer": {
+        "type": "integer",
+        "value": 27
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        },
+        {
+          "explanation": "So 9 × 3 = 27.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          3
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:2",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 10 × 2?",
+      "latex": "10 \\times 2",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "Use the 2 times table.",
+          "expression": "10 × 2 = 20",
+          "latex": "10 \\times 2 = 20"
+        },
+        {
+          "explanation": "So 10 × 2 = 20.",
+          "expression": "10 × 2 = 20",
+          "latex": "10 \\times 2 = 20"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 30
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          2
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:3",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 6 × 6?",
+      "latex": "6 \\times 6",
+      "answer": {
+        "type": "integer",
+        "value": 36
+      },
+      "steps": [
+        {
+          "explanation": "Use the 6 times table.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        },
+        {
+          "explanation": "So 6 × 6 = 36.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 30
+        },
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 63
+        }
+      ],
+      "metadata": {
+        "factors": [
+          6,
+          6
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:4",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 10 × 4?",
+      "latex": "10 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "10 × 4 = 40",
+          "latex": "10 \\times 4 = 40"
+        },
+        {
+          "explanation": "So 10 × 4 = 40.",
+          "expression": "10 × 4 = 40",
+          "latex": "10 \\times 4 = 40"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          4
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:0:neg",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 5 × 9?",
+      "latex": "5 \\times 9",
+      "answer": {
+        "type": "integer",
+        "value": 45
+      },
+      "steps": [
+        {
+          "explanation": "Use the 5 times table.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "So 5 × 9 = 45.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          5,
+          9
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:1:neg",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 9 × 3?",
+      "latex": "9 \\times 3",
+      "answer": {
+        "type": "integer",
+        "value": 27
+      },
+      "steps": [
+        {
+          "explanation": "Use the 9 times table.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        },
+        {
+          "explanation": "So 9 × 3 = 27.",
+          "expression": "9 × 3 = 27",
+          "latex": "9 \\times 3 = 27"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          3
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:2:neg",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 10 × 2?",
+      "latex": "10 \\times 2",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "Use the 2 times table.",
+          "expression": "10 × 2 = 20",
+          "latex": "10 \\times 2 = 20"
+        },
+        {
+          "explanation": "So 10 × 2 = 20.",
+          "expression": "10 × 2 = 20",
+          "latex": "10 \\times 2 = 20"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 30
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          2
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:3:neg",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 6 × 6?",
+      "latex": "6 \\times 6",
+      "answer": {
+        "type": "integer",
+        "value": 36
+      },
+      "steps": [
+        {
+          "explanation": "Use the 6 times table.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        },
+        {
+          "explanation": "So 6 × 6 = 36.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 30
+        },
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 63
+        }
+      ],
+      "metadata": {
+        "factors": [
+          6,
+          6
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:medium:4:neg",
+      "topicId": "times_tables",
+      "difficulty": "medium",
+      "prompt": "What is 10 × 4?",
+      "latex": "10 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": 40
+      },
+      "steps": [
+        {
+          "explanation": "Use the 10 times table.",
+          "expression": "10 × 4 = 40",
+          "latex": "10 \\times 4 = 40"
+        },
+        {
+          "explanation": "So 10 × 4 = 40.",
+          "expression": "10 × 4 = 40",
+          "latex": "10 \\times 4 = 40"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          4
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:0",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is the missing number? 9 × ? = 36",
+      "latex": "9 \\times \\square = 36",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 9s until you reach 36.",
+          "expression": "9 × 4 = 36",
+          "latex": "9 \\times 4 = 36"
+        },
+        {
+          "explanation": "So the missing number is 4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          4
+        ],
+        "missing": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:1",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 8 × 12?",
+      "latex": "8 \\times 12",
+      "answer": {
+        "type": "integer",
+        "value": 96
+      },
+      "steps": [
+        {
+          "explanation": "Use the 8 times table.",
+          "expression": "8 × 12 = 96",
+          "latex": "8 \\times 12 = 96"
+        },
+        {
+          "explanation": "So 8 × 12 = 96.",
+          "expression": "8 × 12 = 96",
+          "latex": "8 \\times 12 = 96"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 104
+        },
+        {
+          "type": "integer",
+          "value": 20
+        }
+      ],
+      "metadata": {
+        "factors": [
+          8,
+          12
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:2",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is the missing number? 10 × ? = 60",
+      "latex": "10 \\times \\square = 60",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 10s until you reach 60.",
+          "expression": "10 × 6 = 60",
+          "latex": "10 \\times 6 = 60"
+        },
+        {
+          "explanation": "So the missing number is 6."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 60
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          6
+        ],
+        "missing": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:3",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 3 × 7?",
+      "latex": "3 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 21
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        },
+        {
+          "explanation": "So 3 × 7 = 21.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "factors": [
+          3,
+          7
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:4",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 6 × 8?",
+      "latex": "6 \\times 8",
+      "answer": {
+        "type": "integer",
+        "value": 48
+      },
+      "steps": [
+        {
+          "explanation": "Use the 8 times table.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        },
+        {
+          "explanation": "So 6 × 8 = 48.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40
+        },
+        {
+          "type": "integer",
+          "value": 54
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          6,
+          8
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:0:neg",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is the missing number? 9 × ? = 36",
+      "latex": "9 \\times \\square = 36",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 9s until you reach 36.",
+          "expression": "9 × 4 = 36",
+          "latex": "9 \\times 4 = 36"
+        },
+        {
+          "explanation": "So the missing number is 4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "factors": [
+          9,
+          4
+        ],
+        "missing": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:1:neg",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 8 × 12?",
+      "latex": "8 \\times 12",
+      "answer": {
+        "type": "integer",
+        "value": 96
+      },
+      "steps": [
+        {
+          "explanation": "Use the 8 times table.",
+          "expression": "8 × 12 = 96",
+          "latex": "8 \\times 12 = 96"
+        },
+        {
+          "explanation": "So 8 × 12 = 96.",
+          "expression": "8 × 12 = 96",
+          "latex": "8 \\times 12 = 96"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 104
+        },
+        {
+          "type": "integer",
+          "value": 20
+        }
+      ],
+      "metadata": {
+        "factors": [
+          8,
+          12
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:2:neg",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is the missing number? 10 × ? = 60",
+      "latex": "10 \\times \\square = 60",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 10s until you reach 60.",
+          "expression": "10 × 6 = 60",
+          "latex": "10 \\times 6 = 60"
+        },
+        {
+          "explanation": "So the missing number is 6."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 60
+        },
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "factors": [
+          10,
+          6
+        ],
+        "missing": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:3:neg",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 3 × 7?",
+      "latex": "3 \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": 21
+      },
+      "steps": [
+        {
+          "explanation": "Use the 7 times table.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        },
+        {
+          "explanation": "So 3 × 7 = 21.",
+          "expression": "3 × 7 = 21",
+          "latex": "3 \\times 7 = 21"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "factors": [
+          3,
+          7
+        ],
+        "missing": -1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:times_tables:hard:4:neg",
+      "topicId": "times_tables",
+      "difficulty": "hard",
+      "prompt": "What is 6 × 8?",
+      "latex": "6 \\times 8",
+      "answer": {
+        "type": "integer",
+        "value": 48
+      },
+      "steps": [
+        {
+          "explanation": "Use the 8 times table.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        },
+        {
+          "explanation": "So 6 × 8 = 48.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40
+        },
+        {
+          "type": "integer",
+          "value": 54
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "factors": [
+          6,
+          8
+        ],
+        "missing": -1
+      }
+    }
+  ]
+}

@@ -17,3 +17,4 @@ pubspec_overrides.yaml
 tool/
 CLAUDE.md
 MATHS_QUESTION_GENERATOR_SPEC.md
+test/golden/
