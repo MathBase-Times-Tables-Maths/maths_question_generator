@@ -15,7 +15,11 @@ const int maxDistractorCandidates = 10000;
 /// - would be accepted by `answer.matches` (this covers equal values,
 ///   equivalent fractions and the `requireSimplest` exception);
 /// - displays the same as an earlier distractor;
-/// - is negative while [allowNegatives] is false.
+/// - is negative while [allowNegatives] is false;
+/// - would put [answer] exactly halfway between it and an earlier
+///   distractor (compared by value with [valueKey] and [mirrorKey], so
+///   `4/8` and `1/2` count as the same), which would let a learner pick the
+///   middle value without working anything out.
 List<Answer> selectDistractors({
   required Answer answer,
   required Iterable<Answer> candidates,
@@ -26,9 +30,18 @@ List<Answer> selectDistractors({
   final chosen = <Answer>[];
   if (count <= 0) return chosen;
   final seen = <String>{answer.display};
+  final chosenValues = <String>{};
   var examined = 0;
 
-  for (final candidate in candidates.followedBy(nearbyValues(answer, rng))) {
+  // A sync* generator rather than followedBy: [candidates] may be a more
+  // specific list (List<IntegerAnswer>), and followedBy would then reject
+  // the general Answers from nearbyValues.
+  Iterable<Answer> all() sync* {
+    yield* candidates;
+    yield* nearbyValues(answer, rng);
+  }
+
+  for (final candidate in all()) {
     if (++examined > maxDistractorCandidates) {
       throw StateError(
         'Could not find $count distractors for ${answer.display} '
@@ -39,13 +52,73 @@ List<Answer> selectDistractors({
     if (!allowNegatives && isNegativeAnswer(candidate)) continue;
     final display = candidate.display;
     if (seen.contains(display) || answer.matches(display)) continue;
+    final mirror = mirrorKey(answer, candidate);
+    if (mirror != null && chosenValues.contains(mirror)) continue;
     seen.add(display);
+    if (valueKey(candidate) case final key?) chosenValues.add(key);
     chosen.add(candidate);
     if (chosen.length == count) return chosen;
   }
   // nearbyValues is infinite, so the loop only ends by returning or throwing.
   throw StateError('unreachable');
 }
+
+/// A key for the value of [answer] that does not depend on how it is
+/// displayed: `4/8` and `1/2` share a key, as do `8.5` and `8.50`. Returns
+/// `null` for answer types with no natural order (quotient and remainder).
+String? valueKey(Answer answer) => switch (answer) {
+      IntegerAnswer(:final value) => 'i$value',
+      DecimalAnswer(:final scaledValue, :final decimalPlaces) =>
+        'd${_toMillionths(scaledValue, decimalPlaces)}',
+      MoneyAnswer(:final minorUnits, :final currency) =>
+        'm$currency$minorUnits',
+      DurationAnswer(:final minutes) => 't$minutes',
+      ClockTimeAnswer(:final minutesSinceMidnight) => 'c$minutesSinceMidnight',
+      FractionAnswer() => _fractionKey(answer.value),
+      QuotientRemainderAnswer() => null,
+    };
+
+/// The [valueKey] of the value on the other side of [answer] from
+/// [candidate], at the same distance: for 85 and 84 it is the key of 86.
+/// Returns `null` when the types differ, the type has no order, or the
+/// mirror value cannot exist (a negative duration, another currency).
+String? mirrorKey(Answer answer, Answer candidate) =>
+    switch ((answer, candidate)) {
+      (IntegerAnswer(:final value), IntegerAnswer(value: final c)) =>
+        'i${2 * value - c}',
+      (
+        DecimalAnswer(:final scaledValue, :final decimalPlaces),
+        DecimalAnswer(scaledValue: final c, decimalPlaces: final cp),
+      ) =>
+        'd${2 * _toMillionths(scaledValue, decimalPlaces) - _toMillionths(c, cp)}',
+      (
+        MoneyAnswer(:final minorUnits, :final currency),
+        MoneyAnswer(minorUnits: final c, currency: final cc),
+      )
+          when cc == currency =>
+        'm$currency${2 * minorUnits - c}',
+      (DurationAnswer(:final minutes), DurationAnswer(minutes: final c))
+          when 2 * minutes - c >= 0 =>
+        't${2 * minutes - c}',
+      (
+        ClockTimeAnswer(:final minutesSinceMidnight),
+        ClockTimeAnswer(minutesSinceMidnight: final c),
+      ) =>
+        'c${((2 * minutesSinceMidnight - c) % 1440 + 1440) % 1440}',
+      (final FractionAnswer a, final FractionAnswer c) =>
+        _fractionKey(a.value + a.value - c.value),
+      _ => null,
+    };
+
+int _toMillionths(int scaledValue, int decimalPlaces) {
+  var v = scaledValue;
+  for (var i = decimalPlaces; i < 6; i++) {
+    v *= 10;
+  }
+  return v;
+}
+
+String _fractionKey(Fraction f) => 'f${f.numerator}/${f.denominator}';
 
 /// Whether [answer] is a negative value.
 bool isNegativeAnswer(Answer answer) => switch (answer) {

@@ -37,3 +37,14 @@ questions generated for a given seed is breaking and bumps the minor version.
   number ranges per difficulty, and `TimesTablesOptions` (`tables`,
   `maxFactor`, `missingFactorPercent`), encoded in question ids as variants.
 - `MathsStrings` gains the prompt and step text for these topics.
+- Mistake-based distractors (spec §9) for the arithmetic topics: forgot to
+  carry or exchange, wrong operation, digit swap, place-value error,
+  times-table neighbours, remainder errors, dropped zero, missing-factor
+  errors, sign errors and off by one. Money and time strategies (pounds and
+  pence, forgotten pence carry, 100-minute hour, forgotten hour change, am/pm)
+  are ready for word problems.
+- Distractors never place the answer exactly halfway between two of them, so
+  the middle choice is not a giveaway.
+- Fixed: a generator returning a typed list such as
+  `List<QuotientRemainderAnswer>` from `distractorCandidates` made the
+  pipeline throw.

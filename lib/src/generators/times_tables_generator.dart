@@ -4,6 +4,7 @@ import '../core/question.dart';
 import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
+import '../distractors/distractor_strategies.dart';
 import 'expression.dart';
 import 'options.dart';
 
@@ -119,6 +120,37 @@ final class TimesTablesGenerator extends QuestionGenerator {
         'missing': missingFirst ? 0 : 1,
       },
     );
+  }
+
+  /// Mistake-based distractors (spec §9). Facts: times-table neighbours,
+  /// added instead, digit swap, off by one. Missing factor: wrote the
+  /// product, subtracted the known factor, off by one, repeated the known
+  /// factor.
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final [x as int, y as int] = question.metadata['factors']! as List<Object>;
+    final missing = question.metadata['missing']! as int;
+    final product = x * y;
+    if (missing >= 0) {
+      final known = missing == 0 ? y : x;
+      final answer = missing == 0 ? x : y;
+      return integerCandidates([
+        product,
+        product - known,
+        offByOne(answer, ctx.rng),
+        known,
+        product + known,
+      ]);
+    }
+    final neighbours = timesTableNeighbours(x, y);
+    return integerCandidates([
+      neighbours.first,
+      neighbours.last,
+      x + y,
+      digitSwap(product),
+      ...neighbours,
+      offByOne(product, ctx.rng),
+    ]);
   }
 
   @override

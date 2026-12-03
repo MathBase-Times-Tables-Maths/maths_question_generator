@@ -72,6 +72,19 @@ void main() {
       expect(chosen, [IntegerAnswer(30), IntegerAnswer(2)]);
     });
 
+    test('accepts a list of a specific answer type', () {
+      // Regression: a List<IntegerAnswer> used to make followedBy throw.
+      final chosen = selectDistractors(
+        answer: IntegerAnswer(20),
+        candidates: <IntegerAnswer>[IntegerAnswer(30)],
+        count: 3,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(chosen, hasLength(3));
+      expect(chosen.first, IntegerAnswer(30));
+    });
+
     test('negative candidates are kept when allowed', () {
       final chosen = selectDistractors(
         answer: IntegerAnswer(20),
@@ -171,6 +184,92 @@ void main() {
         everyElement(isA<ClockTimeAnswer>()
             .having((a) => a.acceptBare12Hour, 'acceptBare12Hour', isFalse)),
       );
+    });
+  });
+
+  group('valueKey and mirrorKey', () {
+    test('keys ignore formatting', () {
+      expect(valueKey(FractionAnswer(4, 8)), valueKey(FractionAnswer(1, 2)));
+      expect(
+        valueKey(FractionAnswer(5, 4)),
+        valueKey(FractionAnswer(5, 4, preferMixed: true)),
+      );
+      expect(valueKey(DecimalAnswer(85, 1)), valueKey(DecimalAnswer(850, 2)));
+      expect(
+        valueKey(IntegerAnswer(86, unit: 'cm')),
+        valueKey(IntegerAnswer(86)),
+      );
+      expect(valueKey(MoneyAnswer(5)),
+          isNot(valueKey(MoneyAnswer(5, currency: 'EUR'))));
+      expect(valueKey(QuotientRemainderAnswer(7, 2)), isNull);
+    });
+
+    test('mirrors', () {
+      String? key(Answer a) => valueKey(a);
+      expect(mirrorKey(IntegerAnswer(85), IntegerAnswer(84)),
+          key(IntegerAnswer(86)));
+      expect(mirrorKey(DecimalAnswer(125, 2), DecimalAnswer(12, 1)),
+          key(DecimalAnswer(13, 1)));
+      expect(
+          mirrorKey(MoneyAnswer(250), MoneyAnswer(240)), key(MoneyAnswer(260)));
+      expect(
+        mirrorKey(MoneyAnswer(250), MoneyAnswer(240, currency: 'EUR')),
+        isNull,
+      );
+      expect(mirrorKey(DurationAnswer(30), DurationAnswer(25)),
+          key(DurationAnswer(35)));
+      expect(mirrorKey(DurationAnswer(5), DurationAnswer(15)), isNull);
+      expect(mirrorKey(ClockTimeAnswer(5), ClockTimeAnswer(15)),
+          key(ClockTimeAnswer(1435)));
+      expect(mirrorKey(FractionAnswer(1, 2), FractionAnswer(1, 4)),
+          key(FractionAnswer(3, 4)));
+      expect(
+        mirrorKey(QuotientRemainderAnswer(7, 2), QuotientRemainderAnswer(7, 3)),
+        isNull,
+      );
+      expect(mirrorKey(IntegerAnswer(1), MoneyAnswer(1)), isNull);
+    });
+
+    test('the pipeline never picks both sides of the answer', () {
+      final chosen = selectDistractors(
+        answer: IntegerAnswer(50),
+        candidates: [IntegerAnswer(51), IntegerAnswer(49), IntegerAnswer(60)],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(chosen, [IntegerAnswer(51), IntegerAnswer(60)]);
+    });
+
+    test('values shown differently still count (review finding)', () {
+      // 3/4 is halfway between 4/8 (= 1/2) and 1.
+      final fractions = selectDistractors(
+        answer: FractionAnswer(3, 4),
+        candidates: [FractionAnswer(4, 8), FractionAnswer(1, 1)],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(fractions.first, FractionAnswer(4, 8));
+      expect(fractions, isNot(contains(FractionAnswer(1, 1))));
+      // 1 is halfway between 5/4 and 3/4, whatever the display settings.
+      final mixed = selectDistractors(
+        answer: FractionAnswer(1, 1, preferMixed: true),
+        candidates: [FractionAnswer(5, 4), FractionAnswer(3, 4)],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(mixed, isNot(contains(FractionAnswer(3, 4))));
+      // 86 cm and 84 around 85 cm.
+      final units = selectDistractors(
+        answer: IntegerAnswer(85, unit: 'cm'),
+        candidates: [IntegerAnswer(86), IntegerAnswer(84, unit: 'cm')],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(units, isNot(contains(IntegerAnswer(84, unit: 'cm'))));
     });
   });
 
