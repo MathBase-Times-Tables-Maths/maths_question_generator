@@ -72,11 +72,19 @@ questions generated for a given seed is breaking and bumps the minor version.
   converted, denominators multiplied without scaling, whole parts dropped,
   wrong operation, numerators only, division without inverting, partially
   simplified, part over the rest, upside down, simplified on one side only
-  and sign error (D32); the
-  percentage as a number, change on the wrong base, dividing by p instead of
-  100 ± p, and pounds and pence confusion. Fraction distractors are never zero; percentage strategies never offer zero or
-  negatives.
+  and sign error (D32); the percentage as a number, change on the wrong
+  base, dividing by p instead of 100 ± p, and pounds and pence confusion. Fraction and percentage
+  distractors are never zero, and percentage distractors are never negative.
 - `integerCandidates` takes an optional `unit`, and `Expr` gains fraction
   and decimal terms.
 - The golden file gains the fractions and percentages questions; existing
   questions are unchanged (D31).
+- `QuestionGenerator.negativeAnswersPossible(difficulty)` and
+  `zeroAnswersPossible(difficulty)` (D33, both default `true`): negative
+  distractors appear only where the topic's answers can be negative (spec
+  §8), and zero is never offered where the answer cannot be zero (fractions,
+  percentages). **Output change:** with `allowNegatives: true`, some easy
+  addition, subtraction and division questions lose a negative distractor
+  that gave the answer away (4 of the 210 golden questions; only their
+  distractors change). The fraction-only zero filter in nearby values
+  is replaced by this rule.

@@ -16,6 +16,7 @@ const int maxDistractorCandidates = 10000;
 ///   equivalent fractions and the `requireSimplest` exception);
 /// - displays the same as an earlier distractor;
 /// - is negative while [allowNegatives] is false;
+/// - is zero while [allowZero] is false;
 /// - would put [answer] exactly halfway between it and an earlier
 ///   distractor (compared by value with [valueKey] and [mirrorKey], so
 ///   `4/8` and `1/2` count as the same), which would let a learner pick the
@@ -25,6 +26,7 @@ List<Answer> selectDistractors({
   required Iterable<Answer> candidates,
   required int count,
   required bool allowNegatives,
+  bool allowZero = true,
   required SeededRandom rng,
 }) {
   final chosen = <Answer>[];
@@ -50,6 +52,7 @@ List<Answer> selectDistractors({
     }
     if (candidate.runtimeType != answer.runtimeType) continue;
     if (!allowNegatives && isNegativeAnswer(candidate)) continue;
+    if (!allowZero && isZeroAnswer(candidate)) continue;
     final display = candidate.display;
     if (seen.contains(display) || answer.matches(display)) continue;
     final mirror = mirrorKey(answer, candidate);
@@ -120,6 +123,19 @@ int _toMillionths(int scaledValue, int decimalPlaces) {
 
 String _fractionKey(Fraction f) => 'f${f.numerator}/${f.denominator}';
 
+/// Whether [answer] is zero. Durations and clock times count as zero at 0
+/// minutes; a quotient and remainder at 0 r 0.
+bool isZeroAnswer(Answer answer) => switch (answer) {
+      IntegerAnswer(:final value) => value == 0,
+      DecimalAnswer(:final scaledValue) => scaledValue == 0,
+      FractionAnswer(:final numerator) => numerator == 0,
+      MoneyAnswer(:final minorUnits) => minorUnits == 0,
+      QuotientRemainderAnswer(:final quotient, :final remainder) =>
+        quotient == 0 && remainder == 0,
+      DurationAnswer(:final minutes) => minutes == 0,
+      ClockTimeAnswer() => false,
+    };
+
 /// Whether [answer] is a negative value.
 bool isNegativeAnswer(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => value < 0,
@@ -147,17 +163,11 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
       ),
     FractionAnswer() => (
         const [1, 2],
-        (int d) {
-          // Zero is never a plausible fraction answer.
-          final value = answer.value + Fraction(d, answer.value.denominator);
-          return value == Fraction.zero
-              ? null
-              : FractionAnswer.of(
-                  value,
-                  requireSimplest: answer.requireSimplest,
-                  preferMixed: answer.preferMixed,
-                );
-        },
+        (int d) => FractionAnswer.of(
+              answer.value + Fraction(d, answer.value.denominator),
+              requireSimplest: answer.requireSimplest,
+              preferMixed: answer.preferMixed,
+            ),
       ),
     QuotientRemainderAnswer(:final quotient, :final remainder) => (
         const [1, 2],

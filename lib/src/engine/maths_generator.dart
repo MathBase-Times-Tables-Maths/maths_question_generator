@@ -260,7 +260,9 @@ final class MathsGenerator {
           answer: question.answer,
           candidates: generator.distractorCandidates(question, distractorCtx),
           count: config.distractorCount,
-          allowNegatives: config.allowNegatives,
+          allowNegatives: config.allowNegatives &&
+              generator.negativeAnswersPossible(ctx.difficulty),
+          allowZero: generator.zeroAnswersPossible(ctx.difficulty),
           rng: distractorCtx.rng,
         ),
       );

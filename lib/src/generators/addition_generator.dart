@@ -41,6 +41,11 @@ final class AdditionGenerator extends QuestionGenerator {
   @override
   String get variant => options.variant;
 
+  /// Negative answers are possible only where spec §8 allows them.
+  @override
+  bool negativeAnswersPossible(Difficulty difficulty) =>
+      difficulty != Difficulty.easy;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());
