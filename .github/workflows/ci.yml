@@ -49,9 +49,23 @@ jobs:
         if: matrix.sdk == 'stable'
         run: dart run tool/check_coverage.dart --min 90
 
-      - name: Run cross-platform tests (Chrome)
+      # The determinism contract (spec §7.3) promises identical output on every
+      # platform, so the cross-platform tests run on each web compiler and
+      # browser engine.
+      - name: Run cross-platform tests (Chrome, dart2js)
         if: matrix.sdk == 'stable'
         run: dart test -p chrome -t cross-platform
+
+      - name: Run cross-platform tests (Chrome, dart2wasm)
+        if: matrix.sdk == 'stable'
+        run: dart test -p chrome -c dart2wasm -t cross-platform
+
+      - name: Run cross-platform tests (Firefox, dart2js)
+        if: matrix.sdk == 'stable'
+        # CI machines have no display; this makes Firefox run headless.
+        env:
+          MOZ_HEADLESS: '1'
+        run: dart test -p firefox -t cross-platform
 
       - name: Upload coverage report
         if: matrix.sdk == 'stable'

@@ -9,4 +9,23 @@
 /// `lib/src/` that is not exported here is private and may change at any time.
 library;
 
+export 'src/core/answer.dart'
+    show
+        Answer,
+        ClockTimeAnswer,
+        DecimalAnswer,
+        DurationAnswer,
+        FractionAnswer,
+        IntegerAnswer,
+        MoneyAnswer,
+        QuotientRemainderAnswer;
+export 'src/core/difficulty.dart' show Difficulty;
+export 'src/core/generator_config.dart' show GeneratorConfig;
+export 'src/core/question.dart' show Question;
+export 'src/core/seeded_random.dart' show SeededRandom, fnv1a32, mix32;
+export 'src/core/solution_step.dart' show SolutionStep;
+export 'src/core/topic.dart' show CustomTopic, Topic, TopicKey, isValidTopicId;
+export 'src/engine/question_id.dart' show QuestionId;
+export 'src/l10n/maths_strings.dart' show EnglishMathsStrings, MathsStrings;
+export 'src/utils/fraction.dart' show Fraction;
 export 'src/version.dart' show packageVersion;
