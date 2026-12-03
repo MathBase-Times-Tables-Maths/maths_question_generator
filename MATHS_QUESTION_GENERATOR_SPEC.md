@@ -601,8 +601,8 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Sign error | x = 5 → x = −5, **only** when `allowNegatives` (D9) | linear equations; arithmetic with a negative number or answer |
 | Pounds/pence confusion | £12.50 → £1,250; £12 → 12p ("12.5p" has no exact value in minor units, so the pence reading is used only for whole pounds) | money |
 | Forgot to carry pence | £3.75 + £1.50 → £4.25 | money |
-| 100-minute hour | 1:45 to 2:10 subtracted as decimals (2.10 − 1.45 = 0.65) → 65 minutes (correct: 25 minutes) | duration |
-| Forgot to change the hour | 10:50 am + 30 minutes → 10:20 am (correct: 11:20 am) | clock time |
+| 100-minute hour | 1:45 to 2:10 subtracted as decimals (2.10 − 1.45 = 0.65) → 65 minutes (correct: 25 minutes); 1:45 to 3:10 → 1.65 → 1 hour 65 minutes = 125 minutes. Only when the minutes need an exchange. | duration |
+| Forgot to change the hour | 10:50 am + 30 minutes → 10:20 am (correct: 11:20 am); whole hours are still added, so + 90 minutes → 11:20 am | clock time |
 | am/pm error | 3:45 pm → 3:45 am | clock time |
 
 **Rules (enforced by the engine, not the strategies):**
@@ -611,7 +611,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 - A candidate is dropped if it duplicates an earlier candidate's `display`.
 - A candidate is dropped if it is negative and `allowNegatives` is false.
 - Candidates are tried in strategy order, then in order of the forked RNG. If fewer than `distractorCount` remain, the rest are filled with **plausible nearby values** of the same type: integers ±1…±10, nearby fractions with the same denominator, ±1p/±10p/±£1, ±5/±10/±60 minutes.
-- A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions). Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
+- A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions). Values are compared, not displays, so `4/8` and `1/2` (or `8.5` and `8.50`) count as the same. Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
 - The result has exactly `distractorCount` items.
 
 **Strategy order per topic (M5).** The first `distractorCount` valid candidates are used, so the most instructive mistakes come first:

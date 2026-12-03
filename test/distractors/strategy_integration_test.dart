@@ -117,12 +117,12 @@ void main() {
               distractorCount: count,
               allowNegatives: count == 6,
             )) {
-              final displays = q.distractors.map((x) => x.display).toSet();
+              final values = q.distractors.map(valueKey).toSet();
               for (final x in q.distractors) {
-                final mirror = mirrorOf(q.answer, x);
+                final mirror = mirrorKey(q.answer, x);
                 if (mirror == null) continue;
-                expect(displays.contains(mirror.display), isFalse,
-                    reason: '${q.prompt} ${q.answer.display}: $displays');
+                expect(values.contains(mirror), isFalse,
+                    reason: '${q.prompt} ${q.answer.display}: $values');
               }
             }
           }

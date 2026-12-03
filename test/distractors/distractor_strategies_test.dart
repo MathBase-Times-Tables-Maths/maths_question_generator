@@ -50,6 +50,17 @@ void main() {
       expect(placeValueError(9), isNull);
     });
 
+    test('dropped zero: 102 → 12, only zeros inside the number', () {
+      expect(droppedZero(102), 12);
+      expect(droppedZero(1020), 120);
+      expect(droppedZero(10203), 123);
+      expect(droppedZero(-102), -12);
+      expect(droppedZero(1200), isNull, reason: 'trailing zeros only');
+      expect(droppedZero(120), isNull);
+      expect(droppedZero(100), isNull);
+      expect(droppedZero(7), isNull);
+    });
+
     test('sign error', () {
       expect(signError(9), -9);
       expect(signError(-9), 9);
@@ -104,6 +115,12 @@ void main() {
         DecimalAnswer(85, 2),
       ]);
     });
+
+    test('never builds more than 6 decimal places (review finding)', () {
+      expect(decimalPlaceValueErrors(DecimalAnswer(1234567, 6)), [
+        DecimalAnswer(12345670, 6),
+      ]);
+    });
   });
 
   group('money', () {
@@ -132,6 +149,10 @@ void main() {
   group('time', () {
     test('1:45 to 2:10 → 65 minutes', () {
       expect(hundredMinuteHour(105, 130), DurationAnswer(65));
+      // 3.10 − 1.45 = 1.65 → 1 hour 65 minutes (review finding).
+      expect(hundredMinuteHour(105, 190), DurationAnswer(125));
+      // No exchange: the decimal method is right, so no mistake.
+      expect(hundredMinuteHour(70, 165), isNull);
       expect(hundredMinuteHour(100, 115), isNull, reason: 'same hour');
       expect(hundredMinuteHour(130, 105), isNull);
     });
@@ -142,6 +163,9 @@ void main() {
         ClockTimeAnswer.hm(10, 20),
       );
       expect(forgotToChangeHour(600, 30), isNull);
+      // Whole hours are still added (review finding): 10:50 + 90 → 11:20.
+      expect(forgotToChangeHour(650, 90), ClockTimeAnswer.hm(11, 20));
+      expect(forgotToChangeHour(600, 60), isNull);
       expect(forgotToChangeHour(1430, 30), ClockTimeAnswer.hm(23, 20));
     });
 

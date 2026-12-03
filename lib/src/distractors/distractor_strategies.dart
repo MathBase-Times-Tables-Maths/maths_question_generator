@@ -123,19 +123,24 @@ List<QuotientRemainderAnswer> remainderErrors(
 // Decimals
 
 /// Place-value errors for a decimal: ten times too big and ten times too
-/// small, so 8.5 → 85.0 and 0.85.
+/// small, so 8.5 → 85.0 and 0.85. The second is left out when the answer
+/// already has [maxDecimalPlaces] places.
 List<DecimalAnswer> decimalPlaceValueErrors(DecimalAnswer answer) => [
       DecimalAnswer(
         answer.scaledValue * 10,
         answer.decimalPlaces,
         unit: answer.unit,
       ),
-      DecimalAnswer(
-        answer.scaledValue,
-        answer.decimalPlaces + 1,
-        unit: answer.unit,
-      ),
+      if (answer.decimalPlaces < maxDecimalPlaces)
+        DecimalAnswer(
+          answer.scaledValue,
+          answer.decimalPlaces + 1,
+          unit: answer.unit,
+        ),
     ];
+
+/// The most decimal places a [DecimalAnswer] may have.
+const int maxDecimalPlaces = 6;
 
 // --------------------------------------------------------------------------
 // Money
@@ -166,27 +171,36 @@ MoneyAnswer? forgotToCarryPence(int a, int b, {String currency = 'GBP'}) {
 // Time
 
 /// The 100-minute hour: the time from [start] to [end] (minutes since
-/// midnight) worked out as if the times were decimals, so 1:45 to 2:10 →
-/// 2.10 − 1.45 = 65 minutes (correct: 25). Returns `null` when the times
-/// are in the same hour or the result is not positive.
+/// midnight) worked out by subtracting the times as if they were decimals,
+/// exchanging 1 hour for 100 minutes instead of 60. So 1:45 to 2:10 →
+/// 2.10 − 1.45 = 0.65 → 65 minutes (correct: 25), and 1:45 to 3:10 →
+/// 1.65 → 1 hour 65 minutes = 125 minutes (correct: 85).
+///
+/// Returns `null` when no exchange is needed (the decimal method then gives
+/// the right answer) or [end] is not after [start].
 DurationAnswer? hundredMinuteHour(int start, int end) {
-  if (start ~/ 60 == end ~/ 60) return null;
+  if (end <= start || end % 60 >= start % 60) return null;
   final wrong = (end ~/ 60 * 100 + end % 60) - (start ~/ 60 * 100 + start % 60);
-  return wrong > 0 ? DurationAnswer(wrong) : null;
+  return DurationAnswer(wrong ~/ 100 * 60 + wrong % 100);
 }
 
 /// Forgot to change the hour: adding [minutes] to [start] (minutes since
-/// midnight) and keeping the starting hour, so 10:50 am + 30 minutes →
-/// 10:20 am (correct: 11:20 am). Returns `null` when the hour does not
-/// change.
+/// midnight) without carrying the extra hour when the minutes pass 60. Whole
+/// hours in [minutes] are still added. So 10:50 am + 30 minutes → 10:20 am
+/// (correct: 11:20 am), and 10:50 am + 90 minutes → 11:20 am (correct:
+/// 12:20 pm).
+///
+/// Returns `null` when the minutes do not pass 60.
 ClockTimeAnswer? forgotToChangeHour(
   int start,
   int minutes, {
   bool acceptBare12Hour = true,
 }) {
-  if (minutes < 0 || start % 60 + minutes < 60) return null;
+  if (minutes < 0 || start % 60 + minutes % 60 < 60) return null;
+  final hour = start ~/ 60 + minutes ~/ 60;
+  final minute = (start % 60 + minutes % 60) % 60;
   return ClockTimeAnswer(
-    start ~/ 60 * 60 + (start % 60 + minutes) % 60,
+    (hour * 60 + minute) % 1440,
     acceptBare12Hour: acceptBare12Hour,
   );
 }
@@ -198,13 +212,19 @@ ClockTimeAnswer amPmError(ClockTimeAnswer answer) => ClockTimeAnswer(
       acceptBare12Hour: answer.acceptBare12Hour,
     );
 
-/// Dropped zero: a zero left out of a quotient in short division, so
-/// 816 ÷ 8 = 102 → 12. Returns `null` when [n] has no zero inside it.
+/// Dropped zero: a zero inside a quotient left out in short division, so
+/// 816 ÷ 8 = 102 → 12 and 1,020 → 120. Only zeros between non-zero digits
+/// are dropped; trailing zeros are kept. Returns `null` when [n] has no
+/// such zero (for example 1,200).
 int? droppedZero(int n) {
   final digits = digitsOf(n);
+  var low = 0;
+  while (low < digits.length && digits[low] == 0) {
+    low++;
+  }
   final kept = [
     for (final (i, d) in digits.indexed)
-      if (d != 0 || i == 0) d,
+      if (d != 0 || i < low) d,
   ];
   if (kept.length == digits.length) return null;
   final v = _fromDigits(kept);
