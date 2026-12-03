@@ -345,37 +345,69 @@ Every method that takes a topic accepts any `TopicKey`. Unknown topic ids throw 
 ### 7.2 Extensibility (D7, D10)
 
 ```dart
-abstract class QuestionGenerator {
+abstract base class QuestionGenerator {
+  const QuestionGenerator();
+
   TopicKey get topic;
+
+  /// '' for default options; otherwise a canonical encoding of them (§7.7).
+  String get variant => '';
 
   /// One line per difficulty, used by `mathgen --list-topics` and the README.
   String describe(Difficulty difficulty);
 
-  /// Builds the question (without distractors) from ctx.rng only.
+  /// Builds the question (without distractors) from ctx.rng only, using
+  /// ctx.question(...) so the id, topic and difficulty are filled in.
   Question generate(QuestionContext ctx);
 
-  /// Mistake-based candidates. The engine validates, de-duplicates and tops up.
-  /// Default: none, so the engine falls back to nearby values.
+  /// Mistake-based candidates, best first. The engine validates,
+  /// de-duplicates and tops up. Default: none, so the engine falls back to
+  /// nearby values.
   List<Answer> distractorCandidates(Question q, QuestionContext ctx) => const [];
 
   /// Two questions with the same key count as repeats within a batch (§7.6).
   String dedupeKey(Question q) => q.prompt;
+
+  /// Recomputes the answer independently (§7.8). Default: true.
+  bool verify(Question q) => true;
 }
 
-class QuestionContext {
-  final String id;
-  final Difficulty difficulty;
-  final int index;
-  final SeededRandom rng;          // this question's own stream
+final class QuestionContext {
+  QuestionContext({required QuestionId questionId, required GeneratorConfig config,
+                   MathsStrings strings = const EnglishMathsStrings()});
+  final QuestionId questionId;
+  final SeededRandom rng;              // this question's own stream
   final GeneratorConfig config;
   final MathsStrings strings;
-  SeededRandom fork(String label); // independent derived stream
+  String get id;
+  Difficulty get difficulty;
+  int get index;
+  bool get allowNegatives;
+  bool get includeLatex;
+  SeededRandom fork(String label);     // SeededRandom.fromKey('<seedKey>|<label>'); never moves rng
+  QuestionContext withForkedRng(String label);
+  T retry<T extends Object>(T? Function() attempt, {String? what}); // ≤ 1,000 attempts (§7.8)
+  Question question({required String prompt, required Answer answer,
+                     required List<SolutionStep> steps, Map<String, Object> metadata, String? latex});
 }
 
-gen.registry.register(MyCustomGenerator()); // throws if the topic id is already registered
+final class GeneratorRegistry {
+  void register(QuestionGenerator g);  // throws if the topic id is already registered
+  void replace(QuestionGenerator g);   // swaps (or adds) deliberately
+  bool unregister(TopicKey topic);
+  bool contains(TopicKey topic);
+  QuestionGenerator operator [](TopicKey topic); // ArgumentError listing registered ids
+  QuestionGenerator byId(String topicId);
+  List<String> get topicIds;
+  List<QuestionGenerator> get generators;
+}
+
+gen.registry.register(MyCustomGenerator());
 ```
 
-The engine calls `distractorCandidates` with a context whose `rng` is `rng.fork('distractors')`, and only when `distractorCount > 0`. The engine, not the generator, enforces the §9 rules.
+The engine calls `distractorCandidates` with `ctx.withForkedRng('distractors')`, and only when `distractorCount > 0`. The engine, not the generator, enforces the §9 rules. The engine also checks that the returned question has the context's id (`StateError` otherwise), runs `verify` inside `assert`, and strips LaTeX when `includeLatex` is false.
+
+`MathsGenerator` also exposes `seed` (the configured seed, or the random one chosen when none was given), `nextIndexFor(topic, difficulty)` and `maxConsecutiveRepeats` (50). `builtInGenerators()` returns the default generators; it is empty until M4.
 
 ### 7.3 Determinism contract
 
@@ -430,7 +462,7 @@ id           = 'v1:<seed>:<topicPart>:<difficulty.name>:<index>'   (+ ':neg' whe
 - `v1` versions the scheme. Changing it is breaking (§7.3).
 - **Counters:** the facade keeps a separate counter for each `(topicId, difficulty)` pair, starting at 0. `generate` uses one index; `generateMany` uses as many as it needs (including skipped ones, §7.6). `generateAt` uses none.
 - `fromId(id)` parses the id. It uses the **id's** seed and negatives flag, and this generator's registry, `distractorCount` and `includeLatex`. A malformed id or unknown topic throws `FormatException` / `ArgumentError`.
-- Within a question, extras use forked streams so they never move the main stream. Distractors use `rng.fork('distractors')`. Choice order uses `hash(id|choices)`. Quiz order uses `SeededRandom(fnv1a32(all question ids joined by ','))`.
+- Within a question, extras use forked streams so they never move the main stream. `QuestionContext.fork(label)` is `SeededRandom.fromKey('<seed key>|<label>')`, derived from the question's identity, not from the stream's state. Distractors use `fork('distractors')`. Choice order uses `hash(id|choices)`. Quiz order uses `SeededRandom(fnv1a32(all question ids joined by ','))`.
 
 ### 7.6 Repeats within a batch (D5)
 
@@ -475,7 +507,7 @@ Options in v1 (more can be added later without breaking anything, because each o
 ### 7.8 Fail-fast rules (D14)
 
 - **Constructor invariants**, checked in every build mode (not just `assert`): `Question.steps` is not empty; every distractor has the answer's runtime type; `FractionAnswer.denominator != 0`; `ClockTimeAnswer` is in 0–1439; `MoneyAnswer.pence` and `DurationAnswer.minutes` are non-negative unless negatives are allowed; ids match the §7.5 grammar.
-- **Bounded generation:** any rejection loop inside a generator stops after 1,000 draws and throws `StateError('… could not generate <id> …')`. Because generation is deterministic, the failure always reproduces from the id.
+- **Bounded generation:** any rejection loop inside a generator (use `ctx.retry`) stops after 1,000 draws and throws `StateError('… could not generate <id> …')`. Because generation is deterministic, the failure always reproduces from the id.
 - **Self-check:** each built-in generator implements `bool verify(Question q)`, which recomputes the answer independently of the generation code. It runs inside `assert` during generation (so debug builds of apps catch bugs) and over every sample in the test suite.
 - **Bad input** throws `ArgumentError` with the parameter name: unknown topic, `count < 0`, `distractorCount` outside 0–6, seed out of range, malformed ids (`FormatException`).
 - **No silent fallbacks** that change content. The only intended fallbacks are the documented ones: nearby-value distractors (§9) and pool-exhaustion repeats (§7.6).
