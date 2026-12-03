@@ -152,6 +152,31 @@ void main() {
       }
     });
 
+    test('mixed operands are stored as improper fractions of their value', () {
+      for (final q in sample(Topic.fractions, Difficulty.hard)
+          .where((q) => q.metadata['mixed'] == true)) {
+        final operands = _operands(q);
+        const en = EnglishMathsStrings();
+        // [3, 2] is 3/2, shown in the prompt as 1 1/2.
+        for (final [n, d] in operands) {
+          expect(q.prompt, contains(en.formatFraction(n, d, mixed: true)));
+        }
+        final [[n1, d1], [n2, d2]] = operands;
+        final left = Fraction(n1, d1);
+        final right = Fraction(n2, d2);
+        final expected =
+            q.metadata['kind'] == 'add' ? left + right : left - right;
+        expect((q.answer as FractionAnswer).value, expected, reason: q.id);
+        expect(generator.verify(q), isTrue);
+      }
+    });
+
+    test('verify accepts only the stored simplest form, as generated', () {
+      final q = sample(Topic.fractions, Difficulty.easy)
+          .firstWhere((q) => q.metadata['kind'] == 'identify');
+      expect(generator.verify(q), isTrue);
+    });
+
     test('worked steps for mixed numbers start by converting them', () {
       final q = sample(Topic.fractions, Difficulty.hard)
           .firstWhere((q) => q.metadata['mixed'] == true);
@@ -247,8 +272,10 @@ void main() {
           ],
           FractionAnswer(5, 6, preferMixed: true));
       expect(generator.verify(q), isTrue);
-      // Added denominators, numerators not converted (2/6 → 1/3), the
-      // wrong operation, upside down.
+      // Added denominators (2/5); numerators not converted (2/6 → 1/3);
+      // denominators multiplied without scaling (2/6 → 1/3 again, removed
+      // later by the pipeline as a duplicate); the wrong operation (1/6);
+      // upside down (6/5).
       expect(distractors(q), ['2/5', '1/3', '1/3', '1/6', '1 1/5']);
     });
 

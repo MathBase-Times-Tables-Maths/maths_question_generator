@@ -84,21 +84,32 @@ void main() {
       },
     );
 
-    test('every kind of hard question appears', () {
-      final kinds = {
-        for (final q in sample(Topic.percentages, Difficulty.hard, count: 200))
-          '${q.metadata['kind']}${q.metadata['money'] == true ? '-money' : ''}'
-              '${q.metadata['increase'] == true ? '-up' : ''}',
-      };
+    test('every kind of hard question appears, in both directions', () {
+      String kind(Question q) {
+        final m = q.metadata;
+        if (m['kind'] == 'change') {
+          final up = (m['to']! as int) > (m['from']! as int);
+          return 'change-${up ? 'up' : 'down'}';
+        }
+        return 'reverse${m['money'] == true ? '-money' : ''}'
+            '-${m['increase'] == true ? 'up' : 'down'}';
+      }
+
       expect(
-          kinds,
-          containsAll([
-            'change',
-            'reverse',
-            'reverse-up',
-            'reverse-money',
-            'reverse-money-up'
-          ]));
+        {
+          for (final q
+              in sample(Topic.percentages, Difficulty.hard, count: 300))
+            kind(q),
+        },
+        {
+          'change-up',
+          'change-down',
+          'reverse-up',
+          'reverse-down',
+          'reverse-money-up',
+          'reverse-money-down',
+        },
+      );
     });
 
     test('easy steps use the fraction, other steps use 1% or ×p ÷ 100', () {
