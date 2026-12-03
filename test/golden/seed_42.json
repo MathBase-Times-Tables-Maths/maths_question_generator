@@ -11193,7 +11193,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 2 + 8 = 10.",
+          "explanation": "Work out the brackets: 2 + 8 = 10.",
           "expression": "11 − 50 ÷ 10",
           "latex": "11 - 50 \\div 10"
         },
@@ -11254,7 +11254,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 19 − 8 = 11.",
+          "explanation": "Work out the brackets: 19 − 8 = 11.",
           "expression": "11 × 10 − 5",
           "latex": "11 \\times 10 - 5"
         },
@@ -11315,7 +11315,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 4 + 5 = 9.",
+          "explanation": "Work out the brackets: 4 + 5 = 9.",
           "expression": "54 ÷ 9 + 16",
           "latex": "54 \\div 9 + 16"
         },
@@ -11376,7 +11376,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 18 − 11 = 7.",
+          "explanation": "Work out the brackets: 18 − 11 = 7.",
           "expression": "63 ÷ 7 + 5",
           "latex": "63 \\div 7 + 5"
         },
@@ -11437,7 +11437,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 2 + 17 = 19.",
+          "explanation": "Work out the brackets: 2 + 17 = 19.",
           "expression": "152 ÷ 19 + 6",
           "latex": "152 \\div 19 + 6"
         },
@@ -11498,7 +11498,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 2 − 12 = −10.",
+          "explanation": "Work out the brackets: 2 − 12 = −10.",
           "expression": "11 × (−10) + (−2)",
           "latex": "11 \\times (-10) + (-2)"
         },
@@ -11560,7 +11560,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 2 + 10 = 12.",
+          "explanation": "Work out the brackets: 2 + 10 = 12.",
           "expression": "12 + 108 ÷ 12",
           "latex": "12 + 108 \\div 12"
         },
@@ -11621,7 +11621,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 19 + (−10) = 9.",
+          "explanation": "Work out the brackets: 19 + (−10) = 9.",
           "expression": "5 − 10 × 9",
           "latex": "5 - 10 \\times 9"
         },
@@ -11683,7 +11683,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 18 + 16 = 34.",
+          "explanation": "Work out the brackets: 18 + 16 = 34.",
           "expression": "−5 × 34 − 6",
           "latex": "-5 \\times 34 - 6"
         },
@@ -11745,7 +11745,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: −3 − 7 = −10.",
+          "explanation": "Work out the brackets: −3 − 7 = −10.",
           "expression": "1 + (−10) × (−4)",
           "latex": "1 + (-10) \\times (-4)"
         },
@@ -11807,12 +11807,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 9 + 3 = 12.",
+          "explanation": "Work out the brackets: 9 + 3 = 12.",
           "expression": "7 × (12 × 2³ + 7)",
           "latex": "7 \\times (12 \\times 2^{3} + 7)"
         },
         {
-          "explanation": "Work out the power next: 2³ = 8.",
+          "explanation": "Work out the power: 2³ = 8.",
           "expression": "7 × (12 × 8 + 7)",
           "latex": "7 \\times (12 \\times 8 + 7)"
         },
@@ -11822,7 +11822,7 @@
           "latex": "7 \\times (96 + 7)"
         },
         {
-          "explanation": "Work out the brackets first: 96 + 7 = 103.",
+          "explanation": "Work out the brackets: 96 + 7 = 103.",
           "expression": "7 × 103",
           "latex": "7 \\times 103"
         },
@@ -11884,12 +11884,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 11² = 121.",
+          "explanation": "Work out the power: 11² = 121.",
           "expression": "11 + (16 − 252 ÷ (121 + 5)) × 8",
           "latex": "11 + (16 - 252 \\div (121 + 5)) \\times 8"
         },
         {
-          "explanation": "Work out the brackets first: 121 + 5 = 126.",
+          "explanation": "Work out the brackets: 121 + 5 = 126.",
           "expression": "11 + (16 − 252 ÷ 126) × 8",
           "latex": "11 + (16 - 252 \\div 126) \\times 8"
         },
@@ -11899,7 +11899,7 @@
           "latex": "11 + (16 - 2) \\times 8"
         },
         {
-          "explanation": "Work out the brackets first: 16 − 2 = 14.",
+          "explanation": "Work out the brackets: 16 − 2 = 14.",
           "expression": "11 + 14 × 8",
           "latex": "11 + 14 \\times 8"
         },
@@ -11968,12 +11968,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 10 + 9 = 19.",
+          "explanation": "Work out the brackets: 10 + 9 = 19.",
           "expression": "(4 + 2² × 19) × 2",
           "latex": "(4 + 2^{2} \\times 19) \\times 2"
         },
         {
-          "explanation": "Work out the power next: 2² = 4.",
+          "explanation": "Work out the power: 2² = 4.",
           "expression": "(4 + 4 × 19) × 2",
           "latex": "(4 + 4 \\times 19) \\times 2"
         },
@@ -11983,7 +11983,7 @@
           "latex": "(4 + 76) \\times 2"
         },
         {
-          "explanation": "Work out the brackets first: 4 + 76 = 80.",
+          "explanation": "Work out the brackets: 4 + 76 = 80.",
           "expression": "80 × 2",
           "latex": "80 \\times 2"
         },
@@ -12045,12 +12045,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 7 − 4 = 3.",
+          "explanation": "Work out the brackets: 7 − 4 = 3.",
           "expression": "633 ÷ (8² × 3 + 19)",
           "latex": "633 \\div (8^{2} \\times 3 + 19)"
         },
         {
-          "explanation": "Work out the power next: 8² = 64.",
+          "explanation": "Work out the power: 8² = 64.",
           "expression": "633 ÷ (64 × 3 + 19)",
           "latex": "633 \\div (64 \\times 3 + 19)"
         },
@@ -12060,7 +12060,7 @@
           "latex": "633 \\div (192 + 19)"
         },
         {
-          "explanation": "Work out the brackets first: 192 + 19 = 211.",
+          "explanation": "Work out the brackets: 192 + 19 = 211.",
           "expression": "633 ÷ 211",
           "latex": "633 \\div 211"
         },
@@ -12122,12 +12122,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 5² = 25.",
+          "explanation": "Work out the power: 5² = 25.",
           "expression": "14 + (3 × (25 + 18) − 20) × 1",
           "latex": "14 + (3 \\times (25 + 18) - 20) \\times 1"
         },
         {
-          "explanation": "Work out the brackets first: 25 + 18 = 43.",
+          "explanation": "Work out the brackets: 25 + 18 = 43.",
           "expression": "14 + (3 × 43 − 20) × 1",
           "latex": "14 + (3 \\times 43 - 20) \\times 1"
         },
@@ -12137,7 +12137,7 @@
           "latex": "14 + (129 - 20) \\times 1"
         },
         {
-          "explanation": "Work out the brackets first: 129 − 20 = 109.",
+          "explanation": "Work out the brackets: 129 − 20 = 109.",
           "expression": "14 + 109 × 1",
           "latex": "14 + 109 \\times 1"
         },
@@ -12206,12 +12206,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 2³ = 8.",
+          "explanation": "Work out the power: 2³ = 8.",
           "expression": "9 + (9 + 182 ÷ (18 + 8)) × 8",
           "latex": "9 + (9 + 182 \\div (18 + 8)) \\times 8"
         },
         {
-          "explanation": "Work out the brackets first: 18 + 8 = 26.",
+          "explanation": "Work out the brackets: 18 + 8 = 26.",
           "expression": "9 + (9 + 182 ÷ 26) × 8",
           "latex": "9 + (9 + 182 \\div 26) \\times 8"
         },
@@ -12221,7 +12221,7 @@
           "latex": "9 + (9 + 7) \\times 8"
         },
         {
-          "explanation": "Work out the brackets first: 9 + 7 = 16.",
+          "explanation": "Work out the brackets: 9 + 7 = 16.",
           "expression": "9 + 16 × 8",
           "latex": "9 + 16 \\times 8"
         },
@@ -12290,12 +12290,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the brackets first: 9 − 3 = 6.",
+          "explanation": "Work out the brackets: 9 − 3 = 6.",
           "expression": "−14 × (42 ÷ 6 − 7²)",
           "latex": "-14 \\times (42 \\div 6 - 7^{2})"
         },
         {
-          "explanation": "Work out the power next: 7² = 49.",
+          "explanation": "Work out the power: 7² = 49.",
           "expression": "−14 × (42 ÷ 6 − 49)",
           "latex": "-14 \\times (42 \\div 6 - 49)"
         },
@@ -12305,7 +12305,7 @@
           "latex": "-14 \\times (7 - 49)"
         },
         {
-          "explanation": "Work out the brackets first: 7 − 49 = −42.",
+          "explanation": "Work out the brackets: 7 − 49 = −42.",
           "expression": "−14 × (−42)",
           "latex": "-14 \\times (-42)"
         },
@@ -12368,12 +12368,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 6² = 36.",
+          "explanation": "Work out the power: 6² = 36.",
           "expression": "−14 ÷ (−4 + 78 ÷ (3 + 36)) − 14",
           "latex": "-14 \\div (-4 + 78 \\div (3 + 36)) - 14"
         },
         {
-          "explanation": "Work out the brackets first: 3 + 36 = 39.",
+          "explanation": "Work out the brackets: 3 + 36 = 39.",
           "expression": "−14 ÷ (−4 + 78 ÷ 39) − 14",
           "latex": "-14 \\div (-4 + 78 \\div 39) - 14"
         },
@@ -12383,7 +12383,7 @@
           "latex": "-14 \\div (-4 + 2) - 14"
         },
         {
-          "explanation": "Work out the brackets first: −4 + 2 = −2.",
+          "explanation": "Work out the brackets: −4 + 2 = −2.",
           "expression": "−14 ÷ (−2) − 14",
           "latex": "-14 \\div (-2) - 14"
         },
@@ -12453,12 +12453,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 5² = 25.",
+          "explanation": "Work out the power: 5² = 25.",
           "expression": "(17 + (−5) × (25 + (−9))) × 7",
           "latex": "(17 + (-5) \\times (25 + (-9))) \\times 7"
         },
         {
-          "explanation": "Work out the brackets first: 25 + (−9) = 16.",
+          "explanation": "Work out the brackets: 25 + (−9) = 16.",
           "expression": "(17 + (−5) × 16) × 7",
           "latex": "(17 + (-5) \\times 16) \\times 7"
         },
@@ -12468,7 +12468,7 @@
           "latex": "(17 + (-80)) \\times 7"
         },
         {
-          "explanation": "Work out the brackets first: 17 + (−80) = −63.",
+          "explanation": "Work out the brackets: 17 + (−80) = −63.",
           "expression": "−63 × 7",
           "latex": "-63 \\times 7"
         },
@@ -12531,12 +12531,12 @@
       },
       "steps": [
         {
-          "explanation": "Work out the power next: 5³ = 125.",
+          "explanation": "Work out the power: 5³ = 125.",
           "expression": "150 ÷ (8 + 945 ÷ (125 + 10))",
           "latex": "150 \\div (8 + 945 \\div (125 + 10))"
         },
         {
-          "explanation": "Work out the brackets first: 125 + 10 = 135.",
+          "explanation": "Work out the brackets: 125 + 10 = 135.",
           "expression": "150 ÷ (8 + 945 ÷ 135)",
           "latex": "150 \\div (8 + 945 \\div 135)"
         },
@@ -12546,7 +12546,7 @@
           "latex": "150 \\div (8 + 7)"
         },
         {
-          "explanation": "Work out the brackets first: 8 + 7 = 15.",
+          "explanation": "Work out the brackets: 8 + 7 = 15.",
           "expression": "150 ÷ 15",
           "latex": "150 \\div 15"
         },

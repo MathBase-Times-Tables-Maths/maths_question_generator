@@ -124,9 +124,12 @@ final class OrderOfOperationsGenerator extends QuestionGenerator {
             final outer = timesOrDivide(middle, leaf);
             tree = rng.nextBool() ? plusOrMinusEitherSide(outer, leaf) : outer;
         }
-        final values = tree.values;
+        // Easy and medium limit the results; a dividend such as the 144 in
+        // 144 ÷ 12 may be larger (D40). Hard limits every value.
+        final values =
+            ctx.difficulty == Difficulty.hard ? tree.values : tree.results;
         if (values.any((v) => v < minResult || v > maxResult)) return null;
-        if (!negatives && values.any((v) => v < 0)) return null;
+        if (!negatives && tree.values.any((v) => v < 0)) return null;
         return tree;
       },
       what: 'an expression with results in range',
@@ -333,6 +336,10 @@ sealed class _Node {
   /// Every value in the tree, the numbers and each operation's result.
   List<int> get values;
 
+  /// The answer and each operation's result inside the tree, but not the
+  /// numbers written in it.
+  List<int> get results;
+
   /// This tree with [target] replaced by [replacement].
   _Node replace(_Node target, _Node replacement);
 
@@ -377,6 +384,9 @@ final class _Num extends _Node {
   List<int> get values => [value];
 
   @override
+  List<int> get results => const [];
+
+  @override
   _Node replace(_Node target, _Node replacement) =>
       identical(this, target) ? replacement : this;
 
@@ -407,6 +417,9 @@ final class _Pow extends _Node {
 
   @override
   List<int> get values => [base, value];
+
+  @override
+  List<int> get results => [value];
 
   @override
   _Node replace(_Node target, _Node replacement) =>
@@ -452,6 +465,9 @@ final class _Bin extends _Node {
 
   @override
   List<int> get values => [...left.values, ...right.values, value];
+
+  @override
+  List<int> get results => [...left.results, ...right.results, value];
 
   @override
   _Node replace(_Node target, _Node replacement) {

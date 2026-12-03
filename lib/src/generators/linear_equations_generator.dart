@@ -32,7 +32,9 @@ final class LinearEquationsGenerator extends QuestionGenerator {
   TopicKey get topic => Topic.linearEquations;
 
   /// A negative choice is offered only when the equation or its answer
-  /// has a negative number in it (the minus in `x − 5` does not count).
+  /// has a negative number in it. The minus in `x − 5` or `3x = 2x − 7` is a
+  /// subtraction and does not count; a negative x coefficient, or `= −7` on
+  /// its own, does.
   @override
   bool negativeAnswersPossible(Question question) {
     final [a, _, c, d] = _operands(question);
@@ -40,7 +42,7 @@ final class LinearEquationsGenerator extends QuestionGenerator {
     return (answer is IntegerAnswer && answer.value < 0) ||
         a < 0 ||
         c < 0 ||
-        d < 0;
+        (c == 0 && d < 0);
   }
 
   /// x is never 0.

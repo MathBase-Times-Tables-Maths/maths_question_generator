@@ -49,8 +49,10 @@ void main() {
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
               Topic.orderOfOperations =>
                 q.metadata['negative'] == true || _intAnswer(q) < 0,
-              Topic.linearEquations =>
-                _intAnswer(q) < 0 || [0, 2, 3].any((i) => _operands(q)[i] < 0),
+              Topic.linearEquations => _intAnswer(q) < 0 ||
+                  _operands(q)[0] < 0 ||
+                  _operands(q)[2] < 0 ||
+                  (_operands(q)[2] == 0 && _operands(q)[3] < 0),
               _ => false,
             };
             expect(g.negativeAnswersPossible(q), negative, reason: q.id);

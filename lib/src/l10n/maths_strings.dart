@@ -954,11 +954,10 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String stepInsideBrackets(String calculation) =>
-      'Work out the brackets first: $calculation.';
+      'Work out the brackets: $calculation.';
 
   @override
-  String stepPower(String calculation) =>
-      'Work out the power next: $calculation.';
+  String stepPower(String calculation) => 'Work out the power: $calculation.';
 
   @override
   String stepMultiplyOrDivide(String calculation) =>
@@ -991,7 +990,7 @@ base class EnglishMathsStrings extends MathsStrings {
         Difficulty.medium =>
           'Three operations with one pair of brackets ((3 + 4) × 2 − 5).',
         Difficulty.hard =>
-          'Four to six operations with nested brackets, squares and cubes.',
+          'Five or six operations with nested brackets, squares and cubes.',
       };
 
   @override

@@ -119,6 +119,9 @@ void main() {
           generator.negativeAnswersPossible(_make([-2, 5, 0, -7], 6)), isTrue);
       expect(
           generator.negativeAnswersPossible(_make([5, 5, -2, 26], 3)), isTrue);
+      expect(generator.negativeAnswersPossible(_make([2, 14, 7, -36], 10)),
+          isFalse,
+          reason: 'the minus in 7x − 36 is subtraction');
       expect(generator.zeroAnswersPossible(_make([2, 5, 0, 7], 1)), isFalse);
     });
 

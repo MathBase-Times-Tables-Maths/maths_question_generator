@@ -123,11 +123,20 @@ void main() {
       }
     });
 
+    test('easy and medium dividends may pass the answer limit (D40)', () {
+      final dividends = [
+        for (final q
+            in sample(Topic.orderOfOperations, Difficulty.easy, count: 2000))
+          if (_tokens(q)[3] == '/') _tokens(q)[2] as int,
+      ];
+      expect(dividends.any((n) => n > 100), isTrue);
+      expect(dividends.every((n) => n <= 144), isTrue);
+    });
+
     test('hard: the power is worked out before anything around it', () {
       final q =
           sample(Topic.orderOfOperations, Difficulty.hard, count: 1).single;
-      expect(
-          q.steps.first.explanation, startsWith('Work out the power next: '));
+      expect(q.steps.first.explanation, startsWith('Work out the power: '));
     });
 
     test('evaluateTokens', () {
