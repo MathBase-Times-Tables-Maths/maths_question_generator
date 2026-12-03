@@ -4,6 +4,7 @@ import '../core/question.dart';
 import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
+import '../distractors/distractor_strategies.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -118,6 +119,26 @@ final class MultiplicationGenerator extends QuestionGenerator {
         'operands': [a, b],
       },
     );
+  }
+
+  /// Mistake-based distractors (spec §9): times-table neighbours, added
+  /// instead, digit swap, place-value error, off by one. With a negative
+  /// factor: the sign forgotten first.
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final [a as int, b as int] = question.metadata['operands']! as List<Object>;
+    final product = a * b;
+    final neighbours = timesTableNeighbours(a, b);
+    return integerCandidates([
+      if (product < 0) signError(product),
+      neighbours.first,
+      neighbours.last,
+      a + b,
+      digitSwap(product),
+      placeValueError(product),
+      ...neighbours,
+      offByOne(product, ctx.rng),
+    ]);
   }
 
   @override

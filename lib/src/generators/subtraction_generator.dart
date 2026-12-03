@@ -4,6 +4,7 @@ import '../core/question.dart';
 import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
+import '../distractors/distractor_strategies.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -136,6 +137,24 @@ final class SubtractionGenerator extends QuestionGenerator {
         'operands': [a, b],
       },
     );
+  }
+
+  /// Mistake-based distractors (spec §9): forgot to exchange (smaller digit
+  /// from larger), added instead, digit swap, place-value error, off by
+  /// one. With a negative answer: the sign forgotten first.
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final [a as int, b as int] = question.metadata['operands']! as List<Object>;
+    final difference = a - b;
+    final noExchange = a >= b ? forgotToBorrow(a, b) : forgotToBorrow(b, a);
+    return integerCandidates([
+      if (difference < 0) signError(difference),
+      if (noExchange != null) a >= b ? noExchange : -noExchange,
+      a + b,
+      digitSwap(difference),
+      placeValueError(difference),
+      offByOne(difference, ctx.rng),
+    ]);
   }
 
   @override

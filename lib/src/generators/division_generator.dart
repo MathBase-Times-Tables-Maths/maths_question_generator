@@ -4,6 +4,7 @@ import '../core/question.dart';
 import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
+import '../distractors/distractor_strategies.dart';
 import 'expression.dart';
 import 'options.dart';
 import 'written_methods.dart';
@@ -139,6 +140,26 @@ final class DivisionGenerator extends QuestionGenerator {
       steps: w.steps,
       metadata: {'dividend': dividend, 'divisor': divisor},
     );
+  }
+
+  /// Mistake-based distractors (spec §9). With a remainder: remainder
+  /// errors. Exact: dropped zero in the quotient, subtracted instead, digit
+  /// swap, place-value error, a neighbouring table fact (off by one).
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final dividend = question.metadata['dividend']! as int;
+    final divisor = question.metadata['divisor']! as int;
+    final quotient = dividend ~/ divisor;
+    if (question.answer is QuotientRemainderAnswer) {
+      return remainderErrors(quotient, dividend % divisor, divisor);
+    }
+    return integerCandidates([
+      droppedZero(quotient),
+      dividend - divisor,
+      digitSwap(quotient),
+      placeValueError(quotient),
+      offByOne(quotient, ctx.rng),
+    ]);
   }
 
   @override

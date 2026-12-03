@@ -4,6 +4,7 @@ import '../core/question.dart';
 import '../core/question_context.dart';
 import '../core/question_generator.dart';
 import '../core/topic.dart';
+import '../distractors/distractor_strategies.dart';
 import '../utils/number_utils.dart';
 import 'expression.dart';
 import 'options.dart';
@@ -121,6 +122,28 @@ final class AdditionGenerator extends QuestionGenerator {
         'operands': [a, b],
       },
     );
+  }
+
+  /// Mistake-based distractors (spec §9): forgot to carry, subtracted
+  /// instead, digit swap, place-value error, off by one. With a negative
+  /// number: sign error and added the sizes.
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final [a as int, b as int] = question.metadata['operands']! as List<Object>;
+    final sum = a + b;
+    final sizes = a.abs() + b.abs();
+    return integerCandidates([
+      if (a < 0 || b < 0) ...[
+        signError(sum),
+        sum < 0 ? -sizes : sizes,
+      ] else ...[
+        forgotToCarry(a, b),
+        (a - b).abs(),
+      ],
+      digitSwap(sum),
+      placeValueError(sum),
+      offByOne(sum, ctx.rng),
+    ]);
   }
 
   @override
