@@ -383,16 +383,18 @@ void main() {
           throwsArgumentError);
     });
 
-    test('the arithmetic generators are registered by default', () {
-      const arithmetic = [
+    test('the available built-in generators are registered by default', () {
+      const available = [
         'addition',
         'subtraction',
         'multiplication',
         'division',
         'times_tables',
+        'fractions',
+        'percentages',
       ];
-      expect(builtInGenerators().map((g) => g.topic.id), arithmetic);
-      expect(MathsGenerator().registry.topicIds, arithmetic);
+      expect(builtInGenerators().map((g) => g.topic.id), available);
+      expect(MathsGenerator().registry.topicIds, available);
       expect(
         builtInGenerators().map((g) => g.variant),
         everyElement(isEmpty),
