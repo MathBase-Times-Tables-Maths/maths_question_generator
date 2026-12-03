@@ -1,6 +1,7 @@
 import '../core/question_context.dart';
 import '../core/solution_step.dart';
 import '../l10n/maths_strings.dart';
+import '../utils/fraction.dart';
 
 /// Operators an [Expr] can contain.
 enum Op {
@@ -34,16 +35,77 @@ enum Op {
 /// A quotient with a remainder inside an [Expr].
 typedef QuotientRemainder = (int quotient, int remainder);
 
+/// A fraction inside an [Expr], written exactly as given (not simplified),
+/// so steps can show forms such as `6/8` before simplifying.
+final class FractionTerm {
+  /// Creates the fraction [numerator]/[denominator]; when [mixed] is true
+  /// and it is improper, it is written as a mixed number.
+  FractionTerm(this.numerator, this.denominator, {this.mixed = false}) {
+    if (denominator <= 0) {
+      throw ArgumentError.value(denominator, 'denominator', 'must be > 0');
+    }
+  }
+
+  /// The simplified [fraction], written as a mixed number when [mixed].
+  FractionTerm.of(Fraction fraction, {bool mixed = false})
+      : this(fraction.numerator, fraction.denominator, mixed: mixed);
+
+  /// The numerator; carries the sign.
+  final int numerator;
+
+  /// The denominator; always positive.
+  final int denominator;
+
+  /// Whether an improper fraction is written as a mixed number.
+  final bool mixed;
+
+  /// Whether the fraction is negative.
+  bool get isNegative => numerator < 0;
+
+  String _latex() {
+    final sign = numerator < 0 ? '-' : '';
+    final n = numerator.abs();
+    if (denominator == 1) return '$sign$n';
+    if (mixed && n > denominator) {
+      final rest = n % denominator;
+      final whole = n ~/ denominator;
+      return rest == 0
+          ? '$sign$whole'
+          : '$sign$whole\\frac{$rest}{$denominator}';
+    }
+    return '$sign\\frac{$n}{$denominator}';
+  }
+}
+
+/// A decimal number inside an [Expr], stored as [scaledValue] /
+/// 10^[decimalPlaces] so no `double` is involved (for example an amount of
+/// money in pounds, `4.35`).
+final class DecimalTerm {
+  /// Creates the decimal [scaledValue] / 10^[decimalPlaces].
+  const DecimalTerm(this.scaledValue, this.decimalPlaces);
+
+  /// The value times 10^[decimalPlaces].
+  final int scaledValue;
+
+  /// The number of digits after the decimal point.
+  final int decimalPlaces;
+}
+
 /// A flat mathematical expression such as `47 + (−38) = 9`, rendered as
 /// plain text through [MathsStrings] or as LaTeX.
 ///
-/// Tokens are [int]s, [Op]s and [QuotientRemainder]s. A negative number that
-/// follows an operator other than `=` is put in brackets.
+/// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s and
+/// [DecimalTerm]s. A negative number that follows an operator other than `=`
+/// is put in brackets.
 final class Expr {
   /// Creates an expression from [tokens].
   Expr(this.tokens) {
     for (final t in tokens) {
-      if (t is! int && t is! Op && t is! QuotientRemainder) {
+      if (t is! int &&
+          t is! Op &&
+          t is! QuotientRemainder &&
+          t is! FractionTerm &&
+          t is! DecimalTerm) {
         throw ArgumentError.value(t, 'tokens', 'unsupported token');
       }
     }
@@ -60,6 +122,12 @@ final class Expr {
         number: strings.formatInteger,
         op: (o) => o.plain,
         qr: (q, r) => strings.formatQuotientRemainder(q, r),
+        fraction: (f) => strings.formatFraction(
+          f.numerator,
+          f.denominator,
+          mixed: f.mixed,
+        ),
+        decimal: (x) => strings.formatDecimal(x.scaledValue, x.decimalPlaces),
       );
 
   /// The expression as LaTeX. Words (the remainder marker) come from
@@ -69,24 +137,37 @@ final class Expr {
         op: (o) => o.latex,
         qr: (q, r) => '${_latexNumber(q)} '
             '\\text{ ${strings.remainderWord} } ${_latexNumber(r)}',
+        fraction: (f) => f._latex(),
+        decimal: _latexDecimal,
       );
 
   String _render({
     required String Function(int) number,
     required String Function(Op) op,
     required String Function(int, int) qr,
+    required String Function(FractionTerm) fraction,
+    required String Function(DecimalTerm) decimal,
   }) {
     final parts = <String>[];
     Object? previous;
     for (final t in tokens) {
-      parts.add(switch (t) {
-        final int n when n < 0 && previous is Op && previous != Op.equals =>
-          '(${number(n)})',
+      final text = switch (t) {
         final int n => number(n),
         final Op o => op(o),
         (final int q, final int r) => qr(q, r),
+        final FractionTerm f => fraction(f),
+        final DecimalTerm x => decimal(x),
         _ => throw StateError('unreachable'),
-      });
+      };
+      final negative = switch (t) {
+        final int n => n < 0,
+        final FractionTerm f => f.isNegative,
+        final DecimalTerm x => x.scaledValue < 0,
+        _ => false,
+      };
+      parts.add(
+        negative && previous is Op && previous != Op.equals ? '($text)' : text,
+      );
       previous = t;
     }
     return parts.join(' ');
@@ -100,6 +181,15 @@ final class Expr {
       buffer.write(digits[i]);
     }
     return buffer.toString();
+  }
+
+  static String _latexDecimal(DecimalTerm x) {
+    if (x.decimalPlaces == 0) return _latexNumber(x.scaledValue);
+    final digits =
+        x.scaledValue.abs().toString().padLeft(x.decimalPlaces + 1, '0');
+    final split = digits.length - x.decimalPlaces;
+    final whole = _latexNumber(int.parse(digits.substring(0, split)));
+    return '${x.scaledValue < 0 ? '-' : ''}$whole.${digits.substring(split)}';
   }
 }
 

@@ -147,11 +147,17 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
       ),
     FractionAnswer() => (
         const [1, 2],
-        (int d) => FractionAnswer.of(
-              answer.value + Fraction(d, answer.value.denominator),
-              requireSimplest: answer.requireSimplest,
-              preferMixed: answer.preferMixed,
-            ),
+        (int d) {
+          // Zero is never a plausible fraction answer.
+          final value = answer.value + Fraction(d, answer.value.denominator);
+          return value == Fraction.zero
+              ? null
+              : FractionAnswer.of(
+                  value,
+                  requireSimplest: answer.requireSimplest,
+                  preferMixed: answer.preferMixed,
+                );
+        },
       ),
     QuotientRemainderAnswer(:final quotient, :final remainder) => (
         const [1, 2],
