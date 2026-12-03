@@ -343,7 +343,7 @@
         },
         {
           "type": "integer",
-          "value": -3
+          "value": 10
         }
       ],
       "metadata": {
@@ -1951,7 +1951,7 @@
         },
         {
           "type": "integer",
-          "value": -8
+          "value": 12
         }
       ],
       "metadata": {
@@ -5023,7 +5023,7 @@
         },
         {
           "type": "integer",
-          "value": -3
+          "value": 4
         }
       ],
       "metadata": {
@@ -5065,7 +5065,7 @@
         },
         {
           "type": "integer",
-          "value": -4
+          "value": 4
         }
       ],
       "metadata": {
@@ -9265,12 +9265,6 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": -1,
-          "denominator": 63,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
           "numerator": 71,
           "denominator": 63,
           "preferMixed": true
@@ -9279,6 +9273,12 @@
           "type": "fraction",
           "numerator": 63,
           "denominator": 1,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 21,
           "preferMixed": true
         }
       ],

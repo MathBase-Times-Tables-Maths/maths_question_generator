@@ -30,6 +30,17 @@ final class FractionsGenerator extends QuestionGenerator {
   @override
   TopicKey get topic => Topic.fractions;
 
+  /// A negative choice is offered only when the answer is negative (a
+  /// subtraction with `allowNegatives`).
+  @override
+  bool negativeAnswersPossible(Question question) =>
+      question.answer is FractionAnswer &&
+      (question.answer as FractionAnswer).numerator < 0;
+
+  /// Answers are never zero, so zero is never offered as a distractor.
+  @override
+  bool zeroAnswersPossible(Question question) => false;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());

@@ -41,6 +41,11 @@ final class AdditionGenerator extends QuestionGenerator {
   @override
   String get variant => options.variant;
 
+  /// A negative choice is offered only when the question involves a
+  /// negative number.
+  @override
+  bool negativeAnswersPossible(Question question) => involvesNegative(question);
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());

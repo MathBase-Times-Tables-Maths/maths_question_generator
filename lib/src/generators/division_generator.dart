@@ -60,6 +60,10 @@ final class DivisionGenerator extends QuestionGenerator {
   @override
   String get variant => options.variant;
 
+  /// Answers are never negative (spec §8).
+  @override
+  bool negativeAnswersPossible(Question question) => false;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());

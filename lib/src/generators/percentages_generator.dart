@@ -28,6 +28,14 @@ final class PercentagesGenerator extends QuestionGenerator {
   @override
   TopicKey get topic => Topic.percentages;
 
+  /// Answers are never negative (spec §8).
+  @override
+  bool negativeAnswersPossible(Question question) => false;
+
+  /// Answers are never zero, so zero is never offered as a distractor.
+  @override
+  bool zeroAnswersPossible(Question question) => false;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());

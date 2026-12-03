@@ -57,6 +57,10 @@ final class TimesTablesGenerator extends QuestionGenerator {
   int missingPercentFor(Difficulty difficulty) =>
       options.missingFactorPercent ?? (difficulty == Difficulty.hard ? 40 : 0);
 
+  /// Answers are never negative (spec §8).
+  @override
+  bool negativeAnswersPossible(Question question) => false;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());
