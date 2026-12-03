@@ -72,6 +72,19 @@ void main() {
       expect(chosen, [IntegerAnswer(30), IntegerAnswer(2)]);
     });
 
+    test('accepts a list of a specific answer type', () {
+      // Regression: a List<IntegerAnswer> used to make followedBy throw.
+      final chosen = selectDistractors(
+        answer: IntegerAnswer(20),
+        candidates: <IntegerAnswer>[IntegerAnswer(30)],
+        count: 3,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(chosen, hasLength(3));
+      expect(chosen.first, IntegerAnswer(30));
+    });
+
     test('negative candidates are kept when allowed', () {
       final chosen = selectDistractors(
         answer: IntegerAnswer(20),
@@ -171,6 +184,45 @@ void main() {
         everyElement(isA<ClockTimeAnswer>()
             .having((a) => a.acceptBare12Hour, 'acceptBare12Hour', isFalse)),
       );
+    });
+  });
+
+  group('mirrorOf', () {
+    test('numeric types', () {
+      expect(mirrorOf(IntegerAnswer(85), IntegerAnswer(84)), IntegerAnswer(86));
+      expect(
+        mirrorOf(DecimalAnswer(125, 2), DecimalAnswer(120, 2)),
+        DecimalAnswer(130, 2),
+      );
+      expect(mirrorOf(DecimalAnswer(125, 2), DecimalAnswer(12, 1)), isNull);
+      expect(mirrorOf(MoneyAnswer(250), MoneyAnswer(240)), MoneyAnswer(260));
+      expect(
+        mirrorOf(MoneyAnswer(250), MoneyAnswer(240, currency: 'EUR')),
+        isNull,
+      );
+      expect(
+          mirrorOf(DurationAnswer(30), DurationAnswer(25)), DurationAnswer(35));
+      expect(mirrorOf(DurationAnswer(5), DurationAnswer(15)), isNull);
+      expect(mirrorOf(ClockTimeAnswer(5), ClockTimeAnswer(15)),
+          ClockTimeAnswer(1435));
+      expect(mirrorOf(FractionAnswer(1, 2), FractionAnswer(1, 4)),
+          FractionAnswer(3, 4));
+      expect(
+        mirrorOf(QuotientRemainderAnswer(7, 2), QuotientRemainderAnswer(7, 3)),
+        isNull,
+      );
+      expect(mirrorOf(IntegerAnswer(1), MoneyAnswer(1)), isNull);
+    });
+
+    test('the pipeline never picks both sides of the answer', () {
+      final chosen = selectDistractors(
+        answer: IntegerAnswer(50),
+        candidates: [IntegerAnswer(51), IntegerAnswer(49), IntegerAnswer(60)],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(chosen, [IntegerAnswer(51), IntegerAnswer(60)]);
     });
   });
 

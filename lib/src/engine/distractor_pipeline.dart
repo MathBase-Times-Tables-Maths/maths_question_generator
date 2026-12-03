@@ -15,7 +15,10 @@ const int maxDistractorCandidates = 10000;
 /// - would be accepted by `answer.matches` (this covers equal values,
 ///   equivalent fractions and the `requireSimplest` exception);
 /// - displays the same as an earlier distractor;
-/// - is negative while [allowNegatives] is false.
+/// - is negative while [allowNegatives] is false;
+/// - would put [answer] exactly halfway between it and an earlier
+///   distractor (see [mirrorOf]), which would let a learner pick the middle
+///   value without working anything out.
 List<Answer> selectDistractors({
   required Answer answer,
   required Iterable<Answer> candidates,
@@ -26,9 +29,18 @@ List<Answer> selectDistractors({
   final chosen = <Answer>[];
   if (count <= 0) return chosen;
   final seen = <String>{answer.display};
+  final chosenDisplays = <String>{};
   var examined = 0;
 
-  for (final candidate in candidates.followedBy(nearbyValues(answer, rng))) {
+  // A sync* generator rather than followedBy: [candidates] may be a more
+  // specific list (List<IntegerAnswer>), and followedBy would then reject
+  // the general Answers from nearbyValues.
+  Iterable<Answer> all() sync* {
+    yield* candidates;
+    yield* nearbyValues(answer, rng);
+  }
+
+  for (final candidate in all()) {
     if (++examined > maxDistractorCandidates) {
       throw StateError(
         'Could not find $count distractors for ${answer.display} '
@@ -39,13 +51,58 @@ List<Answer> selectDistractors({
     if (!allowNegatives && isNegativeAnswer(candidate)) continue;
     final display = candidate.display;
     if (seen.contains(display) || answer.matches(display)) continue;
+    final mirror = mirrorOf(answer, candidate);
+    if (mirror != null && chosenDisplays.contains(mirror.display)) continue;
     seen.add(display);
+    chosenDisplays.add(display);
     chosen.add(candidate);
     if (chosen.length == count) return chosen;
   }
   // nearbyValues is infinite, so the loop only ends by returning or throwing.
   throw StateError('unreachable');
 }
+
+/// The value on the other side of [answer] from [candidate], at the same
+/// distance: for 85 and 84 it is 86. Returns `null` for answer types with no
+/// natural order (quotient and remainder) or when the mirror cannot be
+/// represented.
+Answer? mirrorOf(Answer answer, Answer candidate) =>
+    switch ((answer, candidate)) {
+      (
+        IntegerAnswer(:final value, :final unit),
+        IntegerAnswer(value: final c)
+      ) =>
+        IntegerAnswer(2 * value - c, unit: unit),
+      (
+        DecimalAnswer(:final scaledValue, :final decimalPlaces, :final unit),
+        DecimalAnswer(scaledValue: final c, decimalPlaces: final cp),
+      )
+          when cp == decimalPlaces =>
+        DecimalAnswer(2 * scaledValue - c, decimalPlaces, unit: unit),
+      (
+        MoneyAnswer(:final minorUnits, :final currency),
+        MoneyAnswer(minorUnits: final c, currency: final cc),
+      )
+          when cc == currency =>
+        MoneyAnswer(2 * minorUnits - c, currency: currency),
+      (DurationAnswer(:final minutes), DurationAnswer(minutes: final c))
+          when 2 * minutes - c >= 0 =>
+        DurationAnswer(2 * minutes - c),
+      (
+        ClockTimeAnswer(:final minutesSinceMidnight, :final acceptBare12Hour),
+        ClockTimeAnswer(minutesSinceMidnight: final c),
+      ) =>
+        ClockTimeAnswer(
+          ((2 * minutesSinceMidnight - c) % 1440 + 1440) % 1440,
+          acceptBare12Hour: acceptBare12Hour,
+        ),
+      (final FractionAnswer a, final FractionAnswer c) => FractionAnswer.of(
+          a.value + a.value - c.value,
+          requireSimplest: a.requireSimplest,
+          preferMixed: a.preferMixed,
+        ),
+      _ => null,
+    };
 
 /// Whether [answer] is a negative value.
 bool isNegativeAnswer(Answer answer) => switch (answer) {
