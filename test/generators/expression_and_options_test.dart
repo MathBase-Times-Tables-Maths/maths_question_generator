@@ -55,14 +55,15 @@ void main() {
 
     test('decimals in plain text and LaTeX', () {
       final e = Expr([
-        const DecimalTerm(123465, 2),
+        DecimalTerm(123465, 2),
         Op.times,
-        const DecimalTerm(-5, 1),
+        DecimalTerm(-5, 1),
         Op.equals,
-        const DecimalTerm(7, 0),
+        DecimalTerm(7, 0),
       ]);
       expect(e.plain(en), '1,234.65 × (−0.5) = 7');
       expect(e.latex(en), '1{,}234.65 \\times (-0.5) = 7');
+      expect(() => DecimalTerm(5, -2), throwsArgumentError);
     });
   });
 

@@ -339,6 +339,20 @@ void main() {
       );
     });
 
+    test('a candidate that works out to zero is left out', () {
+      // 5 1/4 − 4 2/3 done in parts: 1 and (1 − 2)/(4 − 3) = 0.
+      final q = make(
+        'subtract',
+        [
+          [21, 4],
+          [14, 3],
+        ],
+        FractionAnswer(7, 12, preferMixed: true),
+        mixed: true,
+      );
+      expect(distractors(q), isEmpty);
+    });
+
     test('sign error for a negative answer', () {
       final q = sample(Topic.fractions, Difficulty.medium, allowNegatives: true)
           .firstWhere((q) => (q.answer as FractionAnswer).numerator < 0);

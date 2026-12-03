@@ -204,6 +204,36 @@ void main() {
       expect(distractors(q).first, '48');
     });
 
+    test('zero and negative candidates are left out', () {
+      // After a 100% rise the wrong base gives £0.00.
+      final q = _make(
+        {
+          'kind': 'reverse',
+          'percent': 100,
+          'increase': true,
+          'after': 20800,
+          'money': true,
+        },
+        MoneyAnswer(10400),
+      );
+      expect(distractors(q), ['£10,400.00', '£1.04']);
+      for (final d in Difficulty.values) {
+        for (final q in sample(Topic.percentages, d, count: 500)) {
+          for (final x in distractors(q)) {
+            expect(x, isNot(anyOf('0', '0%', '£0.00')), reason: q.id);
+            expect(x, isNot(startsWith('\u2212')), reason: q.id);
+          }
+        }
+      }
+    });
+
+    test('1% of a multiple of 100 has no "multiply by 1" step', () {
+      final q = sample(Topic.percentages, Difficulty.medium)
+          .firstWhere((q) => q.metadata['percent'] == 1);
+      expect(q.steps.map((s) => s.explanation),
+          isNot(contains(startsWith('Multiply by 1 '))));
+    });
+
     test('reverse price on the wrong base: 20% off gives £36 → £43.20', () {
       final q = _make(
         {

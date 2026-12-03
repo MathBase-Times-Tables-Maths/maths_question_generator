@@ -82,7 +82,13 @@ final class FractionTerm {
 /// money in pounds, `4.35`).
 final class DecimalTerm {
   /// Creates the decimal [scaledValue] / 10^[decimalPlaces].
-  const DecimalTerm(this.scaledValue, this.decimalPlaces);
+  ///
+  /// Throws an [ArgumentError] if [decimalPlaces] is negative.
+  DecimalTerm(this.scaledValue, this.decimalPlaces) {
+    if (decimalPlaces < 0) {
+      throw ArgumentError.value(decimalPlaces, 'decimalPlaces', 'must be >= 0');
+    }
+  }
 
   /// The value times 10^[decimalPlaces].
   final int scaledValue;

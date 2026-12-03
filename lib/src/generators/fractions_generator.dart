@@ -424,7 +424,11 @@ final class FractionsGenerator extends QuestionGenerator {
     if (answer.numerator < 0) {
       candidates.add(raw(-answer.numerator, answer.denominator));
     }
-    return candidates;
+    // Zero is never a plausible fraction answer.
+    return [
+      for (final c in candidates)
+        if (c.numerator != 0) c,
+    ];
   }
 
   @override

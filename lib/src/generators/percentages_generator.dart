@@ -86,10 +86,12 @@ final class PercentagesGenerator extends QuestionGenerator {
       );
     } else if (n % 100 == 0) {
       w.add(s.stepFindOnePercent(), Expr([n, Op.divide, 100]).equals(n ~/ 100));
-      w.add(
-        s.stepScaleOnePercent(w.n(p), percent),
-        Expr([n ~/ 100, Op.times, p]).equals(result),
-      );
+      if (p != 1) {
+        w.add(
+          s.stepScaleOnePercent(w.n(p), percent),
+          Expr([n ~/ 100, Op.times, p]).equals(result),
+        );
+      }
     } else {
       w.add(
         s.stepMultiplyThenDivideBy100(w.n(p)),
@@ -193,7 +195,9 @@ final class PercentagesGenerator extends QuestionGenerator {
     );
   }
 
-  /// Mistake-based distractors (spec §9).
+  /// Mistake-based distractors (spec §9). Answers are never negative or
+  /// zero, so candidates that are (such as the wrong base after a 100%
+  /// increase, or one less than 1%) are left out.
   ///
   /// - Percentage of an amount: the percentage as a number (20% of 50 → 20
   ///   and 70), place-value error, digit swap, off by one.
@@ -203,7 +207,18 @@ final class PercentagesGenerator extends QuestionGenerator {
   ///   amount), then digit swap, place-value error and off by one, or
   ///   pounds and pence confusion for money.
   @override
-  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) => [
+        for (final c in _candidates(question, ctx))
+          if (_isPositive(c)) c,
+      ];
+
+  static bool _isPositive(Answer answer) => switch (answer) {
+        IntegerAnswer(:final value) => value > 0,
+        MoneyAnswer(:final minorUnits) => minorUnits > 0,
+        _ => true,
+      };
+
+  List<Answer> _candidates(Question question, QuestionContext ctx) {
     final m = question.metadata;
     switch (m['kind']) {
       case 'of':
