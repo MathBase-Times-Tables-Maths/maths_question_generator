@@ -348,6 +348,59 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   @override
   String describePercentages(Difficulty difficulty) =>
       _w(super.describePercentages(difficulty));
+  @override
+  String formatVariableValue(String variable, String value) =>
+      _w(super.formatVariableValue(variable, value));
+
+  @override
+  String formatTerm(int coefficient, String variable) =>
+      _w(super.formatTerm(coefficient, variable));
+
+  @override
+  String formatPower(String base, int exponent) =>
+      _w(super.formatPower(base, exponent));
+
+  @override
+  String promptSolve(String equation) => _w(super.promptSolve(equation));
+
+  @override
+  String stepInsideBrackets(String calculation) =>
+      _w(super.stepInsideBrackets(calculation));
+
+  @override
+  String stepPower(String calculation) => _w(super.stepPower(calculation));
+
+  @override
+  String stepMultiplyOrDivide(String calculation) =>
+      _w(super.stepMultiplyOrDivide(calculation));
+
+  @override
+  String stepAddOrSubtract(String calculation) =>
+      _w(super.stepAddOrSubtract(calculation));
+
+  @override
+  String stepAddToBothSides(String amount) =>
+      _w(super.stepAddToBothSides(amount));
+
+  @override
+  String stepSubtractFromBothSides(String amount) =>
+      _w(super.stepSubtractFromBothSides(amount));
+
+  @override
+  String stepDivideBothSides(String divisor) =>
+      _w(super.stepDivideBothSides(divisor));
+
+  @override
+  String stepCheck(String solution, String calculation) =>
+      _w(super.stepCheck(solution, calculation));
+
+  @override
+  String describeOrderOfOperations(Difficulty difficulty) =>
+      _w(super.describeOrderOfOperations(difficulty));
+
+  @override
+  String describeLinearEquations(Difficulty difficulty) =>
+      _w(super.describeLinearEquations(difficulty));
 }
 
 /// [text] with every ⟦…⟧ section, including nested ones, removed.

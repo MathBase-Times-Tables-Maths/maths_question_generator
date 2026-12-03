@@ -342,6 +342,55 @@ sealed class MathsStrings {
 
   /// Describes default percentages questions at [difficulty].
   String describePercentages(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Order of operations and linear equations
+
+  /// Shows that [variable] has the already formatted [value], for example
+  /// `x = 5` (spec D36).
+  String formatVariableValue(String variable, String value);
+
+  /// A term such as `3x`, `x` or `−x`: [coefficient] times [variable].
+  String formatTerm(int coefficient, String variable);
+
+  /// The already formatted [base] to the power [exponent], for example
+  /// `3²`.
+  String formatPower(String base, int exponent);
+
+  /// Asks to solve [equation], for example `Solve 3x + 5 = 20.`
+  String promptSolve(String equation);
+
+  /// Working out [calculation] inside brackets first.
+  String stepInsideBrackets(String calculation);
+
+  /// Working out the power [calculation].
+  String stepPower(String calculation);
+
+  /// Multiplying or dividing ([calculation]) before adding and subtracting.
+  String stepMultiplyOrDivide(String calculation);
+
+  /// Adding or subtracting ([calculation]) from left to right.
+  String stepAddOrSubtract(String calculation);
+
+  /// Adding [amount] (a number or a term such as `2x`) to both sides.
+  String stepAddToBothSides(String amount);
+
+  /// Subtracting [amount] (a number or a term such as `2x`) from both
+  /// sides.
+  String stepSubtractFromBothSides(String amount);
+
+  /// Dividing both sides by [divisor].
+  String stepDivideBothSides(String divisor);
+
+  /// The closing check of an equation (spec D37): with [solution] (such as
+  /// `x = 5`), [calculation] (such as `3 × 5 + 5 = 20`) holds.
+  String stepCheck(String solution, String calculation);
+
+  /// Describes default order-of-operations questions at [difficulty].
+  String describeOrderOfOperations(Difficulty difficulty);
+
+  /// Describes default linear-equation questions at [difficulty].
+  String describeLinearEquations(Difficulty difficulty);
 }
 
 /// UK English text. This is the default everywhere.
@@ -868,5 +917,88 @@ base class EnglishMathsStrings extends MathsStrings {
         Difficulty.hard =>
           'Percentage increase and decrease, and finding the original '
               'amount after a change (including prices).',
+      };
+
+  // Order of operations and linear equations
+
+  @override
+  String formatVariableValue(String variable, String value) =>
+      '$variable = $value';
+
+  @override
+  String formatTerm(int coefficient, String variable) => switch (coefficient) {
+        1 => variable,
+        -1 => '$minusSign$variable',
+        _ => '${formatInteger(coefficient)}$variable',
+      };
+
+  @override
+  String formatPower(String base, int exponent) => '$base${[
+        for (final d in '$exponent'.split(''))
+          const [
+            '⁰',
+            '¹',
+            '²',
+            '³',
+            '⁴',
+            '⁵',
+            '⁶',
+            '⁷',
+            '⁸',
+            '⁹',
+          ][int.parse(d)],
+      ].join()}';
+
+  @override
+  String promptSolve(String equation) => 'Solve $equation.';
+
+  @override
+  String stepInsideBrackets(String calculation) =>
+      'Work out the brackets first: $calculation.';
+
+  @override
+  String stepPower(String calculation) =>
+      'Work out the power next: $calculation.';
+
+  @override
+  String stepMultiplyOrDivide(String calculation) =>
+      'Multiply and divide before adding and subtracting: $calculation.';
+
+  @override
+  String stepAddOrSubtract(String calculation) =>
+      'Add and subtract from left to right: $calculation.';
+
+  @override
+  String stepAddToBothSides(String amount) => 'Add $amount to both sides.';
+
+  @override
+  String stepSubtractFromBothSides(String amount) =>
+      'Subtract $amount from both sides.';
+
+  @override
+  String stepDivideBothSides(String divisor) =>
+      'Divide both sides by $divisor.';
+
+  @override
+  String stepCheck(String solution, String calculation) =>
+      'Check: when $solution, $calculation ✓';
+
+  @override
+  String describeOrderOfOperations(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy =>
+          'Two operations where × or ÷ comes first (3 + 4 × 2).',
+        Difficulty.medium =>
+          'Three operations with one pair of brackets ((3 + 4) × 2 − 5).',
+        Difficulty.hard =>
+          'Four to six operations with nested brackets, squares and cubes.',
+      };
+
+  @override
+  String describeLinearEquations(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Solve x + a = b and x − a = b.',
+        Difficulty.medium => 'Solve two-step equations such as 3x + 5 = 20.',
+        Difficulty.hard =>
+          'Solve equations with x on both sides, such as 5x + 3 = 2x + 12.',
       };
 }

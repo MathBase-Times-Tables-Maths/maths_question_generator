@@ -154,9 +154,9 @@ bool isNegativeAnswer(Answer answer) => switch (answer) {
 /// ±15 minutes), then steadily larger offsets.
 Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
   final (List<int> small, Answer? Function(int offset) make) = switch (answer) {
-    IntegerAnswer(:final value, :final unit) => (
+    IntegerAnswer(:final value, :final unit, :final variable) => (
         const [1, 2, 3, 10],
-        (int d) => IntegerAnswer(value + d, unit: unit),
+        (int d) => IntegerAnswer(value + d, unit: unit, variable: variable),
       ),
     DecimalAnswer(:final scaledValue, :final decimalPlaces, :final unit) => (
         const [1, 2, 10],

@@ -392,6 +392,8 @@ void main() {
         'times_tables',
         'fractions',
         'percentages',
+        'order_of_operations',
+        'linear_equations',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);

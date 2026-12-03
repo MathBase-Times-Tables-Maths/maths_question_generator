@@ -33,10 +33,14 @@ export 'src/engine/question_id.dart' show QuestionId;
 export 'src/generators/addition_generator.dart' show AdditionGenerator;
 export 'src/generators/division_generator.dart' show DivisionGenerator;
 export 'src/generators/fractions_generator.dart' show FractionsGenerator;
+export 'src/generators/linear_equations_generator.dart'
+    show LinearEquationsGenerator;
 export 'src/generators/multiplication_generator.dart'
     show MultiplicationGenerator;
 export 'src/generators/options.dart'
     show ArithmeticOptions, OperandRange, OperandRanges, TimesTablesOptions;
+export 'src/generators/order_of_operations_generator.dart'
+    show OrderOfOperationsGenerator;
 export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;

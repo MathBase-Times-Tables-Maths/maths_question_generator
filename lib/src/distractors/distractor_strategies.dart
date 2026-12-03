@@ -242,9 +242,14 @@ bool involvesNegative(Question question) {
   return operands is List && operands.any((o) => o is int && o < 0);
 }
 
-/// Wraps whole-number candidates as [IntegerAnswer]s with [unit], skipping
-/// `null`s.
-List<Answer> integerCandidates(Iterable<int?> values, {String? unit}) => [
+/// Wraps whole-number candidates as [IntegerAnswer]s with [unit] and
+/// [variable], skipping `null`s.
+List<Answer> integerCandidates(
+  Iterable<int?> values, {
+  String? unit,
+  String? variable,
+}) =>
+    [
       for (final v in values)
-        if (v != null) IntegerAnswer(v, unit: unit),
+        if (v != null) IntegerAnswer(v, unit: unit, variable: variable),
     ];

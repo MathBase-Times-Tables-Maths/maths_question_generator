@@ -10656,6 +10656,3584 @@
         "after": 36075,
         "money": true
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:0",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 8 − 24 ÷ 6?",
+      "latex": "8 - 24 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 24 ÷ 6 = 4.",
+          "expression": "8 − 4",
+          "latex": "8 - 4"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 8 − 4 = 4.",
+          "expression": "4",
+          "latex": "4"
+        },
+        {
+          "explanation": "So 8 − 24 ÷ 6 = 4.",
+          "expression": "8 − 24 ÷ 6 = 4",
+          "latex": "8 - 24 \\div 6 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          8,
+          "-",
+          24,
+          "/",
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:1",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 77 ÷ 7?",
+      "latex": "1 + 77 \\div 7",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 77 ÷ 7 = 11.",
+          "expression": "1 + 11",
+          "latex": "1 + 11"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 1 + 11 = 12.",
+          "expression": "12",
+          "latex": "12"
+        },
+        {
+          "explanation": "So 1 + 77 ÷ 7 = 12.",
+          "expression": "1 + 77 ÷ 7 = 12",
+          "latex": "1 + 77 \\div 7 = 12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 102
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          1,
+          "+",
+          77,
+          "/",
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:2",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 9 + 56 ÷ 7?",
+      "latex": "9 + 56 \\div 7",
+      "answer": {
+        "type": "integer",
+        "value": 17
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 56 ÷ 7 = 8.",
+          "expression": "9 + 8",
+          "latex": "9 + 8"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 9 + 8 = 17.",
+          "expression": "17",
+          "latex": "17"
+        },
+        {
+          "explanation": "So 9 + 56 ÷ 7 = 17.",
+          "expression": "9 + 56 ÷ 7 = 17",
+          "latex": "9 + 56 \\div 7 = 17"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 71
+        },
+        {
+          "type": "integer",
+          "value": 107
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          9,
+          "+",
+          56,
+          "/",
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:3",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 10 + 9 × 8?",
+      "latex": "10 + 9 \\times 8",
+      "answer": {
+        "type": "integer",
+        "value": 82
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 9 × 8 = 72.",
+          "expression": "10 + 72",
+          "latex": "10 + 72"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 10 + 72 = 82.",
+          "expression": "82",
+          "latex": "82"
+        },
+        {
+          "explanation": "So 10 + 9 × 8 = 82.",
+          "expression": "10 + 9 × 8 = 82",
+          "latex": "10 + 9 \\times 8 = 82"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 152
+        },
+        {
+          "type": "integer",
+          "value": 28
+        },
+        {
+          "type": "integer",
+          "value": 802
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          10,
+          "+",
+          9,
+          "*",
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:4",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 9 + 4 × 10?",
+      "latex": "9 + 4 \\times 10",
+      "answer": {
+        "type": "integer",
+        "value": 49
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 4 × 10 = 40.",
+          "expression": "9 + 40",
+          "latex": "9 + 40"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 9 + 40 = 49.",
+          "expression": "49",
+          "latex": "49"
+        },
+        {
+          "explanation": "So 9 + 4 × 10 = 49.",
+          "expression": "9 + 4 × 10 = 49",
+          "latex": "9 + 4 \\times 10 = 49"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 130
+        },
+        {
+          "type": "integer",
+          "value": 94
+        },
+        {
+          "type": "integer",
+          "value": 409
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          9,
+          "+",
+          4,
+          "*",
+          10
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:0:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 8 − 24 ÷ 6?",
+      "latex": "8 - 24 \\div 6",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 24 ÷ 6 = 4.",
+          "expression": "8 − 4",
+          "latex": "8 - 4"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 8 − 4 = 4.",
+          "expression": "4",
+          "latex": "4"
+        },
+        {
+          "explanation": "So 8 − 24 ÷ 6 = 4.",
+          "expression": "8 − 24 ÷ 6 = 4",
+          "latex": "8 - 24 \\div 6 = 4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          8,
+          "-",
+          24,
+          "/",
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:1:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 1 + 77 ÷ 7?",
+      "latex": "1 + 77 \\div 7",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 77 ÷ 7 = 11.",
+          "expression": "1 + 11",
+          "latex": "1 + 11"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 1 + 11 = 12.",
+          "expression": "12",
+          "latex": "12"
+        },
+        {
+          "explanation": "So 1 + 77 ÷ 7 = 12.",
+          "expression": "1 + 77 ÷ 7 = 12",
+          "latex": "1 + 77 \\div 7 = 12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 102
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          1,
+          "+",
+          77,
+          "/",
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:2:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 5 − 5 × 4?",
+      "latex": "5 - 5 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": -15
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 5 × 4 = 20.",
+          "expression": "5 − 20",
+          "latex": "5 - 20"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 5 − 20 = −15.",
+          "expression": "−15",
+          "latex": "-15"
+        },
+        {
+          "explanation": "So 5 − 5 × 4 = −15.",
+          "expression": "5 − 5 × 4 = −15",
+          "latex": "5 - 5 \\times 4 = -15"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": -51
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          5,
+          "-",
+          5,
+          "*",
+          4
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:3:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 2 − 7 × 12?",
+      "latex": "2 - 7 \\times 12",
+      "answer": {
+        "type": "integer",
+        "value": -82
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 7 × 12 = 84.",
+          "expression": "2 − 84",
+          "latex": "2 - 84"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 2 − 84 = −82.",
+          "expression": "−82",
+          "latex": "-82"
+        },
+        {
+          "explanation": "So 2 − 7 × 12 = −82.",
+          "expression": "2 − 7 × 12 = −82",
+          "latex": "2 - 7 \\times 12 = -82"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -60
+        },
+        {
+          "type": "integer",
+          "value": 82
+        },
+        {
+          "type": "integer",
+          "value": -28
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          2,
+          "-",
+          7,
+          "*",
+          12
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:easy:4:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "easy",
+      "prompt": "What is 1 − 50 ÷ 10?",
+      "latex": "1 - 50 \\div 10",
+      "answer": {
+        "type": "integer",
+        "value": -4
+      },
+      "steps": [
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 50 ÷ 10 = 5.",
+          "expression": "1 − 5",
+          "latex": "1 - 5"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 1 − 5 = −4.",
+          "expression": "−4",
+          "latex": "-4"
+        },
+        {
+          "explanation": "So 1 − 50 ÷ 10 = −4.",
+          "expression": "1 − 50 ÷ 10 = −4",
+          "latex": "1 - 50 \\div 10 = -4"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": -3
+        },
+        {
+          "type": "integer",
+          "value": -2
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          1,
+          "-",
+          50,
+          "/",
+          10
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:0",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 11 − 50 ÷ (2 + 8)?",
+      "latex": "11 - 50 \\div (2 + 8)",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 2 + 8 = 10.",
+          "expression": "11 − 50 ÷ 10",
+          "latex": "11 - 50 \\div 10"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 50 ÷ 10 = 5.",
+          "expression": "11 − 5",
+          "latex": "11 - 5"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 11 − 5 = 6.",
+          "expression": "6",
+          "latex": "6"
+        },
+        {
+          "explanation": "So 11 − 50 ÷ (2 + 8) = 6.",
+          "expression": "11 − 50 ÷ (2 + 8) = 6",
+          "latex": "11 - 50 \\div (2 + 8) = 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 16
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          11,
+          "-",
+          50,
+          "/",
+          "(",
+          2,
+          "+",
+          8,
+          ")"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:1",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is (19 − 8) × 10 − 5?",
+      "latex": "(19 - 8) \\times 10 - 5",
+      "answer": {
+        "type": "integer",
+        "value": 105
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 19 − 8 = 11.",
+          "expression": "11 × 10 − 5",
+          "latex": "11 \\times 10 - 5"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 11 × 10 = 110.",
+          "expression": "110 − 5",
+          "latex": "110 - 5"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 110 − 5 = 105.",
+          "expression": "105",
+          "latex": "105"
+        },
+        {
+          "explanation": "So (19 − 8) × 10 − 5 = 105.",
+          "expression": "(19 − 8) × 10 − 5 = 105",
+          "latex": "(19 - 8) \\times 10 - 5 = 105"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 501
+        },
+        {
+          "type": "integer",
+          "value": 1005
+        },
+        {
+          "type": "integer",
+          "value": 106
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          "(",
+          19,
+          "-",
+          8,
+          ")",
+          "*",
+          10,
+          "-",
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:2",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 54 ÷ (4 + 5) + 16?",
+      "latex": "54 \\div (4 + 5) + 16",
+      "answer": {
+        "type": "integer",
+        "value": 22
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 4 + 5 = 9.",
+          "expression": "54 ÷ 9 + 16",
+          "latex": "54 \\div 9 + 16"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 54 ÷ 9 = 6.",
+          "expression": "6 + 16",
+          "latex": "6 + 16"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 6 + 16 = 22.",
+          "expression": "22",
+          "latex": "22"
+        },
+        {
+          "explanation": "So 54 ÷ (4 + 5) + 16 = 22.",
+          "expression": "54 ÷ (4 + 5) + 16 = 22",
+          "latex": "54 \\div (4 + 5) + 16 = 22"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 202
+        },
+        {
+          "type": "integer",
+          "value": 23
+        },
+        {
+          "type": "integer",
+          "value": 25
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          54,
+          "/",
+          "(",
+          4,
+          "+",
+          5,
+          ")",
+          "+",
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:3",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 63 ÷ (18 − 11) + 5?",
+      "latex": "63 \\div (18 - 11) + 5",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 18 − 11 = 7.",
+          "expression": "63 ÷ 7 + 5",
+          "latex": "63 \\div 7 + 5"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 63 ÷ 7 = 9.",
+          "expression": "9 + 5",
+          "latex": "9 + 5"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 9 + 5 = 14.",
+          "expression": "14",
+          "latex": "14"
+        },
+        {
+          "explanation": "So 63 ÷ (18 − 11) + 5 = 14.",
+          "expression": "63 ÷ (18 − 11) + 5 = 14",
+          "latex": "63 \\div (18 - 11) + 5 = 14"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 104
+        },
+        {
+          "type": "integer",
+          "value": 13
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          63,
+          "/",
+          "(",
+          18,
+          "-",
+          11,
+          ")",
+          "+",
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:4",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 152 ÷ (2 + 17) + 6?",
+      "latex": "152 \\div (2 + 17) + 6",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 2 + 17 = 19.",
+          "expression": "152 ÷ 19 + 6",
+          "latex": "152 \\div 19 + 6"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 152 ÷ 19 = 8.",
+          "expression": "8 + 6",
+          "latex": "8 + 6"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 8 + 6 = 14.",
+          "expression": "14",
+          "latex": "14"
+        },
+        {
+          "explanation": "So 152 ÷ (2 + 17) + 6 = 14.",
+          "expression": "152 ÷ (2 + 17) + 6 = 14",
+          "latex": "152 \\div (2 + 17) + 6 = 14"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 99
+        },
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 104
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          152,
+          "/",
+          "(",
+          2,
+          "+",
+          17,
+          ")",
+          "+",
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:0:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 11 × (2 − 12) + (−2)?",
+      "latex": "11 \\times (2 - 12) + (-2)",
+      "answer": {
+        "type": "integer",
+        "value": -112
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 2 − 12 = −10.",
+          "expression": "11 × (−10) + (−2)",
+          "latex": "11 \\times (-10) + (-2)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 11 × (−10) = −110.",
+          "expression": "−110 + (−2)",
+          "latex": "-110 + (-2)"
+        },
+        {
+          "explanation": "Add and subtract from left to right: −110 + (−2) = −112.",
+          "expression": "−112",
+          "latex": "-112"
+        },
+        {
+          "explanation": "So 11 × (2 − 12) + (−2) = −112.",
+          "expression": "11 × (2 − 12) + (−2) = −112",
+          "latex": "11 \\times (2 - 12) + (-2) = -112"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 112
+        },
+        {
+          "type": "integer",
+          "value": -211
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          11,
+          "*",
+          "(",
+          2,
+          "-",
+          12,
+          ")",
+          "+",
+          -2
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:1:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 12 + 108 ÷ (2 + 10)?",
+      "latex": "12 + 108 \\div (2 + 10)",
+      "answer": {
+        "type": "integer",
+        "value": 21
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 2 + 10 = 12.",
+          "expression": "12 + 108 ÷ 12",
+          "latex": "12 + 108 \\div 12"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 108 ÷ 12 = 9.",
+          "expression": "12 + 9",
+          "latex": "12 + 9"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 12 + 9 = 21.",
+          "expression": "21",
+          "latex": "21"
+        },
+        {
+          "explanation": "So 12 + 108 ÷ (2 + 10) = 21.",
+          "expression": "12 + 108 ÷ (2 + 10) = 21",
+          "latex": "12 + 108 \\div (2 + 10) = 21"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 76
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          12,
+          "+",
+          108,
+          "/",
+          "(",
+          2,
+          "+",
+          10,
+          ")"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:2:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 5 − 10 × (19 + (−10))?",
+      "latex": "5 - 10 \\times (19 + (-10))",
+      "answer": {
+        "type": "integer",
+        "value": -85
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 19 + (−10) = 9.",
+          "expression": "5 − 10 × 9",
+          "latex": "5 - 10 \\times 9"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 10 × 9 = 90.",
+          "expression": "5 − 90",
+          "latex": "5 - 90"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 5 − 90 = −85.",
+          "expression": "−85",
+          "latex": "-85"
+        },
+        {
+          "explanation": "So 5 − 10 × (19 + (−10)) = −85.",
+          "expression": "5 − 10 × (19 + (−10)) = −85",
+          "latex": "5 - 10 \\times (19 + (-10)) = -85"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -45
+        },
+        {
+          "type": "integer",
+          "value": -195
+        },
+        {
+          "type": "integer",
+          "value": 85
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          5,
+          "-",
+          10,
+          "*",
+          "(",
+          19,
+          "+",
+          -10,
+          ")"
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:3:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is −5 × (18 + 16) − 6?",
+      "latex": "-5 \\times (18 + 16) - 6",
+      "answer": {
+        "type": "integer",
+        "value": -176
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 18 + 16 = 34.",
+          "expression": "−5 × 34 − 6",
+          "latex": "-5 \\times 34 - 6"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −5 × 34 = −170.",
+          "expression": "−170 − 6",
+          "latex": "-170 - 6"
+        },
+        {
+          "explanation": "Add and subtract from left to right: −170 − 6 = −176.",
+          "expression": "−176",
+          "latex": "-176"
+        },
+        {
+          "explanation": "So −5 × (18 + 16) − 6 = −176.",
+          "expression": "−5 × (18 + 16) − 6 = −176",
+          "latex": "-5 \\times (18 + 16) - 6 = -176"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -80
+        },
+        {
+          "type": "integer",
+          "value": 176
+        },
+        {
+          "type": "integer",
+          "value": -671
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          -5,
+          "*",
+          "(",
+          18,
+          "+",
+          16,
+          ")",
+          "-",
+          6
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:medium:4:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "medium",
+      "prompt": "What is 1 + (−3 − 7) × (−4)?",
+      "latex": "1 + (-3 - 7) \\times (-4)",
+      "answer": {
+        "type": "integer",
+        "value": 41
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: −3 − 7 = −10.",
+          "expression": "1 + (−10) × (−4)",
+          "latex": "1 + (-10) \\times (-4)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −10 × (−4) = 40.",
+          "expression": "1 + 40",
+          "latex": "1 + 40"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 1 + 40 = 41.",
+          "expression": "41",
+          "latex": "41"
+        },
+        {
+          "explanation": "So 1 + (−3 − 7) × (−4) = 41.",
+          "expression": "1 + (−3 − 7) × (−4) = 41",
+          "latex": "1 + (-3 - 7) \\times (-4) = 41"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 26
+        },
+        {
+          "type": "integer",
+          "value": -41
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          1,
+          "+",
+          "(",
+          -3,
+          "-",
+          7,
+          ")",
+          "*",
+          -4
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:0",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 7 × ((9 + 3) × 2³ + 7)?",
+      "latex": "7 \\times ((9 + 3) \\times 2^{3} + 7)",
+      "answer": {
+        "type": "integer",
+        "value": 721
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 9 + 3 = 12.",
+          "expression": "7 × (12 × 2³ + 7)",
+          "latex": "7 \\times (12 \\times 2^{3} + 7)"
+        },
+        {
+          "explanation": "Work out the power next: 2³ = 8.",
+          "expression": "7 × (12 × 8 + 7)",
+          "latex": "7 \\times (12 \\times 8 + 7)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 12 × 8 = 96.",
+          "expression": "7 × (96 + 7)",
+          "latex": "7 \\times (96 + 7)"
+        },
+        {
+          "explanation": "Work out the brackets first: 96 + 7 = 103.",
+          "expression": "7 × 103",
+          "latex": "7 \\times 103"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 7 × 103 = 721.",
+          "expression": "721",
+          "latex": "721"
+        },
+        {
+          "explanation": "So 7 × ((9 + 3) × 2³ + 7) = 721.",
+          "expression": "7 × ((9 + 3) × 2³ + 7) = 721",
+          "latex": "7 \\times ((9 + 3) \\times 2^{3} + 7) = 721"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 94
+        },
+        {
+          "type": "integer",
+          "value": 553
+        },
+        {
+          "type": "integer",
+          "value": 127
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          7,
+          "*",
+          "(",
+          "(",
+          9,
+          "+",
+          3,
+          ")",
+          "*",
+          2,
+          "^",
+          3,
+          "+",
+          7,
+          ")"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:1",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 11 + (16 − 252 ÷ (11² + 5)) × 8?",
+      "latex": "11 + (16 - 252 \\div (11^{2} + 5)) \\times 8",
+      "answer": {
+        "type": "integer",
+        "value": 123
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 11² = 121.",
+          "expression": "11 + (16 − 252 ÷ (121 + 5)) × 8",
+          "latex": "11 + (16 - 252 \\div (121 + 5)) \\times 8"
+        },
+        {
+          "explanation": "Work out the brackets first: 121 + 5 = 126.",
+          "expression": "11 + (16 − 252 ÷ 126) × 8",
+          "latex": "11 + (16 - 252 \\div 126) \\times 8"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 252 ÷ 126 = 2.",
+          "expression": "11 + (16 − 2) × 8",
+          "latex": "11 + (16 - 2) \\times 8"
+        },
+        {
+          "explanation": "Work out the brackets first: 16 − 2 = 14.",
+          "expression": "11 + 14 × 8",
+          "latex": "11 + 14 \\times 8"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 14 × 8 = 112.",
+          "expression": "11 + 112",
+          "latex": "11 + 112"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 11 + 112 = 123.",
+          "expression": "123",
+          "latex": "123"
+        },
+        {
+          "explanation": "So 11 + (16 − 252 ÷ (11² + 5)) × 8 = 123.",
+          "expression": "11 + (16 − 252 ÷ (11² + 5)) × 8 = 123",
+          "latex": "11 + (16 - 252 \\div (11^{2} + 5)) \\times 8 = 123"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 321
+        },
+        {
+          "type": "integer",
+          "value": 1203
+        },
+        {
+          "type": "integer",
+          "value": 122
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          11,
+          "+",
+          "(",
+          16,
+          "-",
+          252,
+          "/",
+          "(",
+          11,
+          "^",
+          2,
+          "+",
+          5,
+          ")",
+          ")",
+          "*",
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:2",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is (4 + 2² × (10 + 9)) × 2?",
+      "latex": "(4 + 2^{2} \\times (10 + 9)) \\times 2",
+      "answer": {
+        "type": "integer",
+        "value": 160
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 10 + 9 = 19.",
+          "expression": "(4 + 2² × 19) × 2",
+          "latex": "(4 + 2^{2} \\times 19) \\times 2"
+        },
+        {
+          "explanation": "Work out the power next: 2² = 4.",
+          "expression": "(4 + 4 × 19) × 2",
+          "latex": "(4 + 4 \\times 19) \\times 2"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 4 × 19 = 76.",
+          "expression": "(4 + 76) × 2",
+          "latex": "(4 + 76) \\times 2"
+        },
+        {
+          "explanation": "Work out the brackets first: 4 + 76 = 80.",
+          "expression": "80 × 2",
+          "latex": "80 \\times 2"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 80 × 2 = 160.",
+          "expression": "160",
+          "latex": "160"
+        },
+        {
+          "explanation": "So (4 + 2² × (10 + 9)) × 2 = 160.",
+          "expression": "(4 + 2² × (10 + 9)) × 2 = 160",
+          "latex": "(4 + 2^{2} \\times (10 + 9)) \\times 2 = 160"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 304
+        },
+        {
+          "type": "integer",
+          "value": 62
+        },
+        {
+          "type": "integer",
+          "value": 1600
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          "(",
+          4,
+          "+",
+          2,
+          "^",
+          2,
+          "*",
+          "(",
+          10,
+          "+",
+          9,
+          ")",
+          ")",
+          "*",
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:3",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 633 ÷ (8² × (7 − 4) + 19)?",
+      "latex": "633 \\div (8^{2} \\times (7 - 4) + 19)",
+      "answer": {
+        "type": "integer",
+        "value": 3
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 7 − 4 = 3.",
+          "expression": "633 ÷ (8² × 3 + 19)",
+          "latex": "633 \\div (8^{2} \\times 3 + 19)"
+        },
+        {
+          "explanation": "Work out the power next: 8² = 64.",
+          "expression": "633 ÷ (64 × 3 + 19)",
+          "latex": "633 \\div (64 \\times 3 + 19)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 64 × 3 = 192.",
+          "expression": "633 ÷ (192 + 19)",
+          "latex": "633 \\div (192 + 19)"
+        },
+        {
+          "explanation": "Work out the brackets first: 192 + 19 = 211.",
+          "expression": "633 ÷ 211",
+          "latex": "633 \\div 211"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 633 ÷ 211 = 3.",
+          "expression": "3",
+          "latex": "3"
+        },
+        {
+          "explanation": "So 633 ÷ (8² × (7 − 4) + 19) = 3.",
+          "expression": "633 ÷ (8² × (7 − 4) + 19) = 3",
+          "latex": "633 \\div (8^{2} \\times (7 - 4) + 19) = 3"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          633,
+          "/",
+          "(",
+          8,
+          "^",
+          2,
+          "*",
+          "(",
+          7,
+          "-",
+          4,
+          ")",
+          "+",
+          19,
+          ")"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:4",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 14 + (3 × (5² + 18) − 20) × 1?",
+      "latex": "14 + (3 \\times (5^{2} + 18) - 20) \\times 1",
+      "answer": {
+        "type": "integer",
+        "value": 123
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 5² = 25.",
+          "expression": "14 + (3 × (25 + 18) − 20) × 1",
+          "latex": "14 + (3 \\times (25 + 18) - 20) \\times 1"
+        },
+        {
+          "explanation": "Work out the brackets first: 25 + 18 = 43.",
+          "expression": "14 + (3 × 43 − 20) × 1",
+          "latex": "14 + (3 \\times 43 - 20) \\times 1"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 3 × 43 = 129.",
+          "expression": "14 + (129 − 20) × 1",
+          "latex": "14 + (129 - 20) \\times 1"
+        },
+        {
+          "explanation": "Work out the brackets first: 129 − 20 = 109.",
+          "expression": "14 + 109 × 1",
+          "latex": "14 + 109 \\times 1"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 109 × 1 = 109.",
+          "expression": "14 + 109",
+          "latex": "14 + 109"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 14 + 109 = 123.",
+          "expression": "123",
+          "latex": "123"
+        },
+        {
+          "explanation": "So 14 + (3 × (5² + 18) − 20) × 1 = 123.",
+          "expression": "14 + (3 × (5² + 18) − 20) × 1 = 123",
+          "latex": "14 + (3 \\times (5^{2} + 18) - 20) \\times 1 = 123"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 87
+        },
+        {
+          "type": "integer",
+          "value": 78
+        },
+        {
+          "type": "integer",
+          "value": 321
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          14,
+          "+",
+          "(",
+          3,
+          "*",
+          "(",
+          5,
+          "^",
+          2,
+          "+",
+          18,
+          ")",
+          "-",
+          20,
+          ")",
+          "*",
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:0:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 9 + (9 + 182 ÷ (18 + 2³)) × 8?",
+      "latex": "9 + (9 + 182 \\div (18 + 2^{3})) \\times 8",
+      "answer": {
+        "type": "integer",
+        "value": 137
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 2³ = 8.",
+          "expression": "9 + (9 + 182 ÷ (18 + 8)) × 8",
+          "latex": "9 + (9 + 182 \\div (18 + 8)) \\times 8"
+        },
+        {
+          "explanation": "Work out the brackets first: 18 + 8 = 26.",
+          "expression": "9 + (9 + 182 ÷ 26) × 8",
+          "latex": "9 + (9 + 182 \\div 26) \\times 8"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 182 ÷ 26 = 7.",
+          "expression": "9 + (9 + 7) × 8",
+          "latex": "9 + (9 + 7) \\times 8"
+        },
+        {
+          "explanation": "Work out the brackets first: 9 + 7 = 16.",
+          "expression": "9 + 16 × 8",
+          "latex": "9 + 16 \\times 8"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 16 × 8 = 128.",
+          "expression": "9 + 128",
+          "latex": "9 + 128"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 9 + 128 = 137.",
+          "expression": "137",
+          "latex": "137"
+        },
+        {
+          "explanation": "So 9 + (9 + 182 ÷ (18 + 2³)) × 8 = 137.",
+          "expression": "9 + (9 + 182 ÷ (18 + 2³)) × 8 = 137",
+          "latex": "9 + (9 + 182 \\div (18 + 2^{3})) \\times 8 = 137"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 731
+        },
+        {
+          "type": "integer",
+          "value": 1307
+        },
+        {
+          "type": "integer",
+          "value": 138
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          9,
+          "+",
+          "(",
+          9,
+          "+",
+          182,
+          "/",
+          "(",
+          18,
+          "+",
+          2,
+          "^",
+          3,
+          ")",
+          ")",
+          "*",
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:1:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is −14 × (42 ÷ (9 − 3) − 7²)?",
+      "latex": "-14 \\times (42 \\div (9 - 3) - 7^{2})",
+      "answer": {
+        "type": "integer",
+        "value": 588
+      },
+      "steps": [
+        {
+          "explanation": "Work out the brackets first: 9 − 3 = 6.",
+          "expression": "−14 × (42 ÷ 6 − 7²)",
+          "latex": "-14 \\times (42 \\div 6 - 7^{2})"
+        },
+        {
+          "explanation": "Work out the power next: 7² = 49.",
+          "expression": "−14 × (42 ÷ 6 − 49)",
+          "latex": "-14 \\times (42 \\div 6 - 49)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 42 ÷ 6 = 7.",
+          "expression": "−14 × (7 − 49)",
+          "latex": "-14 \\times (7 - 49)"
+        },
+        {
+          "explanation": "Work out the brackets first: 7 − 49 = −42.",
+          "expression": "−14 × (−42)",
+          "latex": "-14 \\times (-42)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −14 × (−42) = 588.",
+          "expression": "588",
+          "latex": "588"
+        },
+        {
+          "explanation": "So −14 × (42 ÷ (9 − 3) − 7²) = 588.",
+          "expression": "−14 × (42 ÷ (9 − 3) − 7²) = 588",
+          "latex": "-14 \\times (42 \\div (9 - 3) - 7^{2}) = 588"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 98
+        },
+        {
+          "type": "integer",
+          "value": -588
+        },
+        {
+          "type": "integer",
+          "value": 885
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          -14,
+          "*",
+          "(",
+          42,
+          "/",
+          "(",
+          9,
+          "-",
+          3,
+          ")",
+          "-",
+          7,
+          "^",
+          2,
+          ")"
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:2:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is −14 ÷ (−4 + 78 ÷ (3 + 6²)) − 14?",
+      "latex": "-14 \\div (-4 + 78 \\div (3 + 6^{2})) - 14",
+      "answer": {
+        "type": "integer",
+        "value": -7
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 6² = 36.",
+          "expression": "−14 ÷ (−4 + 78 ÷ (3 + 36)) − 14",
+          "latex": "-14 \\div (-4 + 78 \\div (3 + 36)) - 14"
+        },
+        {
+          "explanation": "Work out the brackets first: 3 + 36 = 39.",
+          "expression": "−14 ÷ (−4 + 78 ÷ 39) − 14",
+          "latex": "-14 \\div (-4 + 78 \\div 39) - 14"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 78 ÷ 39 = 2.",
+          "expression": "−14 ÷ (−4 + 2) − 14",
+          "latex": "-14 \\div (-4 + 2) - 14"
+        },
+        {
+          "explanation": "Work out the brackets first: −4 + 2 = −2.",
+          "expression": "−14 ÷ (−2) − 14",
+          "latex": "-14 \\div (-2) - 14"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −14 ÷ (−2) = 7.",
+          "expression": "7 − 14",
+          "latex": "7 - 14"
+        },
+        {
+          "explanation": "Add and subtract from left to right: 7 − 14 = −7.",
+          "expression": "−7",
+          "latex": "-7"
+        },
+        {
+          "explanation": "So −14 ÷ (−4 + 78 ÷ (3 + 6²)) − 14 = −7.",
+          "expression": "−14 ÷ (−4 + 78 ÷ (3 + 6²)) − 14 = −7",
+          "latex": "-14 \\div (-4 + 78 \\div (3 + 6^{2})) - 14 = -7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": -6
+        },
+        {
+          "type": "integer",
+          "value": -10
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          -14,
+          "/",
+          "(",
+          -4,
+          "+",
+          78,
+          "/",
+          "(",
+          3,
+          "+",
+          6,
+          "^",
+          2,
+          ")",
+          ")",
+          "-",
+          14
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:3:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is (17 + (−5) × (5² + (−9))) × 7?",
+      "latex": "(17 + (-5) \\times (5^{2} + (-9))) \\times 7",
+      "answer": {
+        "type": "integer",
+        "value": -441
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 5² = 25.",
+          "expression": "(17 + (−5) × (25 + (−9))) × 7",
+          "latex": "(17 + (-5) \\times (25 + (-9))) \\times 7"
+        },
+        {
+          "explanation": "Work out the brackets first: 25 + (−9) = 16.",
+          "expression": "(17 + (−5) × 16) × 7",
+          "latex": "(17 + (-5) \\times 16) \\times 7"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −5 × 16 = −80.",
+          "expression": "(17 + (−80)) × 7",
+          "latex": "(17 + (-80)) \\times 7"
+        },
+        {
+          "explanation": "Work out the brackets first: 17 + (−80) = −63.",
+          "expression": "−63 × 7",
+          "latex": "-63 \\times 7"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: −63 × 7 = −441.",
+          "expression": "−441",
+          "latex": "-441"
+        },
+        {
+          "explanation": "So (17 + (−5) × (5² + (−9))) × 7 = −441.",
+          "expression": "(17 + (−5) × (5² + (−9))) × 7 = −441",
+          "latex": "(17 + (-5) \\times (5^{2} + (-9))) \\times 7 = -441"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1344
+        },
+        {
+          "type": "integer",
+          "value": -171
+        },
+        {
+          "type": "integer",
+          "value": 84
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          "(",
+          17,
+          "+",
+          -5,
+          "*",
+          "(",
+          5,
+          "^",
+          2,
+          "+",
+          -9,
+          ")",
+          ")",
+          "*",
+          7
+        ],
+        "negative": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:order_of_operations:hard:4:neg",
+      "topicId": "order_of_operations",
+      "difficulty": "hard",
+      "prompt": "What is 150 ÷ (8 + 945 ÷ (5³ + 10))?",
+      "latex": "150 \\div (8 + 945 \\div (5^{3} + 10))",
+      "answer": {
+        "type": "integer",
+        "value": 10
+      },
+      "steps": [
+        {
+          "explanation": "Work out the power next: 5³ = 125.",
+          "expression": "150 ÷ (8 + 945 ÷ (125 + 10))",
+          "latex": "150 \\div (8 + 945 \\div (125 + 10))"
+        },
+        {
+          "explanation": "Work out the brackets first: 125 + 10 = 135.",
+          "expression": "150 ÷ (8 + 945 ÷ 135)",
+          "latex": "150 \\div (8 + 945 \\div 135)"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 945 ÷ 135 = 7.",
+          "expression": "150 ÷ (8 + 7)",
+          "latex": "150 \\div (8 + 7)"
+        },
+        {
+          "explanation": "Work out the brackets first: 8 + 7 = 15.",
+          "expression": "150 ÷ 15",
+          "latex": "150 \\div 15"
+        },
+        {
+          "explanation": "Multiply and divide before adding and subtracting: 150 ÷ 15 = 10.",
+          "expression": "10",
+          "latex": "10"
+        },
+        {
+          "explanation": "So 150 ÷ (8 + 945 ÷ (5³ + 10)) = 10.",
+          "expression": "150 ÷ (8 + 945 ÷ (5³ + 10)) = 10",
+          "latex": "150 \\div (8 + 945 \\div (5^{3} + 10)) = 10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 100
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "tokens": [
+          150,
+          "/",
+          "(",
+          8,
+          "+",
+          945,
+          "/",
+          "(",
+          5,
+          "^",
+          3,
+          "+",
+          10,
+          ")",
+          ")"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:0",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 12 = 18.",
+      "latex": "x + 12 = 18",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 12 from both sides.",
+          "expression": "x = 18 − 12 = 6",
+          "latex": "x = 18 - 12 = 6"
+        },
+        {
+          "explanation": "Check: when x = 6, 6 + 12 = 18 ✓",
+          "expression": "6 + 12 = 18",
+          "latex": "6 + 12 = 18"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 30,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          12,
+          0,
+          18
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:1",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 3 = 7.",
+      "latex": "x + 3 = 7",
+      "answer": {
+        "type": "integer",
+        "value": 4,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 3 from both sides.",
+          "expression": "x = 7 − 3 = 4",
+          "latex": "x = 7 - 3 = 4"
+        },
+        {
+          "explanation": "Check: when x = 4, 4 + 3 = 7 ✓",
+          "expression": "4 + 3 = 7",
+          "latex": "4 + 3 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          3,
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:2",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 7 = 21.",
+      "latex": "x + 7 = 21",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7 from both sides.",
+          "expression": "x = 21 − 7 = 14",
+          "latex": "x = 21 - 7 = 14"
+        },
+        {
+          "explanation": "Check: when x = 14, 14 + 7 = 21 ✓",
+          "expression": "14 + 7 = 21",
+          "latex": "14 + 7 = 21"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 28,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 41,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 13,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          7,
+          0,
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:3",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 5 = 7.",
+      "latex": "x + 5 = 7",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 5 from both sides.",
+          "expression": "x = 7 − 5 = 2",
+          "latex": "x = 7 - 5 = 2"
+        },
+        {
+          "explanation": "Check: when x = 2, 2 + 5 = 7 ✓",
+          "expression": "2 + 5 = 7",
+          "latex": "2 + 5 = 7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          5,
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:4",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 18 = 24.",
+      "latex": "x + 18 = 24",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 18 from both sides.",
+          "expression": "x = 24 − 18 = 6",
+          "latex": "x = 24 - 18 = 6"
+        },
+        {
+          "explanation": "Check: when x = 6, 6 + 18 = 24 ✓",
+          "expression": "6 + 18 = 24",
+          "latex": "6 + 18 = 24"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          18,
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:0:neg",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 12 = 5.",
+      "latex": "x + 12 = 5",
+      "answer": {
+        "type": "integer",
+        "value": -7,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 12 from both sides.",
+          "expression": "x = 5 − 12 = −7",
+          "latex": "x = 5 - 12 = -7"
+        },
+        {
+          "explanation": "Check: when x = −7, −7 + 12 = 5 ✓",
+          "expression": "−7 + 12 = 5",
+          "latex": "-7 + 12 = 5"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 17,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -8,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          12,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:1:neg",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 3 = 9.",
+      "latex": "x + 3 = 9",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 3 from both sides.",
+          "expression": "x = 9 − 3 = 6",
+          "latex": "x = 9 - 3 = 6"
+        },
+        {
+          "explanation": "Check: when x = 6, 6 + 3 = 9 ✓",
+          "expression": "6 + 3 = 9",
+          "latex": "6 + 3 = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          3,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:2:neg",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 7 = 3.",
+      "latex": "x + 7 = 3",
+      "answer": {
+        "type": "integer",
+        "value": -4,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7 from both sides.",
+          "expression": "x = 3 − 7 = −4",
+          "latex": "x = 3 - 7 = -4"
+        },
+        {
+          "explanation": "Check: when x = −4, −4 + 7 = 3 ✓",
+          "expression": "−4 + 7 = 3",
+          "latex": "-4 + 7 = 3"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -5,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          7,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:3:neg",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 5 = 9.",
+      "latex": "x + 5 = 9",
+      "answer": {
+        "type": "integer",
+        "value": 4,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 5 from both sides.",
+          "expression": "x = 9 − 5 = 4",
+          "latex": "x = 9 - 5 = 4"
+        },
+        {
+          "explanation": "Check: when x = 4, 4 + 5 = 9 ✓",
+          "expression": "4 + 5 = 9",
+          "latex": "4 + 5 = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          5,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:easy:4:neg",
+      "topicId": "linear_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x + 18 = 16.",
+      "latex": "x + 18 = 16",
+      "answer": {
+        "type": "integer",
+        "value": -2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 18 from both sides.",
+          "expression": "x = 16 − 18 = −2",
+          "latex": "x = 16 - 18 = -2"
+        },
+        {
+          "explanation": "Check: when x = −2, −2 + 18 = 16 ✓",
+          "expression": "−2 + 18 = 16",
+          "latex": "-2 + 18 = 16"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 34,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -1,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          1,
+          18,
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:0",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 9x − 20 = 16.",
+      "latex": "9x - 20 = 16",
+      "answer": {
+        "type": "integer",
+        "value": 4,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Add 20 to both sides.",
+          "expression": "9x = 16 + 20 = 36",
+          "latex": "9x = 16 + 20 = 36"
+        },
+        {
+          "explanation": "Divide both sides by 9.",
+          "expression": "x = 36 ÷ 9 = 4",
+          "latex": "x = 36 \\div 9 = 4"
+        },
+        {
+          "explanation": "Check: when x = 4, 9 × 4 − 20 = 16 ✓",
+          "expression": "9 × 4 − 20 = 16",
+          "latex": "9 \\times 4 - 20 = 16"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 324,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          -20,
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:1",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 10x − 29 = 21.",
+      "latex": "10x - 29 = 21",
+      "answer": {
+        "type": "integer",
+        "value": 5,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Add 29 to both sides.",
+          "expression": "10x = 21 + 29 = 50",
+          "latex": "10x = 21 + 29 = 50"
+        },
+        {
+          "explanation": "Divide both sides by 10.",
+          "expression": "x = 50 ÷ 10 = 5",
+          "latex": "x = 50 \\div 10 = 5"
+        },
+        {
+          "explanation": "Check: when x = 5, 10 × 5 − 29 = 21 ✓",
+          "expression": "10 × 5 − 29 = 21",
+          "latex": "10 \\times 5 - 29 = 21"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 500,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          10,
+          -29,
+          0,
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:2",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 3x + 7 = 16.",
+      "latex": "3x + 7 = 16",
+      "answer": {
+        "type": "integer",
+        "value": 3,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7 from both sides.",
+          "expression": "3x = 16 − 7 = 9",
+          "latex": "3x = 16 - 7 = 9"
+        },
+        {
+          "explanation": "Divide both sides by 3.",
+          "expression": "x = 9 ÷ 3 = 3",
+          "latex": "x = 9 \\div 3 = 3"
+        },
+        {
+          "explanation": "Check: when x = 3, 3 × 3 + 7 = 16 ✓",
+          "expression": "3 × 3 + 7 = 16",
+          "latex": "3 \\times 3 + 7 = 16"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 9,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 27,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          3,
+          7,
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:3",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 7x + 3 = 17.",
+      "latex": "7x + 3 = 17",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 3 from both sides.",
+          "expression": "7x = 17 − 3 = 14",
+          "latex": "7x = 17 - 3 = 14"
+        },
+        {
+          "explanation": "Divide both sides by 7.",
+          "expression": "x = 14 ÷ 7 = 2",
+          "latex": "x = 14 \\div 7 = 2"
+        },
+        {
+          "explanation": "Check: when x = 2, 7 × 2 + 3 = 17 ✓",
+          "expression": "7 × 2 + 3 = 17",
+          "latex": "7 \\times 2 + 3 = 17"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 98,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7,
+          3,
+          0,
+          17
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:4",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 6x + 20 = 92.",
+      "latex": "6x + 20 = 92",
+      "answer": {
+        "type": "integer",
+        "value": 12,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 20 from both sides.",
+          "expression": "6x = 92 − 20 = 72",
+          "latex": "6x = 92 - 20 = 72"
+        },
+        {
+          "explanation": "Divide both sides by 6.",
+          "expression": "x = 72 ÷ 6 = 12",
+          "latex": "x = 72 \\div 6 = 12"
+        },
+        {
+          "explanation": "Check: when x = 12, 6 × 12 + 20 = 92 ✓",
+          "expression": "6 × 12 + 20 = 92",
+          "latex": "6 \\times 12 + 20 = 92"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 72,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 432,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          20,
+          0,
+          92
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:0:neg",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 9x − 12 = −30.",
+      "latex": "9x - 12 = -30",
+      "answer": {
+        "type": "integer",
+        "value": -2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Add 12 to both sides.",
+          "expression": "9x = −30 + 12 = −18",
+          "latex": "9x = -30 + 12 = -18"
+        },
+        {
+          "explanation": "Divide both sides by 9.",
+          "expression": "x = −18 ÷ 9 = −2",
+          "latex": "x = -18 \\div 9 = -2"
+        },
+        {
+          "explanation": "Check: when x = −2, 9 × (−2) − 12 = −30 ✓",
+          "expression": "9 × (−2) − 12 = −30",
+          "latex": "9 \\times (-2) - 12 = -30"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -18,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -162,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          -12,
+          0,
+          -30
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:1:neg",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve −10x + 10 = 80.",
+      "latex": "-10x + 10 = 80",
+      "answer": {
+        "type": "integer",
+        "value": -7,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 10 from both sides.",
+          "expression": "−10x = 80 − 10 = 70",
+          "latex": "-10x = 80 - 10 = 70"
+        },
+        {
+          "explanation": "Divide both sides by −10.",
+          "expression": "x = 70 ÷ (−10) = −7",
+          "latex": "x = 70 \\div (-10) = -7"
+        },
+        {
+          "explanation": "Check: when x = −7, −10 × (−7) + 10 = 80 ✓",
+          "expression": "−10 × (−7) + 10 = 80",
+          "latex": "-10 \\times (-7) + 10 = 80"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -9,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -700,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          -10,
+          10,
+          0,
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:2:neg",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve −3x + 2 = 8.",
+      "latex": "-3x + 2 = 8",
+      "answer": {
+        "type": "integer",
+        "value": -2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 2 from both sides.",
+          "expression": "−3x = 8 − 2 = 6",
+          "latex": "-3x = 8 - 2 = 6"
+        },
+        {
+          "explanation": "Divide both sides by −3.",
+          "expression": "x = 6 ÷ (−3) = −2",
+          "latex": "x = 6 \\div (-3) = -2"
+        },
+        {
+          "explanation": "Check: when x = −2, −3 × (−2) + 2 = 8 ✓",
+          "expression": "−3 × (−2) + 2 = 8",
+          "latex": "-3 \\times (-2) + 2 = 8"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -18,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          -3,
+          2,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:3:neg",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve 9x − 21 = 51.",
+      "latex": "9x - 21 = 51",
+      "answer": {
+        "type": "integer",
+        "value": 8,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Add 21 to both sides.",
+          "expression": "9x = 51 + 21 = 72",
+          "latex": "9x = 51 + 21 = 72"
+        },
+        {
+          "explanation": "Divide both sides by 9.",
+          "expression": "x = 72 ÷ 9 = 8",
+          "latex": "x = 72 \\div 9 = 8"
+        },
+        {
+          "explanation": "Check: when x = 8, 9 × 8 − 21 = 51 ✓",
+          "expression": "9 × 8 − 21 = 51",
+          "latex": "9 \\times 8 - 21 = 51"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 72,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 648,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          -21,
+          0,
+          51
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:medium:4:neg",
+      "topicId": "linear_equations",
+      "difficulty": "medium",
+      "prompt": "Solve −6x + 6 = −54.",
+      "latex": "-6x + 6 = -54",
+      "answer": {
+        "type": "integer",
+        "value": 10,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 6 from both sides.",
+          "expression": "−6x = −54 − 6 = −60",
+          "latex": "-6x = -54 - 6 = -60"
+        },
+        {
+          "explanation": "Divide both sides by −6.",
+          "expression": "x = −60 ÷ (−6) = 10",
+          "latex": "x = -60 \\div (-6) = 10"
+        },
+        {
+          "explanation": "Check: when x = 10, −6 × 10 + 6 = −54 ✓",
+          "expression": "−6 × 10 + 6 = −54",
+          "latex": "-6 \\times 10 + 6 = -54"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -60,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 360,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          -6,
+          6,
+          0,
+          -54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:0",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 6x + 25 = 4x + 27.",
+      "latex": "6x + 25 = 4x + 27",
+      "answer": {
+        "type": "integer",
+        "value": 1,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 4x from both sides.",
+          "expression": "2x + 25 = 27",
+          "latex": "2x + 25 = 27"
+        },
+        {
+          "explanation": "Subtract 25 from both sides.",
+          "expression": "2x = 27 − 25 = 2",
+          "latex": "2x = 27 - 25 = 2"
+        },
+        {
+          "explanation": "Divide both sides by 2.",
+          "expression": "x = 2 ÷ 2 = 1",
+          "latex": "x = 2 \\div 2 = 1"
+        },
+        {
+          "explanation": "Check: when x = 1, 6 × 1 + 25 = 31 = 4 × 1 + 27 ✓",
+          "expression": "6 × 1 + 25 = 31 = 4 × 1 + 27",
+          "latex": "6 \\times 1 + 25 = 31 = 4 \\times 1 + 27"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          25,
+          4,
+          27
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:1",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 4x + 12 = 3x + 19.",
+      "latex": "4x + 12 = 3x + 19",
+      "answer": {
+        "type": "integer",
+        "value": 7,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 3x from both sides.",
+          "expression": "x + 12 = 19",
+          "latex": "x + 12 = 19"
+        },
+        {
+          "explanation": "Subtract 12 from both sides.",
+          "expression": "x = 19 − 12 = 7",
+          "latex": "x = 19 - 12 = 7"
+        },
+        {
+          "explanation": "Check: when x = 7, 4 × 7 + 12 = 40 = 3 × 7 + 19 ✓",
+          "expression": "4 × 7 + 12 = 40 = 3 × 7 + 19",
+          "latex": "4 \\times 7 + 12 = 40 = 3 \\times 7 + 19"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 31,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4,
+          12,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:2",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 7x + 26 = 9x + 22.",
+      "latex": "7x + 26 = 9x + 22",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7x from both sides.",
+          "expression": "26 = 2x + 22",
+          "latex": "26 = 2x + 22"
+        },
+        {
+          "explanation": "Subtract 22 from both sides.",
+          "expression": "2x = 26 − 22 = 4",
+          "latex": "2x = 26 - 22 = 4"
+        },
+        {
+          "explanation": "Divide both sides by 2.",
+          "expression": "x = 4 ÷ 2 = 2",
+          "latex": "x = 4 \\div 2 = 2"
+        },
+        {
+          "explanation": "Check: when x = 2, 7 × 2 + 26 = 40 = 9 × 2 + 22 ✓",
+          "expression": "7 × 2 + 26 = 40 = 9 × 2 + 22",
+          "latex": "7 \\times 2 + 26 = 40 = 9 \\times 2 + 22"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 24,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7,
+          26,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:3",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 9x + 23 = 2x + 86.",
+      "latex": "9x + 23 = 2x + 86",
+      "answer": {
+        "type": "integer",
+        "value": 9,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 2x from both sides.",
+          "expression": "7x + 23 = 86",
+          "latex": "7x + 23 = 86"
+        },
+        {
+          "explanation": "Subtract 23 from both sides.",
+          "expression": "7x = 86 − 23 = 63",
+          "latex": "7x = 86 - 23 = 63"
+        },
+        {
+          "explanation": "Divide both sides by 7.",
+          "expression": "x = 63 ÷ 7 = 9",
+          "latex": "x = 63 \\div 7 = 9"
+        },
+        {
+          "explanation": "Check: when x = 9, 9 × 9 + 23 = 104 = 2 × 9 + 86 ✓",
+          "expression": "9 × 9 + 23 = 104 = 2 × 9 + 86",
+          "latex": "9 \\times 9 + 23 = 104 = 2 \\times 9 + 86"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 63,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 441,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 10,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          23,
+          2,
+          86
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:4",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 6x + 23 = 4x + 29.",
+      "latex": "6x + 23 = 4x + 29",
+      "answer": {
+        "type": "integer",
+        "value": 3,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 4x from both sides.",
+          "expression": "2x + 23 = 29",
+          "latex": "2x + 23 = 29"
+        },
+        {
+          "explanation": "Subtract 23 from both sides.",
+          "expression": "2x = 29 − 23 = 6",
+          "latex": "2x = 29 - 23 = 6"
+        },
+        {
+          "explanation": "Divide both sides by 2.",
+          "expression": "x = 6 ÷ 2 = 3",
+          "latex": "x = 6 \\div 2 = 3"
+        },
+        {
+          "explanation": "Check: when x = 3, 6 × 3 + 23 = 41 = 4 × 3 + 29 ✓",
+          "expression": "6 × 3 + 23 = 41 = 4 × 3 + 29",
+          "latex": "6 \\times 3 + 23 = 41 = 4 \\times 3 + 29"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          23,
+          4,
+          29
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:0:neg",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 6x + 29 = 8x + 43.",
+      "latex": "6x + 29 = 8x + 43",
+      "answer": {
+        "type": "integer",
+        "value": -7,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 6x from both sides.",
+          "expression": "29 = 2x + 43",
+          "latex": "29 = 2x + 43"
+        },
+        {
+          "explanation": "Subtract 43 from both sides.",
+          "expression": "2x = 29 − 43 = −14",
+          "latex": "2x = 29 - 43 = -14"
+        },
+        {
+          "explanation": "Divide both sides by 2.",
+          "expression": "x = −14 ÷ 2 = −7",
+          "latex": "x = -14 \\div 2 = -7"
+        },
+        {
+          "explanation": "Check: when x = −7, 6 × (−7) + 29 = −13 = 8 × (−7) + 43 ✓",
+          "expression": "6 × (−7) + 29 = −13 = 8 × (−7) + 43",
+          "latex": "6 \\times (-7) + 29 = -13 = 8 \\times (-7) + 43"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -14,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 36,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -28,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          29,
+          8,
+          43
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:1:neg",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 4x + 28 = 10x + 52.",
+      "latex": "4x + 28 = 10x + 52",
+      "answer": {
+        "type": "integer",
+        "value": -4,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 4x from both sides.",
+          "expression": "28 = 6x + 52",
+          "latex": "28 = 6x + 52"
+        },
+        {
+          "explanation": "Subtract 52 from both sides.",
+          "expression": "6x = 28 − 52 = −24",
+          "latex": "6x = 28 - 52 = -24"
+        },
+        {
+          "explanation": "Divide both sides by 6.",
+          "expression": "x = −24 ÷ 6 = −4",
+          "latex": "x = -24 \\div 6 = -4"
+        },
+        {
+          "explanation": "Check: when x = −4, 4 × (−4) + 28 = 12 = 10 × (−4) + 52 ✓",
+          "expression": "4 × (−4) + 28 = 12 = 10 × (−4) + 52",
+          "latex": "4 \\times (-4) + 28 = 12 = 10 \\times (-4) + 52"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -24,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -144,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          4,
+          28,
+          10,
+          52
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:2:neg",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 7x − 27 = 6x − 32.",
+      "latex": "7x - 27 = 6x - 32",
+      "answer": {
+        "type": "integer",
+        "value": -5,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 6x from both sides.",
+          "expression": "x − 27 = −32",
+          "latex": "x - 27 = -32"
+        },
+        {
+          "explanation": "Add 27 to both sides.",
+          "expression": "x = −32 + 27 = −5",
+          "latex": "x = -32 + 27 = -5"
+        },
+        {
+          "explanation": "Check: when x = −5, 7 × (−5) − 27 = −62 = 6 × (−5) − 32 ✓",
+          "expression": "7 × (−5) − 27 = −62 = 6 × (−5) − 32",
+          "latex": "7 \\times (-5) - 27 = -62 = 6 \\times (-5) - 32"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -59,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -4,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          7,
+          -27,
+          6,
+          -32
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:3:neg",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 9x − 16 = 6x + 20.",
+      "latex": "9x - 16 = 6x + 20",
+      "answer": {
+        "type": "integer",
+        "value": 12,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 6x from both sides.",
+          "expression": "3x − 16 = 20",
+          "latex": "3x - 16 = 20"
+        },
+        {
+          "explanation": "Add 16 to both sides.",
+          "expression": "3x = 20 + 16 = 36",
+          "latex": "3x = 20 + 16 = 36"
+        },
+        {
+          "explanation": "Divide both sides by 3.",
+          "expression": "x = 36 ÷ 3 = 12",
+          "latex": "x = 36 \\div 3 = 12"
+        },
+        {
+          "explanation": "Check: when x = 12, 9 × 12 − 16 = 92 = 6 × 12 + 20 ✓",
+          "expression": "9 × 12 − 16 = 92 = 6 × 12 + 20",
+          "latex": "9 \\times 12 - 16 = 92 = 6 \\times 12 + 20"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 108,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          9,
+          -16,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:linear_equations:hard:4:neg",
+      "topicId": "linear_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 6x + 25 = 3x + 31.",
+      "latex": "6x + 25 = 3x + 31",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 3x from both sides.",
+          "expression": "3x + 25 = 31",
+          "latex": "3x + 25 = 31"
+        },
+        {
+          "explanation": "Subtract 25 from both sides.",
+          "expression": "3x = 31 − 25 = 6",
+          "latex": "3x = 31 - 25 = 6"
+        },
+        {
+          "explanation": "Divide both sides by 3.",
+          "expression": "x = 6 ÷ 3 = 2",
+          "latex": "x = 6 \\div 3 = 2"
+        },
+        {
+          "explanation": "Check: when x = 2, 6 × 2 + 25 = 37 = 3 × 2 + 31 ✓",
+          "expression": "6 × 2 + 25 = 37 = 3 × 2 + 31",
+          "latex": "6 \\times 2 + 25 = 37 = 3 \\times 2 + 31"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 18,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "operands": [
+          6,
+          25,
+          3,
+          31
+        ]
+      }
     }
   ]
 }

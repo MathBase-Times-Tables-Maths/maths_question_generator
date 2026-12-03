@@ -21,7 +21,13 @@ enum Op {
   equals('=', '='),
 
   /// A missing number.
-  missing('?', r'\square');
+  missing('?', r'\square'),
+
+  /// An opening bracket.
+  open('(', '('),
+
+  /// A closing bracket.
+  close(')', ')');
 
   const Op(this.plain, this.latex);
 
@@ -77,6 +83,39 @@ final class FractionTerm {
   }
 }
 
+/// A term such as `3x` inside an [Expr]: [coefficient] times [variable].
+final class VarTerm {
+  /// Creates the term [coefficient][variable]; the coefficient is not 0.
+  VarTerm(this.coefficient, [this.variable = 'x']) {
+    if (coefficient == 0) {
+      throw ArgumentError.value(coefficient, 'coefficient', 'must not be 0');
+    }
+  }
+
+  /// The number in front of the variable; carries the sign.
+  final int coefficient;
+
+  /// The variable, such as `x`.
+  final String variable;
+}
+
+/// A whole number to a power inside an [Expr], such as `3²`. A negative
+/// base is written in brackets: `(−2)²`.
+final class PowerTerm {
+  /// Creates [base] to the power [exponent] (at least 2).
+  PowerTerm(this.base, this.exponent) {
+    if (exponent < 2) {
+      throw ArgumentError.value(exponent, 'exponent', 'must be at least 2');
+    }
+  }
+
+  /// The base.
+  final int base;
+
+  /// The exponent.
+  final int exponent;
+}
+
 /// A decimal number inside an [Expr], stored as [scaledValue] /
 /// 10^[decimalPlaces] so no `double` is involved (for example an amount of
 /// money in pounds, `4.35`).
@@ -100,9 +139,10 @@ final class DecimalTerm {
 /// A flat mathematical expression such as `47 + (−38) = 9`, rendered as
 /// plain text through [MathsStrings] or as LaTeX.
 ///
-/// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s and
-/// [DecimalTerm]s. A negative number that follows an operator other than `=`
-/// is put in brackets.
+/// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
+/// [DecimalTerm]s, [VarTerm]s and [PowerTerm]s. A negative number that
+/// follows an operator other than `=` or `(` is put in brackets. Brackets
+/// ([Op.open], [Op.close]) are written without spaces inside them.
 final class Expr {
   /// Creates an expression from [tokens].
   Expr(this.tokens) {
@@ -111,7 +151,9 @@ final class Expr {
           t is! Op &&
           t is! QuotientRemainder &&
           t is! FractionTerm &&
-          t is! DecimalTerm) {
+          t is! DecimalTerm &&
+          t is! VarTerm &&
+          t is! PowerTerm) {
         throw ArgumentError.value(t, 'tokens', 'unsupported token');
       }
     }
@@ -134,6 +176,13 @@ final class Expr {
           mixed: f.mixed,
         ),
         decimal: (x) => strings.formatDecimal(x.scaledValue, x.decimalPlaces),
+        term: (t) => strings.formatTerm(t.coefficient, t.variable),
+        power: (p) => strings.formatPower(
+          p.base < 0
+              ? '(${strings.formatInteger(p.base)})'
+              : strings.formatInteger(p.base),
+          p.exponent,
+        ),
       );
 
   /// The expression as LaTeX. Words (the remainder marker) come from
@@ -145,6 +194,14 @@ final class Expr {
             '\\text{ ${strings.remainderWord} } ${_latexNumber(r)}',
         fraction: (f) => f._latex(),
         decimal: _latexDecimal,
+        term: (t) => switch (t.coefficient) {
+          1 => t.variable,
+          -1 => '-${t.variable}',
+          _ => '${_latexNumber(t.coefficient)}${t.variable}',
+        },
+        power: (p) => p.base < 0
+            ? '(${_latexNumber(p.base)})^{${p.exponent}}'
+            : '${_latexNumber(p.base)}^{${p.exponent}}',
       );
 
   String _render({
@@ -153,6 +210,8 @@ final class Expr {
     required String Function(int, int) qr,
     required String Function(FractionTerm) fraction,
     required String Function(DecimalTerm) decimal,
+    required String Function(VarTerm) term,
+    required String Function(PowerTerm) power,
   }) {
     final parts = <String>[];
     Object? previous;
@@ -163,17 +222,29 @@ final class Expr {
         (final int q, final int r) => qr(q, r),
         final FractionTerm f => fraction(f),
         final DecimalTerm x => decimal(x),
+        final VarTerm v => term(v),
+        final PowerTerm p => power(p),
         _ => throw StateError('unreachable'),
       };
       final negative = switch (t) {
         final int n => n < 0,
         final FractionTerm f => f.isNegative,
         final DecimalTerm x => x.scaledValue < 0,
+        final VarTerm v => v.coefficient < 0,
         _ => false,
       };
-      parts.add(
-        negative && previous is Op && previous != Op.equals ? '($text)' : text,
-      );
+      final bracketed = negative &&
+              previous is Op &&
+              previous != Op.equals &&
+              previous != Op.open
+          ? '($text)'
+          : text;
+      // No space after an opening bracket or before a closing one.
+      if (parts.isNotEmpty && (previous == Op.open || t == Op.close)) {
+        parts.last = '${parts.last}$bracketed';
+      } else {
+        parts.add(bracketed);
+      }
       previous = t;
     }
     return parts.join(' ');

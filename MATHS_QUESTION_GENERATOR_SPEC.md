@@ -44,6 +44,17 @@
 | D32 | More fraction mistakes (§9): numerators not converted over a common denominator (1/2 + 1/3 → 2/6), denominators multiplied without scaling the numerators, part over the rest (3 of 8 → 3/5), the answer upside down (3/4 → 4/3), simplified on the top only or the bottom only (6/8 → 3/8, 6/4), whole parts of mixed numbers dropped. The §9 wrong operation also applies to fraction + and −. | Confirmed (M6a review) | §9 |
 | D33 | `QuestionGenerator.negativeAnswersPossible(question)` and `zeroAnswersPossible(question)` (both default `true`): the pipeline offers negative distractors only when `allowNegatives` is on **and** a negative answer is plausible for that question (built-ins: the question involves a negative number; never for division, times tables and percentages), and never offers zero when the answer cannot be zero (fractions, percentages). A negative or zero choice that the answer cannot be gives the answer away. Decided per question, not per difficulty, because only some questions at a difficulty can be negative (fraction subtraction, not addition). | Confirmed (M6a review; zero and per-question added in the D33 review) | §7.2, §9 |
 | D34 | The §9 rule "at least 90% of medium and hard questions get all three distractors from strategies" applies to the arithmetic topics. Where real mistakes are scarce (a/d − b/d has about two), lower tested minimums apply: fractions 40% (medium) and 75% (hard), percentages 95% and 60%, just below the measured 48%, 82%, 99% and 70%. Reverse percentages add "divided by p instead of 100 ± p". | Confirmed (M6a review) | §9 |
+| D35 | Order-of-operations questions are built forwards as expression trees. Every division is exact by construction (the dividend is the divisor's value times a chosen quotient); bounded retries only enforce the result ranges and structure rules. Replaces "from the answer backwards, not by trial and error". | Confirmed (before M6b) | §8 |
+| D36 | `IntegerAnswer` gains an optional `variable` (a single lowercase letter): displayed through `MathsStrings` as `x = 5`, in JSON as `"variable": "x"`; `x = 5` and `5` both match. Implements D29. | Confirmed (before M6b) | §6.3 |
+| D37 | Linear equations end with a check that states the answer: "Check: when x = 5, 3 × 5 + 5 = 20 ✓". | Confirmed (before M6b) | §8 |
+| D38 | New mistakes (§9): a power worked out as multiplication (3² → 6, 2³ → 6); with x on both sides, the x terms added instead of subtracted (when whole). The existing "wrong inverse operation" covers moving a number without changing its sign. | Confirmed (before M6b) | §9 |
+| D39 | Order of operations and linear equations get tested minimum shares of strategy-made distractors where 90% is not reachable, measured as in D34. | Confirmed (before M6b) | §9 |
+| D40 | Order-of-operations numbers: easy 1–12 with × and ÷ facts up to 12 × 12 and answers 0–100; medium 1–20 and answers 0–200; hard results within ±1,000. | Confirmed (before M6b) | §8 |
+| D41 | Order-of-operations steps: one step per operation in the usual order (brackets, powers, × and ÷, + and −; left to right within a level), each showing the rewritten expression. | Confirmed (before M6b) | §8 |
+| D42 | Linear equations with `allowNegatives`: x from −12 to 12 (never 0); coefficients and constants may be negative (about a quarter of the time each); a ≠ 0 and a ≠ c. | Confirmed (before M6b) | §8 |
+| D43 | Linear equations without negatives: easy `x − a = b` keeps b ≥ 1; hard keeps the derived d from 1 to 100; the larger x coefficient may be on either side. | Confirmed (before M6b) | §8 |
+| D44 | The variable is always `x`; `matches` already accepts any single letter. | Confirmed (before M6b) | §8 |
+| D45 | "Wrong inverse operation" for linear equations also covers multiplying instead of dividing (3x = 15 → x = 45). Without it, medium linear equations reach only about 28% strategy-made distractors (x is small, so digit swaps rarely apply); with it, 97%. Tested minimums (D39), a little below 2,000-question measurements: order of operations medium 68% (measured 74%) and hard 58% (64%); linear equations medium 90% (97%) and hard 66% (73%). | Proposed in the M6b PR | §9 |
 
 ---
 
@@ -574,7 +585,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Linear equations** | `x + a = b` or `x − a = b`; x, a ∈ 1–20 | `ax ± b = c`; a ∈ 2–10, x ∈ 1–12, b ∈ 1–30 | `ax + b = cx + d`, a ≠ c, a, c ∈ 2–10, integer x ∈ 1–12 | x ∈ −12…12 (≠ 0); negative coefficients allowed |
 | **Word problems** | single-step + or −; values ≤ 20 | two steps; values ≤ 100 | multi-step money (`MoneyAnswer`), time (`DurationAnswer` / `ClockTimeAnswer`) or measures (g/kg, ml/l, cm/m with the answer unit stated in the prompt) | never negative |
 
-All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built as expression trees from the answer backwards, not by trial and error. Rejection sampling is allowed elsewhere (it is deterministic), but each generator should normally succeed within a few draws.
+All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
 ### Worked-step examples
 
@@ -622,9 +633,11 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Fraction: partially simplified | 12/16 → 6/8, **only** when `requireSimplest` (D8) | fractions (easy) |
 | Percentage as number | 20% of 50 → 20, 70 | percentages |
 | Change on the wrong base | 40 → 50 is +25%, distractor +20% | percentages (hard) |
-| Order-of-operations error | evaluated left to right; brackets ignored | order of operations |
+| Order-of-operations error | evaluated left to right (brackets and powers still first); brackets ignored. Skipped when a division would not be exact | order of operations |
+| Power as multiplication (D38) | 3² → 6, 2³ → 6 | order of operations (hard) |
 | Forgot to divide | 3x + 5 = 20 → x = 15 | linear equations |
-| Wrong inverse operation | 3x + 5 = 20 → x = 25/3 (used only when it is a whole number) | linear equations |
+| Wrong inverse operation | 3x + 5 = 20 → x = 25/3 (used only when it is a whole number); multiplied instead of dividing, 3x = 15 → x = 45 (D45) | linear equations |
+| x terms added (D38) | 5x + 3 = 2x + 15 → 7x = 12 (used only when it is a whole number) | linear equations (hard) |
 | Sign error | x = 5 → x = −5, **only** when `allowNegatives` (D9) | linear equations; arithmetic with a negative number or answer |
 | Pounds/pence confusion | £12.50 → £1,250; £12 → 12p ("12.5p" has no exact value in minor units, so the pence reading is used only for whole pounds) | money |
 | Forgot to carry pence | £3.75 + £1.50 → £4.25 | money |

@@ -27,6 +27,23 @@ void expectMatching(
 
 void main() {
   group('IntegerAnswer', () {
+    test('with a variable (D36)', () {
+      final a = IntegerAnswer(-5, variable: 'x');
+      expect(a.display, 'x = −5');
+      expect(a.variable, 'x');
+      expectMatching(a,
+          accept: ['x = -5', '-5', '−5', 'y=-5'], reject: ['5', 'x = 5']);
+      expect(a.toJson(), containsPair('variable', 'x'));
+      expect(Answer.fromJson(a.toJson()), a);
+      expect(a, isNot(IntegerAnswer(-5)));
+      expect(a.hashCode, IntegerAnswer(-5, variable: 'x').hashCode);
+      expect(IntegerAnswer(3).toJson().containsKey('variable'), isFalse);
+      for (final bad in ['', 'X', 'xy', '1']) {
+        expect(() => IntegerAnswer(1, variable: bad), throwsArgumentError,
+            reason: bad);
+      }
+    });
+
     test('matching', () {
       expectMatching(
         IntegerAnswer(42),

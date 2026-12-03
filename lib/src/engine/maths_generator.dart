@@ -12,7 +12,9 @@ import '../core/topic.dart';
 import '../generators/addition_generator.dart';
 import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
+import '../generators/linear_equations_generator.dart';
 import '../generators/multiplication_generator.dart';
+import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
@@ -324,4 +326,6 @@ List<QuestionGenerator> builtInGenerators() => [
       TimesTablesGenerator(),
       const FractionsGenerator(),
       const PercentagesGenerator(),
+      const OrderOfOperationsGenerator(),
+      const LinearEquationsGenerator(),
     ];
