@@ -130,14 +130,5 @@ void sharedGeneratorTests(
       expect(again, questions);
     }
   });
-
-  test('batches of 20 never repeat', () {
-    final gen = MathsGenerator(config: GeneratorConfig(seed: 5));
-    for (final d in Difficulty.values) {
-      for (var i = 0; i < 50; i++) {
-        final batch = gen.generateMany(topic, d, count: 20);
-        expect(batch.map((q) => q.prompt).toSet(), hasLength(20));
-      }
-    }
-  });
+  // Repeats across 1,000 batches are checked in builtin_isolation_test.dart.
 }
