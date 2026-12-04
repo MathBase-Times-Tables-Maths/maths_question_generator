@@ -39,6 +39,8 @@ final class Worksheet {
     required this.settings,
     required this.title,
     required this.answerKeyHeading,
+    required this.nameLabel,
+    required this.dateLabel,
     required this.items,
   });
 
@@ -50,6 +52,12 @@ final class Worksheet {
 
   /// The heading of the answer key.
   final String answerKeyHeading;
+
+  /// The label of the name line.
+  final String nameLabel;
+
+  /// The label of the date line.
+  final String dateLabel;
 
   /// The questions, in order.
   final List<WorksheetItem> items;
@@ -93,6 +101,8 @@ Worksheet buildWorksheet(
       for (final t in settings.topics) strings.topicName(t.id),
     ], strings.difficultyName(settings.difficulty)),
     answerKeyHeading: strings.answerKeyHeading,
+    nameLabel: strings.worksheetNameLabel,
+    dateLabel: strings.worksheetDateLabel,
     items: [
       for (final q in questionsFor(settings))
         WorksheetItem(

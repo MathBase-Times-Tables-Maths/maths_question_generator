@@ -613,6 +613,12 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   String get answerKeyHeading => _w(super.answerKeyHeading);
 
   @override
+  String get worksheetNameLabel => _w(super.worksheetNameLabel);
+
+  @override
+  String get worksheetDateLabel => _w(super.worksheetDateLabel);
+
+  @override
   String answerLine(String answer) => _w(super.answerLine(answer));
 
   @override

@@ -14,8 +14,9 @@ const MathsStrings strings = EnglishMathsStrings();
 late DemoSettings current;
 
 void main() {
+  final search = web.window.location.search;
   final read = DemoSettings.fromQuery(
-    Uri.base.queryParameters,
+    parseQuery(search.startsWith('?') ? search.substring(1) : search),
     newSeed: newSeed,
   );
   current = read.settings;
@@ -108,7 +109,7 @@ void onFormChange() {
             .firstOrNull
             ?.value ??
         current.difficulty.name,
-    'n': byId<web.HTMLInputElement>('count').value.trim(),
+    'n': countFromInput(byId<web.HTMLInputElement>('count').value),
     if (byId<web.HTMLInputElement>('choices-on').checked)
       'c': byId<web.HTMLSelectElement>('choices').value,
     if (byId<web.HTMLInputElement>('negatives').checked) 'neg': '1',
@@ -152,8 +153,8 @@ void render() {
     ..append(element('h1', text: sheet.title))
     ..append(
       element('p', className: 'name-date')
-        ..append(element('span', text: 'Name'))
-        ..append(element('span', text: 'Date')),
+        ..append(element('span', text: sheet.nameLabel))
+        ..append(element('span', text: sheet.dateLabel)),
     );
 
   final questions = element('ol', className: 'questions');

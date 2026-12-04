@@ -15,6 +15,8 @@ coverage/
 
 # Packages do not commit their lockfile
 pubspec.lock
+# The demo is an app: its lockfile pins what CI builds and deploys.
+!demo/pubspec.lock
 
 # Firebase (the demo's .firebaserc is made in CI from repository variables)
 demo/.firebaserc

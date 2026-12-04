@@ -26,6 +26,8 @@ void main() {
       ], strings.difficultyName(Difficulty.easy)),
     );
     expect(sheet.answerKeyHeading, strings.answerKeyHeading);
+    expect(sheet.nameLabel, strings.worksheetNameLabel);
+    expect(sheet.dateLabel, strings.worksheetDateLabel);
     for (final (i, item) in sheet.items.indexed) {
       expect(item.prompt, expected[i].prompt);
       expect(item.choices, isEmpty);

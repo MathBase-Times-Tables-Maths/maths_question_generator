@@ -158,6 +158,35 @@ final class DemoSettings {
 /// The result of [DemoSettings.fromQuery].
 typedef DemoSettingsRead = ({DemoSettings settings, bool corrected});
 
+/// Reads a URL [query] (without the `?`) leniently: a pair that cannot be
+/// decoded, such as one cut off in the middle of `%E0%A4`, is skipped, so a
+/// damaged link still opens a worksheet. A repeated key keeps its last value.
+Map<String, String> parseQuery(String query) {
+  final result = <String, String>{};
+  for (final pair in query.split('&')) {
+    if (pair.isEmpty) continue;
+    final i = pair.indexOf('=');
+    try {
+      result[Uri.decodeQueryComponent(i < 0 ? pair : pair.substring(0, i))] =
+          i < 0 ? '' : Uri.decodeQueryComponent(pair.substring(i + 1));
+    } on FormatException {
+      // Skipped: not valid percent-encoded UTF-8.
+    } on ArgumentError {
+      // Skipped: an invalid percent escape.
+    }
+  }
+  return result;
+}
+
+/// The question count typed in the form, as URL text: a whole number is
+/// brought into 1 to [maxWorksheetQuestions], so typing 60 gives 50; any
+/// other text is returned unchanged and falls back to the default.
+String countFromInput(String text) {
+  final trimmed = text.trim();
+  if (!_digits.hasMatch(trimmed)) return trimmed;
+  return '${int.parse(trimmed).clamp(1, maxWorksheetQuestions)}';
+}
+
 /// The built-in topic with the id or enum name [name], or null.
 Topic? topicFromName(String name) {
   for (final topic in Topic.values) {

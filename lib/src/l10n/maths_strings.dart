@@ -574,6 +574,14 @@ sealed class MathsStrings {
   /// The heading of the answer key at the end of a worksheet.
   String get answerKeyHeading;
 
+  /// The label of the line where a learner writes their name on a printed
+  /// worksheet.
+  String get worksheetNameLabel;
+
+  /// The label of the line where a learner writes the date on a printed
+  /// worksheet.
+  String get worksheetDateLabel;
+
   /// The line that gives the [answer] to a question.
   String answerLine(String answer);
 
@@ -1519,6 +1527,12 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String get answerKeyHeading => 'Answer key';
+
+  @override
+  String get worksheetNameLabel => 'Name';
+
+  @override
+  String get worksheetDateLabel => 'Date';
 
   @override
   String answerLine(String answer) => 'Answer: $answer';

@@ -152,4 +152,37 @@ void main() {
       expect(() => s.topics.add(Topic.fractions), throwsUnsupportedError);
     });
   });
+
+  group('parseQuery', () {
+    test('decodes pairs', () {
+      expect(parseQuery('t=fractions,addition&n=20&s=42'), {
+        't': 'fractions,addition',
+        'n': '20',
+        's': '42',
+      });
+      expect(parseQuery('t=addition%2Ctimes_tables&x'), {
+        't': 'addition,times_tables',
+        'x': '',
+      });
+      expect(parseQuery(''), isEmpty);
+      expect(parseQuery('s=1&s=2'), {'s': '2'});
+    });
+
+    test('skips pairs that cannot be decoded', () {
+      expect(parseQuery('t=%E0%A4&s=1'), {'s': '1'});
+      expect(parseQuery('t=%zz&n=5'), {'n': '5'});
+      final r = read(parseQuery('t=%E0%A4&s=1'));
+      expect(r.settings.topics, [Topic.addition]);
+      expect(r.settings.seed, 1);
+    });
+  });
+
+  test('countFromInput brings whole numbers into range', () {
+    expect(countFromInput(' 60 '), '50');
+    expect(countFromInput('0'), '1');
+    expect(countFromInput('12'), '12');
+    expect(countFromInput('99999999999'), '99999999999');
+    expect(countFromInput('abc'), 'abc');
+    expect(countFromInput(''), '');
+  });
 }
