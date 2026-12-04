@@ -89,3 +89,20 @@ questions generated for a given seed is breaking and bumps the minor version.
   addition, subtraction and division, and one hard fraction question) lose
   a negative distractor that gave the answer away; only their distractors
   change.
+- `OrderOfOperationsGenerator` (spec §8, D35, D40, D41): expressions built
+  forwards as trees with every division exact, brackets (nested in hard) and
+  powers, and one worked step per operation showing the rewritten
+  expression. Distractors: worked left to right, brackets ignored, a power
+  worked out as multiplication (D38), sign error, digit swap, place-value
+  error and off by one.
+- `LinearEquationsGenerator` (spec §8, D37, D42–D44): `x ± a = b`,
+  `ax ± b = c` and `ax + b = cx + d`, with steps that end in a check.
+  Distractors: forgot to divide, wrong inverse operation (including
+  multiplying instead of dividing, D45), x terms added (D38), sign error,
+  digit swap and off by one.
+- `IntegerAnswer` gains an optional `variable` (D36): shown as `x = 5`,
+  stored in JSON as `"variable": "x"`; `x = 5` and `5` both match.
+- `Expr` gains `VarTerm`, `PowerTerm` and brackets; `MathsStrings` gains the
+  prompts, steps and descriptions for both topics.
+- The golden file gains 60 order-of-operations and linear-equations
+  questions; the existing 210 are unchanged.

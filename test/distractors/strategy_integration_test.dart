@@ -13,6 +13,14 @@ const _arithmetic = [
   Topic.timesTables,
 ];
 
+const _withMistakes = [
+  ..._arithmetic,
+  Topic.fractions,
+  Topic.percentages,
+  Topic.orderOfOperations,
+  Topic.linearEquations,
+];
+
 List<Question> _sample(
   TopicKey topic,
   Difficulty d, {
@@ -91,17 +99,21 @@ void main() {
 
   // The share of medium and hard questions whose three distractors all come
   // from mistake strategies: 90% for arithmetic (spec §9) and the tested
-  // minimums of D34, a little below the levels measured over 2,000
-  // questions (fractions 48% and 82%, percentages 99% and 70%).
+  // minimums of D34 and D39, a little below the levels measured over 2,000
+  // questions (fractions 48% and 82%, percentages 99% and 70%, order of
+  // operations 74% and 64%, linear equations 97% and 73%).
   const minimumPercent = {
     (Topic.fractions, Difficulty.medium): 40,
     (Topic.fractions, Difficulty.hard): 75,
     (Topic.percentages, Difficulty.medium): 95,
     (Topic.percentages, Difficulty.hard): 60,
+    (Topic.orderOfOperations, Difficulty.medium): 68,
+    (Topic.orderOfOperations, Difficulty.hard): 58,
+    (Topic.linearEquations, Difficulty.hard): 66,
   };
 
   group('medium and hard distractors come from mistake strategies', () {
-    for (final topic in [..._arithmetic, Topic.fractions, Topic.percentages]) {
+    for (final topic in _withMistakes) {
       for (final d in [Difficulty.medium, Difficulty.hard]) {
         test('${topic.id} ${d.name}', () {
           final questions = _sample(topic, d);
@@ -120,7 +132,7 @@ void main() {
   });
 
   group('the answer is never halfway between two distractors', () {
-    for (final topic in [..._arithmetic, Topic.fractions, Topic.percentages]) {
+    for (final topic in _withMistakes) {
       test(topic.id, () {
         for (final d in Difficulty.values) {
           for (final count in [3, 6]) {

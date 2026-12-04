@@ -47,12 +47,22 @@ void main() {
               Topic.multiplication =>
                 _involvesNegative(q),
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
+              Topic.orderOfOperations =>
+                q.metadata['negative'] == true || _intAnswer(q) < 0,
+              Topic.linearEquations => _intAnswer(q) < 0 ||
+                  _operands(q)[0] < 0 ||
+                  _operands(q)[2] < 0 ||
+                  (_operands(q)[2] == 0 && _operands(q)[3] < 0),
               _ => false,
             };
             expect(g.negativeAnswersPossible(q), negative, reason: q.id);
             expect(
               g.zeroAnswersPossible(q),
-              g.topic != Topic.fractions && g.topic != Topic.percentages,
+              !const [
+                Topic.fractions,
+                Topic.percentages,
+                Topic.linearEquations,
+              ].contains(g.topic),
             );
           }
         }
@@ -112,6 +122,7 @@ void main() {
             // A question with no negative number in it never shows a
             // negative choice, whatever the topic.
             final hasNegative = _involvesNegative(q) ||
+                q.metadata['negative'] == true ||
                 (q.answer is FractionAnswer &&
                     (q.answer as FractionAnswer).numerator < 0);
             for (final x in q.distractors) {
@@ -138,3 +149,8 @@ bool _involvesNegative(Question q) {
   final operands = q.metadata['operands'];
   return operands is List && operands.any((o) => o is int && o < 0);
 }
+
+int _intAnswer(Question q) => (q.answer as IntegerAnswer).value;
+
+List<int> _operands(Question q) =>
+    (q.metadata['operands']! as List<Object>).cast<int>();

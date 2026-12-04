@@ -15,6 +15,32 @@ void main() {
       expect(e.latex(strings), '1{,}234 + (-38) = 1{,}196');
     });
 
+    test('terms, powers and brackets', () {
+      final e = Expr([
+        VarTerm(3),
+        Op.plus,
+        VarTerm(-1),
+        Op.minus,
+        VarTerm(1, 'y'),
+        Op.equals,
+        Op.open,
+        PowerTerm(2, 3),
+        Op.plus,
+        PowerTerm(-4, 12),
+        Op.close,
+        Op.times,
+        VarTerm(-12),
+      ]);
+      expect(e.plain(strings), '3x + (−x) − y = (2³ + (−4)¹²) × (−12x)');
+      expect(e.latex(strings),
+          '3x + (-x) - y = (2^{3} + (-4)^{12}) \\times (-12x)');
+      expect(Expr([Op.open, -2, Op.close]).plain(strings), '(−2)');
+      expect(() => VarTerm(0), throwsArgumentError);
+      expect(() => PowerTerm(2, 1), throwsArgumentError);
+      expect(strings.formatTerm(-7, 'x'), '−7x');
+      expect(strings.formatPower('10', 10), '10¹⁰');
+    });
+
     test('a leading negative number has no brackets', () {
       expect(Expr([-5, Op.times, 3]).plain(strings), '−5 × 3');
     });

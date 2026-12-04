@@ -75,9 +75,10 @@ void sharedGeneratorTests(
         for (final q in questions) {
           expectWellFormed(q, generator, wordPrompt: wordPrompt(q));
           check(q, d, negatives);
-          if (q.prompt.contains('(−') ||
-              q.prompt.contains('What is −') ||
-              q.answer.display.startsWith('−')) {
+          // A minus sign joined to what follows is a negative number
+          // (−5, −3x); a subtraction sign has a space after it.
+          if (_negative.hasMatch(q.prompt) ||
+              _negative.hasMatch(q.answer.display)) {
             sawNegative = true;
           }
         }
@@ -141,3 +142,5 @@ void sharedGeneratorTests(
 }
 
 bool _never(Question q) => false;
+
+final _negative = RegExp('\u2212[^ ]');

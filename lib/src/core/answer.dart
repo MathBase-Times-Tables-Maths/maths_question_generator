@@ -27,6 +27,7 @@ sealed class Answer {
         IntegerAnswer.jsonType => IntegerAnswer(
             _int(json, 'value'),
             unit: _optionalString(json, 'unit'),
+            variable: _optionalString(json, 'variable'),
           ),
         DecimalAnswer.jsonType => DecimalAnswer(
             _int(json, 'scaledValue'),
@@ -82,10 +83,17 @@ sealed class Answer {
 final class IntegerAnswer extends Answer {
   /// Creates a whole-number answer.
   ///
-  /// [unit] must not be empty when given.
-  IntegerAnswer(this.value, {this.unit}) {
+  /// [unit] must not be empty when given. [variable], when given, is the
+  /// single lowercase letter the answer is the value of, so the answer is
+  /// shown as `x = 5` (spec D36); `x = 5` and `5` both match.
+  IntegerAnswer(this.value, {this.unit, this.variable}) {
     _checkUnit(unit);
+    if (variable case final v? when !_variablePattern.hasMatch(v)) {
+      throw ArgumentError.value(v, 'variable', 'must be one lowercase letter');
+    }
   }
+
+  static final RegExp _variablePattern = RegExp(r'^[a-z]$');
 
   /// The JSON `type` of this answer.
   static const String jsonType = 'integer';
@@ -96,10 +104,17 @@ final class IntegerAnswer extends Answer {
   /// The unit, for example `g`, `cm` or `%`; `null` for a plain number.
   final String? unit;
 
+  /// The letter this answer is the value of, such as `x`; `null` for a
+  /// plain number.
+  final String? variable;
+
   @override
   String displayWith(MathsStrings strings) {
     final number = strings.formatInteger(value);
-    return unit == null ? number : strings.withUnit(number, unit!);
+    final withUnit = unit == null ? number : strings.withUnit(number, unit!);
+    return variable == null
+        ? withUnit
+        : strings.formatVariableValue(variable!, withUnit);
   }
 
   @override
@@ -107,6 +122,7 @@ final class IntegerAnswer extends Answer {
         'type': jsonType,
         'value': value,
         if (unit != null) 'unit': unit,
+        if (variable != null) 'variable': variable,
       };
 
   @override
@@ -118,10 +134,13 @@ final class IntegerAnswer extends Answer {
 
   @override
   bool operator ==(Object other) =>
-      other is IntegerAnswer && other.value == value && other.unit == unit;
+      other is IntegerAnswer &&
+      other.value == value &&
+      other.unit == unit &&
+      other.variable == variable;
 
   @override
-  int get hashCode => Object.hash(jsonType, value, unit);
+  int get hashCode => Object.hash(jsonType, value, unit, variable);
 }
 
 /// A decimal answer stored exactly as [scaledValue] / 10^[decimalPlaces].

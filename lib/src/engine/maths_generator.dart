@@ -12,7 +12,9 @@ import '../core/topic.dart';
 import '../generators/addition_generator.dart';
 import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
+import '../generators/linear_equations_generator.dart';
 import '../generators/multiplication_generator.dart';
+import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
@@ -314,8 +316,8 @@ final class MathsGenerator {
 /// The generators registered by default, with default options: one per
 /// built-in [Topic] that is available so far.
 ///
-/// The arithmetic topics, fractions and percentages are available; order of
-/// operations, linear equations and word problems arrive later in M6.
+/// The arithmetic topics, fractions, percentages, order of operations and
+/// linear equations are available; word problems arrive later in M6.
 List<QuestionGenerator> builtInGenerators() => [
       const AdditionGenerator(),
       SubtractionGenerator(),
@@ -324,4 +326,6 @@ List<QuestionGenerator> builtInGenerators() => [
       TimesTablesGenerator(),
       const FractionsGenerator(),
       const PercentagesGenerator(),
+      const OrderOfOperationsGenerator(),
+      const LinearEquationsGenerator(),
     ];

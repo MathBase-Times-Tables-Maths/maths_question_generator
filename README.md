@@ -40,8 +40,8 @@ final again = gen.fromId(q.id); // equal to q
 ```
 
 The arithmetic topics (addition, subtraction, multiplication, division and
-times tables), fractions and percentages are built in. Order of operations,
-linear equations and word problems arrive later in M6. See
+times tables), fractions, percentages, order of operations and linear
+equations are built in. Word problems arrive later in M6. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -55,9 +55,14 @@ linear equations and word problems arrive later in M6. See
 | `times_tables` | 1, 2, 5 and 10 tables | 2–10 tables | 2–12 tables, 40% missing factor (`7 × ? = 56`) |
 | `fractions` | Simplify (denominators up to 10); "what fraction?" stories | Add and subtract with the same denominator | Different denominators, ×, ÷ and mixed numbers |
 | `percentages` | 10%, 25% or 50% of multiples of 20 | Any whole percentage of an amount | Percentage change; reverse percentages (numbers and prices) |
+| `order_of_operations` | `4 + 9 × 10`: numbers 1–12, answers 0–100 | `9 × (13 + 3) − 6`: one pair of brackets, answers 0–200 | `(45 ÷ (16 − 7) + 2²) × 7`: nested brackets and a power, results within ±1,000 |
+| `linear_equations` | `x + 9 = 11` | `3x + 5 = 20` | `9x + 7 = 4x + 17` |
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
-(medium and hard) and multiplication (hard) sometimes use negative numbers.
+(medium and hard) and multiplication (hard) sometimes use negative numbers;
+order of operations may have negative numbers and results, and linear
+equations have x from −12 to 12 with negative coefficients and constants.
+Linear equation answers are shown as `x = 5`; `5` is accepted too.
 
 The arithmetic and times-tables generators take options. For example, to practise only the 7
 and 8 times tables:
@@ -71,8 +76,7 @@ gen.registry.replace(TimesTablesGenerator(
 Options change the question ids (for example `times_tables~t7.8-r50`), so a
 question can only be rebuilt by a generator with the same options.
 
-_Order of operations, linear equations and word problems arrive later in
-M6._
+_Word problems arrive later in M6._
 
 ## Determinism
 
