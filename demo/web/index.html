@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths worksheets | Maths Like an Engineer</title>
+  <meta name="description" content="Free printable maths worksheets with answer keys and worked steps: times tables, fractions, percentages, equations and word problems.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="main.dart.js"></script>
+</head>
+<body>
+  <header class="site no-print">
+    <a class="brand" href="https://mathslikeanengineer.com">Maths Like an Engineer</a>
+    <span class="site-name">Worksheets</span>
+  </header>
+
+  <main>
+    <form id="settings" class="controls no-print" aria-label="Worksheet settings">
+      <fieldset id="topics" class="topics">
+        <legend>Topics</legend>
+      </fieldset>
+
+      <fieldset class="difficulty">
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="difficulty" value="easy"> Easy</label>
+        <label><input type="radio" name="difficulty" value="medium"> Medium</label>
+        <label><input type="radio" name="difficulty" value="hard"> Hard</label>
+      </fieldset>
+
+      <fieldset class="options">
+        <legend>Options</legend>
+        <label>Questions
+          <input type="number" id="count" min="1" max="50" inputmode="numeric">
+        </label>
+        <label><input type="checkbox" id="choices-on"> Multiple choice</label>
+        <label>Choices
+          <select id="choices">
+            <option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="negatives"> Negative numbers</label>
+        <label><input type="checkbox" id="steps"> Worked steps in the answer key</label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="new">New questions</button>
+        <button type="button" id="print">Print</button>
+        <button type="button" id="copy">Copy link</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <noscript>
+      <p class="notice">This page makes the worksheets in your browser, so it needs JavaScript.</p>
+    </noscript>
+
+    <article id="sheet" class="sheet" aria-label="Worksheet"></article>
+  </main>
+
+  <footer class="site no-print">
+    <p>Questions made with
+      <a href="https://pub.dev/packages/maths_question_generator">maths_question_generator</a>
+      <span id="version"></span>. Everything runs in your browser: no cookies, no tracking.</p>
+  </footer>
+</body>
+</html>

@@ -12,6 +12,7 @@ pubspec_overrides.yaml
 .DS_Store
 
 # Repository-only files
+demo/
 .github/
 .githooks/
 tool/

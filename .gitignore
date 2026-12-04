@@ -15,3 +15,7 @@ coverage/
 
 # Packages do not commit their lockfile
 pubspec.lock
+
+# Firebase (the demo's .firebaserc is made in CI from repository variables)
+demo/.firebaserc
+demo/.firebase/

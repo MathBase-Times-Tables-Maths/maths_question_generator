@@ -1,0 +1,17 @@
+name: maths_question_generator_demo
+description: >-
+  The worksheet and practice website for maths_question_generator, at
+  worksheets.mathslikeanengineer.com (spec §18).
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  maths_question_generator:
+    path: ..
+  web: ^1.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

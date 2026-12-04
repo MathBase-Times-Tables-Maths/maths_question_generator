@@ -7,6 +7,10 @@ questions generated for a given seed is breaking and bumps the minor version.
 
 ## Unreleased
 
+- Web demo (M9a, repository only, not published): a worksheet page in
+  `demo/` with print, A4 layout with the answer key on its own page and
+  shareable links, and a workflow that tests it and deploys it to Firebase
+  Hosting.
 - CI runs with a read-only `GITHUB_TOKEN` (`permissions: contents: read`).
 
 ## 0.1.0

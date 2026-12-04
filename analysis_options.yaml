@@ -1,6 +1,9 @@
 include: package:lints/recommended.yaml
 
 analyzer:
+  # The web demo is a separate package with its own analysis (spec §18).
+  exclude:
+    - demo/**
   language:
     strict-casts: true
     strict-inference: true
