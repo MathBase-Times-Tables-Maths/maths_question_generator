@@ -5,6 +5,10 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+- CI runs with a read-only `GITHUB_TOKEN` (`permissions: contents: read`).
+
 ## 0.1.0
 
 First release: 10 topics at 3 difficulties with worked steps, mistake-based
