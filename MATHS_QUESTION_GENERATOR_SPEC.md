@@ -75,6 +75,14 @@
 | D63 | No per-topic option flags (times tables, currency, word contexts) in v1; they are a §17 future idea. `--list-topics` prints each id, then its easy, medium and hard descriptions. | Confirmed (before M7) | §11, §17 |
 | D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content", sent to the repository maintainers (this needs "Reported content" turned on in the repository's moderation settings), and no email address is published. | Confirmed (before M8) | §12 |
 | D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`); tests fail if they are out of date or if the quick start no longer prints what its comments say. Line endings are LF everywhere (`.gitattributes`). | Confirmed (before M8) | §12 |
+| D66 | Milestone M9 adds a web demo at `worksheets.mathslikeanengineer.com`: a second Firebase Hosting site in the maintainer's existing Firebase project for mathslikeanengineer.com. It deploys separately, so updating the demo never affects the main site. | Proposed (M9) | §18 |
+| D67 | The demo is plain Dart web (`package:web`, compiled with `dart compile js`), not Flutter Web: a few hundred KB instead of several MB on first load. It lives in `demo/`, a separate package (`publish_to: none`) that uses this repository's library by path, so it always shows the current code. There is no backend and no login. | Proposed (M9) | §18 |
+| D68 | The demo may depend on `web` (dart.dev) and `pdf` (nfet.net, 160/160 pub points), plus `test` and `lints` for development. These are the demo's own dependencies: the published package keeps only `args` and `meta`. | Proposed (M9) | §4, §18 |
+| D69 | Worksheets: one or more topics, a difficulty, 1 to 50 questions, optional multiple choice and optional negatives. **Print** uses an A4 print stylesheet; **Download PDF** builds an A4 PDF in the browser with `pdf` and an embedded open-licence font (for ×, ÷, −, £). Both put the answer key on its own page, with worked steps optional. | Proposed (M9) | §18 |
+| D70 | Share links: all settings and the seed are in the URL query, so a link always gives the same worksheet or practice set. Without a seed, one is chosen and written into the address bar at once, so copying the address reproduces what is on screen. The footer shows the package version, since an output change in a new version (always announced in the CHANGELOG) changes old links. | Proposed (M9) | §18 |
+| D71 | Practice: one question at a time, by multiple choice (default) or typed answer checked with `matches()`; right or wrong shown straight away with the correct answer; the worked steps can be revealed; a score and a review list at the end. Nothing is stored or sent anywhere. | Proposed (M9) | §18 |
+| D72 | Privacy: no cookies, no analytics, no accounts and no third-party requests (fonts and scripts are served from the site itself). Everything runs in the visitor's browser. | Proposed (M9) | §18 |
+| D73 | Deploys: a separate workflow builds the demo, deploys it to the live channel on every push to `main`, and to a 7-day preview channel on every pull request (the link is posted on the PR). It needs a `FIREBASE_SERVICE_ACCOUNT` secret and `FIREBASE_PROJECT_ID` and `FIREBASE_HOSTING_SITE` repository variables; without them the deploy steps are skipped and the build still runs. Pull requests from forks never get the secret. | Proposed (M9) | §18 |
 
 ---
 
@@ -827,6 +835,10 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
    - **M6c:** word problems (including money, time and measures).
 7. **M7: CLI.** `lib/src/cli/cli.dart` and `bin/mathgen.dart` with text, JSON and markdown output, plus tests.
 8. **M8: Polish and release prep.** Full dartdoc, README, CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), issue and PR templates, CHANGELOG `0.1.0`, `dart pub publish --dry-run` clean. Then a release PR `develop` → `main`.
+9. **M9: Web demo** at `worksheets.mathslikeanengineer.com` (§18, D66–D73), in three PRs:
+   - **M9a:** the `demo/` package, the page layout, the worksheet maker with print and share links, and the deploy workflow.
+   - **M9b:** Download PDF.
+   - **M9c:** practice mode.
 
 ---
 
@@ -859,3 +871,58 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 - Repeat avoidance across calls (`seenKeys` parameter).
 - CLI flags for generator options (times tables, currency, word-problem contexts) (D63).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG known-answer vectors and golden files.
+
+---
+
+## 18. Web demo (M9)
+
+A website where teachers, parents and children can use the generator without installing anything: `worksheets.mathslikeanengineer.com`. It is also the place to link from YouTube video descriptions.
+
+### Where it lives (D66, D67, D73)
+
+- **Hosting:** a second Firebase Hosting site in the existing Firebase project for mathslikeanengineer.com, connected to the subdomain. It deploys on its own, so the main site is never touched.
+- **Code:** `demo/` in this repository, a separate Dart package (`publish_to: none`) that depends on the library by path. `.pubignore` excludes it from the published package, and the root `analysis_options.yaml` excludes it from the package's analysis; the demo has its own.
+- **Technology:** plain Dart web with `package:web`, compiled to JavaScript. No Flutter, no backend, no login.
+
+```
+demo/
+├── pubspec.yaml          # maths_question_generator (path: ..), web, pdf
+├── analysis_options.yaml
+├── firebase.json         # hosting target "worksheets", public: build/web
+├── lib/                  # pure Dart, tested on the VM
+│   ├── settings.dart     # settings <-> URL query (D70)
+│   ├── worksheet.dart    # building a worksheet from settings
+│   ├── worksheet_pdf.dart# the A4 PDF (D69)
+│   └── practice.dart     # a practice session and its score (D71)
+├── web/                  # index.html, styles.css (screen and print), main.dart (DOM only), fonts/
+├── tool/build.dart       # dart compile js -O2, then copies web/ assets to build/web
+└── test/
+```
+
+### What people can do
+
+1. **Make a worksheet (D69).** Choose one or more topics, a difficulty, 1 to 50 questions, multiple choice on or off, negatives on or off. The page shows the worksheet: a title, name and date lines, then numbered questions. **Print** gives an A4 page through the browser; **Download PDF** saves an A4 PDF. Both start the answer key on a new page, with the worked steps if chosen. Several topics are mixed as in the CLI (D58).
+2. **Share a link (D70).** For example `https://worksheets.mathslikeanengineer.com/?t=fractions,addition&d=medium&n=20&c=4&s=42`. Opening it gives exactly the same worksheet. Unknown or out-of-range values fall back to the defaults (medium, 10 questions) and are corrected in the address bar.
+3. **Practise online (D71).** Choose topics, a difficulty and 5 to 20 questions. One question at a time: pick a choice (or type an answer), see right or wrong straight away with the correct answer, reveal the worked steps, then a score and a list of every question with its answer at the end. **Try again** keeps the seed; **New questions** picks a new one.
+
+### Quality
+
+- Questions, answers, steps and worksheet words come from the library (`EnglishMathsStrings`); the demo's own interface text is English.
+- Works on phones and computers; usable with a keyboard alone; text contrast meets WCAG AA; form fields have labels.
+- **Privacy (D72):** no cookies, analytics, accounts or third-party requests.
+- **Tests:** everything in `demo/lib/` has VM tests (URL round trips, worksheets match the library's output for a seed, practice scoring, the PDF has the expected pages). CI analyses, tests and builds the demo on every push, and fails if `main.dart.js` grows past a size budget set in M9a from the first measured build.
+
+### Deploying (D73)
+
+`.github/workflows/demo.yml`, separate from CI:
+
+- **Push to `main`:** build, then deploy to the live channel (`FirebaseExtended/action-hosting-deploy`, `channelId: live`).
+- **Pull request:** build, then deploy to a preview channel that expires after 7 days; the action posts the preview link on the PR. This job may write PR comments; every other job stays read-only.
+- The deploy steps run only when the secret and variables exist and the PR is not from a fork.
+
+### One-off setup by the maintainer
+
+1. **Firebase console → Hosting → Add another site**, for example `mathslikeanengineer-worksheets`.
+2. On that site, **Add custom domain** `worksheets.mathslikeanengineer.com`, and add the DNS records Firebase shows at the domain's DNS provider. HTTPS follows automatically.
+3. **Google Cloud console → IAM → Service accounts:** create one with the **Firebase Hosting Admin** role, create a JSON key, and add the whole JSON as the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT`. Then delete the downloaded key file.
+4. Add the GitHub Actions **variables** `FIREBASE_PROJECT_ID` (the project id) and `FIREBASE_HOSTING_SITE` (the site id from step 1).
