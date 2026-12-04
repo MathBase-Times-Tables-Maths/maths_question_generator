@@ -18,6 +18,7 @@ import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
+import '../generators/word_problems_generator.dart';
 import '../l10n/maths_strings.dart';
 import 'distractor_pipeline.dart';
 import 'generator_registry.dart';
@@ -328,4 +329,5 @@ List<QuestionGenerator> builtInGenerators() => [
       const PercentagesGenerator(),
       const OrderOfOperationsGenerator(),
       const LinearEquationsGenerator(),
+      WordProblemsGenerator(),
     ];

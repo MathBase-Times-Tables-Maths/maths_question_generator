@@ -14234,6 +14234,1388 @@
           31
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:0",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Zara has 15 comics and Leila has 3 comics. How many more comics does Zara have than Leila?",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 15 − 3 = 12.",
+          "expression": "15 − 3 = 12",
+          "latex": "15 - 3 = 12"
+        },
+        {
+          "explanation": "Zara has 12 more comics than Leila."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 13
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          15,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:1",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Leila has 12 stickers and gives 3 to Quinn. How many stickers does Leila have left?",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Take away: 12 − 3 = 9.",
+          "expression": "12 − 3 = 9",
+          "latex": "12 - 3 = 9"
+        },
+        {
+          "explanation": "Leila has 9 stickers."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "away",
+        "numbers": [
+          12,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:2",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Grace has 3 cupcakes. Mateo gives Grace 11 more. How many cupcakes does Grace have now?",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "Add: 3 + 11 = 14.",
+          "expression": "3 + 11 = 14",
+          "latex": "3 + 11 = 14"
+        },
+        {
+          "explanation": "Grace has 14 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "kind": "more",
+        "numbers": [
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:3",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Jamal has 6 comics and Nia has 1 comic. How many more comics does Jamal have than Nia?",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 6 − 1 = 5.",
+          "expression": "6 − 1 = 5",
+          "latex": "6 - 1 = 5"
+        },
+        {
+          "explanation": "Jamal has 5 more comics than Nia."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:4",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Leila has 7 bananas and Quinn has 4 bananas. How many more bananas does Leila have than Quinn?",
+      "answer": {
+        "type": "integer",
+        "value": 3
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 7 − 4 = 3.",
+          "expression": "7 − 4 = 3",
+          "latex": "7 - 4 = 3"
+        },
+        {
+          "explanation": "Leila has 3 more bananas than Quinn."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          7,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:0:neg",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Zara has 15 comics and Leila has 3 comics. How many more comics does Zara have than Leila?",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 15 − 3 = 12.",
+          "expression": "15 − 3 = 12",
+          "latex": "15 - 3 = 12"
+        },
+        {
+          "explanation": "Zara has 12 more comics than Leila."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 13
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          15,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:1:neg",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Leila has 12 stickers and gives 3 to Quinn. How many stickers does Leila have left?",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Take away: 12 − 3 = 9.",
+          "expression": "12 − 3 = 9",
+          "latex": "12 - 3 = 9"
+        },
+        {
+          "explanation": "Leila has 9 stickers."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "away",
+        "numbers": [
+          12,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:2:neg",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Grace has 3 cupcakes. Mateo gives Grace 11 more. How many cupcakes does Grace have now?",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "Add: 3 + 11 = 14.",
+          "expression": "3 + 11 = 14",
+          "latex": "3 + 11 = 14"
+        },
+        {
+          "explanation": "Grace has 14 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "kind": "more",
+        "numbers": [
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:3:neg",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Jamal has 6 comics and Nia has 1 comic. How many more comics does Jamal have than Nia?",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 6 − 1 = 5.",
+          "expression": "6 − 1 = 5",
+          "latex": "6 - 1 = 5"
+        },
+        {
+          "explanation": "Jamal has 5 more comics than Nia."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:easy:4:neg",
+      "topicId": "word_problems",
+      "difficulty": "easy",
+      "prompt": "Leila has 7 bananas and Quinn has 4 bananas. How many more bananas does Leila have than Quinn?",
+      "answer": {
+        "type": "integer",
+        "value": 3
+      },
+      "steps": [
+        {
+          "explanation": "Find the difference: 7 − 4 = 3.",
+          "expression": "7 − 4 = 3",
+          "latex": "7 - 4 = 3"
+        },
+        {
+          "explanation": "Leila has 3 more bananas than Quinn."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "compare",
+        "numbers": [
+          7,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:0",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Quinn buys 11 packs of 5 cupcakes and gives 26 cupcakes to Sami. How many cupcakes does Quinn have now?",
+      "answer": {
+        "type": "integer",
+        "value": 29
+      },
+      "steps": [
+        {
+          "explanation": "Multiply to find how many in all the groups: 11 × 5 = 55.",
+          "expression": "11 × 5 = 55",
+          "latex": "11 \\times 5 = 55"
+        },
+        {
+          "explanation": "Take away: 55 − 26 = 29.",
+          "expression": "55 − 26 = 29",
+          "latex": "55 - 26 = 29"
+        },
+        {
+          "explanation": "Quinn has 29 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 55
+        },
+        {
+          "type": "integer",
+          "value": 81
+        },
+        {
+          "type": "integer",
+          "value": 31
+        }
+      ],
+      "metadata": {
+        "kind": "packs",
+        "numbers": [
+          11,
+          5,
+          26
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:1",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Grace shares 48 cards equally between 6 friends. Each friend then gives 7 away. How many cards does each friend have left?",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Divide to share equally: 48 ÷ 6 = 8.",
+          "expression": "48 ÷ 6 = 8",
+          "latex": "48 \\div 6 = 8"
+        },
+        {
+          "explanation": "Take away: 8 − 7 = 1.",
+          "expression": "8 − 7 = 1",
+          "latex": "8 - 7 = 1"
+        },
+        {
+          "explanation": "Each friend has 1 card left."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 2
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "numbers": [
+          48,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:2",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Leila has 54 balloons. Priya gives Leila 35 more, then Leila gives 80 to Kai. How many balloons does Leila have now?",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Add: 54 + 35 = 89.",
+          "expression": "54 + 35 = 89",
+          "latex": "54 + 35 = 89"
+        },
+        {
+          "explanation": "Take away: 89 − 80 = 9.",
+          "expression": "89 − 80 = 9",
+          "latex": "89 - 80 = 9"
+        },
+        {
+          "explanation": "Leila has 9 balloons."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 89
+        },
+        {
+          "type": "integer",
+          "value": 169
+        },
+        {
+          "type": "integer",
+          "value": 99
+        }
+      ],
+      "metadata": {
+        "kind": "more_then_away",
+        "numbers": [
+          54,
+          35,
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:3",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Kai puts 5 cupcakes in each of 10 rows and has 4 left over. How many cupcakes does Kai have altogether?",
+      "answer": {
+        "type": "integer",
+        "value": 54
+      },
+      "steps": [
+        {
+          "explanation": "Multiply to find how many in all the groups: 10 × 5 = 50.",
+          "expression": "10 × 5 = 50",
+          "latex": "10 \\times 5 = 50"
+        },
+        {
+          "explanation": "Add: 50 + 4 = 54.",
+          "expression": "50 + 4 = 54",
+          "latex": "50 + 4 = 54"
+        },
+        {
+          "explanation": "Kai has 54 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 46
+        },
+        {
+          "type": "integer",
+          "value": 19
+        }
+      ],
+      "metadata": {
+        "kind": "rows",
+        "numbers": [
+          10,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:4",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Eli has 45 comics. Nia gives Eli 53 more, then Eli gives 4 to Sami. How many comics does Eli have now?",
+      "answer": {
+        "type": "integer",
+        "value": 94
+      },
+      "steps": [
+        {
+          "explanation": "Add: 45 + 53 = 98.",
+          "expression": "45 + 53 = 98",
+          "latex": "45 + 53 = 98"
+        },
+        {
+          "explanation": "Take away: 98 − 4 = 94.",
+          "expression": "98 − 4 = 94",
+          "latex": "98 - 4 = 94"
+        },
+        {
+          "explanation": "Eli has 94 comics."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 98
+        },
+        {
+          "type": "integer",
+          "value": 102
+        },
+        {
+          "type": "integer",
+          "value": 49
+        }
+      ],
+      "metadata": {
+        "kind": "more_then_away",
+        "numbers": [
+          45,
+          53,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:0:neg",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Quinn buys 11 packs of 5 cupcakes and gives 26 cupcakes to Sami. How many cupcakes does Quinn have now?",
+      "answer": {
+        "type": "integer",
+        "value": 29
+      },
+      "steps": [
+        {
+          "explanation": "Multiply to find how many in all the groups: 11 × 5 = 55.",
+          "expression": "11 × 5 = 55",
+          "latex": "11 \\times 5 = 55"
+        },
+        {
+          "explanation": "Take away: 55 − 26 = 29.",
+          "expression": "55 − 26 = 29",
+          "latex": "55 - 26 = 29"
+        },
+        {
+          "explanation": "Quinn has 29 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 55
+        },
+        {
+          "type": "integer",
+          "value": 81
+        },
+        {
+          "type": "integer",
+          "value": 31
+        }
+      ],
+      "metadata": {
+        "kind": "packs",
+        "numbers": [
+          11,
+          5,
+          26
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:1:neg",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Grace shares 48 cards equally between 6 friends. Each friend then gives 7 away. How many cards does each friend have left?",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "Divide to share equally: 48 ÷ 6 = 8.",
+          "expression": "48 ÷ 6 = 8",
+          "latex": "48 \\div 6 = 8"
+        },
+        {
+          "explanation": "Take away: 8 − 7 = 1.",
+          "expression": "8 − 7 = 1",
+          "latex": "8 - 7 = 1"
+        },
+        {
+          "explanation": "Each friend has 1 card left."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 2
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "numbers": [
+          48,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:2:neg",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Leila has 54 balloons. Priya gives Leila 35 more, then Leila gives 80 to Kai. How many balloons does Leila have now?",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Add: 54 + 35 = 89.",
+          "expression": "54 + 35 = 89",
+          "latex": "54 + 35 = 89"
+        },
+        {
+          "explanation": "Take away: 89 − 80 = 9.",
+          "expression": "89 − 80 = 9",
+          "latex": "89 - 80 = 9"
+        },
+        {
+          "explanation": "Leila has 9 balloons."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 89
+        },
+        {
+          "type": "integer",
+          "value": 169
+        },
+        {
+          "type": "integer",
+          "value": 99
+        }
+      ],
+      "metadata": {
+        "kind": "more_then_away",
+        "numbers": [
+          54,
+          35,
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:3:neg",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Kai puts 5 cupcakes in each of 10 rows and has 4 left over. How many cupcakes does Kai have altogether?",
+      "answer": {
+        "type": "integer",
+        "value": 54
+      },
+      "steps": [
+        {
+          "explanation": "Multiply to find how many in all the groups: 10 × 5 = 50.",
+          "expression": "10 × 5 = 50",
+          "latex": "10 \\times 5 = 50"
+        },
+        {
+          "explanation": "Add: 50 + 4 = 54.",
+          "expression": "50 + 4 = 54",
+          "latex": "50 + 4 = 54"
+        },
+        {
+          "explanation": "Kai has 54 cupcakes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 46
+        },
+        {
+          "type": "integer",
+          "value": 19
+        }
+      ],
+      "metadata": {
+        "kind": "rows",
+        "numbers": [
+          10,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:medium:4:neg",
+      "topicId": "word_problems",
+      "difficulty": "medium",
+      "prompt": "Eli has 45 comics. Nia gives Eli 53 more, then Eli gives 4 to Sami. How many comics does Eli have now?",
+      "answer": {
+        "type": "integer",
+        "value": 94
+      },
+      "steps": [
+        {
+          "explanation": "Add: 45 + 53 = 98.",
+          "expression": "45 + 53 = 98",
+          "latex": "45 + 53 = 98"
+        },
+        {
+          "explanation": "Take away: 98 − 4 = 94.",
+          "expression": "98 − 4 = 94",
+          "latex": "98 - 4 = 94"
+        },
+        {
+          "explanation": "Eli has 94 comics."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 98
+        },
+        {
+          "type": "integer",
+          "value": 102
+        },
+        {
+          "type": "integer",
+          "value": 49
+        }
+      ],
+      "metadata": {
+        "kind": "more_then_away",
+        "numbers": [
+          45,
+          53,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:0",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Leila spends 2 hours 15 minutes doing homework and 1 hour 10 minutes playing football. How long is that altogether?",
+      "answer": {
+        "type": "duration",
+        "minutes": 205
+      },
+      "steps": [
+        {
+          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes."
+        },
+        {
+          "explanation": "Leila spends 3 hours 25 minutes altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 65
+        },
+        {
+          "type": "duration",
+          "minutes": 190
+        },
+        {
+          "type": "duration",
+          "minutes": 265
+        }
+      ],
+      "metadata": {
+        "kind": "total_time",
+        "numbers": [
+          135,
+          70
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:1",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Jamal buys 5 comics at £3.25 each and 5 apples at 20p each. How much does Jamal spend altogether?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1725
+      },
+      "steps": [
+        {
+          "explanation": "Find the cost: 5 × £3.25 = £16.25.",
+          "expression": "5 × 3.25 = 16.25",
+          "latex": "5 \\times 3.25 = 16.25"
+        },
+        {
+          "explanation": "Find the cost: 5 × 20p = £1.00.",
+          "expression": "5 × 0.20 = 1.00",
+          "latex": "5 \\times 0.20 = 1.00"
+        },
+        {
+          "explanation": "Add the two costs: £16.25 + £1.00 = £17.25.",
+          "expression": "16.25 + 1.00 = 17.25",
+          "latex": "16.25 + 1.00 = 17.25"
+        },
+        {
+          "explanation": "Jamal spends £17.25 altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1625
+        },
+        {
+          "type": "money",
+          "minorUnits": 1525
+        },
+        {
+          "type": "money",
+          "minorUnits": 172500
+        }
+      ],
+      "metadata": {
+        "kind": "two_items",
+        "numbers": [
+          5,
+          325,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:2",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Sami spends 1 hour 15 minutes playing football and 1 hour 35 minutes reading. How long is that altogether?",
+      "answer": {
+        "type": "duration",
+        "minutes": 170
+      },
+      "steps": [
+        {
+          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes."
+        },
+        {
+          "explanation": "Sami spends 2 hours 50 minutes altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 20
+        },
+        {
+          "type": "duration",
+          "minutes": 180
+        },
+        {
+          "type": "duration",
+          "minutes": 185
+        }
+      ],
+      "metadata": {
+        "kind": "total_time",
+        "numbers": [
+          75,
+          95
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:3",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Eli has a 3 m piece of ribbon and 3 pieces of 55 cm. How much ribbon is that altogether, in centimetres?",
+      "answer": {
+        "type": "integer",
+        "value": 465,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Change 3 m to centimetres: 3 m = 300 cm.",
+          "expression": "3 × 100 = 300",
+          "latex": "3 \\times 100 = 300"
+        },
+        {
+          "explanation": "Multiply: 3 × 55 = 165.",
+          "expression": "3 × 55 = 165",
+          "latex": "3 \\times 55 = 165"
+        },
+        {
+          "explanation": "Add: 300 + 165 = 465.",
+          "expression": "300 + 165 = 465",
+          "latex": "300 + 165 = 465"
+        },
+        {
+          "explanation": "That is 465 cm of ribbon altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 165,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 168,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "measure_total",
+        "numbers": [
+          2,
+          3,
+          3,
+          55
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:4",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Mateo's coach leaves at 3:45 pm and arrives at 8:30 pm. How long is the journey?",
+      "answer": {
+        "type": "duration",
+        "minutes": 285
+      },
+      "steps": [
+        {
+          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes."
+        },
+        {
+          "explanation": "From 4:00 pm to 8:00 pm is 4 hours."
+        },
+        {
+          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes."
+        },
+        {
+          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes."
+        },
+        {
+          "explanation": "The journey takes 4 hours 45 minutes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 325
+        },
+        {
+          "type": "duration",
+          "minutes": 15
+        },
+        {
+          "type": "duration",
+          "minutes": 286
+        }
+      ],
+      "metadata": {
+        "kind": "time_between",
+        "numbers": [
+          945,
+          1230
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:0:neg",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Leila spends 2 hours 15 minutes doing homework and 1 hour 10 minutes playing football. How long is that altogether?",
+      "answer": {
+        "type": "duration",
+        "minutes": 205
+      },
+      "steps": [
+        {
+          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes."
+        },
+        {
+          "explanation": "Leila spends 3 hours 25 minutes altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 65
+        },
+        {
+          "type": "duration",
+          "minutes": 190
+        },
+        {
+          "type": "duration",
+          "minutes": 265
+        }
+      ],
+      "metadata": {
+        "kind": "total_time",
+        "numbers": [
+          135,
+          70
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:1:neg",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Jamal buys 5 comics at £3.25 each and 5 apples at 20p each. How much does Jamal spend altogether?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1725
+      },
+      "steps": [
+        {
+          "explanation": "Find the cost: 5 × £3.25 = £16.25.",
+          "expression": "5 × 3.25 = 16.25",
+          "latex": "5 \\times 3.25 = 16.25"
+        },
+        {
+          "explanation": "Find the cost: 5 × 20p = £1.00.",
+          "expression": "5 × 0.20 = 1.00",
+          "latex": "5 \\times 0.20 = 1.00"
+        },
+        {
+          "explanation": "Add the two costs: £16.25 + £1.00 = £17.25.",
+          "expression": "16.25 + 1.00 = 17.25",
+          "latex": "16.25 + 1.00 = 17.25"
+        },
+        {
+          "explanation": "Jamal spends £17.25 altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1625
+        },
+        {
+          "type": "money",
+          "minorUnits": 1525
+        },
+        {
+          "type": "money",
+          "minorUnits": 172500
+        }
+      ],
+      "metadata": {
+        "kind": "two_items",
+        "numbers": [
+          5,
+          325,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:2:neg",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Sami spends 1 hour 15 minutes playing football and 1 hour 35 minutes reading. How long is that altogether?",
+      "answer": {
+        "type": "duration",
+        "minutes": 170
+      },
+      "steps": [
+        {
+          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes."
+        },
+        {
+          "explanation": "Sami spends 2 hours 50 minutes altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 20
+        },
+        {
+          "type": "duration",
+          "minutes": 180
+        },
+        {
+          "type": "duration",
+          "minutes": 185
+        }
+      ],
+      "metadata": {
+        "kind": "total_time",
+        "numbers": [
+          75,
+          95
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:3:neg",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Eli has a 3 m piece of ribbon and 3 pieces of 55 cm. How much ribbon is that altogether, in centimetres?",
+      "answer": {
+        "type": "integer",
+        "value": 465,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Change 3 m to centimetres: 3 m = 300 cm.",
+          "expression": "3 × 100 = 300",
+          "latex": "3 \\times 100 = 300"
+        },
+        {
+          "explanation": "Multiply: 3 × 55 = 165.",
+          "expression": "3 × 55 = 165",
+          "latex": "3 \\times 55 = 165"
+        },
+        {
+          "explanation": "Add: 300 + 165 = 465.",
+          "expression": "300 + 165 = 465",
+          "latex": "300 + 165 = 465"
+        },
+        {
+          "explanation": "That is 465 cm of ribbon altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 165,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 168,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "measure_total",
+        "numbers": [
+          2,
+          3,
+          3,
+          55
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:word_problems:hard:4:neg",
+      "topicId": "word_problems",
+      "difficulty": "hard",
+      "prompt": "Mateo's coach leaves at 3:45 pm and arrives at 8:30 pm. How long is the journey?",
+      "answer": {
+        "type": "duration",
+        "minutes": 285
+      },
+      "steps": [
+        {
+          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes."
+        },
+        {
+          "explanation": "From 4:00 pm to 8:00 pm is 4 hours."
+        },
+        {
+          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes."
+        },
+        {
+          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes."
+        },
+        {
+          "explanation": "The journey takes 4 hours 45 minutes."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "duration",
+          "minutes": 325
+        },
+        {
+          "type": "duration",
+          "minutes": 15
+        },
+        {
+          "type": "duration",
+          "minutes": 286
+        }
+      ],
+      "metadata": {
+        "kind": "time_between",
+        "numbers": [
+          945,
+          1230
+        ]
+      }
     }
   ]
 }

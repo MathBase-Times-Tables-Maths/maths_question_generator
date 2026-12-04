@@ -55,6 +55,16 @@
 | D43 | Linear equations without negatives: easy `x − a = b` keeps b ≥ 1; hard keeps the derived d from 1 to 100; the larger x coefficient may be on either side. | Confirmed (before M6b) | §8 |
 | D44 | The variable is always `x`; `matches` already accepts any single letter. | Confirmed (before M6b) | §8 |
 | D45 | "Wrong inverse operation" for linear equations also covers multiplying instead of dividing (3x = 15 → x = 45). Without it, medium linear equations reach only about 28% strategy-made distractors (x is small, so digit swaps rarely apply); with it, 97%. Tested minimums (D39), a little below 2,000-question measurements: order of operations medium 68% (measured 74%) and hard 58% (64%); linear equations medium 90% (97%) and hard 66% (73%). | Confirmed (in the M6b PR) | §9 |
+| D46 | Easy word problems: one step, + or −, every value ≤ 20. Stories: gets more, gives some away, two people's together, and "how many more does A have than B?". | Confirmed (before M6c) | §8 |
+| D47 | Medium word problems: two steps, every value ≤ 100, including × and ÷ facts up to 12 × 12 (for example "4 packs of 6 stickers, gives away 5"); every result is a whole number. | Confirmed (before M6c) | §8 |
+| D48 | Hard word problems. **Money:** n items and change from a £5, £10 or £20 note, or two different items; `MoneyAnswer` in the `currency` option, whole-pence prices realistic for each item. **Time:** an end time from a start and a length, the time between two times, or the total of two lengths; times 7:00 am to 9:00 pm in 5-minute steps; `ClockTimeAnswer` or `DurationAnswer`; only times after a given start are asked, so a bare 12-hour time is accepted. **Measures:** g/kg, ml/l and cm/m with a conversion and the answer unit stated in the prompt; a whole-number `IntegerAnswer` with its unit. | Confirmed (before M6c) | §8 |
+| D49 | The `contexts` option affects hard questions only; easy and medium are always counting stories. | Confirmed (before M6c) | §7.7 |
+| D50 | Easy and medium answers are a bare number (`15`, not `15 apples`), since answer units are not translated. | Confirmed (before M6c) | §8 |
+| D51 | About 20 names from varied backgrounds and about 15 everyday items with singular and plural forms; money items have a price range. Templates use "they". `extraNames` are added to the built-in names and checked (letters, spaces, hyphens and apostrophes; 1–30 characters; no repeats). `extraItems` are `WordItem(singular, plural)` with an optional price range for money questions. | Confirmed (before M6c) | §7.7, §8 |
+| D52 | Word problems are never negative and never zero: `allowNegatives` has no effect and answers are at least 1. | Confirmed (before M6c) | §8 |
+| D53 | Word-problem steps: one per calculation, explained in words with the calculation; the last step restates the answer in the story ("Sam gets £5.65 change."). The prompt is words with no LaTeX; steps have LaTeX. | Confirmed (before M6c) | §8 |
+| D54 | Word-problem mistakes use the §9 strategies (wrong operation, carrying and borrowing, digit swap, off by one; pounds/pence and forgot to carry pence; 100-minute hour, forgot to change the hour, am/pm) plus two new ones: **stopped after the first step** (the cost instead of the change) and **conversion slip** (1 kg = 100 g, 1 l = 100 ml, 1 m = 10 cm, or not converting). | Confirmed (before M6c) | §9 |
+| D55 | Word problems get tested minimum shares of strategy-made distractors where 90% is not reachable, measured as in D39: medium 84% (measured 88.5%) and hard 34% (measured 39%; the time and change stories have only one or two agreed mistakes each, so nearby values fill the rest). | Confirmed (before M6c) | §9 |
 
 ---
 
@@ -637,6 +647,8 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Power as multiplication (D38) | 3² → 6, 2³ → 6 | order of operations (hard) |
 | Forgot to divide | 3x + 5 = 20 → x = 15 | linear equations |
 | Wrong inverse operation | 3x + 5 = 20 → x = 25/3 (used only when it is a whole number); multiplied instead of dividing, 3x = 15 → x = 45 (D45) | linear equations |
+| Stopped after the first step (D54) | change from £10 for 3 × £1.45 → £4.35 (the cost); 4 packs of 6, gives 5 away → 24 | word problems |
+| Conversion slip (D54) | 2 l − 3 × 350 ml → 2 × 100 − 1,050 (1 l = 100 ml); 1 m + 4 × 20 cm → 1 + 80 (not converted) | word problems (measures) |
 | x terms added (D38) | 5x + 3 = 2x + 15 → 7x = 12 (used only when it is a whole number) | linear equations (hard) |
 | Sign error | x = 5 → x = −5, **only** when `allowNegatives` (D9) | linear equations; arithmetic with a negative number or answer |
 | Pounds/pence confusion | £12.50 → £1,250; £12 → 12p ("12.5p" has no exact value in minor units, so the pence reading is used only for whole pounds) | money |

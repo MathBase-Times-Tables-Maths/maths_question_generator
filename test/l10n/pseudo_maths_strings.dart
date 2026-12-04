@@ -401,6 +401,192 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   @override
   String describeLinearEquations(Difficulty difficulty) =>
       _w(super.describeLinearEquations(difficulty));
+  @override
+  ItemNoun itemNoun(String key) {
+    final noun = super.itemNoun(key);
+    return ItemNoun(_w(noun.singular), _w(noun.plural));
+  }
+
+  @override
+  String countOf(int count, ItemNoun noun) => _w(super.countOf(count, noun));
+
+  @override
+  String formatNote(int majorUnits, String currency) =>
+      _w(super.formatNote(majorUnits, currency));
+
+  @override
+  String stepMultiply(String calculation) =>
+      _w(super.stepMultiply(calculation));
+
+  @override
+  String promptGetsMore(
+          String name, int a, ItemNoun item, String giver, int b) =>
+      _w(super.promptGetsMore(name, a, item, giver, b));
+
+  @override
+  String promptGivesAway(
+          String name, int a, ItemNoun item, String receiver, int b) =>
+      _w(super.promptGivesAway(name, a, item, receiver, b));
+
+  @override
+  String promptAltogether(
+          String name, int a, ItemNoun item, String other, int b) =>
+      _w(super.promptAltogether(name, a, item, other, b));
+
+  @override
+  String promptHowManyMore(
+          String name, int a, ItemNoun item, String other, int b) =>
+      _w(super.promptHowManyMore(name, a, item, other, b));
+
+  @override
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+          int given, String receiver) =>
+      _w(super.promptPacksGiveAway(name, packs, each, item, given, receiver));
+
+  @override
+  String promptShareThenGiveAway(
+          String name, int total, ItemNoun item, int people, int used) =>
+      _w(super.promptShareThenGiveAway(name, total, item, people, used));
+
+  @override
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+          int b, int c, String receiver) =>
+      _w(super.promptMoreThenGiveAway(name, a, item, giver, b, c, receiver));
+
+  @override
+  String promptRowsAndLeftOver(
+          String name, int rows, int each, ItemNoun item, int extra) =>
+      _w(super.promptRowsAndLeftOver(name, rows, each, item, extra));
+
+  @override
+  String promptChange(
+          String name, int count, ItemNoun item, String price, String note) =>
+      _w(super.promptChange(name, count, item, price, note));
+
+  @override
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+          int count2, ItemNoun item2, String price2) =>
+      _w(super
+          .promptTwoItems(name, count1, item1, price1, count2, item2, price2));
+
+  @override
+  String promptEndTime(int event, String start, String length) =>
+      _w(super.promptEndTime(event, start, length));
+
+  @override
+  String promptTimeBetween(
+          String name, int journey, String start, String end) =>
+      _w(super.promptTimeBetween(name, journey, start, end));
+
+  @override
+  String promptTotalTime(String name, int activity1, String length1,
+          int activity2, String length2) =>
+      _w(super.promptTotalTime(name, activity1, length1, activity2, length2));
+
+  @override
+  String promptMeasureLeft(
+          int quantity, String name, String whole, int count, String each) =>
+      _w(super.promptMeasureLeft(quantity, name, whole, count, each));
+
+  @override
+  String promptMeasureTotal(
+          int quantity, String name, String whole, int count, String each) =>
+      _w(super.promptMeasureTotal(quantity, name, whole, count, each));
+
+  @override
+  String stepAddOn(String calculation) => _w(super.stepAddOn(calculation));
+
+  @override
+  String stepTakeAway(String calculation) =>
+      _w(super.stepTakeAway(calculation));
+
+  @override
+  String stepFindDifference(String calculation) =>
+      _w(super.stepFindDifference(calculation));
+
+  @override
+  String stepMultiplyGroups(String calculation) =>
+      _w(super.stepMultiplyGroups(calculation));
+
+  @override
+  String stepShareEqually(String calculation) =>
+      _w(super.stepShareEqually(calculation));
+
+  @override
+  String stepFindCost(String calculation) =>
+      _w(super.stepFindCost(calculation));
+
+  @override
+  String stepAddCosts(String calculation) =>
+      _w(super.stepAddCosts(calculation));
+
+  @override
+  String stepTakeFromNote(String note, String calculation) =>
+      _w(super.stepTakeFromNote(note, calculation));
+
+  @override
+  String stepAddTime(String amount, String time) =>
+      _w(super.stepAddTime(amount, time));
+
+  @override
+  String stepTimeSpan(String from, String to, String length) =>
+      _w(super.stepTimeSpan(from, to, length));
+
+  @override
+  String stepAddTimes(String calculation) =>
+      _w(super.stepAddTimes(calculation));
+
+  @override
+  String stepConvert(int quantity, String from, String to) =>
+      _w(super.stepConvert(quantity, from, to));
+
+  @override
+  String conclusionHas(String name, int answer, ItemNoun item) =>
+      _w(super.conclusionHas(name, answer, item));
+
+  @override
+  String conclusionAltogether(int answer, ItemNoun item) =>
+      _w(super.conclusionAltogether(answer, item));
+
+  @override
+  String conclusionMore(String name, int answer, ItemNoun item, String other) =>
+      _w(super.conclusionMore(name, answer, item, other));
+
+  @override
+  String conclusionEach(int answer, ItemNoun item) =>
+      _w(super.conclusionEach(answer, item));
+
+  @override
+  String conclusionChange(String name, String amount) =>
+      _w(super.conclusionChange(name, amount));
+
+  @override
+  String conclusionSpend(String name, String amount) =>
+      _w(super.conclusionSpend(name, amount));
+
+  @override
+  String conclusionEndTime(int event, String time) =>
+      _w(super.conclusionEndTime(event, time));
+
+  @override
+  String conclusionTimeBetween(int journey, String length) =>
+      _w(super.conclusionTimeBetween(journey, length));
+
+  @override
+  String conclusionTotalTime(String name, String length) =>
+      _w(super.conclusionTotalTime(name, length));
+
+  @override
+  String conclusionMeasureLeft(int quantity, String amount) =>
+      _w(super.conclusionMeasureLeft(quantity, amount));
+
+  @override
+  String conclusionMeasureTotal(int quantity, String amount) =>
+      _w(super.conclusionMeasureTotal(quantity, amount));
+
+  @override
+  String describeWordProblems(Difficulty difficulty) =>
+      _w(super.describeWordProblems(difficulty));
 }
 
 /// [text] with every ⟦…⟧ section, including nested ones, removed.

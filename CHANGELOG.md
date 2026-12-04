@@ -106,3 +106,17 @@ questions generated for a given seed is breaking and bumps the minor version.
   prompts, steps and descriptions for both topics.
 - The golden file gains 60 order-of-operations and linear-equations
   questions; the existing 210 are unchanged.
+- `WordProblemsGenerator` (spec §8, D46–D54): one-step stories (easy),
+  two-step stories with × and ÷ (medium), and money, time and measures
+  (hard), answered as whole numbers, `MoneyAnswer`, `ClockTimeAnswer`,
+  `DurationAnswer` or whole numbers with a unit. Steps explain each
+  calculation and end by restating the answer in the story. Distractors use
+  the §9 mistakes plus "stopped after the first step" and the conversion
+  slip (1 kg = 100 g).
+- `WordProblemsOptions` (`currency`, `contexts`, `extraNames`, `extraItems`),
+  `WordContext`, `WordItem` and `builtInWordNames`; extra names and items
+  enter the variant as FNV-1a fingerprints (D25).
+- `MathsStrings` gains `ItemNoun`, item names, word-problem templates, steps
+  and conclusions, and `formatNote`.
+- The golden file gains 30 word-problem questions; the existing 270 are
+  unchanged.

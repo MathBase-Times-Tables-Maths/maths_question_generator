@@ -39,9 +39,9 @@ final quiz = gen.generateQuiz(
 final again = gen.fromId(q.id); // equal to q
 ```
 
-The arithmetic topics (addition, subtraction, multiplication, division and
-times tables), fractions, percentages, order of operations and linear
-equations are built in. Word problems arrive later in M6. See
+All topics are built in: arithmetic (addition, subtraction, multiplication,
+division and times tables), fractions, percentages, order of operations,
+linear equations and word problems. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -57,6 +57,7 @@ equations are built in. Word problems arrive later in M6. See
 | `percentages` | 10%, 25% or 50% of multiples of 20 | Any whole percentage of an amount | Percentage change; reverse percentages (numbers and prices) |
 | `order_of_operations` | `4 + 9 × 10`: numbers 1–12, answers 0–100 | `9 × (13 + 3) − 6`: one pair of brackets, answers 0–200 | `(45 ÷ (16 − 7) + 2²) × 7`: nested brackets and a power, results within ±1,000 |
 | `linear_equations` | `x + 9 = 11` | `3x + 5 = 20` | `9x + 7 = 4x + 17` |
+| `word_problems` | One-step + or − stories, numbers up to 20 | Two-step stories up to 100, with × and ÷ | Money (change, two items), time (end time, time between, total time) and measures (g/kg, ml/l, cm/m) |
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
 (medium and hard) and multiplication (hard) sometimes use negative numbers;
@@ -76,7 +77,20 @@ gen.registry.replace(TimesTablesGenerator(
 Options change the question ids (for example `times_tables~t7.8-r50`), so a
 question can only be rebuilt by a generator with the same options.
 
-_Word problems arrive later in M6._
+Word problems take options too: the currency, which groups of hard
+questions to ask, and extra names and items (an item with a price range is
+also sold in money questions):
+
+```dart
+gen.registry.replace(WordProblemsGenerator(
+  options: WordProblemsOptions(
+    currency: 'EUR',
+    contexts: {WordContext.money, WordContext.time},
+    extraNames: ['Zoë'],
+    extraItems: [WordItem('kite', 'kites', minPrice: 300, maxPrice: 900)],
+  ),
+));
+```
 
 ## Determinism
 

@@ -1,6 +1,8 @@
 import 'package:meta/meta.dart';
 
 import '../core/difficulty.dart';
+import '../core/seeded_random.dart';
+import '../l10n/maths_strings.dart';
 
 /// The largest number an [OperandRange] may contain.
 const int maxOperandValue = 999999;
@@ -191,3 +193,228 @@ final class TimesTablesOptions {
   @override
   String toString() => 'TimesTablesOptions($variant)';
 }
+
+/// The groups of hard word problems (spec §8, D48).
+enum WordContext {
+  /// Buying things: change from a note, or the total of two items.
+  money('m'),
+
+  /// Clock times and lengths of time.
+  time('t'),
+
+  /// Mass, volume and length, with a unit conversion.
+  measures('s');
+
+  const WordContext(this.code);
+
+  /// The letter used for this context in variants.
+  final String code;
+}
+
+/// An extra thing to count in word problems (spec D51), such as
+/// `WordItem('kite', 'kites')`.
+///
+/// Give a price range in minor units (pence) to use it in money questions
+/// too; prices are then whole multiples of 5p where the range allows.
+@immutable
+final class WordItem {
+  /// Creates an item with its [singular] and [plural] names and, for money
+  /// questions, an optional price range from [minPrice] to [maxPrice] in
+  /// minor units.
+  ///
+  /// Throws an [ArgumentError] if a name is not 1–30 letters, spaces,
+  /// hyphens and apostrophes starting with a letter, if only one price is
+  /// given, or if the prices are not 1 to 10,000 with [minPrice] ≤
+  /// [maxPrice].
+  WordItem(this.singular, this.plural, {this.minPrice, this.maxPrice}) {
+    checkWordName(singular, 'singular');
+    checkWordName(plural, 'plural');
+    if ((minPrice == null) != (maxPrice == null)) {
+      throw ArgumentError('Give both minPrice and maxPrice, or neither');
+    }
+    if (minPrice case final min?) {
+      final max = maxPrice!;
+      if (min < 1 || max > 10000 || min > max) {
+        throw ArgumentError.value(
+          '$min–$max',
+          'minPrice/maxPrice',
+          'must be 1 to 10,000 with minPrice ≤ maxPrice',
+        );
+      }
+    }
+  }
+
+  /// The name of one, such as `kite`.
+  final String singular;
+
+  /// The name of several, such as `kites`.
+  final String plural;
+
+  /// The lowest price in minor units, or `null` if the item is not sold.
+  final int? minPrice;
+
+  /// The highest price in minor units, or `null` if the item is not sold.
+  final int? maxPrice;
+
+  /// The canonical form used in the options fingerprint.
+  String get canonical =>
+      '$singular|$plural|${minPrice ?? ''}|${maxPrice ?? ''}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is WordItem && other.canonical == canonical;
+
+  @override
+  int get hashCode => canonical.hashCode;
+
+  @override
+  String toString() => 'WordItem($canonical)';
+}
+
+final RegExp _wordName = RegExp(r"^\p{L}[\p{L} '\-]{0,29}$", unicode: true);
+
+/// Throws an [ArgumentError] (naming [argument]) unless [name] is 1–30
+/// letters, spaces, hyphens and apostrophes, starting with a letter and not
+/// ending with a space (spec D51).
+void checkWordName(String name, String argument) {
+  if (!_wordName.hasMatch(name) || name.endsWith(' ')) {
+    throw ArgumentError.value(
+      name,
+      argument,
+      'must be 1–30 letters, spaces, hyphens and apostrophes',
+    );
+  }
+}
+
+/// Options for the word-problems generator (spec §7.7, D25, D49, D51).
+@immutable
+final class WordProblemsOptions {
+  /// Creates word-problem options.
+  ///
+  /// [currency] is an ISO 4217 code supported by `MoneyAnswer`. [contexts]
+  /// chooses the groups of hard questions (all by default; easy and medium
+  /// are always counting stories). [extraNames] and [extraItems] are added
+  /// to the built-in names and items.
+  ///
+  /// Throws an [ArgumentError] for an unsupported currency, empty
+  /// [contexts], an invalid name, or a name or item given twice or already
+  /// built in.
+  WordProblemsOptions({
+    this.currency = 'GBP',
+    Set<WordContext>? contexts,
+    List<String> extraNames = const [],
+    List<WordItem> extraItems = const [],
+  })  : contexts = List.unmodifiable(
+          (contexts ?? WordContext.values.toSet()).toList()
+            ..sort((a, b) => a.index.compareTo(b.index)),
+        ),
+        extraNames = List.unmodifiable([...extraNames]..sort()),
+        extraItems = List.unmodifiable(
+          <WordItem>[...extraItems]
+            ..sort((a, b) => a.canonical.compareTo(b.canonical)),
+        ) {
+    if (!EnglishMathsStrings.currencySymbols.containsKey(currency)) {
+      throw ArgumentError.value(
+        currency,
+        'currency',
+        'must be one of '
+            '${EnglishMathsStrings.currencySymbols.keys.join(', ')}',
+      );
+    }
+    if (this.contexts.isEmpty) {
+      throw ArgumentError.value(contexts, 'contexts', 'must not be empty');
+    }
+    final names = <String>{...builtInWordNames};
+    for (final name in this.extraNames) {
+      checkWordName(name, 'extraNames');
+      if (!names.add(name)) {
+        throw ArgumentError.value(name, 'extraNames', 'is already a name');
+      }
+    }
+    final items = <String>{};
+    for (final item in this.extraItems) {
+      if (!items.add(item.singular)) {
+        throw ArgumentError.value(
+          item.singular,
+          'extraItems',
+          'is given twice',
+        );
+      }
+    }
+  }
+
+  /// The default options.
+  static final WordProblemsOptions defaults = WordProblemsOptions();
+
+  /// The currency of money answers.
+  final String currency;
+
+  /// The groups of hard questions, in [WordContext] order.
+  final List<WordContext> contexts;
+
+  /// Names added to the built-in ones, sorted.
+  final List<String> extraNames;
+
+  /// Items added to the built-in ones, in canonical order.
+  final List<WordItem> extraItems;
+
+  /// The canonical, stable encoding of these options used in question ids:
+  /// empty for the defaults, otherwise for example `ceur-xmt-n1a2b3c4d`.
+  /// Names and items enter as FNV-1a fingerprints (D25).
+  String get variant => [
+        if (currency != 'GBP') 'c${currency.toLowerCase()}',
+        if (contexts.length != WordContext.values.length)
+          'x${contexts.map((c) => c.code).join()}',
+        if (extraNames.isNotEmpty) 'n${_fingerprint(extraNames)}',
+        if (extraItems.isNotEmpty)
+          'i${_fingerprint([for (final i in extraItems) i.canonical])}',
+      ].join('-');
+
+  static String _fingerprint(List<String> parts) =>
+      fnv1a32(parts.join('\u0000')).toRadixString(16).padLeft(8, '0');
+
+  @override
+  bool operator ==(Object other) =>
+      other is WordProblemsOptions &&
+      other.variant == variant &&
+      _sameNames(other) &&
+      _sameItems(other);
+
+  bool _sameNames(WordProblemsOptions other) =>
+      other.extraNames.join('\u0000') == extraNames.join('\u0000');
+
+  bool _sameItems(WordProblemsOptions other) =>
+      other.extraItems.map((i) => i.canonical).join('\u0000') ==
+      extraItems.map((i) => i.canonical).join('\u0000');
+
+  @override
+  int get hashCode => variant.hashCode;
+
+  @override
+  String toString() => 'WordProblemsOptions($variant)';
+}
+
+/// The built-in names for word problems (spec D51): varied, and used with
+/// "they" in every template.
+const List<String> builtInWordNames = [
+  'Aisha',
+  'Ben',
+  'Chen',
+  'Dara',
+  'Eli',
+  'Femi',
+  'Grace',
+  'Hiro',
+  'Isla',
+  'Jamal',
+  'Kai',
+  'Leila',
+  'Mateo',
+  'Nia',
+  'Omar',
+  'Priya',
+  'Quinn',
+  'Rosa',
+  'Sami',
+  'Zara',
+];
