@@ -133,10 +133,24 @@ void main() {
       expect(dividends.every((n) => n <= 144), isTrue);
     });
 
-    test('hard: the power is worked out before anything around it', () {
-      final q =
-          sample(Topic.orderOfOperations, Difficulty.hard, count: 1).single;
-      expect(q.steps.first.explanation, startsWith('Work out the power: '));
+    test('hard: only deeper brackets are worked out before the power', () {
+      var powerFirst = 0;
+      final questions =
+          sample(Topic.orderOfOperations, Difficulty.hard, count: 500);
+      for (final q in questions) {
+        final explanations = q.steps.map((s) => s.explanation).toList();
+        final power = explanations
+            .indexWhere((e) => e.startsWith('Work out the power: '));
+        expect(power, isNonNegative, reason: q.prompt);
+        // A bracket deeper than the power may come first (D41); nothing
+        // else may.
+        for (final e in explanations.take(power)) {
+          expect(e, startsWith('Work out the brackets: '), reason: q.prompt);
+        }
+        if (power == 0) powerFirst++;
+      }
+      // Both orders occur: the power is sometimes in the deepest bracket.
+      expect(powerFirst, inExclusiveRange(0, questions.length));
     });
 
     test('evaluateTokens', () {
