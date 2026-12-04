@@ -1,0 +1,155 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package uses
+[Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
+questions generated for a given seed is breaking and bumps the minor version.
+
+## 0.1.0
+
+First release: 10 topics at 3 difficulties with worked steps, mistake-based
+multiple choice, the same questions for a seed on every platform, JSON,
+question ids and the `mathgen` CLI.
+
+- Release preparation (M8): README with install instructions, badges, a
+  topics table generated from `describe()` and a quick start that CI runs;
+  CONTRIBUTING (with a checklist for adding a topic), the Contributor
+  Covenant 2.1 Code of Conduct, issue and pull request templates, and a
+  Codecov coverage upload in CI.
+- Project scaffold: package layout, analysis options, CI, coverage gate.
+- Core model: `Difficulty`, `Topic` / `CustomTopic` / `TopicKey`, the sealed
+  `Answer` hierarchy (integer, decimal, fraction, quotient-remainder, money,
+  duration, clock time) with lenient `matches()` and JSON, `Fraction`,
+  `SolutionStep`, `Question` (JSON, deep equality, deterministic `choices`),
+  `QuestionId`, `GeneratorConfig` and `MathsStrings` / `EnglishMathsStrings`.
+- `SeededRandom`: xoshiro128** seeded by splitmix32, identical on the VM and
+  the web, checked against reference vectors.
+- `QuotientRemainderAnswer.matches` accepts thousands separators, such as
+  `30,342 r 28` (found by property-based tests).
+- Engine: `MathsGenerator` with `generate`, `generateMany`, `generateQuiz`,
+  `generateAt` and `fromId`; per-question seeding with one counter per topic
+  and difficulty; repeat removal within a batch (`unique: true`) that never
+  loops forever; a random seed exposed through `seed` when none is given.
+- Extension points: `QuestionGenerator` (with `variant`, `distractorCandidates`,
+  `dedupeKey`, `verify`, and `negativeAnswersPossible` and
+  `zeroAnswersPossible` from D33), `QuestionContext` (with `fork`, `retry` and
+  `question`) and `GeneratorRegistry` (`register`, `replace`, `unregister`).
+- Distractor pipeline: mistake-based candidates are checked (type, sign,
+  duplicates, accepted by `matches`) and topped up with nearby values.
+- Fail-fast checks: wrong ids, exhausted retries, variant mismatches in
+  `fromId` and failed `verify` (in debug builds) all throw.
+- Built-in arithmetic generators: `AdditionGenerator`, `SubtractionGenerator`,
+  `MultiplicationGenerator`, `DivisionGenerator` and `TimesTablesGenerator`,
+  with child-friendly worked steps (column addition and subtraction with
+  exchanging, partitioning, long multiplication, short and long division),
+  LaTeX, `verify()` and negative numbers where the spec allows them.
+- Options: `ArithmeticOptions` / `OperandRanges` / `OperandRange` for custom
+  number ranges per difficulty, and `TimesTablesOptions` (`tables`,
+  `maxFactor`, `missingFactorPercent`), encoded in question ids as variants.
+- `MathsStrings` gains the prompt and step text for these topics.
+- Mistake-based distractors (spec §9) for the arithmetic topics: forgot to
+  carry or exchange, wrong operation, digit swap, place-value error,
+  times-table neighbours, remainder errors, dropped zero, missing-factor
+  errors, sign errors and off by one. Money and time strategies (pounds and
+  pence, forgotten pence carry, 100-minute hour, forgotten hour change, am/pm)
+  are ready for word problems.
+- Distractors never place the answer exactly halfway between two of them, so
+  the middle choice is not a giveaway.
+- Fixed: a generator returning a typed list such as
+  `List<QuotientRemainderAnswer>` from `distractorCandidates` made the
+  pipeline throw.
+- `QuestionGenerator.describeWith(difficulty, strings)`: descriptions in the
+  language of a `MathsStrings`. Built-in descriptions now come from
+  `MathsStrings`, with small wording changes: custom ranges read "from 10 to
+  20", table lists read "1, 2, 5 and 10", a single table reads "times table",
+  and the missing-factor example uses the configured tables.
+- `MathsStrings` is now `sealed`: translations extend `EnglishMathsStrings`,
+  so new members (`remainderWord`, `formatRange`, `formatList`, the
+  `describe…` members) always have an English default. The remainder marker
+  in LaTeX now comes from `remainderWord`.
+- Golden file (`test/golden/seed_42.json`, regenerated with
+  `dart run tool/generate_golden.dart`) and a localisation guard, so changes
+  to generated output or hard-coded English are caught from now on.
+- `FractionsGenerator` (spec §8, D26, D27): simplifying, "what fraction?"
+  stories, adding and subtracting with the same or different denominators,
+  multiplying, dividing and mixed numbers, with worked steps (highest common
+  factor, lowest common denominator, equivalent fractions, improper and
+  mixed numbers) and LaTeX `\frac`.
+- `PercentagesGenerator` (spec §8, D30): percentages of amounts (by the
+  fraction, by 1%, or × p ÷ 100), percentage increase and decrease, and
+  reverse percentages for numbers and prices in pounds.
+- Distractors for both: added (or subtracted) denominators, numerators not
+  converted, denominators multiplied without scaling, whole parts dropped,
+  wrong operation, numerators only, division without inverting, partially
+  simplified, part over the rest, upside down, simplified on one side only
+  and sign error (D32); the percentage as a number, change on the wrong
+  base, dividing by p instead of 100 ± p, and pounds and pence confusion. Fraction and percentage
+  distractors are never zero, and percentage distractors are never negative.
+- `integerCandidates` takes an optional `unit`, and `Expr` gains fraction
+  and decimal terms.
+- The golden file gains the fractions and percentages questions; existing
+  questions are unchanged (D31).
+- `QuestionGenerator.negativeAnswersPossible(question)` and
+  `zeroAnswersPossible(question)` (D33, both default `true`): negative
+  distractors appear only for questions that involve a negative number, and
+  never for division, times tables or percentages; zero is never offered
+  where the answer cannot be zero (fractions, percentages). **Output
+  change:** with `allowNegatives: true`, 5 of the 210 golden questions (easy
+  addition, subtraction and division, and one hard fraction question) lose
+  a negative distractor that gave the answer away; only their distractors
+  change.
+- `OrderOfOperationsGenerator` (spec §8, D35, D40, D41): expressions built
+  forwards as trees with every division exact, brackets (nested in hard) and
+  powers, and one worked step per operation showing the rewritten
+  expression. Distractors: worked left to right, brackets ignored, a power
+  worked out as multiplication (D38), sign error, digit swap, place-value
+  error and off by one.
+- `LinearEquationsGenerator` (spec §8, D37, D42–D44): `x ± a = b`,
+  `ax ± b = c` and `ax + b = cx + d`, with steps that end in a check.
+  Distractors: forgot to divide, wrong inverse operation (including
+  multiplying instead of dividing, D45), x terms added (D38), sign error,
+  digit swap and off by one.
+- `IntegerAnswer` gains an optional `variable` (D36): shown as `x = 5`,
+  stored in JSON as `"variable": "x"`; `x = 5` and `5` both match.
+- `Expr` gains `VarTerm`, `PowerTerm` and brackets; `MathsStrings` gains the
+  prompts, steps and descriptions for both topics.
+- The golden file gains 60 order-of-operations and linear-equations
+  questions; the existing 210 are unchanged.
+- `WordProblemsGenerator` (spec §8, D46–D54): one-step stories (easy),
+  two-step stories with × and ÷ (medium), and money, time and measures
+  (hard), answered as whole numbers, `MoneyAnswer`, `ClockTimeAnswer`,
+  `DurationAnswer` or whole numbers with a unit. Steps explain each
+  calculation and end by restating the answer in the story. Distractors use
+  the §9 mistakes plus "stopped after the first step" and the conversion
+  slip (1 kg = 100 g).
+- `WordProblemsOptions` (`currency`, `contexts`, `extraNames`, `extraItems`),
+  `WordContext`, `WordItem` and `builtInWordNames`; extra names and items
+  enter the variant as FNV-1a fingerprints (D25).
+- `MathsStrings` gains `ItemNoun`, item names, word-problem templates, steps
+  and conclusions, and `formatNote`.
+- The golden file gains 30 word-problem questions; the existing 270 are
+  unchanged.
+- More word-problem mistakes (D56): the price of one item instead of the
+  total, an hour or 5 minutes out for times and lengths of time, and off by
+  one for measures (`clockSlip` and `durationSlip` strategies). Hard word
+  problems now get 96% of their distractors from mistakes (was 39%).
+  **Output change:** 8 of the 300 golden questions (all hard word problems)
+  get different distractors; their prompts, answers and steps are the
+  same.
+- Word-problem time steps now carry an expression and LaTeX, like every other
+  step (`4:00 pm − 3:45 pm = 15 minutes`), through a new `ClockTimeTerm` for
+  `Expr`. **Output change:** 12 steps in 6 golden questions (all hard time
+  word problems) gain `expression` and `latex`; their text is the same.
+- `describeWordProblems` takes the enabled `money`, `time` and `measures`
+  groups, so the description of hard questions matches the options.
+- `WordProblemsOptions` rejects a name or item that differs from another, or
+  from a built-in one, only by case; an item's plural is checked too.
+- `WordProblemsGenerator.verify` checks the answer type, unit and currency for
+  each kind, and returns false for broken metadata instead of throwing.
+- The `mathgen` CLI (M7, D57–D63): text, JSON and markdown worksheets with
+  an answer key; mixed quizzes from repeated `--topic`s; multiple choice
+  labelled A to G; `--list-topics`; exit codes 0, 64 and 70. The parser is
+  `run()` in `lib/src/cli/cli.dart` (no `dart:io`), which the library does
+  not export.
+- `MathsStrings` gains the worksheet words: `topicName`, `difficultyName`,
+  `worksheetTitle`, `answerKeyHeading`, `answerLine` and `choiceLabel`.

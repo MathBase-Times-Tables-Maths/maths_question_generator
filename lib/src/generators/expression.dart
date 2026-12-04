@@ -1,0 +1,365 @@
+import '../core/question_context.dart';
+import '../core/solution_step.dart';
+import '../l10n/maths_strings.dart';
+import '../utils/fraction.dart';
+
+/// Operators an [Expr] can contain.
+enum Op {
+  /// Addition.
+  plus('+', '+'),
+
+  /// Subtraction.
+  minus('\u2212', '-'),
+
+  /// Multiplication.
+  times('\u00d7', r'\times'),
+
+  /// Division.
+  divide('\u00f7', r'\div'),
+
+  /// Equals.
+  equals('=', '='),
+
+  /// A missing number.
+  missing('?', r'\square'),
+
+  /// An opening bracket.
+  open('(', '('),
+
+  /// A closing bracket.
+  close(')', ')');
+
+  const Op(this.plain, this.latex);
+
+  /// The symbol in plain text.
+  final String plain;
+
+  /// The symbol in LaTeX.
+  final String latex;
+}
+
+/// A quotient with a remainder inside an [Expr].
+typedef QuotientRemainder = (int quotient, int remainder);
+
+/// A fraction inside an [Expr], written exactly as given (not simplified),
+/// so steps can show forms such as `6/8` before simplifying.
+final class FractionTerm {
+  /// Creates the fraction [numerator]/[denominator]; when [mixed] is true
+  /// and it is improper, it is written as a mixed number.
+  FractionTerm(this.numerator, this.denominator, {this.mixed = false}) {
+    if (denominator <= 0) {
+      throw ArgumentError.value(denominator, 'denominator', 'must be > 0');
+    }
+  }
+
+  /// The simplified [fraction], written as a mixed number when [mixed].
+  FractionTerm.of(Fraction fraction, {bool mixed = false})
+      : this(fraction.numerator, fraction.denominator, mixed: mixed);
+
+  /// The numerator; carries the sign.
+  final int numerator;
+
+  /// The denominator; always positive.
+  final int denominator;
+
+  /// Whether an improper fraction is written as a mixed number.
+  final bool mixed;
+
+  /// Whether the fraction is negative.
+  bool get isNegative => numerator < 0;
+
+  String _latex() {
+    final sign = numerator < 0 ? '-' : '';
+    final n = numerator.abs();
+    if (denominator == 1) return '$sign$n';
+    if (mixed && n > denominator) {
+      final rest = n % denominator;
+      final whole = n ~/ denominator;
+      return rest == 0
+          ? '$sign$whole'
+          : '$sign$whole\\frac{$rest}{$denominator}';
+    }
+    return '$sign\\frac{$n}{$denominator}';
+  }
+}
+
+/// A term such as `3x` inside an [Expr]: [coefficient] times [variable].
+final class VarTerm {
+  /// Creates the term [coefficient][variable]; the coefficient is not 0.
+  VarTerm(this.coefficient, [this.variable = 'x']) {
+    if (coefficient == 0) {
+      throw ArgumentError.value(coefficient, 'coefficient', 'must not be 0');
+    }
+  }
+
+  /// The number in front of the variable; carries the sign.
+  final int coefficient;
+
+  /// The variable, such as `x`.
+  final String variable;
+}
+
+/// A whole number to a power inside an [Expr], such as `3²`. A negative
+/// base is written in brackets: `(−2)²`.
+final class PowerTerm {
+  /// Creates [base] to the power [exponent] (at least 2).
+  PowerTerm(this.base, this.exponent) {
+    if (exponent < 2) {
+      throw ArgumentError.value(exponent, 'exponent', 'must be at least 2');
+    }
+  }
+
+  /// The base.
+  final int base;
+
+  /// The exponent.
+  final int exponent;
+}
+
+/// A decimal number inside an [Expr], stored as [scaledValue] /
+/// 10^[decimalPlaces] so no `double` is involved (for example an amount of
+/// money in pounds, `4.35`).
+final class DecimalTerm {
+  /// Creates the decimal [scaledValue] / 10^[decimalPlaces].
+  ///
+  /// Throws an [ArgumentError] if [decimalPlaces] is negative.
+  DecimalTerm(this.scaledValue, this.decimalPlaces) {
+    if (decimalPlaces < 0) {
+      throw ArgumentError.value(decimalPlaces, 'decimalPlaces', 'must be >= 0');
+    }
+  }
+
+  /// The value times 10^[decimalPlaces].
+  final int scaledValue;
+
+  /// The number of digits after the decimal point.
+  final int decimalPlaces;
+}
+
+/// An amount of money inside an [Expr], in [minorUnits] of [currency]:
+/// written like `£1.45` or `45p` in plain text and as a decimal in LaTeX.
+final class MoneyTerm {
+  /// Creates the amount [minorUnits] (pence for GBP) in [currency].
+  const MoneyTerm(this.minorUnits, this.currency);
+
+  /// The amount in minor units.
+  final int minorUnits;
+
+  /// The ISO 4217 currency code.
+  final String currency;
+}
+
+/// A length of time inside an [Expr], such as `1 hour 25 minutes`; words
+/// come from [MathsStrings] (in `\text{…}` in LaTeX).
+final class DurationTerm {
+  /// Creates a length of [minutes], which must not be negative.
+  DurationTerm(this.minutes) {
+    if (minutes < 0) {
+      throw ArgumentError.value(minutes, 'minutes', 'must not be negative');
+    }
+  }
+
+  /// The length in minutes.
+  final int minutes;
+}
+
+/// A time of day inside an [Expr], such as `3:15 pm`; written by
+/// [MathsStrings] (in `\\text{…}` in LaTeX).
+final class ClockTimeTerm {
+  /// Creates the time [minutesSinceMidnight] (0 to 1439).
+  ClockTimeTerm(this.minutesSinceMidnight) {
+    if (minutesSinceMidnight < 0 || minutesSinceMidnight > 1439) {
+      throw ArgumentError.value(
+        minutesSinceMidnight,
+        'minutesSinceMidnight',
+        'must be 0 to 1439',
+      );
+    }
+  }
+
+  /// Minutes since midnight.
+  final int minutesSinceMidnight;
+}
+
+/// A flat mathematical expression such as `47 + (−38) = 9`, rendered as
+/// plain text through [MathsStrings] or as LaTeX.
+///
+/// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
+/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [MoneyTerm]s, [DurationTerm]s
+/// and [ClockTimeTerm]s. A negative number that
+/// follows an operator other than `=` or `(` is put in brackets. Brackets
+/// ([Op.open], [Op.close]) are written without spaces inside them.
+final class Expr {
+  /// Creates an expression from [tokens].
+  Expr(this.tokens) {
+    for (final t in tokens) {
+      if (t is! int &&
+          t is! Op &&
+          t is! QuotientRemainder &&
+          t is! FractionTerm &&
+          t is! DecimalTerm &&
+          t is! VarTerm &&
+          t is! PowerTerm &&
+          t is! MoneyTerm &&
+          t is! DurationTerm &&
+          t is! ClockTimeTerm) {
+        throw ArgumentError.value(t, 'tokens', 'unsupported token');
+      }
+    }
+  }
+
+  /// The tokens.
+  final List<Object> tokens;
+
+  /// Returns this expression followed by `=` and [result].
+  Expr equals(Object result) => Expr([...tokens, Op.equals, result]);
+
+  /// The expression as plain text, with numbers formatted by [strings].
+  String plain(MathsStrings strings) => _render(
+        number: strings.formatInteger,
+        op: (o) => o.plain,
+        qr: (q, r) => strings.formatQuotientRemainder(q, r),
+        fraction: (f) => strings.formatFraction(
+          f.numerator,
+          f.denominator,
+          mixed: f.mixed,
+        ),
+        decimal: (x) => strings.formatDecimal(x.scaledValue, x.decimalPlaces),
+        term: (t) => strings.formatTerm(t.coefficient, t.variable),
+        power: (p) => strings.formatPower(
+          p.base < 0
+              ? '(${strings.formatInteger(p.base)})'
+              : strings.formatInteger(p.base),
+          p.exponent,
+        ),
+        money: (m) => strings.formatMoney(m.minorUnits, m.currency),
+        duration: (d) => strings.formatDuration(d.minutes),
+        clock: (c) => strings.formatClockTime(c.minutesSinceMidnight),
+      );
+
+  /// The expression as LaTeX. Words (the remainder marker) come from
+  /// [strings].
+  String latex(MathsStrings strings) => _render(
+        number: _latexNumber,
+        op: (o) => o.latex,
+        qr: (q, r) => '${_latexNumber(q)} '
+            '\\text{ ${strings.remainderWord} } ${_latexNumber(r)}',
+        fraction: (f) => f._latex(),
+        decimal: _latexDecimal,
+        term: (t) => switch (t.coefficient) {
+          1 => t.variable,
+          -1 => '-${t.variable}',
+          _ => '${_latexNumber(t.coefficient)}${t.variable}',
+        },
+        power: (p) => p.base < 0
+            ? '(${_latexNumber(p.base)})^{${p.exponent}}'
+            : '${_latexNumber(p.base)}^{${p.exponent}}',
+        money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
+        duration: (d) => '\\text{${strings.formatDuration(d.minutes)}}',
+        clock: (c) =>
+            '\\text{${strings.formatClockTime(c.minutesSinceMidnight)}}',
+      );
+
+  String _render({
+    required String Function(int) number,
+    required String Function(Op) op,
+    required String Function(int, int) qr,
+    required String Function(FractionTerm) fraction,
+    required String Function(DecimalTerm) decimal,
+    required String Function(VarTerm) term,
+    required String Function(PowerTerm) power,
+    required String Function(MoneyTerm) money,
+    required String Function(DurationTerm) duration,
+    required String Function(ClockTimeTerm) clock,
+  }) {
+    final parts = <String>[];
+    Object? previous;
+    for (final t in tokens) {
+      final text = switch (t) {
+        final int n => number(n),
+        final Op o => op(o),
+        (final int q, final int r) => qr(q, r),
+        final FractionTerm f => fraction(f),
+        final DecimalTerm x => decimal(x),
+        final VarTerm v => term(v),
+        final PowerTerm p => power(p),
+        final MoneyTerm m => money(m),
+        final DurationTerm d => duration(d),
+        final ClockTimeTerm c => clock(c),
+        _ => throw StateError('unreachable'),
+      };
+      final negative = switch (t) {
+        final int n => n < 0,
+        final FractionTerm f => f.isNegative,
+        final DecimalTerm x => x.scaledValue < 0,
+        final VarTerm v => v.coefficient < 0,
+        final MoneyTerm m => m.minorUnits < 0,
+        _ => false,
+      };
+      final bracketed = negative &&
+              previous is Op &&
+              previous != Op.equals &&
+              previous != Op.open
+          ? '($text)'
+          : text;
+      // No space after an opening bracket or before a closing one.
+      if (parts.isNotEmpty && (previous == Op.open || t == Op.close)) {
+        parts.last = '${parts.last}$bracketed';
+      } else {
+        parts.add(bracketed);
+      }
+      previous = t;
+    }
+    return parts.join(' ');
+  }
+
+  static String _latexNumber(int n) {
+    final digits = n.abs().toString();
+    final buffer = StringBuffer(n < 0 ? '-' : '');
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write('{,}');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  static String _latexDecimal(DecimalTerm x) {
+    if (x.decimalPlaces == 0) return _latexNumber(x.scaledValue);
+    final digits =
+        x.scaledValue.abs().toString().padLeft(x.decimalPlaces + 1, '0');
+    final split = digits.length - x.decimalPlaces;
+    final whole = _latexNumber(int.parse(digits.substring(0, split)));
+    return '${x.scaledValue < 0 ? '-' : ''}$whole.${digits.substring(split)}';
+  }
+}
+
+/// Collects the worked steps of one question.
+final class StepWriter {
+  /// Creates a writer for the question being built in [ctx].
+  StepWriter(this.ctx);
+
+  /// The context of the question.
+  final QuestionContext ctx;
+
+  /// The steps written so far.
+  final List<SolutionStep> steps = [];
+
+  /// The strings in use.
+  MathsStrings get strings => ctx.strings;
+
+  /// Formats [n] with the strings in use.
+  String n(int value) => strings.formatInteger(value);
+
+  /// Adds a step explained by [explanation], showing [expr] if given.
+  void add(String explanation, [Expr? expr]) => steps.add(
+        SolutionStep(
+          explanation,
+          expression: expr?.plain(strings),
+          latex: ctx.includeLatex ? expr?.latex(strings) : null,
+        ),
+      );
+
+  /// Adds the closing "So …" step for [equation].
+  void so(Expr equation) =>
+      add(strings.stepSo(equation.plain(strings)), equation);
+}

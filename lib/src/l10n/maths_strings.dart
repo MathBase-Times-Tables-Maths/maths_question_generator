@@ -1,0 +1,1533 @@
+import '../core/difficulty.dart';
+
+/// All user-facing text, so that other languages can be added without
+/// touching generator logic (spec §10).
+///
+/// To translate, extend [EnglishMathsStrings] and override what you need.
+/// Members added in later versions then fall back to English instead of
+/// breaking your translation. This class is `sealed`, so translations
+/// cannot extend it directly and miss those defaults (spec D15).
+///
+/// Changing the active strings changes text only, never numbers.
+sealed class MathsStrings {
+  /// Allows subclasses to be constant.
+  const MathsStrings();
+
+  /// The minus sign used in displayed numbers.
+  String get minusSign;
+
+  /// Formats a whole number, for example `1,250` or `−5`.
+  String formatInteger(int value);
+
+  /// Formats a number given as [scaledValue] / 10^[decimalPlaces] with exactly
+  /// [decimalPlaces] digits after the decimal point, for example `4.50`.
+  String formatDecimal(int scaledValue, int decimalPlaces);
+
+  /// Attaches a [unit] to an already formatted [number], for example
+  /// `250 g` or `15%`.
+  String withUnit(String number, String unit);
+
+  /// Formats a fraction. When [mixed] is true and the fraction is improper,
+  /// it is written as a mixed number (for example `1 1/2`).
+  String formatFraction(int numerator, int denominator, {bool mixed = false});
+
+  /// Formats a quotient with a remainder, for example `7 r 2`.
+  String formatQuotientRemainder(int quotient, int remainder);
+
+  /// The word or symbol between a quotient and its remainder, such as `r`.
+  String get remainderWord;
+
+  /// Formats an amount of money in minor units, for example `£12.50` or
+  /// `45p`. [currency] is an ISO 4217 code such as `GBP`.
+  String formatMoney(int minorUnits, String currency);
+
+  /// Formats a length of time, for example `1 hour 20 minutes`.
+  String formatDuration(int minutes);
+
+  /// Formats a time of day, for example `3:45 pm`.
+  String formatClockTime(int minutesSinceMidnight);
+
+  // ---------------------------------------------------------------------
+  // Prompts and worked steps. Numbers and expressions arrive already
+  // formatted; these members only supply the words around them.
+
+  /// The name of a place-value column: 0 is the ones, 1 the tens and so on.
+  /// [plural] gives "tens" rather than "ten".
+  String placeName(int power, {bool plural = true});
+
+  /// Asks for the value of [expression], for example `What is 47 + 38?`.
+  String promptCalculate(String expression);
+
+  /// Asks for the missing number in [equation], for example
+  /// `What is the missing number? 7 × ? = 56`.
+  String promptMissingNumber(String equation);
+
+  /// Asks for the value of a division [expression] as a quotient and
+  /// remainder.
+  String promptDivideWithRemainder(String expression);
+
+  /// The closing step that states the result, for example
+  /// `So 47 + 38 = 85.`
+  String stepSo(String equation);
+
+  /// The closing step of a missing-number question.
+  String stepMissingNumberIs(String number);
+
+  /// Adding small numbers by counting on from [start].
+  String stepCountOn(String start, String count);
+
+  /// Subtracting small numbers by counting back from [start].
+  String stepCountBack(String start, String count);
+
+  /// One column of column addition. [digits] are the digits in the column
+  /// and [carriedIn] the digit carried from the column before, if any. When
+  /// [carry] is given, [write] is written in this column and [carry] is
+  /// carried to the next.
+  String stepAddColumn(
+    int power,
+    List<String> digits,
+    String? carriedIn,
+    String total, {
+    String? write,
+    String? carry,
+  });
+
+  /// One column of column subtraction.
+  String stepSubtractColumn(
+    int power,
+    String top,
+    String bottom,
+    String result,
+  );
+
+  /// A column of a written calculation that holds only [digit], which is
+  /// written in the answer.
+  String stepCopyColumn(int power, String digit);
+
+  /// Exchanging before a column subtraction: [top] is smaller than
+  /// [bottom], so one unit is exchanged from column [fromPower] down to
+  /// column [toPower], through any empty (zero) columns between them.
+  String stepExchange(String top, String bottom, int fromPower, int toPower);
+
+  /// Explains that [smaller] − [larger] is negative, so the calculation is
+  /// done the other way round and the sign changed.
+  String stepSwapForNegative(String smaller, String larger);
+
+  /// Adding numbers with different signs: subtract the sizes.
+  String stepDifferentSigns(String larger, String smaller);
+
+  /// The result takes the sign of the number further from zero.
+  String stepTakeSign(String number, {required bool negative});
+
+  /// Recalling a times-table fact from the [table] times table.
+  String stepTimesTableFact(String table);
+
+  /// Finding a missing factor by counting up in [table]s to [product].
+  String stepCountUpTo(String table, String product);
+
+  /// Splitting [number] into place-value [parts].
+  String stepPartition(String number, List<String> parts);
+
+  /// Multiplying one part of a partitioned number.
+  String stepMultiplyPart(String part, String by);
+
+  /// Adding the partial results together.
+  String stepAddParts();
+
+  /// Long multiplication: multiplying [number] by the [power] digit of the
+  /// other factor, worth [value].
+  String stepMultiplyByPlace(String number, String value, int power);
+
+  /// Working with the sizes of the numbers, ignoring a minus sign.
+  String stepIgnoreSign();
+
+  /// One factor is negative, so the product is negative.
+  String stepNegativeProduct();
+
+  /// Recalling a division fact from the [divisor] times table.
+  String stepDivisionFact(String divisor);
+
+  /// Short division: [divisor] does not go into the first [digit], so the
+  /// division starts with [combined].
+  String stepDivisionStart(String divisor, String digit, String combined);
+
+  /// Short division of [working] by [divisor], giving [quotient] with
+  /// [remainder] left over, which is carried when [carry] is true.
+  String stepShortDivision(
+    String working,
+    String divisor,
+    String quotient,
+    String remainder, {
+    required bool carry,
+  });
+
+  /// Long division of [working] by [divisor]: [quotient] lots make
+  /// [product], leaving [remainder]. When [next] is given, the next digit is
+  /// brought down to make it.
+  String stepLongDivision(
+    String working,
+    String divisor,
+    String quotient,
+    String product,
+    String remainder, {
+    String? next,
+  });
+
+  /// Formats an inclusive range of whole numbers, for example `10 to 20`.
+  String formatRange(int min, int max);
+
+  /// Joins [items] into a list, for example `1, 2, 5 and 10`.
+  String formatList(List<String> items);
+
+  /// Describes default addition questions at [difficulty].
+  String describeAddition(Difficulty difficulty);
+
+  /// Describes addition with custom ranges ([first] and [second] are
+  /// formatted ranges).
+  String describeAdditionRanges(String first, String second);
+
+  /// Describes default subtraction questions at [difficulty].
+  String describeSubtraction(Difficulty difficulty);
+
+  /// Describes subtraction with custom ranges for the first number and the
+  /// number taken away.
+  String describeSubtractionRanges(String first, String second);
+
+  /// Describes default multiplication questions at [difficulty].
+  String describeMultiplication(Difficulty difficulty);
+
+  /// Describes multiplication with custom ranges.
+  String describeMultiplicationRanges(String first, String second);
+
+  /// Describes default division questions at [difficulty].
+  String describeDivision(Difficulty difficulty);
+
+  /// Describes division with custom [divisors] and [quotients] ranges, with
+  /// a remainder when [remainder] is true.
+  String describeDivisionRanges(
+    String divisors,
+    String quotients, {
+    required bool remainder,
+  });
+
+  /// Describes times-tables questions: the [tables] (formatted numbers)
+  /// times [minFactor] to [maxFactor]. When some questions have a missing
+  /// factor, [missingPercent] is their formatted percentage and
+  /// [missingExample] an example equation such as `7 × ? = 56`.
+  String describeTimesTables(
+    List<String> tables,
+    String minFactor,
+    String maxFactor, {
+    String? missingPercent,
+    String? missingExample,
+  });
+
+  // ---------------------------------------------------------------------
+  // Fractions
+
+  /// Asks for [fraction] in its simplest form.
+  String promptSimplifyFraction(String fraction);
+
+  /// A counting story for "what fraction?" questions: [part] of [whole]
+  /// things have some property. [story] is 0 to 4 and picks the things and
+  /// the property (in English: red sweets, blue counters, green marbles,
+  /// yellow flowers, white cars).
+  String promptIdentifyFraction(int story, int part, int whole);
+
+  /// [part] out of [whole] is the [fraction] `part/whole`.
+  String stepPartOfWhole(String part, String whole, String fraction);
+
+  /// The highest common factor of [a] and [b] is [hcf].
+  String stepHighestCommonFactor(String a, String b, String hcf);
+
+  /// Divide the numerator and the denominator by [hcf].
+  String stepDivideByHcf(String hcf);
+
+  /// The denominators are the same, so add (or, when [add] is false,
+  /// subtract) the numerators.
+  String stepSameDenominator({required bool add});
+
+  /// The lowest common denominator of [a] and [b] is [lcd].
+  String stepCommonDenominator(String a, String b, String lcd);
+
+  /// Write [fraction] with the [denominator] by multiplying its numerator
+  /// and denominator by [factor].
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  );
+
+  /// Multiply the numerators together and the denominators together.
+  String stepMultiplyFractions();
+
+  /// Dividing by [divisor] is the same as multiplying by its [reciprocal].
+  String stepDivideByFraction(String divisor, String reciprocal);
+
+  /// Write the mixed number [mixed] as an improper fraction.
+  String stepMixedToImproper(String mixed);
+
+  /// Write the improper fraction [fraction] as a mixed number.
+  String stepImproperToMixed(String fraction);
+
+  /// Describes default fractions questions at [difficulty].
+  String describeFractions(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Percentages
+
+  /// Asks for [percent] of [amount], for example `What is 25% of 80?`.
+  String promptPercentOf(String percent, String amount);
+
+  /// Asks for the percentage increase (or decrease) from [from] to [to].
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  });
+
+  /// After a [percent] increase (or decrease) a number is [after]; asks
+  /// for the number before the change.
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  });
+
+  /// After a [percent] increase (or, in a sale, a decrease) a price is
+  /// [after]; asks for the price before the change.
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  });
+
+  /// [percent] is the [fraction] `1/divisor`, so divide by [divisor].
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  );
+
+  /// Find 1% by dividing by 100.
+  String stepFindOnePercent();
+
+  /// Multiply 1% by [count] to find [percent].
+  String stepScaleOnePercent(String count, String percent);
+
+  /// Multiply by [count], then divide by 100.
+  String stepMultiplyThenDivideBy100(String count);
+
+  /// The closing step of a "percentage of" question: [percent] of [amount]
+  /// is [result].
+  String stepPercentOfIs(String percent, String amount, String result);
+
+  /// Work out the change.
+  String stepFindChange();
+
+  /// Divide the change by the original amount, then multiply by 100.
+  String stepChangeOverOriginal();
+
+  /// The closing step of a percentage-change question.
+  String stepPercentageChangeIs(String percent, {required bool increase});
+
+  /// [amount] is [percent] of the original amount.
+  String stepAmountIsPercentOfOriginal(String amount, String percent);
+
+  /// Divide by [divisor], then multiply by 100.
+  String stepDivideThenMultiplyBy100(String divisor);
+
+  /// The closing step of a reverse-percentage question.
+  String stepOriginalWas(String amount);
+
+  /// Describes default percentages questions at [difficulty].
+  String describePercentages(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Order of operations and linear equations
+
+  /// Shows that [variable] has the already formatted [value], for example
+  /// `x = 5` (spec D36).
+  String formatVariableValue(String variable, String value);
+
+  /// A term such as `3x`, `x` or `−x`: [coefficient] times [variable].
+  String formatTerm(int coefficient, String variable);
+
+  /// The already formatted [base] to the power [exponent], for example
+  /// `3²`.
+  String formatPower(String base, int exponent);
+
+  /// Asks to solve [equation], for example `Solve 3x + 5 = 20.`
+  String promptSolve(String equation);
+
+  /// Working out [calculation] inside brackets first.
+  String stepInsideBrackets(String calculation);
+
+  /// Working out the power [calculation].
+  String stepPower(String calculation);
+
+  /// Multiplying or dividing ([calculation]) before adding and subtracting.
+  String stepMultiplyOrDivide(String calculation);
+
+  /// Adding or subtracting ([calculation]) from left to right.
+  String stepAddOrSubtract(String calculation);
+
+  /// Adding [amount] (a number or a term such as `2x`) to both sides.
+  String stepAddToBothSides(String amount);
+
+  /// Subtracting [amount] (a number or a term such as `2x`) from both
+  /// sides.
+  String stepSubtractFromBothSides(String amount);
+
+  /// Dividing both sides by [divisor].
+  String stepDivideBothSides(String divisor);
+
+  /// The closing check of an equation (spec D37): with [solution] (such as
+  /// `x = 5`), [calculation] (such as `3 × 5 + 5 = 20`) holds.
+  String stepCheck(String solution, String calculation);
+
+  /// Describes default order-of-operations questions at [difficulty].
+  String describeOrderOfOperations(Difficulty difficulty);
+
+  /// Describes default linear-equation questions at [difficulty].
+  String describeLinearEquations(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Word problems (D24, D46–D54)
+
+  /// The singular and plural names of the built-in item [key] (one of
+  /// `builtInItemKeys`), such as `apple` and
+  /// `apples`.
+  ItemNoun itemNoun(String key);
+
+  /// [count] of [noun], such as `7 apples` or `1 apple`.
+  String countOf(int count, ItemNoun noun);
+
+  /// A whole amount of [majorUnits] in [currency] with no minor units, as
+  /// on a note: `£10`.
+  String formatNote(int majorUnits, String currency);
+
+  /// Easy: [name] has [a] items and [giver] gives them [b] more.
+  String promptGetsMore(String name, int a, ItemNoun item, String giver, int b);
+
+  /// Easy: [name] has [a] items and gives [b] to [receiver].
+  String promptGivesAway(
+      String name, int a, ItemNoun item, String receiver, int b);
+
+  /// Easy: [name] has [a] items and [other] has [b]; how many altogether?
+  String promptAltogether(
+      String name, int a, ItemNoun item, String other, int b);
+
+  /// Easy: [name] has [a] items and [other] has [b]; how many more does
+  /// [name] have?
+  String promptHowManyMore(
+      String name, int a, ItemNoun item, String other, int b);
+
+  /// Medium: [name] buys [packs] packs of [each] items and gives [given] to
+  /// [receiver].
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+      int given, String receiver);
+
+  /// Medium: [name] shares [total] items equally between [people] friends,
+  /// and each friend gives [used] away.
+  String promptShareThenGiveAway(
+      String name, int total, ItemNoun item, int people, int used);
+
+  /// Medium: [name] has [a] items, [giver] gives them [b] more, then they
+  /// give [c] to [receiver].
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+      int b, int c, String receiver);
+
+  /// Medium: [name] puts [each] items in each of [rows] rows with [extra]
+  /// left over.
+  String promptRowsAndLeftOver(
+      String name, int rows, int each, ItemNoun item, int extra);
+
+  /// Money: [name] buys [count] items at [price] each and pays with a
+  /// [note] note. [price] and [note] are already formatted.
+  String promptChange(
+      String name, int count, ItemNoun item, String price, String note);
+
+  /// Money: [name] buys [count1] of [item1] at [price1] each and [count2]
+  /// of [item2] at [price2] each. Prices are already formatted.
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+      int count2, ItemNoun item2, String price2);
+
+  /// Time: event [event] (0 to 4) starts at [start] and lasts [length];
+  /// when does it finish? Times are already formatted.
+  String promptEndTime(int event, String start, String length);
+
+  /// Time: [name]'s journey [journey] (0 to 3) leaves at [start] and
+  /// arrives at [end]; how long is it?
+  String promptTimeBetween(String name, int journey, String start, String end);
+
+  /// Time: [name] spends [length1] on activity [activity1] and [length2] on
+  /// activity [activity2] (each 0 to 4); how long altogether?
+  String promptTotalTime(String name, int activity1, String length1,
+      int activity2, String length2);
+
+  /// Measures: [name] takes [count] amounts of [each] from [whole] of
+  /// quantity [quantity] (0 mass, 1 volume, 2 length); how much is left, in
+  /// the small unit? Amounts are already formatted with units.
+  String promptMeasureLeft(
+      int quantity, String name, String whole, int count, String each);
+
+  /// Measures: [name] has [whole] and [count] more amounts of [each] of
+  /// quantity [quantity]; how much altogether, in the small unit?
+  String promptMeasureTotal(
+      int quantity, String name, String whole, int count, String each);
+
+  /// Adding on: [calculation].
+  String stepAddOn(String calculation);
+
+  /// Multiplying: [calculation].
+  String stepMultiply(String calculation);
+
+  /// Taking away: [calculation].
+  String stepTakeAway(String calculation);
+
+  /// Finding the difference: [calculation].
+  String stepFindDifference(String calculation);
+
+  /// Multiplying to find how many in all the groups: [calculation].
+  String stepMultiplyGroups(String calculation);
+
+  /// Dividing to share equally: [calculation].
+  String stepShareEqually(String calculation);
+
+  /// Finding the cost of some [item]s: [calculation].
+  String stepFindCost(ItemNoun item, String calculation);
+
+  /// Adding the costs: [calculation].
+  String stepAddCosts(String calculation);
+
+  /// Taking the cost away from the [note]: [calculation].
+  String stepTakeFromNote(String note, String calculation);
+
+  /// Adding [amount] (a length of time) gives the time [time].
+  String stepAddTime(String amount, String time);
+
+  /// From [from] to [to] is [length].
+  String stepTimeSpan(String from, String to, String length);
+
+  /// Adding the lengths of time: [calculation].
+  String stepAddTimes(String calculation);
+
+  /// Changing [from] into the small unit of quantity [quantity]: [to].
+  String stepConvert(int quantity, String from, String to);
+
+  /// The closing step: [name] has [answer] items.
+  String conclusionHas(String name, int answer, ItemNoun item);
+
+  /// The closing step: they have [answer] items altogether.
+  String conclusionAltogether(int answer, ItemNoun item);
+
+  /// The closing step: [name] has [answer] more items than [other].
+  String conclusionMore(String name, int answer, ItemNoun item, String other);
+
+  /// The closing step: each friend has [answer] items left.
+  String conclusionEach(int answer, ItemNoun item);
+
+  /// The closing step: [name] gets [amount] change.
+  String conclusionChange(String name, String amount);
+
+  /// The closing step: [name] spends [amount] altogether.
+  String conclusionSpend(String name, String amount);
+
+  /// The closing step: event [event] finishes at [time].
+  String conclusionEndTime(int event, String time);
+
+  /// The closing step: journey [journey] takes [length].
+  String conclusionTimeBetween(int journey, String length);
+
+  /// The closing step: [name] spends [length] altogether.
+  String conclusionTotalTime(String name, String length);
+
+  /// The closing step: [amount] of quantity [quantity] is left.
+  String conclusionMeasureLeft(int quantity, String amount);
+
+  /// The closing step: [amount] of quantity [quantity] altogether.
+  String conclusionMeasureTotal(int quantity, String amount);
+
+  /// Describes word problems at [difficulty]; hard questions cover only the
+  /// enabled groups ([money], [time] and [measures]; at least one is true).
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  });
+
+  // Worksheets (the CLI, D61)
+
+  /// The name of the topic with [topicId], for worksheet titles; for
+  /// example `Times tables`. Unknown (custom) ids are returned as they are.
+  String topicName(String topicId);
+
+  /// The name of [difficulty], for worksheet titles; for example `medium`.
+  String difficultyName(Difficulty difficulty);
+
+  /// A worksheet title from the [topics] (from [topicName]) and the
+  /// [difficulty] (from [difficultyName]).
+  String worksheetTitle(List<String> topics, String difficulty);
+
+  /// The heading of the answer key at the end of a worksheet.
+  String get answerKeyHeading;
+
+  /// The line that gives the [answer] to a question.
+  String answerLine(String answer);
+
+  /// The label of the choice at [index] (0 to 6): `A` to `G`.
+  String choiceLabel(int index);
+}
+
+/// The singular and plural name of a thing counted in a word problem, such
+/// as `apple` and `apples`.
+final class ItemNoun {
+  /// Creates a noun with its [singular] and [plural] forms.
+  const ItemNoun(this.singular, this.plural);
+
+  /// The name of one, such as `apple`.
+  final String singular;
+
+  /// The name of several, such as `apples`.
+  final String plural;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ItemNoun && other.singular == singular && other.plural == plural;
+
+  @override
+  int get hashCode => Object.hash(singular, plural);
+
+  @override
+  String toString() => 'ItemNoun($singular, $plural)';
+}
+
+/// UK English text. This is the default everywhere.
+base class EnglishMathsStrings extends MathsStrings {
+  /// Creates the UK English strings.
+  const EnglishMathsStrings();
+
+  /// Currency symbols for the major and minor unit, by ISO 4217 code.
+  static const Map<String, (String major, String minor)> currencySymbols = {
+    'GBP': ('£', 'p'),
+    'EUR': ('€', 'c'),
+    'USD': (r'$', 'c'),
+  };
+
+  @override
+  String get minusSign => '\u2212';
+
+  @override
+  String formatInteger(int value) {
+    final digits = value.abs().toString();
+    final buffer = StringBuffer(value < 0 ? minusSign : '');
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  @override
+  String formatDecimal(int scaledValue, int decimalPlaces) {
+    if (decimalPlaces == 0) return formatInteger(scaledValue);
+    final digits = scaledValue.abs().toString().padLeft(decimalPlaces + 1, '0');
+    final split = digits.length - decimalPlaces;
+    final whole = formatInteger(int.parse(digits.substring(0, split)));
+    final sign = scaledValue < 0 ? minusSign : '';
+    return '$sign$whole.${digits.substring(split)}';
+  }
+
+  @override
+  String withUnit(String number, String unit) =>
+      unit == '%' ? '$number%' : '$number $unit';
+
+  @override
+  String formatFraction(int numerator, int denominator, {bool mixed = false}) {
+    final sign =
+        (numerator < 0) != (denominator < 0) && numerator != 0 ? minusSign : '';
+    final n = numerator.abs();
+    final d = denominator.abs();
+    if (d == 1) return '$sign$n';
+    if (mixed && n > d) {
+      final whole = n ~/ d;
+      final rest = n % d;
+      return rest == 0 ? '$sign$whole' : '$sign$whole $rest/$d';
+    }
+    return '$sign$n/$d';
+  }
+
+  @override
+  String formatQuotientRemainder(int quotient, int remainder) =>
+      '${formatInteger(quotient)} $remainderWord ${formatInteger(remainder)}';
+
+  @override
+  String get remainderWord => 'r';
+
+  @override
+  String formatMoney(int minorUnits, String currency) {
+    final (major, minor) = currencySymbols[currency] ?? ('$currency ', '');
+    final sign = minorUnits < 0 ? minusSign : '';
+    final amount = minorUnits.abs();
+    if (amount > 0 && amount < 100 && minor.isNotEmpty) {
+      return '$sign$amount$minor';
+    }
+    return '$sign$major${formatDecimal(amount, 2)}';
+  }
+
+  @override
+  String formatDuration(int minutes) {
+    final hours = minutes ~/ 60;
+    final rest = minutes % 60;
+    String plural(int n, String word) => n == 1 ? '1 $word' : '$n ${word}s';
+    if (hours == 0) return plural(rest, 'minute');
+    if (rest == 0) return plural(hours, 'hour');
+    return '${plural(hours, 'hour')} ${plural(rest, 'minute')}';
+  }
+
+  @override
+  String formatClockTime(int minutesSinceMidnight) {
+    final hour24 = minutesSinceMidnight ~/ 60;
+    final minute = (minutesSinceMidnight % 60).toString().padLeft(2, '0');
+    final hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12;
+    return '$hour12:$minute ${hour24 < 12 ? 'am' : 'pm'}';
+  }
+
+  static const List<String> _placesSingular = [
+    'one',
+    'ten',
+    'hundred',
+    'thousand',
+    'ten thousand',
+    'hundred thousand',
+    'million',
+  ];
+
+  @override
+  String placeName(int power, {bool plural = true}) {
+    final name =
+        power < _placesSingular.length ? _placesSingular[power] : '10^$power';
+    return plural ? '${name}s' : name;
+  }
+
+  @override
+  String promptCalculate(String expression) => 'What is $expression?';
+
+  @override
+  String promptMissingNumber(String equation) =>
+      'What is the missing number? $equation';
+
+  @override
+  String promptDivideWithRemainder(String expression) =>
+      'What is $expression? Give your answer with a remainder.';
+
+  @override
+  String stepSo(String equation) => 'So $equation.';
+
+  @override
+  String stepMissingNumberIs(String number) =>
+      'So the missing number is $number.';
+
+  @override
+  String stepCountOn(String start, String count) =>
+      'Start at $start and count on $count.';
+
+  @override
+  String stepCountBack(String start, String count) =>
+      'Start at $start and count back $count.';
+
+  @override
+  String stepAddColumn(
+    int power,
+    List<String> digits,
+    String? carriedIn,
+    String total, {
+    String? write,
+    String? carry,
+  }) {
+    final sum = [
+      ...digits,
+      if (carriedIn != null) '$carriedIn (carried)',
+    ].join(' + ');
+    final carrying = carry == null ? '' : ' Write $write and carry $carry.';
+    return 'Add the ${placeName(power)}: $sum = $total.$carrying';
+  }
+
+  @override
+  String stepSubtractColumn(
+    int power,
+    String top,
+    String bottom,
+    String result,
+  ) =>
+      'Subtract the ${placeName(power)}: $top \u2212 $bottom = $result.';
+
+  @override
+  String stepCopyColumn(int power, String digit) =>
+      'Only $digit is in the ${placeName(power)}, so write $digit.';
+
+  @override
+  String stepExchange(String top, String bottom, int fromPower, int toPower) {
+    final exchanges = [
+      for (var p = fromPower; p > toPower; p--)
+        '1 ${placeName(p, plural: false)} for 10 ${placeName(p - 1)}',
+    ];
+    final empty = [
+      for (var p = toPower + 1; p < fromPower; p++) placeName(p),
+    ];
+    final because = empty.isEmpty
+        ? ', so exchange'
+        : ', but there are no ${empty.join(' or ')}, so exchange';
+    return '$top is smaller than $bottom$because ${exchanges.join(', then ')}.';
+  }
+
+  @override
+  String stepSwapForNegative(String smaller, String larger) =>
+      '$larger is bigger than $smaller, so work out $larger \u2212 $smaller '
+      'and make the answer negative.';
+
+  @override
+  String stepDifferentSigns(String larger, String smaller) =>
+      'One number is negative, so take the smaller size from the larger: '
+      '$larger \u2212 $smaller.';
+
+  @override
+  String stepTakeSign(String number, {required bool negative}) =>
+      '$number is further from zero, so the answer is '
+      '${negative ? 'negative' : 'positive'}.';
+
+  @override
+  String stepTimesTableFact(String table) => 'Use the $table times table.';
+
+  @override
+  String stepCountUpTo(String table, String product) =>
+      'Count up in ${table}s until you reach $product.';
+
+  @override
+  String stepPartition(String number, List<String> parts) =>
+      'Split $number into ${parts.join(' + ')}.';
+
+  @override
+  String stepMultiplyPart(String part, String by) => 'Multiply $part by $by.';
+
+  @override
+  String stepAddParts() => 'Add the parts together.';
+
+  @override
+  String stepMultiplyByPlace(String number, String value, int power) =>
+      'Multiply $number by $value (the ${placeName(power)}).';
+
+  @override
+  String stepIgnoreSign() =>
+      'Work out the answer without the minus sign first.';
+
+  @override
+  String stepNegativeProduct() =>
+      'One of the numbers is negative, so the answer is negative.';
+
+  @override
+  String stepDivisionFact(String divisor) => 'Use the $divisor times table.';
+
+  @override
+  String stepDivisionStart(String divisor, String digit, String combined) =>
+      '$divisor does not go into $digit, so start with $combined.';
+
+  @override
+  String stepShortDivision(
+    String working,
+    String divisor,
+    String quotient,
+    String remainder, {
+    required bool carry,
+  }) {
+    final question = 'How many ${divisor}s go into $working?';
+    if (remainder == '0') return '$question $quotient exactly.';
+    final carrying = carry ? ' Carry the $remainder.' : '';
+    return '$question $quotient, with $remainder left over.$carrying';
+  }
+
+  @override
+  String stepLongDivision(
+    String working,
+    String divisor,
+    String quotient,
+    String product,
+    String remainder, {
+    String? next,
+  }) {
+    final bringDown =
+        next == null ? '' : ' Bring down the next digit to make $next.';
+    return 'How many ${divisor}s go into $working? $quotient. '
+        '$quotient \u00d7 $divisor = $product, and '
+        '$working \u2212 $product = $remainder.$bringDown';
+  }
+
+  @override
+  String formatRange(int min, int max) =>
+      '${formatInteger(min)} to ${formatInteger(max)}';
+
+  @override
+  String formatList(List<String> items) => items.length <= 1
+      ? items.join()
+      : '${items.sublist(0, items.length - 1).join(', ')} and ${items.last}';
+
+  @override
+  String describeAddition(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Add two numbers from 1 to 9.',
+        Difficulty.medium =>
+          'Add two 2-digit numbers, carrying from the ones (47 + 38).',
+        Difficulty.hard =>
+          'Add 3- and 4-digit numbers with at least two carries.',
+      };
+
+  @override
+  String describeAdditionRanges(String first, String second) =>
+      'Add a number from $first to a number from $second.';
+
+  @override
+  String describeSubtraction(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Subtract numbers up to 9.',
+        Difficulty.medium =>
+          'Subtract 2-digit numbers, exchanging in the ones (52 \u2212 17).',
+        Difficulty.hard =>
+          'Subtract from 3- and 4-digit numbers, exchanging across a zero '
+              '(503 \u2212 128).',
+      };
+
+  @override
+  String describeSubtractionRanges(String first, String second) =>
+      'Take a number from $second away from a number from $first.';
+
+  @override
+  String describeMultiplication(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Multiply two numbers from 2 to 9.',
+        Difficulty.medium => 'Multiply a 2-digit number by a 1-digit number.',
+        Difficulty.hard =>
+          'Long multiplication: up to 3 digits \u00d7 2 digits (347 \u00d7 26).',
+      };
+
+  @override
+  String describeMultiplicationRanges(String first, String second) =>
+      'Multiply a number from $first by a number from $second.';
+
+  @override
+  String describeDivision(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Division facts from the 2 to 10 times tables.',
+        Difficulty.medium => 'Divide up to 999 by 2 to 9 exactly.',
+        Difficulty.hard =>
+          'Divide up to 9,999 by 2 to 12 with a remainder (1,234 \u00f7 7).',
+      };
+
+  @override
+  String describeDivisionRanges(
+    String divisors,
+    String quotients, {
+    required bool remainder,
+  }) =>
+      'Divide by a number from $divisors, with an answer from $quotients'
+      '${remainder ? ' and a remainder' : ''}.';
+
+  @override
+  String describeTimesTables(
+    List<String> tables,
+    String minFactor,
+    String maxFactor, {
+    String? missingPercent,
+    String? missingExample,
+  }) {
+    final missing = missingPercent == null
+        ? ''
+        : '; $missingPercent missing factor'
+            '${missingExample == null ? '' : ' ($missingExample)'}';
+    return 'The ${formatList(tables)} times table'
+        '${tables.length == 1 ? '' : 's'} \u00d7 $minFactor to $maxFactor'
+        '$missing.';
+  }
+
+  // Fractions
+
+  static const List<(String, String, String)> _fractionStories = [
+    ('sweets in a bag', 'sweets', 'red'),
+    ('counters on a table', 'counters', 'blue'),
+    ('marbles in a jar', 'marbles', 'green'),
+    ('flowers in a vase', 'flowers', 'yellow'),
+    ('cars in a car park', 'cars', 'white'),
+  ];
+
+  @override
+  String promptSimplifyFraction(String fraction) =>
+      'Write $fraction in its simplest form.';
+
+  @override
+  String promptIdentifyFraction(int story, int part, int whole) {
+    final (place, things, colour) = _fractionStories[story];
+    return '${formatInteger(part)} of the ${formatInteger(whole)} $place '
+        '${part == 1 ? 'is' : 'are'} $colour. '
+        'What fraction of the $things ${part == 1 ? 'is' : 'are'} $colour?';
+  }
+
+  @override
+  String stepPartOfWhole(String part, String whole, String fraction) =>
+      '$part out of $whole is $fraction.';
+
+  @override
+  String stepHighestCommonFactor(String a, String b, String hcf) =>
+      'The highest common factor of $a and $b is $hcf.';
+
+  @override
+  String stepDivideByHcf(String hcf) =>
+      'Divide the numerator and the denominator by $hcf.';
+
+  @override
+  String stepSameDenominator({required bool add}) =>
+      'The denominators are the same, so '
+      '${add ? 'add' : 'subtract'} the numerators.';
+
+  @override
+  String stepCommonDenominator(String a, String b, String lcd) =>
+      'The lowest common denominator of $a and $b is $lcd.';
+
+  @override
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  ) =>
+      'Write $fraction with a denominator of $denominator: multiply the '
+      'numerator and the denominator by $factor.';
+
+  @override
+  String stepMultiplyFractions() =>
+      'Multiply the numerators together and the denominators together.';
+
+  @override
+  String stepDivideByFraction(String divisor, String reciprocal) =>
+      'Dividing by $divisor is the same as multiplying by $reciprocal.';
+
+  @override
+  String stepMixedToImproper(String mixed) =>
+      'Write $mixed as an improper fraction.';
+
+  @override
+  String stepImproperToMixed(String fraction) =>
+      'Write $fraction as a mixed number.';
+
+  @override
+  String describeFractions(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Simplify fractions with denominators up to 10, '
+            'and say what fraction of a group has a property.',
+        Difficulty.medium =>
+          'Add and subtract fractions with the same denominator (2 to 12).',
+        Difficulty.hard =>
+          'Add, subtract, multiply and divide fractions with different '
+              'denominators (2 to 12), including mixed numbers.',
+      };
+
+  // Percentages
+
+  /// "a" or "an" before a number written in figures, by how it is said:
+  /// an 8, an 11, an 18, an 80.
+  static String _article(String number) {
+    final digits = number.replaceAll(RegExp('[^0-9]'), '');
+    final an = digits.startsWith('8') ||
+        ((digits.length == 2 || digits.length == 5) &&
+            (digits.startsWith('11') || digits.startsWith('18')));
+    return an ? 'an' : 'a';
+  }
+
+  @override
+  String promptPercentOf(String percent, String amount) =>
+      'What is $percent of $amount?';
+
+  @override
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  }) =>
+      'A number ${increase ? 'goes up' : 'goes down'} from $from to $to. '
+      'What is the percentage ${increase ? 'increase' : 'decrease'}?';
+
+  @override
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      'After ${_article(percent)} $percent '
+      '${increase ? 'increase' : 'decrease'}, a number is '
+      '$after. What was the number before the '
+      '${increase ? 'increase' : 'decrease'}?';
+
+  @override
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      increase
+          ? 'After ${_article(percent)} $percent price rise, a bike costs '
+              '$after. '
+              'What did it cost before the rise?'
+          : 'In a sale with $percent off, a coat costs $after. '
+              'What did it cost before the sale?';
+
+  @override
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  ) =>
+      '$percent is $fraction, so divide by $divisor.';
+
+  @override
+  String stepFindOnePercent() => 'Find 1% by dividing by 100.';
+
+  @override
+  String stepScaleOnePercent(String count, String percent) =>
+      'Multiply by $count to find $percent.';
+
+  @override
+  String stepMultiplyThenDivideBy100(String count) =>
+      'Multiply by $count, then divide by 100.';
+
+  @override
+  String stepPercentOfIs(String percent, String amount, String result) =>
+      'So $percent of $amount is $result.';
+
+  @override
+  String stepFindChange() => 'Work out the change.';
+
+  @override
+  String stepChangeOverOriginal() =>
+      'Divide the change by the original amount, then multiply by 100.';
+
+  @override
+  String stepPercentageChangeIs(String percent, {required bool increase}) =>
+      'So the percentage ${increase ? 'increase' : 'decrease'} is $percent.';
+
+  @override
+  String stepAmountIsPercentOfOriginal(String amount, String percent) =>
+      '$amount is $percent of the original amount.';
+
+  @override
+  String stepDivideThenMultiplyBy100(String divisor) =>
+      'Divide by $divisor, then multiply by 100.';
+
+  @override
+  String stepOriginalWas(String amount) =>
+      'So the original amount was $amount.';
+
+  @override
+  String describePercentages(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Find 10%, 25% or 50% of a multiple of 20.',
+        Difficulty.medium =>
+          'Find any whole-number percentage of an amount (7% of 300).',
+        Difficulty.hard =>
+          'Percentage increase and decrease, and finding the original '
+              'amount after a change (including prices).',
+      };
+
+  // Order of operations and linear equations
+
+  @override
+  String formatVariableValue(String variable, String value) =>
+      '$variable = $value';
+
+  @override
+  String formatTerm(int coefficient, String variable) => switch (coefficient) {
+        1 => variable,
+        -1 => '$minusSign$variable',
+        _ => '${formatInteger(coefficient)}$variable',
+      };
+
+  @override
+  String formatPower(String base, int exponent) => '$base${[
+        for (final d in '$exponent'.split(''))
+          const [
+            '⁰',
+            '¹',
+            '²',
+            '³',
+            '⁴',
+            '⁵',
+            '⁶',
+            '⁷',
+            '⁸',
+            '⁹',
+          ][int.parse(d)],
+      ].join()}';
+
+  @override
+  String promptSolve(String equation) => 'Solve $equation.';
+
+  @override
+  String stepInsideBrackets(String calculation) =>
+      'Work out the brackets: $calculation.';
+
+  @override
+  String stepPower(String calculation) => 'Work out the power: $calculation.';
+
+  @override
+  String stepMultiplyOrDivide(String calculation) =>
+      'Multiply and divide before adding and subtracting: $calculation.';
+
+  @override
+  String stepAddOrSubtract(String calculation) =>
+      'Add and subtract from left to right: $calculation.';
+
+  @override
+  String stepAddToBothSides(String amount) => 'Add $amount to both sides.';
+
+  @override
+  String stepSubtractFromBothSides(String amount) =>
+      'Subtract $amount from both sides.';
+
+  @override
+  String stepDivideBothSides(String divisor) =>
+      'Divide both sides by $divisor.';
+
+  @override
+  String stepCheck(String solution, String calculation) =>
+      'Check: when $solution, $calculation ✓';
+
+  @override
+  String describeOrderOfOperations(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy =>
+          'Two operations where × or ÷ comes first (3 + 4 × 2).',
+        Difficulty.medium =>
+          'Three operations with one pair of brackets ((3 + 4) × 2 − 5).',
+        Difficulty.hard =>
+          'Five or six operations with nested brackets, squares and cubes.',
+      };
+
+  @override
+  String describeLinearEquations(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Solve x + a = b and x − a = b.',
+        Difficulty.medium => 'Solve two-step equations such as 3x + 5 = 20.',
+        Difficulty.hard =>
+          'Solve equations with x on both sides, such as 5x + 3 = 2x + 12.',
+      };
+
+  static const Map<String, ItemNoun> _itemNouns = {
+    'apple': ItemNoun('apple', 'apples'),
+    'banana': ItemNoun('banana', 'bananas'),
+    'pencil': ItemNoun('pencil', 'pencils'),
+    'notebook': ItemNoun('notebook', 'notebooks'),
+    'sticker': ItemNoun('sticker', 'stickers'),
+    'marble': ItemNoun('marble', 'marbles'),
+    'shell': ItemNoun('shell', 'shells'),
+    'card': ItemNoun('card', 'cards'),
+    'sweet': ItemNoun('sweet', 'sweets'),
+    'balloon': ItemNoun('balloon', 'balloons'),
+    'cupcake': ItemNoun('cupcake', 'cupcakes'),
+    'book': ItemNoun('book', 'books'),
+    'comic': ItemNoun('comic', 'comics'),
+    'badge': ItemNoun('badge', 'badges'),
+    'toy_car': ItemNoun('toy car', 'toy cars'),
+  };
+
+  @override
+  ItemNoun itemNoun(String key) =>
+      _itemNouns[key] ??
+      (throw ArgumentError.value(key, 'key', 'unknown item'));
+
+  @override
+  String countOf(int count, ItemNoun noun) =>
+      '${formatInteger(count)} ${count == 1 ? noun.singular : noun.plural}';
+
+  @override
+  String formatNote(int majorUnits, String currency) {
+    final (major, _) = currencySymbols[currency] ?? ('$currency ', '');
+    return '$major${formatInteger(majorUnits)}';
+  }
+
+  @override
+  String promptGetsMore(
+          String name, int a, ItemNoun item, String giver, int b) =>
+      '$name has ${countOf(a, item)}. $giver gives $name ${formatInteger(b)} '
+      'more. How many ${item.plural} does $name have now?';
+
+  @override
+  String promptGivesAway(
+          String name, int a, ItemNoun item, String receiver, int b) =>
+      '$name has ${countOf(a, item)} and gives ${formatInteger(b)} to '
+      '$receiver. How many ${item.plural} does $name have left?';
+
+  @override
+  String promptAltogether(
+          String name, int a, ItemNoun item, String other, int b) =>
+      '$name has ${countOf(a, item)} and $other has ${countOf(b, item)}. '
+      'How many ${item.plural} do they have altogether?';
+
+  @override
+  String promptHowManyMore(
+          String name, int a, ItemNoun item, String other, int b) =>
+      '$name has ${countOf(a, item)} and $other has ${countOf(b, item)}. '
+      'How many more ${item.plural} does $name have than $other?';
+
+  @override
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+          int given, String receiver) =>
+      '$name buys ${formatInteger(packs)} packs of ${countOf(each, item)} '
+      'and gives ${countOf(given, item)} to $receiver. '
+      'How many ${item.plural} does $name have now?';
+
+  @override
+  String promptShareThenGiveAway(
+          String name, int total, ItemNoun item, int people, int used) =>
+      '$name shares ${countOf(total, item)} equally between '
+      '${formatInteger(people)} friends. Each friend then gives '
+      '${formatInteger(used)} away. How many ${item.plural} does each '
+      'friend have left?';
+
+  @override
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+          int b, int c, String receiver) =>
+      '$name has ${countOf(a, item)}. $giver gives $name ${formatInteger(b)} '
+      'more, then $name gives ${formatInteger(c)} to $receiver. '
+      'How many ${item.plural} does $name have now?';
+
+  @override
+  String promptRowsAndLeftOver(
+          String name, int rows, int each, ItemNoun item, int extra) =>
+      '$name puts ${countOf(each, item)} in each of ${formatInteger(rows)} '
+      'rows and has ${formatInteger(extra)} left over. '
+      'How many ${item.plural} does $name have altogether?';
+
+  @override
+  String promptChange(
+          String name, int count, ItemNoun item, String price, String note) =>
+      '$name buys ${countOf(count, item)} at $price each and pays with a '
+      '$note note. How much change does $name get?';
+
+  @override
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+          int count2, ItemNoun item2, String price2) =>
+      '$name buys ${countOf(count1, item1)} at $price1 each and '
+      '${countOf(count2, item2)} at $price2 each. '
+      'How much does $name spend altogether?';
+
+  static const List<(String, String)> _events = [
+    ('A film', 'film'),
+    ('A swimming lesson', 'swimming lesson'),
+    ('A football match', 'football match'),
+    ('A school trip', 'school trip'),
+    ('A party', 'party'),
+  ];
+
+  @override
+  String promptEndTime(int event, String start, String length) =>
+      '${_events[event].$1} starts at $start and lasts $length. '
+      'What time does it finish?';
+
+  static const List<String> _journeys = ['train', 'bus', 'coach', 'ferry'];
+
+  @override
+  String promptTimeBetween(
+          String name, int journey, String start, String end) =>
+      "$name's ${_journeys[journey]} leaves at $start and arrives at $end. "
+      'How long is the journey?';
+
+  static const List<String> _activities = [
+    'doing homework',
+    'reading',
+    'practising the piano',
+    'playing football',
+    'drawing',
+  ];
+
+  @override
+  String promptTotalTime(String name, int activity1, String length1,
+          int activity2, String length2) =>
+      '$name spends $length1 ${_activities[activity1]} and $length2 '
+      '${_activities[activity2]}. How long is that altogether?';
+
+  static const List<String> _smallUnits = [
+    'grams',
+    'millilitres',
+    'centimetres'
+  ];
+
+  @override
+  String promptMeasureLeft(
+      int quantity, String name, String whole, int count, String each) {
+    final n = formatInteger(count);
+    final story = switch (quantity) {
+      0 => 'A bag holds $whole of flour. $name uses $n scoops of $each.',
+      1 => 'A jug holds $whole of water. $name pours out $n glasses of $each.',
+      _ => 'A ribbon is $whole long. $name cuts off $n pieces of $each.',
+    };
+    return '$story How much ${_stuff(quantity)} is left, in '
+        '${_smallUnits[quantity]}?';
+  }
+
+  @override
+  String promptMeasureTotal(
+      int quantity, String name, String whole, int count, String each) {
+    final n = formatInteger(count);
+    final story = switch (quantity) {
+      0 => '$name buys a $whole bag of flour and $n bags of $each.',
+      1 => '$name has a $whole bottle of juice and $n cartons of $each.',
+      _ => '$name has a $whole piece of ribbon and $n pieces of $each.',
+    };
+    return '$story How much ${_totalStuff(quantity)} is that altogether, in '
+        '${_smallUnits[quantity]}?';
+  }
+
+  static String _totalStuff(int quantity) =>
+      const ['flour', 'juice', 'ribbon'][quantity];
+
+  static String _stuff(int quantity) =>
+      const ['flour', 'water', 'ribbon'][quantity];
+
+  @override
+  String stepAddOn(String calculation) => 'Add: $calculation.';
+
+  @override
+  String stepMultiply(String calculation) => 'Multiply: $calculation.';
+
+  @override
+  String stepTakeAway(String calculation) => 'Take away: $calculation.';
+
+  @override
+  String stepFindDifference(String calculation) =>
+      'Find the difference: $calculation.';
+
+  @override
+  String stepMultiplyGroups(String calculation) =>
+      'Multiply to find how many in all the groups: $calculation.';
+
+  @override
+  String stepShareEqually(String calculation) =>
+      'Divide to share equally: $calculation.';
+
+  @override
+  String stepFindCost(ItemNoun item, String calculation) =>
+      'Find the cost of the ${item.plural}: $calculation.';
+
+  @override
+  String stepAddCosts(String calculation) => 'Add the two costs: $calculation.';
+
+  @override
+  String stepTakeFromNote(String note, String calculation) =>
+      'Take the cost away from $note: $calculation.';
+
+  @override
+  String stepAddTime(String amount, String time) => 'Add $amount: $time.';
+
+  @override
+  String stepTimeSpan(String from, String to, String length) =>
+      'From $from to $to is $length.';
+
+  @override
+  String stepAddTimes(String calculation) => 'Add the times: $calculation.';
+
+  @override
+  String stepConvert(int quantity, String from, String to) =>
+      'Change $from to ${_smallUnits[quantity]}: $from = $to.';
+
+  @override
+  String conclusionHas(String name, int answer, ItemNoun item) =>
+      '$name has ${countOf(answer, item)}.';
+
+  @override
+  String conclusionAltogether(int answer, ItemNoun item) =>
+      'They have ${countOf(answer, item)} altogether.';
+
+  @override
+  String conclusionMore(String name, int answer, ItemNoun item, String other) =>
+      '$name has ${formatInteger(answer)} more '
+      '${answer == 1 ? item.singular : item.plural} than $other.';
+
+  @override
+  String conclusionEach(int answer, ItemNoun item) =>
+      'Each friend has ${countOf(answer, item)} left.';
+
+  @override
+  String conclusionChange(String name, String amount) =>
+      '$name gets $amount change.';
+
+  @override
+  String conclusionSpend(String name, String amount) =>
+      '$name spends $amount altogether.';
+
+  @override
+  String conclusionEndTime(int event, String time) =>
+      'The ${_events[event].$2} finishes at $time.';
+
+  @override
+  String conclusionTimeBetween(int journey, String length) =>
+      'The journey takes $length.';
+
+  @override
+  String conclusionTotalTime(String name, String length) =>
+      '$name spends $length altogether.';
+
+  @override
+  String conclusionMeasureLeft(int quantity, String amount) =>
+      '$amount of ${_stuff(quantity)} is left.';
+
+  @override
+  String conclusionMeasureTotal(int quantity, String amount) =>
+      'That is $amount of ${_totalStuff(quantity)} altogether.';
+
+  @override
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  }) =>
+      switch (difficulty) {
+        Difficulty.easy => 'One-step + or − stories with numbers up to 20.',
+        Difficulty.medium =>
+          'Two-step stories with numbers up to 100, including × and ÷.',
+        Difficulty.hard => 'Multi-step stories about ${formatList([
+                if (money) 'money (change, two items)',
+                if (time) 'time (clock times, lengths of time)',
+                if (measures) 'measures (g/kg, ml/l, cm/m)',
+              ])}.',
+      };
+
+  // Worksheets
+
+  @override
+  String topicName(String topicId) => switch (topicId) {
+        'addition' => 'Addition',
+        'subtraction' => 'Subtraction',
+        'multiplication' => 'Multiplication',
+        'division' => 'Division',
+        'times_tables' => 'Times tables',
+        'fractions' => 'Fractions',
+        'percentages' => 'Percentages',
+        'order_of_operations' => 'Order of operations',
+        'linear_equations' => 'Linear equations',
+        'word_problems' => 'Word problems',
+        _ => topicId,
+      };
+
+  @override
+  String difficultyName(Difficulty difficulty) => difficulty.name;
+
+  @override
+  String worksheetTitle(List<String> topics, String difficulty) =>
+      '${formatList(topics)} ($difficulty)';
+
+  @override
+  String get answerKeyHeading => 'Answer key';
+
+  @override
+  String answerLine(String answer) => 'Answer: $answer';
+
+  @override
+  String choiceLabel(int index) {
+    if (index < 0 || index > 6) {
+      throw RangeError.range(index, 0, 6, 'index');
+    }
+    return String.fromCharCode(0x41 + index);
+  }
+}

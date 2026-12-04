@@ -1,0 +1,638 @@
+import 'package:maths_question_generator/maths_question_generator.dart';
+
+/// Wraps every piece of text from [EnglishMathsStrings] in ⟦…⟧ (spec §10),
+/// so a test can find text that a generator wrote without going through
+/// [MathsStrings].
+///
+/// Override every member here. A member added to [MathsStrings] later and
+/// not wrapped falls back to unwrapped English, so the localisation guard
+/// fails until it is added.
+final class PseudoMathsStrings extends EnglishMathsStrings {
+  /// Creates the pseudo strings.
+  const PseudoMathsStrings();
+
+  static String _w(String text) => '\u27e6$text\u27e7';
+
+  @override
+  String get minusSign => _w(super.minusSign);
+
+  @override
+  String formatInteger(int value) => _w(super.formatInteger(value));
+
+  @override
+  String formatDecimal(int scaledValue, int decimalPlaces) =>
+      _w(super.formatDecimal(scaledValue, decimalPlaces));
+
+  @override
+  String withUnit(String number, String unit) =>
+      _w(super.withUnit(number, unit));
+
+  @override
+  String formatFraction(int numerator, int denominator, {bool mixed = false}) =>
+      _w(super.formatFraction(numerator, denominator, mixed: mixed));
+
+  @override
+  String formatQuotientRemainder(int quotient, int remainder) =>
+      _w(super.formatQuotientRemainder(quotient, remainder));
+
+  @override
+  String formatMoney(int minorUnits, String currency) =>
+      _w(super.formatMoney(minorUnits, currency));
+
+  @override
+  String formatDuration(int minutes) => _w(super.formatDuration(minutes));
+
+  @override
+  String formatClockTime(int minutesSinceMidnight) =>
+      _w(super.formatClockTime(minutesSinceMidnight));
+
+  @override
+  String placeName(int power, {bool plural = true}) =>
+      _w(super.placeName(power, plural: plural));
+
+  @override
+  String promptCalculate(String expression) =>
+      _w(super.promptCalculate(expression));
+
+  @override
+  String promptMissingNumber(String equation) =>
+      _w(super.promptMissingNumber(equation));
+
+  @override
+  String promptDivideWithRemainder(String expression) =>
+      _w(super.promptDivideWithRemainder(expression));
+
+  @override
+  String stepSo(String equation) => _w(super.stepSo(equation));
+
+  @override
+  String stepMissingNumberIs(String number) =>
+      _w(super.stepMissingNumberIs(number));
+
+  @override
+  String stepCountOn(String start, String count) =>
+      _w(super.stepCountOn(start, count));
+
+  @override
+  String stepCountBack(String start, String count) =>
+      _w(super.stepCountBack(start, count));
+
+  @override
+  String stepAddColumn(
+          int power, List<String> digits, String? carriedIn, String total,
+          {String? write, String? carry}) =>
+      _w(super.stepAddColumn(power, digits, carriedIn, total,
+          write: write, carry: carry));
+
+  @override
+  String stepSubtractColumn(
+          int power, String top, String bottom, String result) =>
+      _w(super.stepSubtractColumn(power, top, bottom, result));
+
+  @override
+  String stepCopyColumn(int power, String digit) =>
+      _w(super.stepCopyColumn(power, digit));
+
+  @override
+  String stepExchange(String top, String bottom, int fromPower, int toPower) =>
+      _w(super.stepExchange(top, bottom, fromPower, toPower));
+
+  @override
+  String stepSwapForNegative(String smaller, String larger) =>
+      _w(super.stepSwapForNegative(smaller, larger));
+
+  @override
+  String stepDifferentSigns(String larger, String smaller) =>
+      _w(super.stepDifferentSigns(larger, smaller));
+
+  @override
+  String stepTakeSign(String number, {required bool negative}) =>
+      _w(super.stepTakeSign(number, negative: negative));
+
+  @override
+  String stepTimesTableFact(String table) =>
+      _w(super.stepTimesTableFact(table));
+
+  @override
+  String stepCountUpTo(String table, String product) =>
+      _w(super.stepCountUpTo(table, product));
+
+  @override
+  String stepPartition(String number, List<String> parts) =>
+      _w(super.stepPartition(number, parts));
+
+  @override
+  String stepMultiplyPart(String part, String by) =>
+      _w(super.stepMultiplyPart(part, by));
+
+  @override
+  String stepAddParts() => _w(super.stepAddParts());
+
+  @override
+  String stepMultiplyByPlace(String number, String value, int power) =>
+      _w(super.stepMultiplyByPlace(number, value, power));
+
+  @override
+  String stepIgnoreSign() => _w(super.stepIgnoreSign());
+
+  @override
+  String stepNegativeProduct() => _w(super.stepNegativeProduct());
+
+  @override
+  String stepDivisionFact(String divisor) =>
+      _w(super.stepDivisionFact(divisor));
+
+  @override
+  String stepDivisionStart(String divisor, String digit, String combined) =>
+      _w(super.stepDivisionStart(divisor, digit, combined));
+
+  @override
+  String stepShortDivision(
+          String working, String divisor, String quotient, String remainder,
+          {required bool carry}) =>
+      _w(super.stepShortDivision(working, divisor, quotient, remainder,
+          carry: carry));
+
+  @override
+  String stepLongDivision(String working, String divisor, String quotient,
+          String product, String remainder, {String? next}) =>
+      _w(super.stepLongDivision(working, divisor, quotient, product, remainder,
+          next: next));
+
+  @override
+  String formatRange(int min, int max) => _w(super.formatRange(min, max));
+
+  @override
+  String formatList(List<String> items) => _w(super.formatList(items));
+
+  @override
+  String describeAddition(Difficulty difficulty) =>
+      _w(super.describeAddition(difficulty));
+
+  @override
+  String describeAdditionRanges(String first, String second) =>
+      _w(super.describeAdditionRanges(first, second));
+
+  @override
+  String describeSubtraction(Difficulty difficulty) =>
+      _w(super.describeSubtraction(difficulty));
+
+  @override
+  String describeSubtractionRanges(String first, String second) =>
+      _w(super.describeSubtractionRanges(first, second));
+
+  @override
+  String describeMultiplication(Difficulty difficulty) =>
+      _w(super.describeMultiplication(difficulty));
+
+  @override
+  String describeMultiplicationRanges(String first, String second) =>
+      _w(super.describeMultiplicationRanges(first, second));
+
+  @override
+  String describeDivision(Difficulty difficulty) =>
+      _w(super.describeDivision(difficulty));
+
+  @override
+  String describeDivisionRanges(String divisors, String quotients,
+          {required bool remainder}) =>
+      _w(super
+          .describeDivisionRanges(divisors, quotients, remainder: remainder));
+
+  @override
+  String describeTimesTables(
+    List<String> tables,
+    String minFactor,
+    String maxFactor, {
+    String? missingPercent,
+    String? missingExample,
+  }) =>
+      _w(
+        super.describeTimesTables(
+          tables,
+          minFactor,
+          maxFactor,
+          missingPercent: missingPercent,
+          missingExample: missingExample,
+        ),
+      );
+
+  @override
+  String get remainderWord => _w(super.remainderWord);
+  @override
+  String promptSimplifyFraction(String fraction) =>
+      _w(super.promptSimplifyFraction(fraction));
+
+  @override
+  String promptIdentifyFraction(int story, int part, int whole) =>
+      _w(super.promptIdentifyFraction(story, part, whole));
+
+  @override
+  String stepPartOfWhole(String part, String whole, String fraction) =>
+      _w(super.stepPartOfWhole(part, whole, fraction));
+
+  @override
+  String stepHighestCommonFactor(String a, String b, String hcf) =>
+      _w(super.stepHighestCommonFactor(a, b, hcf));
+
+  @override
+  String stepDivideByHcf(String hcf) => _w(super.stepDivideByHcf(hcf));
+
+  @override
+  String stepSameDenominator({required bool add}) =>
+      _w(super.stepSameDenominator(add: add));
+
+  @override
+  String stepCommonDenominator(String a, String b, String lcd) =>
+      _w(super.stepCommonDenominator(a, b, lcd));
+
+  @override
+  String stepEquivalentFraction(
+    String fraction,
+    String denominator,
+    String factor,
+  ) =>
+      _w(super.stepEquivalentFraction(fraction, denominator, factor));
+
+  @override
+  String stepMultiplyFractions() => _w(super.stepMultiplyFractions());
+
+  @override
+  String stepDivideByFraction(String divisor, String reciprocal) =>
+      _w(super.stepDivideByFraction(divisor, reciprocal));
+
+  @override
+  String stepMixedToImproper(String mixed) =>
+      _w(super.stepMixedToImproper(mixed));
+
+  @override
+  String stepImproperToMixed(String fraction) =>
+      _w(super.stepImproperToMixed(fraction));
+
+  @override
+  String describeFractions(Difficulty difficulty) =>
+      _w(super.describeFractions(difficulty));
+
+  @override
+  String promptPercentOf(String percent, String amount) =>
+      _w(super.promptPercentOf(percent, amount));
+
+  @override
+  String promptPercentageChange(
+    String from,
+    String to, {
+    required bool increase,
+  }) =>
+      _w(super.promptPercentageChange(from, to, increase: increase));
+
+  @override
+  String promptReversePercentage(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      _w(super.promptReversePercentage(percent, after, increase: increase));
+
+  @override
+  String promptReversePrice(
+    String percent,
+    String after, {
+    required bool increase,
+  }) =>
+      _w(super.promptReversePrice(percent, after, increase: increase));
+
+  @override
+  String stepPercentIsFraction(
+    String percent,
+    String fraction,
+    String divisor,
+  ) =>
+      _w(super.stepPercentIsFraction(percent, fraction, divisor));
+
+  @override
+  String stepFindOnePercent() => _w(super.stepFindOnePercent());
+
+  @override
+  String stepScaleOnePercent(String count, String percent) =>
+      _w(super.stepScaleOnePercent(count, percent));
+
+  @override
+  String stepMultiplyThenDivideBy100(String count) =>
+      _w(super.stepMultiplyThenDivideBy100(count));
+
+  @override
+  String stepPercentOfIs(String percent, String amount, String result) =>
+      _w(super.stepPercentOfIs(percent, amount, result));
+
+  @override
+  String stepFindChange() => _w(super.stepFindChange());
+
+  @override
+  String stepChangeOverOriginal() => _w(super.stepChangeOverOriginal());
+
+  @override
+  String stepPercentageChangeIs(String percent, {required bool increase}) =>
+      _w(super.stepPercentageChangeIs(percent, increase: increase));
+
+  @override
+  String stepAmountIsPercentOfOriginal(String amount, String percent) =>
+      _w(super.stepAmountIsPercentOfOriginal(amount, percent));
+
+  @override
+  String stepDivideThenMultiplyBy100(String divisor) =>
+      _w(super.stepDivideThenMultiplyBy100(divisor));
+
+  @override
+  String stepOriginalWas(String amount) => _w(super.stepOriginalWas(amount));
+
+  @override
+  String describePercentages(Difficulty difficulty) =>
+      _w(super.describePercentages(difficulty));
+  @override
+  String formatVariableValue(String variable, String value) =>
+      _w(super.formatVariableValue(variable, value));
+
+  @override
+  String formatTerm(int coefficient, String variable) =>
+      _w(super.formatTerm(coefficient, variable));
+
+  @override
+  String formatPower(String base, int exponent) =>
+      _w(super.formatPower(base, exponent));
+
+  @override
+  String promptSolve(String equation) => _w(super.promptSolve(equation));
+
+  @override
+  String stepInsideBrackets(String calculation) =>
+      _w(super.stepInsideBrackets(calculation));
+
+  @override
+  String stepPower(String calculation) => _w(super.stepPower(calculation));
+
+  @override
+  String stepMultiplyOrDivide(String calculation) =>
+      _w(super.stepMultiplyOrDivide(calculation));
+
+  @override
+  String stepAddOrSubtract(String calculation) =>
+      _w(super.stepAddOrSubtract(calculation));
+
+  @override
+  String stepAddToBothSides(String amount) =>
+      _w(super.stepAddToBothSides(amount));
+
+  @override
+  String stepSubtractFromBothSides(String amount) =>
+      _w(super.stepSubtractFromBothSides(amount));
+
+  @override
+  String stepDivideBothSides(String divisor) =>
+      _w(super.stepDivideBothSides(divisor));
+
+  @override
+  String stepCheck(String solution, String calculation) =>
+      _w(super.stepCheck(solution, calculation));
+
+  @override
+  String describeOrderOfOperations(Difficulty difficulty) =>
+      _w(super.describeOrderOfOperations(difficulty));
+
+  @override
+  String describeLinearEquations(Difficulty difficulty) =>
+      _w(super.describeLinearEquations(difficulty));
+  @override
+  ItemNoun itemNoun(String key) {
+    final noun = super.itemNoun(key);
+    return ItemNoun(_w(noun.singular), _w(noun.plural));
+  }
+
+  @override
+  String countOf(int count, ItemNoun noun) => _w(super.countOf(count, noun));
+
+  @override
+  String formatNote(int majorUnits, String currency) =>
+      _w(super.formatNote(majorUnits, currency));
+
+  @override
+  String stepMultiply(String calculation) =>
+      _w(super.stepMultiply(calculation));
+
+  @override
+  String promptGetsMore(
+          String name, int a, ItemNoun item, String giver, int b) =>
+      _w(super.promptGetsMore(name, a, item, giver, b));
+
+  @override
+  String promptGivesAway(
+          String name, int a, ItemNoun item, String receiver, int b) =>
+      _w(super.promptGivesAway(name, a, item, receiver, b));
+
+  @override
+  String promptAltogether(
+          String name, int a, ItemNoun item, String other, int b) =>
+      _w(super.promptAltogether(name, a, item, other, b));
+
+  @override
+  String promptHowManyMore(
+          String name, int a, ItemNoun item, String other, int b) =>
+      _w(super.promptHowManyMore(name, a, item, other, b));
+
+  @override
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+          int given, String receiver) =>
+      _w(super.promptPacksGiveAway(name, packs, each, item, given, receiver));
+
+  @override
+  String promptShareThenGiveAway(
+          String name, int total, ItemNoun item, int people, int used) =>
+      _w(super.promptShareThenGiveAway(name, total, item, people, used));
+
+  @override
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+          int b, int c, String receiver) =>
+      _w(super.promptMoreThenGiveAway(name, a, item, giver, b, c, receiver));
+
+  @override
+  String promptRowsAndLeftOver(
+          String name, int rows, int each, ItemNoun item, int extra) =>
+      _w(super.promptRowsAndLeftOver(name, rows, each, item, extra));
+
+  @override
+  String promptChange(
+          String name, int count, ItemNoun item, String price, String note) =>
+      _w(super.promptChange(name, count, item, price, note));
+
+  @override
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+          int count2, ItemNoun item2, String price2) =>
+      _w(super
+          .promptTwoItems(name, count1, item1, price1, count2, item2, price2));
+
+  @override
+  String promptEndTime(int event, String start, String length) =>
+      _w(super.promptEndTime(event, start, length));
+
+  @override
+  String promptTimeBetween(
+          String name, int journey, String start, String end) =>
+      _w(super.promptTimeBetween(name, journey, start, end));
+
+  @override
+  String promptTotalTime(String name, int activity1, String length1,
+          int activity2, String length2) =>
+      _w(super.promptTotalTime(name, activity1, length1, activity2, length2));
+
+  @override
+  String promptMeasureLeft(
+          int quantity, String name, String whole, int count, String each) =>
+      _w(super.promptMeasureLeft(quantity, name, whole, count, each));
+
+  @override
+  String promptMeasureTotal(
+          int quantity, String name, String whole, int count, String each) =>
+      _w(super.promptMeasureTotal(quantity, name, whole, count, each));
+
+  @override
+  String stepAddOn(String calculation) => _w(super.stepAddOn(calculation));
+
+  @override
+  String stepTakeAway(String calculation) =>
+      _w(super.stepTakeAway(calculation));
+
+  @override
+  String stepFindDifference(String calculation) =>
+      _w(super.stepFindDifference(calculation));
+
+  @override
+  String stepMultiplyGroups(String calculation) =>
+      _w(super.stepMultiplyGroups(calculation));
+
+  @override
+  String stepShareEqually(String calculation) =>
+      _w(super.stepShareEqually(calculation));
+
+  @override
+  String stepFindCost(ItemNoun item, String calculation) =>
+      _w(super.stepFindCost(item, calculation));
+
+  @override
+  String stepAddCosts(String calculation) =>
+      _w(super.stepAddCosts(calculation));
+
+  @override
+  String stepTakeFromNote(String note, String calculation) =>
+      _w(super.stepTakeFromNote(note, calculation));
+
+  @override
+  String stepAddTime(String amount, String time) =>
+      _w(super.stepAddTime(amount, time));
+
+  @override
+  String stepTimeSpan(String from, String to, String length) =>
+      _w(super.stepTimeSpan(from, to, length));
+
+  @override
+  String stepAddTimes(String calculation) =>
+      _w(super.stepAddTimes(calculation));
+
+  @override
+  String stepConvert(int quantity, String from, String to) =>
+      _w(super.stepConvert(quantity, from, to));
+
+  @override
+  String conclusionHas(String name, int answer, ItemNoun item) =>
+      _w(super.conclusionHas(name, answer, item));
+
+  @override
+  String conclusionAltogether(int answer, ItemNoun item) =>
+      _w(super.conclusionAltogether(answer, item));
+
+  @override
+  String conclusionMore(String name, int answer, ItemNoun item, String other) =>
+      _w(super.conclusionMore(name, answer, item, other));
+
+  @override
+  String conclusionEach(int answer, ItemNoun item) =>
+      _w(super.conclusionEach(answer, item));
+
+  @override
+  String conclusionChange(String name, String amount) =>
+      _w(super.conclusionChange(name, amount));
+
+  @override
+  String conclusionSpend(String name, String amount) =>
+      _w(super.conclusionSpend(name, amount));
+
+  @override
+  String conclusionEndTime(int event, String time) =>
+      _w(super.conclusionEndTime(event, time));
+
+  @override
+  String conclusionTimeBetween(int journey, String length) =>
+      _w(super.conclusionTimeBetween(journey, length));
+
+  @override
+  String conclusionTotalTime(String name, String length) =>
+      _w(super.conclusionTotalTime(name, length));
+
+  @override
+  String conclusionMeasureLeft(int quantity, String amount) =>
+      _w(super.conclusionMeasureLeft(quantity, amount));
+
+  @override
+  String conclusionMeasureTotal(int quantity, String amount) =>
+      _w(super.conclusionMeasureTotal(quantity, amount));
+
+  @override
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  }) =>
+      _w(super.describeWordProblems(
+        difficulty,
+        money: money,
+        time: time,
+        measures: measures,
+      ));
+
+  @override
+  String topicName(String topicId) => _w(super.topicName(topicId));
+
+  @override
+  String difficultyName(Difficulty difficulty) =>
+      _w(super.difficultyName(difficulty));
+
+  @override
+  String worksheetTitle(List<String> topics, String difficulty) =>
+      _w(super.worksheetTitle(topics, difficulty));
+
+  @override
+  String get answerKeyHeading => _w(super.answerKeyHeading);
+
+  @override
+  String answerLine(String answer) => _w(super.answerLine(answer));
+
+  @override
+  String choiceLabel(int index) => _w(super.choiceLabel(index));
+}
+
+/// [text] with every ⟦…⟧ section, including nested ones, removed.
+String withoutWrapped(String text) {
+  final buffer = StringBuffer();
+  var depth = 0;
+  for (final rune in text.runes) {
+    if (rune == 0x27e6) {
+      depth++;
+    } else if (rune == 0x27e7) {
+      if (depth == 0) throw FormatException('Unbalanced \u27e7 in: $text');
+      depth--;
+    } else if (depth == 0) {
+      buffer.writeCharCode(rune);
+    }
+  }
+  if (depth != 0) throw FormatException('Unbalanced \u27e6 in: $text');
+  return buffer.toString();
+}

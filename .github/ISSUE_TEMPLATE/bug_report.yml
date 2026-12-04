@@ -1,0 +1,33 @@
+name: Bug report
+description: A wrong answer, a confusing question, a crash or another problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A question's `id` (such as `v1:42:fractions:hard:3`) lets us
+        rebuild it exactly, so please include it when a question is wrong.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: question-id
+    attributes:
+      label: Question id
+      placeholder: v1:42:fractions:hard:3
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Code or command to reproduce it
+      render: dart
+  - type: input
+    id: versions
+    attributes:
+      label: Package and Dart versions
+      placeholder: maths_question_generator 0.1.0, Dart 3.5.0, web (Chrome)
+    validations:
+      required: true
