@@ -2,7 +2,7 @@ name: maths_question_generator
 description: >-
   Deterministic maths question generator for Dart and Flutter, with worked
   steps for children, mistake-based multiple-choice distractors and JSON.
-version: 0.1.0-dev.1
+version: 0.1.0
 repository: https://github.com/MathBase-Times-Tables-Maths/maths_question_generator
 issue_tracker: https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/issues
 

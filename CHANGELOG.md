@@ -5,8 +5,17 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## 0.1.0-dev.1 (unreleased)
+## 0.1.0
 
+First release: 10 topics at 3 difficulties with worked steps, mistake-based
+multiple choice, the same questions for a seed on every platform, JSON,
+question ids and the `mathgen` CLI.
+
+- Release preparation (M8): README with install instructions, badges, a
+  topics table generated from `describe()` and a quick start that CI runs;
+  CONTRIBUTING (with a checklist for adding a topic), the Contributor
+  Covenant 2.1 Code of Conduct, issue and pull request templates, and a
+  Codecov coverage upload in CI.
 - Project scaffold: package layout, analysis options, CI, coverage gate.
 - Core model: `Difficulty`, `Topic` / `CustomTopic` / `TopicKey`, the sealed
   `Answer` hierarchy (integer, decimal, fraction, quotient-remainder, money,

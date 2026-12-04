@@ -1,0 +1,32 @@
+name: New topic
+description: Propose a new kind of question (see "How to add a new topic" in CONTRIBUTING.md).
+title: 'New topic: '
+labels: [enhancement]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: Area and perimeter
+    validations:
+      required: true
+  - type: textarea
+    id: difficulties
+    attributes:
+      label: What each difficulty covers
+      value: |
+        - Easy:
+        - Medium:
+        - Hard:
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Worked steps
+      description: How a child would write out the answer to one example.
+  - type: textarea
+    id: mistakes
+    attributes:
+      label: Common mistakes
+      description: The mistakes children make, which become the wrong answers in multiple choice.
