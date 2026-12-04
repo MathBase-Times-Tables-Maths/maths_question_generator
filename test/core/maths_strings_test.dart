@@ -47,6 +47,33 @@ void main() {
     expect(s.formatClockTime(1439), '11:59 pm');
   });
 
+  test('worksheet words', () {
+    const en = EnglishMathsStrings();
+    expect([
+      for (final t in Topic.values) en.topicName(t.id)
+    ], [
+      'Addition',
+      'Subtraction',
+      'Multiplication',
+      'Division',
+      'Times tables',
+      'Fractions',
+      'Percentages',
+      'Order of operations',
+      'Linear equations',
+      'Word problems',
+    ]);
+    expect(en.topicName('my_topic'), 'my_topic');
+    expect(en.difficultyName(Difficulty.hard), 'hard');
+    expect(en.worksheetTitle(['Addition', 'Fractions'], 'easy'),
+        'Addition and Fractions (easy)');
+    expect(en.answerKeyHeading, 'Answer key');
+    expect(en.answerLine('B) 12'), 'Answer: B) 12');
+    expect([for (var i = 0; i < 7; i++) en.choiceLabel(i)].join(), 'ABCDEFG');
+    expect(() => en.choiceLabel(7), throwsRangeError);
+    expect(() => en.choiceLabel(-1), throwsRangeError);
+  });
+
   test('translations extend the English strings and override parts', () {
     const custom = _Custom();
     expect(custom.formatDuration(80), '80 min');

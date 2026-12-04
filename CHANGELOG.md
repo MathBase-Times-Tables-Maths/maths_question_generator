@@ -137,3 +137,10 @@ questions generated for a given seed is breaking and bumps the minor version.
   from a built-in one, only by case; an item's plural is checked too.
 - `WordProblemsGenerator.verify` checks the answer type, unit and currency for
   each kind, and returns false for broken metadata instead of throwing.
+- The `mathgen` CLI (M7, D57–D63): text, JSON and markdown worksheets with
+  an answer key; mixed quizzes from repeated `--topic`s; multiple choice
+  labelled A to G; `--list-topics`; exit codes 0, 64 and 70. The parser is
+  `run()` in `lib/src/cli/cli.dart` (no `dart:io`), which the library does
+  not export.
+- `MathsStrings` gains the worksheet words: `topicName`, `difficultyName`,
+  `worksheetTitle`, `answerKeyHeading`, `answerLine` and `choiceLabel`.
