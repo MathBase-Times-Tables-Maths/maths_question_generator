@@ -138,12 +138,39 @@ void main() {
       final [count, price, _] = _numbers(q);
       final cost = count * price;
       expect(q.steps.map((s) => s.explanation).first,
-          startsWith('Find the cost: $count × '));
+          startsWith('Find the cost of the '));
+      expect(q.steps.first.explanation, contains(': $count × '));
       expect(
           q.steps[1].explanation, startsWith('Take the cost away from £10: '));
       expect(q.steps.last.explanation, endsWith('change.'));
       expect((q.answer as MoneyAnswer).minorUnits, 1000 - cost);
       expect(q.prompt, contains('pays with a £10 note'));
+    });
+
+    test('a dear extra item is still sold within a £20 note', () {
+      final options = WordProblemsOptions(
+        contexts: {WordContext.money},
+        extraItems: [WordItem('bike', 'bikes', minPrice: 999, maxPrice: 999)],
+      );
+      final bikes = _withOptions(options, Difficulty.hard, count: 600)
+          .where((q) => q.prompt.contains('bikes at') && _kind(q) == 'change');
+      expect(bikes, isNotEmpty);
+      for (final q in bikes) {
+        expect(q.prompt, contains('£20 note'));
+      }
+    });
+
+    test('measures: the story and the question name the same thing', () {
+      final measures = _withOptions(
+        WordProblemsOptions(contexts: {WordContext.measures}),
+        Difficulty.hard,
+      );
+      for (final q in measures) {
+        final stuff = RegExp(r'How much (\w+)').firstMatch(q.prompt)!.group(1)!;
+        final story = q.prompt.substring(0, q.prompt.indexOf('How much'));
+        expect(story, contains(stuff), reason: q.prompt);
+        expect(q.steps.last.explanation, contains(stuff));
+      }
     });
 
     test('a bare 12-hour end time is accepted', () {
@@ -271,6 +298,20 @@ void main() {
           throwsArgumentError);
       expect(() => WordItem('kite', 'kites', minPrice: 0, maxPrice: 5),
           throwsArgumentError);
+      expect(() => WordItem('bike', 'bikes', minPrice: 1500, maxPrice: 9000),
+          throwsArgumentError,
+          reason: 'two must cost less than a £20 note');
+      expect(WordItem('bike', 'bikes', minPrice: 999, maxPrice: 999).maxPrice,
+          999);
+      for (final (one, many) in [('apple', 'pears'), ('pear', 'Apples')]) {
+        expect(() => WordProblemsOptions(extraItems: [WordItem(one, many)]),
+            throwsArgumentError,
+            reason: 'apples are built in');
+      }
+      // Combining marks: Devanagari, and Zoë typed with a separate accent.
+      for (final name in ['प्रिया', 'Zoe\u0308']) {
+        expect(WordProblemsOptions(extraNames: [name]).extraNames, [name]);
+      }
       expect(
         () => WordProblemsOptions(
           extraItems: [WordItem('kite', 'kites'), WordItem('kite', 'kitez')],

@@ -396,7 +396,7 @@ sealed class MathsStrings {
   // Word problems (D24, D46–D54)
 
   /// The singular and plural names of the built-in item [key] (one of
-  /// `WordProblemsGenerator.builtInItemKeys`), such as `apple` and
+  /// `builtInItemKeys`), such as `apple` and
   /// `apples`.
   ItemNoun itemNoun(String key);
 
@@ -495,8 +495,8 @@ sealed class MathsStrings {
   /// Dividing to share equally: [calculation].
   String stepShareEqually(String calculation);
 
-  /// Finding the cost of some items: [calculation].
-  String stepFindCost(String calculation);
+  /// Finding the cost of some [item]s: [calculation].
+  String stepFindCost(ItemNoun item, String calculation);
 
   /// Adding the costs: [calculation].
   String stepAddCosts(String calculation);
@@ -1346,9 +1346,12 @@ base class EnglishMathsStrings extends MathsStrings {
       1 => '$name has a $whole bottle of juice and $n cartons of $each.',
       _ => '$name has a $whole piece of ribbon and $n pieces of $each.',
     };
-    return '$story How much ${_stuff(quantity)} is that altogether, in '
+    return '$story How much ${_totalStuff(quantity)} is that altogether, in '
         '${_smallUnits[quantity]}?';
   }
+
+  static String _totalStuff(int quantity) =>
+      const ['flour', 'juice', 'ribbon'][quantity];
 
   static String _stuff(int quantity) =>
       const ['flour', 'water', 'ribbon'][quantity];
@@ -1375,7 +1378,8 @@ base class EnglishMathsStrings extends MathsStrings {
       'Divide to share equally: $calculation.';
 
   @override
-  String stepFindCost(String calculation) => 'Find the cost: $calculation.';
+  String stepFindCost(ItemNoun item, String calculation) =>
+      'Find the cost of the ${item.plural}: $calculation.';
 
   @override
   String stepAddCosts(String calculation) => 'Add the two costs: $calculation.';
@@ -1441,7 +1445,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String conclusionMeasureTotal(int quantity, String amount) =>
-      'That is $amount of ${_stuff(quantity)} altogether.';
+      'That is $amount of ${_totalStuff(quantity)} altogether.';
 
   @override
   String describeWordProblems(Difficulty difficulty) => switch (difficulty) {

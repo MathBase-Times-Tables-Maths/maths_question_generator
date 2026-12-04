@@ -45,13 +45,14 @@ export 'src/generators/options.dart'
         TimesTablesOptions,
         WordContext,
         WordItem,
-        WordProblemsOptions,
-        builtInWordNames;
+        WordProblemsOptions;
 export 'src/generators/order_of_operations_generator.dart'
     show OrderOfOperationsGenerator;
 export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;
+export 'src/generators/word_problem_data.dart'
+    show builtInItemKeys, builtInItemPrices, builtInWordNames;
 export 'src/generators/word_problems_generator.dart' show WordProblemsGenerator;
 export 'src/l10n/maths_strings.dart'
     show EnglishMathsStrings, ItemNoun, MathsStrings;

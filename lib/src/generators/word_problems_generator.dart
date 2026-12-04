@@ -9,6 +9,7 @@ import '../distractors/distractor_strategies.dart';
 import '../l10n/maths_strings.dart';
 import 'expression.dart';
 import 'options.dart';
+import 'word_problem_data.dart';
 
 /// Word problems (spec §8, D46–D54).
 ///
@@ -33,42 +34,6 @@ final class WordProblemsGenerator extends QuestionGenerator {
 
   /// The options in use.
   final WordProblemsOptions options;
-
-  /// The keys of the built-in items, for `MathsStrings.itemNoun`.
-  static const List<String> builtInItemKeys = [
-    'apple',
-    'banana',
-    'pencil',
-    'notebook',
-    'sticker',
-    'marble',
-    'shell',
-    'card',
-    'sweet',
-    'balloon',
-    'cupcake',
-    'book',
-    'comic',
-    'badge',
-    'toy_car',
-  ];
-
-  /// Realistic prices in minor units for the built-in items that are sold
-  /// in money questions (D48).
-  static const Map<String, (int, int)> builtInPrices = {
-    'apple': (20, 60),
-    'banana': (15, 40),
-    'pencil': (25, 90),
-    'notebook': (95, 350),
-    'sticker': (10, 50),
-    'sweet': (5, 25),
-    'balloon': (15, 75),
-    'cupcake': (80, 250),
-    'book': (299, 899),
-    'comic': (150, 450),
-    'badge': (50, 200),
-    'toy_car': (150, 499),
-  };
 
   /// The notes paid with in change questions, in major units.
   static const List<int> notes = [5, 10, 20];
@@ -437,12 +402,12 @@ final class _Story {
   /// A random item, with its price range when [sold].
   (ItemNoun, int, int) _items({required bool sold, ItemNoun? not}) {
     final all = <(ItemNoun, int, int)>[
-      for (final key in WordProblemsGenerator.builtInItemKeys)
-        if (!sold || WordProblemsGenerator.builtInPrices.containsKey(key))
+      for (final key in builtInItemKeys)
+        if (!sold || builtInItemPrices.containsKey(key))
           (
             s.itemNoun(key),
-            WordProblemsGenerator.builtInPrices[key]?.$1 ?? 0,
-            WordProblemsGenerator.builtInPrices[key]?.$2 ?? 0,
+            builtInItemPrices[key]?.$1 ?? 0,
+            builtInItemPrices[key]?.$2 ?? 0,
           ),
       for (final extra in options.extraItems)
         if (!sold || extra.minPrice != null)
@@ -489,6 +454,11 @@ final class _Story {
 
   String _money(int minor) => s.formatMoney(minor, options.currency);
 
+  MoneyTerm _m(int minor) => MoneyTerm(minor, options.currency);
+
+  /// [tokens] as plain text, formatted by the strings in use.
+  String _calc(List<Object> tokens) => Expr(tokens).plain(s);
+
   void change() {
     final (count, price, note) = ctx.retry(
       () {
@@ -508,8 +478,10 @@ final class _Story {
     final change = note * 100 - cost;
     final noteText = s.formatNote(note, options.currency);
     w.add(
-      s.stepFindCost('${s.formatInteger(count)} × ${_money(price)} = '
-          '${_money(cost)}'),
+      s.stepFindCost(
+        _soldItem.$1,
+        _calc([count, Op.times, _m(price), Op.equals, _m(cost)]),
+      ),
       Expr([
         count,
         Op.times,
@@ -521,7 +493,7 @@ final class _Story {
     w.add(
       s.stepTakeFromNote(
         noteText,
-        '${_money(note * 100)} − ${_money(cost)} = ${_money(change)}',
+        _calc([_m(note * 100), Op.minus, _m(cost), Op.equals, _m(change)]),
       ),
       Expr([
         DecimalTerm(note * 100, 2),
@@ -550,14 +522,20 @@ final class _Story {
     final p2 = _price(second.$2, second.$3);
     final c1 = n1 * p1;
     final c2 = n2 * p2;
-    for (final (n, p, c) in [(n1, p1, c1), (n2, p2, c2)]) {
+    for (final (item, n, p, c) in [
+      (first.$1, n1, p1, c1),
+      (second.$1, n2, p2, c2),
+    ]) {
       w.add(
-        s.stepFindCost('${s.formatInteger(n)} × ${_money(p)} = ${_money(c)}'),
+        s.stepFindCost(
+          item,
+          _calc([n, Op.times, _m(p), Op.equals, _m(c)]),
+        ),
         Expr([n, Op.times, DecimalTerm(p, 2), Op.equals, DecimalTerm(c, 2)]),
       );
     }
     w.add(
-      s.stepAddCosts('${_money(c1)} + ${_money(c2)} = ${_money(c1 + c2)}'),
+      s.stepAddCosts(_calc([_m(c1), Op.plus, _m(c2), Op.equals, _m(c1 + c2)])),
       Expr([
         DecimalTerm(c1, 2),
         Op.plus,
@@ -618,10 +596,14 @@ final class _Story {
       ));
     }
     if (spans.length > 1) {
-      w.add(s.stepAddTimes(
-        '${[for (final (f, t) in spans) s.formatDuration(t - f)].join(' + ')} '
-        '= ${s.formatDuration(length)}',
-      ));
+      w.add(s.stepAddTimes(_calc([
+        for (final (i, (f, t)) in spans.indexed) ...[
+          if (i > 0) Op.plus,
+          DurationTerm(t - f),
+        ],
+        Op.equals,
+        DurationTerm(length),
+      ])));
     }
     _finish(
       s.promptTimeBetween(
@@ -637,8 +619,13 @@ final class _Story {
     final second = (first + rng.nextIntInRange(1, 4)) % 5;
     final d1 = rng.nextIntInRange(4, 35) * 5;
     final d2 = rng.nextIntInRange(3, 23) * 5;
-    w.add(s.stepAddTimes('${s.formatDuration(d1)} + ${s.formatDuration(d2)} '
-        '= ${s.formatDuration(d1 + d2)}'));
+    w.add(s.stepAddTimes(_calc([
+      DurationTerm(d1),
+      Op.plus,
+      DurationTerm(d2),
+      Op.equals,
+      DurationTerm(d1 + d2),
+    ])));
     _finish(
       s.promptTotalTime(
           name, first, s.formatDuration(d1), second, s.formatDuration(d2)),

@@ -15187,12 +15187,12 @@
       },
       "steps": [
         {
-          "explanation": "Find the cost: 5 × £3.25 = £16.25.",
+          "explanation": "Find the cost of the comics: 5 × £3.25 = £16.25.",
           "expression": "5 × 3.25 = 16.25",
           "latex": "5 \\times 3.25 = 16.25"
         },
         {
-          "explanation": "Find the cost: 5 × 20p = £1.00.",
+          "explanation": "Find the cost of the apples: 5 × 20p = £1.00.",
           "expression": "5 × 0.20 = 1.00",
           "latex": "5 \\times 0.20 = 1.00"
         },
@@ -15428,12 +15428,12 @@
       },
       "steps": [
         {
-          "explanation": "Find the cost: 5 × £3.25 = £16.25.",
+          "explanation": "Find the cost of the comics: 5 × £3.25 = £16.25.",
           "expression": "5 × 3.25 = 16.25",
           "latex": "5 \\times 3.25 = 16.25"
         },
         {
-          "explanation": "Find the cost: 5 × 20p = £1.00.",
+          "explanation": "Find the cost of the apples: 5 × 20p = £1.00.",
           "expression": "5 × 0.20 = 1.00",
           "latex": "5 \\times 0.20 = 1.00"
         },

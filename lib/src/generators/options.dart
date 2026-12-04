@@ -3,6 +3,7 @@ import 'package:meta/meta.dart';
 import '../core/difficulty.dart';
 import '../core/seeded_random.dart';
 import '../l10n/maths_strings.dart';
+import 'word_problem_data.dart';
 
 /// The largest number an [OperandRange] may contain.
 const int maxOperandValue = 999999;
@@ -224,8 +225,9 @@ final class WordItem {
   ///
   /// Throws an [ArgumentError] if a name is not 1–30 letters, spaces,
   /// hyphens and apostrophes starting with a letter, if only one price is
-  /// given, or if the prices are not 1 to 10,000 with [minPrice] ≤
-  /// [maxPrice].
+  /// given, or if the prices are not 1 to 999 with [minPrice] ≤
+  /// [maxPrice] (so two always cost less than the largest note, 20 major
+  /// units).
   WordItem(this.singular, this.plural, {this.minPrice, this.maxPrice}) {
     checkWordName(singular, 'singular');
     checkWordName(plural, 'plural');
@@ -234,11 +236,11 @@ final class WordItem {
     }
     if (minPrice case final min?) {
       final max = maxPrice!;
-      if (min < 1 || max > 10000 || min > max) {
+      if (min < 1 || max > 999 || min > max) {
         throw ArgumentError.value(
           '$min–$max',
           'minPrice/maxPrice',
-          'must be 1 to 10,000 with minPrice ≤ maxPrice',
+          'must be 1 to 999 with minPrice ≤ maxPrice',
         );
       }
     }
@@ -271,11 +273,13 @@ final class WordItem {
   String toString() => 'WordItem($canonical)';
 }
 
-final RegExp _wordName = RegExp(r"^\p{L}[\p{L} '\-]{0,29}$", unicode: true);
+final RegExp _wordName =
+    RegExp(r"^\p{L}[\p{L}\p{M} '\-]{0,29}$", unicode: true);
 
 /// Throws an [ArgumentError] (naming [argument]) unless [name] is 1–30
-/// letters, spaces, hyphens and apostrophes, starting with a letter and not
-/// ending with a space (spec D51).
+/// letters (with any accents or other combining marks), spaces, hyphens and
+/// apostrophes, starting with a letter and not ending with a space (spec
+/// D51).
 void checkWordName(String name, String argument) {
   if (!_wordName.hasMatch(name) || name.endsWith(' ')) {
     throw ArgumentError.value(
@@ -331,8 +335,24 @@ final class WordProblemsOptions {
         throw ArgumentError.value(name, 'extraNames', 'is already a name');
       }
     }
+    final builtIn = {
+      for (final key in builtInItemKeys)
+        for (final word in [
+          const EnglishMathsStrings().itemNoun(key).singular,
+          const EnglishMathsStrings().itemNoun(key).plural,
+        ])
+          word.toLowerCase(),
+    };
     final items = <String>{};
     for (final item in this.extraItems) {
+      if (builtIn.contains(item.singular.toLowerCase()) ||
+          builtIn.contains(item.plural.toLowerCase())) {
+        throw ArgumentError.value(
+          item.singular,
+          'extraItems',
+          'is already a built-in item',
+        );
+      }
       if (!items.add(item.singular)) {
         throw ArgumentError.value(
           item.singular,
@@ -393,28 +413,3 @@ final class WordProblemsOptions {
   @override
   String toString() => 'WordProblemsOptions($variant)';
 }
-
-/// The built-in names for word problems (spec D51): varied, and used with
-/// "they" in every template.
-const List<String> builtInWordNames = [
-  'Aisha',
-  'Ben',
-  'Chen',
-  'Dara',
-  'Eli',
-  'Femi',
-  'Grace',
-  'Hiro',
-  'Isla',
-  'Jamal',
-  'Kai',
-  'Leila',
-  'Mateo',
-  'Nia',
-  'Omar',
-  'Priya',
-  'Quinn',
-  'Rosa',
-  'Sami',
-  'Zara',
-];

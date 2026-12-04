@@ -513,8 +513,8 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepShareEqually(calculation));
 
   @override
-  String stepFindCost(String calculation) =>
-      _w(super.stepFindCost(calculation));
+  String stepFindCost(ItemNoun item, String calculation) =>
+      _w(super.stepFindCost(item, calculation));
 
   @override
   String stepAddCosts(String calculation) =>
