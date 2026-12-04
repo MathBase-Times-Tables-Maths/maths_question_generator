@@ -64,7 +64,8 @@
 | D52 | Word problems are never negative and never zero: `allowNegatives` has no effect and answers are at least 1. | Confirmed (before M6c) | §8 |
 | D53 | Word-problem steps: one per calculation, explained in words with the calculation; the last step restates the answer in the story ("Sam gets £5.65 change."). The prompt is words with no LaTeX; steps have LaTeX. | Confirmed (before M6c) | §8 |
 | D54 | Word-problem mistakes use the §9 strategies (wrong operation, carrying and borrowing, digit swap, off by one; pounds/pence and forgot to carry pence; 100-minute hour, forgot to change the hour, am/pm) plus two new ones: **stopped after the first step** (the cost instead of the change) and **conversion slip** (1 kg = 100 g, 1 l = 100 ml, 1 m = 10 cm, or not converting). | Confirmed (before M6c) | §9 |
-| D55 | Word problems get tested minimum shares of strategy-made distractors where 90% is not reachable, measured as in D39: medium 84% (measured 88.5%) and hard 34% (measured 39%; the time and change stories have only one or two agreed mistakes each, so nearby values fill the rest). | Confirmed (before M6c) | §9 |
+| D55 | Word problems get tested minimum shares of strategy-made distractors where 90% is not reachable, measured as in D39: medium 84% (measured 88.5%). Hard was 34% (measured 39%) until D56. | Confirmed (before M6c) | §9 |
+| D56 | More word-problem mistakes: the price of one item instead of the total (change from the note minus one price; one of each of two items), an hour out and 5 minutes out for clock times and lengths of time, and off by one for measures. Hard word problems then reach 96% strategy-made distractors and use the usual 90% minimum. | Confirmed (after M6c) | §9 |
 
 ---
 
@@ -647,7 +648,9 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Power as multiplication (D38) | 3² → 6, 2³ → 6 | order of operations (hard) |
 | Forgot to divide | 3x + 5 = 20 → x = 15 | linear equations |
 | Wrong inverse operation | 3x + 5 = 20 → x = 25/3 (used only when it is a whole number); multiplied instead of dividing, 3x = 15 → x = 45 (D45) | linear equations |
-| Stopped after the first step (D54) | change from £10 for 3 × £1.45 → £4.35 (the cost); 4 packs of 6, gives 5 away → 24 | word problems |
+| Stopped after the first step (D54) | change from £10 for 3 × £1.45 → £4.35 (the cost); 4 packs of 6, gives 5 away → 24; 3:15 pm + 1 hour 50 minutes → 4:15 pm (only the whole hours added); 1:30 pm to 3:10 pm → 30 minutes (only counted on to the next hour) | word problems |
+| Price of one item (D56) | change from £10 for 3 × £1.45 → £10 − £1.45 = £8.55; 3 at 50p and 3 at 40p → 90p | word problems (money) |
+| Hour or 5 minutes out (D56) | 5:05 pm → 6:05 pm or 4:05 pm; 5:00 pm or 5:10 pm; 1 hour 40 minutes → 40 minutes or 2 hours 40 minutes | word problems (time) |
 | Conversion slip (D54) | 2 l − 3 × 350 ml → 2 × 100 − 1,050 (1 l = 100 ml); 1 m + 4 × 20 cm → 1 + 80 (not converted) | word problems (measures) |
 | x terms added (D38) | 5x + 3 = 2x + 15 → 7x = 12 (used only when it is a whole number) | linear equations (hard) |
 | Sign error | x = 5 → x = −5, **only** when `allowNegatives` (D9) | linear equations; arithmetic with a negative number or answer |

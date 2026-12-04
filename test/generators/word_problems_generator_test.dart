@@ -244,6 +244,79 @@ void main() {
         isFalse,
       );
     });
+
+    test('verify checks the answer type for each kind', () {
+      bool v(String kind, List<int> n, Answer a) =>
+          generator.verify(_make(kind, n, a));
+      expect(v('change', [3, 145, 10], IntegerAnswer(565)), isFalse);
+      expect(
+          v('change', [3, 145, 10], MoneyAnswer(565, currency: 'USD')), isFalse,
+          reason: 'the currency in the options');
+      expect(v('two_items', [2, 150, 1, 75], MoneyAnswer(375)), isTrue);
+      expect(v('end_time', [915, 110], DurationAnswer(1025)), isFalse);
+      expect(v('time_between', [645, 800], ClockTimeAnswer(155)), isFalse);
+      expect(v('total_time', [85, 60], DurationAnswer(145)), isTrue);
+      expect(v('total_time', [85, 60], IntegerAnswer(145)), isFalse);
+      expect(v('more', [7, 5], IntegerAnswer(12, variable: 'x')), isFalse);
+      expect(v('measure_total', [0, 1, 2, 300], IntegerAnswer(1600, unit: 'g')),
+          isTrue);
+      expect(
+          v('measure_total', [0, 1, 2, 300], IntegerAnswer(1600, unit: 'ml')),
+          isFalse,
+          reason: 'grams, not millilitres');
+    });
+
+    test('verify returns false for broken metadata instead of throwing', () {
+      bool v(String kind, List<int> n) =>
+          generator.verify(_make(kind, n, IntegerAnswer(1)));
+      expect(v('more', [7]), isFalse);
+      expect(v('two_items', [2, 150, 1]), isFalse);
+      expect(v('packs', [4, 6, 5, 1]), isFalse);
+      expect(v('measure_left', [3, 2, 3, 350]), isFalse);
+      expect(v('measure_total', []), isFalse);
+      expect(
+        generator.verify(Question(
+          id: 'v1:1:word_problems:hard:1',
+          topicId: 'word_problems',
+          difficulty: Difficulty.hard,
+          prompt: '?',
+          answer: IntegerAnswer(1),
+          steps: [SolutionStep('.')],
+          metadata: const {'kind': 'more'},
+        )),
+        isFalse,
+      );
+      expect(
+        generator.verify(Question(
+          id: 'v1:1:word_problems:hard:1',
+          topicId: 'word_problems',
+          difficulty: Difficulty.hard,
+          prompt: '?',
+          answer: IntegerAnswer(12),
+          steps: [SolutionStep('.')],
+          metadata: const {
+            'kind': 'more',
+            'numbers': ['7', 5],
+          },
+        )),
+        isFalse,
+      );
+    });
+
+    test('time steps have expressions and LaTeX', () {
+      final hard = _withOptions(
+          WordProblemsOptions(contexts: {WordContext.time}), Difficulty.hard);
+      final seen = <String>{};
+      for (final q in hard) {
+        seen.add(q.metadata['kind']! as String);
+        for (final step in q.steps.where((s) => s.expression != null)) {
+          expect(step.expression, matches(RegExp(r'(am|pm|minutes?|hours?)$')));
+        }
+        expect(q.steps.where((s) => s.expression != null), isNotEmpty,
+            reason: q.prompt);
+      }
+      expect(seen, {'end_time', 'time_between', 'total_time'});
+    });
   });
 
   group('options', () {
@@ -287,6 +360,12 @@ void main() {
           reason: 'already built in');
       expect(() => WordProblemsOptions(extraNames: ['Ade', 'Ade']),
           throwsArgumentError);
+      expect(() => WordProblemsOptions(extraNames: ['Ade', 'ADE']),
+          throwsArgumentError,
+          reason: 'case does not make a new name');
+      expect(
+          () => WordProblemsOptions(extraNames: ['ben']), throwsArgumentError,
+          reason: 'Ben is built in');
       for (final bad in ['', ' Ade', 'Ade ', 'R2D2', 'a' * 31, 'Ade!']) {
         expect(
             () => WordProblemsOptions(extraNames: [bad]), throwsArgumentError,
@@ -318,6 +397,18 @@ void main() {
         ),
         throwsArgumentError,
       );
+      for (final second in [
+        WordItem('Kite', 'Kites'),
+        WordItem('kitez', 'kites'),
+      ]) {
+        expect(
+          () => WordProblemsOptions(
+            extraItems: [WordItem('kite', 'kites'), second],
+          ),
+          throwsArgumentError,
+          reason: '$second',
+        );
+      }
       expect(
           WordItem("O'Neill-style hat", 'hats').singular, "O'Neill-style hat");
       final kite = WordItem('kite', 'kites', minPrice: 3, maxPrice: 9);
@@ -420,10 +511,10 @@ void main() {
           '24');
     });
 
-    test('change: the cost is offered (stopped after the first step)', () {
+    test('change: the cost, then the price of one item (D56)', () {
       expect(
-        distractors(_make('change', [3, 145, 10], MoneyAnswer(565))).take(2),
-        ['£4.35', '£565.00'],
+        distractors(_make('change', [3, 145, 10], MoneyAnswer(565))),
+        ['£4.35', '£8.55', '£565.00'],
       );
     });
 
@@ -432,13 +523,19 @@ void main() {
         distractors(_make('two_items', [1, 375, 1, 150], MoneyAnswer(525))),
         containsAll(['£3.75', '£4.25', '£2.25']),
       );
+      // 3 at 50p and 3 at 40p: one of each is 90p (D56).
+      expect(
+        distractors(_make('two_items', [3, 50, 3, 40], MoneyAnswer(270))),
+        contains('90p'),
+      );
     });
 
     test('end time: forgot to change the hour, am/pm, hours only', () {
       // 10:50 am + 1 hour 30 minutes = 12:20 pm.
       expect(
         distractors(_make('end_time', [650, 90], ClockTimeAnswer(740))),
-        ['11:20 am', '12:20 am', '11:50 am'],
+        // Then an hour out and 5 minutes out (D56).
+        ['11:20 am', '12:20 am', '11:50 am', '11:20 am', '12:15 pm'],
       );
     });
 
@@ -446,7 +543,7 @@ void main() {
       // 1:45 pm to 3:10 pm is 1 hour 25 minutes.
       expect(
         distractors(_make('time_between', [825, 910], DurationAnswer(85))),
-        ['2 hours 5 minutes', '15 minutes'],
+        ['2 hours 5 minutes', '15 minutes', '25 minutes', '1 hour 20 minutes'],
       );
     });
 
@@ -454,7 +551,12 @@ void main() {
       // 55 minutes + 1 hour 50 minutes = 2 hours 45 minutes.
       expect(
         distractors(_make('total_time', [55, 110], DurationAnswer(165))),
-        ['55 minutes', '2 hours 5 minutes'],
+        [
+          '55 minutes',
+          '2 hours 5 minutes',
+          '1 hour 45 minutes',
+          '2 hours 40 minutes',
+        ],
       );
     });
 
@@ -463,13 +565,13 @@ void main() {
       expect(
         distractors(_make(
             'measure_left', [1, 2, 3, 350], IntegerAnswer(950, unit: 'ml'))),
-        ['1,050 ml', '−850 ml', '−1,048 ml', '3,050 ml'],
+        ['1,050 ml', '−850 ml', '−1,048 ml', '3,050 ml', '949 ml'],
       );
       // 1 m + 4 × 20 cm = 180 cm.
       expect(
         distractors(_make(
             'measure_total', [2, 1, 4, 20], IntegerAnswer(180, unit: 'cm'))),
-        ['80 cm', '90 cm', '81 cm', '20 cm'],
+        ['80 cm', '90 cm', '81 cm', '20 cm', '179 cm'],
       );
     });
   });

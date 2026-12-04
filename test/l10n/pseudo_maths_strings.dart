@@ -585,8 +585,18 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.conclusionMeasureTotal(quantity, amount));
 
   @override
-  String describeWordProblems(Difficulty difficulty) =>
-      _w(super.describeWordProblems(difficulty));
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  }) =>
+      _w(super.describeWordProblems(
+        difficulty,
+        money: money,
+        time: time,
+        measures: measures,
+      ));
 }
 
 /// [text] with every ⟦…⟧ section, including nested ones, removed.

@@ -163,12 +163,30 @@ final class DurationTerm {
   final int minutes;
 }
 
+/// A time of day inside an [Expr], such as `3:15 pm`; written by
+/// [MathsStrings] (in `\\text{…}` in LaTeX).
+final class ClockTimeTerm {
+  /// Creates the time [minutesSinceMidnight] (0 to 1439).
+  ClockTimeTerm(this.minutesSinceMidnight) {
+    if (minutesSinceMidnight < 0 || minutesSinceMidnight > 1439) {
+      throw ArgumentError.value(
+        minutesSinceMidnight,
+        'minutesSinceMidnight',
+        'must be 0 to 1439',
+      );
+    }
+  }
+
+  /// Minutes since midnight.
+  final int minutesSinceMidnight;
+}
+
 /// A flat mathematical expression such as `47 + (−38) = 9`, rendered as
 /// plain text through [MathsStrings] or as LaTeX.
 ///
 /// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
-/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [MoneyTerm]s and
-/// [DurationTerm]s. A negative number that
+/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [MoneyTerm]s, [DurationTerm]s
+/// and [ClockTimeTerm]s. A negative number that
 /// follows an operator other than `=` or `(` is put in brackets. Brackets
 /// ([Op.open], [Op.close]) are written without spaces inside them.
 final class Expr {
@@ -183,7 +201,8 @@ final class Expr {
           t is! VarTerm &&
           t is! PowerTerm &&
           t is! MoneyTerm &&
-          t is! DurationTerm) {
+          t is! DurationTerm &&
+          t is! ClockTimeTerm) {
         throw ArgumentError.value(t, 'tokens', 'unsupported token');
       }
     }
@@ -215,6 +234,7 @@ final class Expr {
         ),
         money: (m) => strings.formatMoney(m.minorUnits, m.currency),
         duration: (d) => strings.formatDuration(d.minutes),
+        clock: (c) => strings.formatClockTime(c.minutesSinceMidnight),
       );
 
   /// The expression as LaTeX. Words (the remainder marker) come from
@@ -236,6 +256,8 @@ final class Expr {
             : '${_latexNumber(p.base)}^{${p.exponent}}',
         money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
         duration: (d) => '\\text{${strings.formatDuration(d.minutes)}}',
+        clock: (c) =>
+            '\\text{${strings.formatClockTime(c.minutesSinceMidnight)}}',
       );
 
   String _render({
@@ -248,6 +270,7 @@ final class Expr {
     required String Function(PowerTerm) power,
     required String Function(MoneyTerm) money,
     required String Function(DurationTerm) duration,
+    required String Function(ClockTimeTerm) clock,
   }) {
     final parts = <String>[];
     Object? previous;
@@ -262,6 +285,7 @@ final class Expr {
         final PowerTerm p => power(p),
         final MoneyTerm m => money(m),
         final DurationTerm d => duration(d),
+        final ClockTimeTerm c => clock(c),
         _ => throw StateError('unreachable'),
       };
       final negative = switch (t) {

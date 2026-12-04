@@ -206,6 +206,32 @@ ClockTimeAnswer? forgotToChangeHour(
   );
 }
 
+/// A clock slip (D56): [answer] [minutes] later or earlier, the direction
+/// chosen by [rng], so 3:45 pm → 4:45 pm or 2:45 pm for an hour out, and
+/// 3:40 pm or 3:50 pm for 5 minutes out. Wraps round midnight.
+ClockTimeAnswer clockSlip(
+  ClockTimeAnswer answer,
+  int minutes,
+  SeededRandom rng,
+) =>
+    ClockTimeAnswer(
+      (answer.minutesSinceMidnight + (rng.nextBool() ? minutes : -minutes)) %
+          1440,
+      acceptBare12Hour: answer.acceptBare12Hour,
+    );
+
+/// A duration slip (D56): [answer] [minutes] longer or shorter, the
+/// direction chosen by [rng]. Returns `null` when the shorter length would
+/// not be positive.
+DurationAnswer? durationSlip(
+  DurationAnswer answer,
+  int minutes,
+  SeededRandom rng,
+) {
+  final slipped = answer.minutes + (rng.nextBool() ? minutes : -minutes);
+  return slipped > 0 ? DurationAnswer(slipped) : null;
+}
+
 /// am/pm error: the same clock time twelve hours away, so 3:45 pm →
 /// 3:45 am.
 ClockTimeAnswer amPmError(ClockTimeAnswer answer) => ClockTimeAnswer(

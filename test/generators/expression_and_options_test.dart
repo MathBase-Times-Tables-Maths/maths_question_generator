@@ -57,6 +57,18 @@ void main() {
       expect(time.plain(strings), '1 hour 25 minutes + 1 hour');
       expect(time.latex(strings), '\\text{1 hour 25 minutes} + \\text{1 hour}');
       expect(() => DurationTerm(-1), throwsArgumentError);
+      final clock = Expr([
+        ClockTimeTerm(15 * 60 + 15),
+        Op.plus,
+        DurationTerm(60),
+        Op.equals,
+        ClockTimeTerm(16 * 60 + 15),
+      ]);
+      expect(clock.plain(strings), '3:15 pm + 1 hour = 4:15 pm');
+      expect(clock.latex(strings),
+          '\\text{3:15 pm} + \\text{1 hour} = \\text{4:15 pm}');
+      expect(() => ClockTimeTerm(-1), throwsArgumentError);
+      expect(() => ClockTimeTerm(1440), throwsArgumentError);
     });
 
     test('a leading negative number has no brackets', () {
