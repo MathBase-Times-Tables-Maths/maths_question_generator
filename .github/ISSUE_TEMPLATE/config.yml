@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Conduct concerns
+    url: https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/blob/main/CODE_OF_CONDUCT.md#enforcement
+    about: Please do not report conduct problems in a public issue. See how to report them privately.

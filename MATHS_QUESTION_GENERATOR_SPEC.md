@@ -73,6 +73,8 @@
 | D61 | Worksheet words a child sees (title, topic names, "Answer key", "Answer", choice labels) go through `MathsStrings`. Help, usage and error messages are for developers and stay English in the CLI. | Confirmed (before M7) | §10, §11 |
 | D62 | `--seed` must be 0 to 4294967295. Without it, text and markdown print `Seed: N` to stderr and JSON always has `"seed"`. A usage error (unknown flag or topic, bad value, extra argument, or `--version` or `--list-topics` combined with other options) exits 64 and names the valid values (the option list for a wrong flag). Numbers are digits only. Any other failure exits 70 with a short message; the seed is printed before generating, so a failure can be reproduced. | Confirmed (before M7) | §11 |
 | D63 | No per-topic option flags (times tables, currency, word contexts) in v1; they are a §17 future idea. `--list-topics` prints each id, then its easy, medium and hard descriptions. | Confirmed (before M7) | §11, §17 |
+| D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content" or an issue titled "Private conduct report" with no details, and no email address is published. | Confirmed (before M8) | §12 |
+| D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`) and a test fails if they are out of date. | Confirmed (before M8) | §12 |
 
 ---
 

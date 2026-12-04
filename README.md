@@ -1,11 +1,9 @@
 # maths_question_generator
 
-[![CI](https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/maths_question_generator.svg)](https://pub.dev/packages/maths_question_generator)
+[![CI](https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MathBase-Times-Tables-Maths/maths_question_generator/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/MathBase-Times-Tables-Maths/maths_question_generator/branch/main/graph/badge.svg)](https://codecov.io/gh/MathBase-Times-Tables-Maths/maths_question_generator)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- pub version and coverage badges are added at release (M8). -->
-
-> 🚧 **Work in progress.** Not yet published to pub.dev. The design is in
-> [`MATHS_QUESTION_GENERATOR_SPEC.md`](MATHS_QUESTION_GENERATOR_SPEC.md).
 
 Deterministic maths question generator for Dart and Flutter. Generate questions
 by topic and difficulty, each with the correct answer, step-by-step worked
@@ -15,28 +13,46 @@ questions, on every platform.
 
 ## Install
 
-_Coming with the first release._
+```sh
+dart pub add maths_question_generator     # Dart
+flutter pub add maths_question_generator  # Flutter
+```
+
+It has no Flutter dependency and runs on every platform: Android, iOS, web
+(JavaScript and Wasm), Windows, macOS and Linux.
 
 ## Quick start
 
+<!-- quick-start:start -->
 ```dart
 import 'package:maths_question_generator/maths_question_generator.dart';
 
-final gen = MathsGenerator(
-  config: GeneratorConfig(seed: 42, distractorCount: 3),
-);
+void main() {
+  final gen = MathsGenerator(
+    config: GeneratorConfig(seed: 42, distractorCount: 3),
+  );
+  final q = gen.generate(Topic.addition, Difficulty.medium);
 
-final q = gen.generate(Topic.addition, Difficulty.easy);
-print(q.prompt);               // the question
-print(q.answer.matches('42')); // lenient answer checking
-print(q.choices);              // answer plus distractors, in a fixed order
+  print(q.prompt); // What is 15 + 56?
+  print(q.choices.map((c) => c.display).join(', ')); // 41, 17, 71, 61
+  print(q.answer.matches(' 71 ')); // true
+  for (final step in q.steps) {
+    print(step.explanation); // Add the ones: 5 + 6 = 11. Write 1 and carry 1. …
+  }
+}
+```
+<!-- quick-start:end -->
 
+Batches, quizzes and rebuilding a question from its id:
+
+```dart
 final batch = gen.generateMany(Topic.division, Difficulty.medium, count: 20);
 final quiz = gen.generateQuiz(
   {Topic.addition: 5, Topic.timesTables: 5},
   difficulty: Difficulty.medium,
 );
 final again = gen.fromId(q.id); // equal to q
+final json = q.toJson(); // and Question.fromJson(json)
 ```
 
 All topics are built in: arithmetic (addition, subtraction, multiplication,
@@ -46,18 +62,22 @@ linear equations and word problems. See
 
 ## Topics
 
+Generated from each generator's `describe()`:
+
+<!-- topics:start -->
 | Topic | Easy | Medium | Hard |
 |---|---|---|---|
-| `addition` | Two numbers from 1 to 9 | Two 2-digit numbers, carrying from the ones | 3- and 4-digit numbers, at least two carries |
-| `subtraction` | Numbers up to 9 | 2-digit numbers, exchanging in the ones | 3- and 4-digit numbers, exchanging across a zero |
-| `multiplication` | Two numbers from 2 to 9 | 2-digit × 1-digit | Long multiplication, up to 3 digits × 2 digits |
-| `division` | Facts from the 2–10 times tables | Up to 999 ÷ 2–9, exact | Up to 9,999 ÷ 2–12 with a remainder |
-| `times_tables` | 1, 2, 5 and 10 tables | 2–10 tables | 2–12 tables, 40% missing factor (`7 × ? = 56`) |
-| `fractions` | Simplify (denominators up to 10); "what fraction?" stories | Add and subtract with the same denominator | Different denominators, ×, ÷ and mixed numbers |
-| `percentages` | 10%, 25% or 50% of multiples of 20 | Any whole percentage of an amount | Percentage change; reverse percentages (numbers and prices) |
-| `order_of_operations` | `4 + 9 × 10`: numbers 1–12, answers 0–100 | `9 × (13 + 3) − 6`: one pair of brackets, answers 0–200 | `(45 ÷ (16 − 7) + 2²) × 7`: nested brackets and a power, results within ±1,000 |
-| `linear_equations` | `x + 9 = 11` | `3x + 5 = 20` | `9x + 7 = 4x + 17` |
-| `word_problems` | One-step + or − stories, numbers up to 20 | Two-step stories up to 100, with × and ÷ | Money (change, two items), time (end time, time between, total time) and measures (g/kg, ml/l, cm/m) |
+| `addition` | Add two numbers from 1 to 9. | Add two 2-digit numbers, carrying from the ones (47 + 38). | Add 3- and 4-digit numbers with at least two carries. |
+| `subtraction` | Subtract numbers up to 9. | Subtract 2-digit numbers, exchanging in the ones (52 − 17). | Subtract from 3- and 4-digit numbers, exchanging across a zero (503 − 128). |
+| `multiplication` | Multiply two numbers from 2 to 9. | Multiply a 2-digit number by a 1-digit number. | Long multiplication: up to 3 digits × 2 digits (347 × 26). |
+| `division` | Division facts from the 2 to 10 times tables. | Divide up to 999 by 2 to 9 exactly. | Divide up to 9,999 by 2 to 12 with a remainder (1,234 ÷ 7). |
+| `times_tables` | The 1, 2, 5 and 10 times tables × 1 to 10. | The 2, 3, 4, 5, 6, 7, 8, 9 and 10 times tables × 2 to 10. | The 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12 times tables × 2 to 12; 40% missing factor (12 × ? = 96). |
+| `fractions` | Simplify fractions with denominators up to 10, and say what fraction of a group has a property. | Add and subtract fractions with the same denominator (2 to 12). | Add, subtract, multiply and divide fractions with different denominators (2 to 12), including mixed numbers. |
+| `percentages` | Find 10%, 25% or 50% of a multiple of 20. | Find any whole-number percentage of an amount (7% of 300). | Percentage increase and decrease, and finding the original amount after a change (including prices). |
+| `order_of_operations` | Two operations where × or ÷ comes first (3 + 4 × 2). | Three operations with one pair of brackets ((3 + 4) × 2 − 5). | Five or six operations with nested brackets, squares and cubes. |
+| `linear_equations` | Solve x + a = b and x − a = b. | Solve two-step equations such as 3x + 5 = 20. | Solve equations with x on both sides, such as 5x + 3 = 2x + 12. |
+| `word_problems` | One-step + or − stories with numbers up to 20. | Two-step stories with numbers up to 100, including × and ÷. | Multi-step stories about money (change, two items), time (clock times, lengths of time) and measures (g/kg, ml/l, cm/m). |
+<!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
 (medium and hard) and multiplication (hard) sometimes use negative numbers;
@@ -191,22 +211,40 @@ the answer independently (checked in debug builds).
 
 ## How this compares
 
-_Coming in M8._
+The closest package is
+[`random_math_quiz`](https://pub.dev/packages/random_math_quiz), which
+generates the four operations on integers, fractions and decimals with exact
+rational answers. This package aims at children's practice apps and
+worksheets:
+
+| | `maths_question_generator` | `random_math_quiz` |
+|---|---|---|
+| Topics | 10, from times tables to linear equations and word problems | +, −, ×, ÷ on integers, fractions and decimals |
+| Worked steps for children | Yes, with LaTeX | No |
+| Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …) | No |
+| Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |
+| Money, time and measures answers | Yes | No |
+| Question ids, JSON, CLI worksheets | Yes | No |
+| Exact fractions | Yes (`Fraction`) | Yes (`Rational`) |
 
 ## Roadmap
 
-_Coming in M8._
+Ideas for after 0.1.0 (spec §17):
+
+- `maths_question_widgets`: Flutter question cards, multiple-choice widgets
+  and step-by-step reveal.
+- Adaptive difficulty from a learner's answer history.
+- More topics: decimals, ratio, area and perimeter, angles, simple statistics
+  and negative numbers.
+- Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`.
+- Quantities with unit conversion, curriculum tags, repeat avoidance across
+  calls and CLI flags for generator options.
 
 ## Contributing
 
-_A full guide arrives in M8. In short: branch from `develop` as `feature/<name>`,
-use Conventional Commits, and open a pull request into `develop`._
-
-Enable the local pre-push hook once per clone:
-
-```sh
-git config core.hooksPath .githooks
-```
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+setup, the branching workflow and a checklist for adding a topic, and
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Licence
 

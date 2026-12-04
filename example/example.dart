@@ -57,6 +57,13 @@ void main() {
   }
   print('  Answer: ${'ABCD'[d.correctChoiceIndex]}');
 
+  // A batch of 5 fraction questions, with no repeats.
+  print('');
+  for (final f
+      in gen.generateMany(Topic.fractions, Difficulty.medium, count: 5)) {
+    print('${f.prompt}  (${f.answer.display})');
+  }
+
   // A mixed quiz.
   print('');
   final quiz = gen.generateQuiz(
