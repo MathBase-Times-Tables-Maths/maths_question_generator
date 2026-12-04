@@ -54,7 +54,7 @@
 | D42 | Linear equations with `allowNegatives`: x from −12 to 12 (never 0); coefficients and constants may be negative (about a quarter of the time each); a ≠ 0 and a ≠ c. | Confirmed (before M6b) | §8 |
 | D43 | Linear equations without negatives: easy `x − a = b` keeps b ≥ 1; hard keeps the derived d from 1 to 100; the larger x coefficient may be on either side. | Confirmed (before M6b) | §8 |
 | D44 | The variable is always `x`; `matches` already accepts any single letter. | Confirmed (before M6b) | §8 |
-| D45 | "Wrong inverse operation" for linear equations also covers multiplying instead of dividing (3x = 15 → x = 45). Without it, medium linear equations reach only about 28% strategy-made distractors (x is small, so digit swaps rarely apply); with it, 97%. Tested minimums (D39), a little below 2,000-question measurements: order of operations medium 68% (measured 74%) and hard 58% (64%); linear equations medium 90% (97%) and hard 66% (73%). | Proposed in the M6b PR | §9 |
+| D45 | "Wrong inverse operation" for linear equations also covers multiplying instead of dividing (3x = 15 → x = 45). Without it, medium linear equations reach only about 28% strategy-made distractors (x is small, so digit swaps rarely apply); with it, 97%. Tested minimums (D39), a little below 2,000-question measurements: order of operations medium 68% (measured 74%) and hard 58% (64%); linear equations medium 90% (97%) and hard 66% (73%). | Confirmed (in the M6b PR) | §9 |
 
 ---
 
