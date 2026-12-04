@@ -50,9 +50,10 @@ int run(
   try {
     options = _Options.parse(parser.parse(args), registry);
   } on _UsageException catch (e) {
-    return _usageError(err, parser, e.message);
+    return _usageError(err, e.message);
   } on FormatException catch (e) {
-    return _usageError(err, parser, e.message);
+    // From package:args: an unknown flag or a value it does not allow.
+    return _usageError(err, e.message, options: parser.usage);
   }
 
   try {
@@ -150,14 +151,36 @@ Examples:
   mathgen --topic fractions --count 5 --show-answers
   mathgen -t addition -t subtraction -d easy -n 20 -c 4 -f markdown''';
 
-int _usageError(StringSink err, ArgParser parser, String message) {
+/// Prints [message] and a short usage, plus the list of [options] when
+/// the flags themselves were wrong, and returns [exitUsage].
+int _usageError(StringSink err, String message, {String? options}) {
   err
     ..writeln('mathgen: $message')
     ..writeln()
-    ..writeln('Usage: mathgen --topic <id> [options]')
-    ..writeln('Run "mathgen --help" for the options.');
+    ..writeln('Usage: mathgen --topic <id> [options]');
+  if (options != null) {
+    err
+      ..writeln()
+      ..writeln(options);
+  }
+  err.writeln('Run "mathgen --help" for the options.');
   return exitUsage;
 }
+
+/// The options that only make sense when generating questions.
+const List<String> _generationOptions = [
+  'topic',
+  'difficulty',
+  'count',
+  'seed',
+  'choices',
+  'format',
+  'show-answers',
+  'show-steps',
+  'allow-negatives',
+  'latex',
+  'unique',
+];
 
 /// A usage error found after parsing.
 final class _UsageException implements Exception {
@@ -193,14 +216,23 @@ final class _Options {
     if (r['help'] as bool) {
       return _Options._(command: _Command.help, registry: registry);
     }
-    if (r['version'] as bool) {
-      return _Options._(command: _Command.version, registry: registry);
-    }
     if (r.rest.isNotEmpty) {
       throw _UsageException('unexpected argument "${r.rest.first}".');
     }
-    if (r['list-topics'] as bool) {
-      return _Options._(command: _Command.listTopics, registry: registry);
+    for (final (flag, command) in [
+      ('version', _Command.version),
+      ('list-topics', _Command.listTopics),
+    ]) {
+      if (!(r[flag] as bool)) continue;
+      final other = [
+        if (flag == 'version' && r['list-topics'] as bool) 'list-topics',
+        ..._generationOptions.where(r.wasParsed),
+      ];
+      if (other.isNotEmpty) {
+        throw _UsageException(
+            '--$flag cannot be combined with --${other.first}.');
+      }
+      return _Options._(command: command, registry: registry);
     }
 
     final names = r['topic'] as List<String>;
@@ -213,6 +245,11 @@ final class _Options {
       final topic = _topic(name, registry);
       if (!topics.any((t) => t.id == topic.id)) topics.add(topic);
     }
+    final count = _int(r['count'] as String, 'count', 1, maxCount);
+    if (count < topics.length) {
+      throw _UsageException('--count must be at least the number of topics '
+          '(${topics.length}), so that every topic gets a question.');
+    }
 
     final choicesText = r['choices'] as String?;
     return _Options._(
@@ -220,7 +257,7 @@ final class _Options {
       registry: registry,
       topics: topics,
       difficulty: Difficulty.values.byName(r['difficulty'] as String),
-      count: _int(r['count'] as String, 'count', 1, maxCount),
+      count: count,
       seed: switch (r['seed'] as String?) {
         null => null,
         final text => _int(text, 'seed', 0, maxSeed),
@@ -264,8 +301,12 @@ final class _Options {
         '${_topicList(registry)}.');
   }
 
+  static final RegExp _digits = RegExp(r'^[0-9]{1,10}$');
+
+  /// [text] as a whole number from [min] to [max]: digits only, so `0x10`,
+  /// `+5` and ` 5` are usage errors.
   static int _int(String text, String name, int min, int max) {
-    final value = int.tryParse(text);
+    final value = _digits.hasMatch(text) ? int.parse(text) : null;
     if (value == null || value < min || value > max) {
       throw _UsageException(
           '--$name must be a whole number from $min to $max, not "$text".');
@@ -305,10 +346,11 @@ void _generate(
     strings: strings,
     registry: options.registry,
   );
-  final questions = _questions(generator, options);
+  // Printed first, so that a failure can be reproduced too.
   if (options.seed == null && options.format != _Format.json) {
     err.writeln('Seed: ${generator.seed}');
   }
+  final questions = _questions(generator, options);
   switch (options.format) {
     case _Format.json:
       out.writeln(const JsonEncoder.withIndent('  ').convert({
@@ -394,16 +436,20 @@ void _writeMarkdown(
     ..writeln('# ${_escape(title)}')
     ..writeln();
   for (final (i, q) in questions.indexed) {
-    out.writeln('${i + 1}. ${_escape(q.prompt)}');
+    final marker = '${i + 1}. ';
+    // Lines inside a list item are indented by the marker's width, or
+    // markdown ends the list (from question 10 on with 3 spaces).
+    final indent = ' ' * marker.length;
+    out.writeln('$marker${_escape(q.prompt)}');
     if (options.latex && q.latex != null) {
       out
         ..writeln()
-        ..writeln('   \$${q.latex}\$');
+        ..writeln('$indent\$${q.latex}\$');
     }
     if (options.choices != null) {
       out.writeln();
       for (final (j, choice) in q.choices.indexed) {
-        out.writeln('   - **${strings.choiceLabel(j)}** '
+        out.writeln('$indent- **${strings.choiceLabel(j)}** '
             '${_escape(choice.displayWith(strings))}');
       }
     }
@@ -413,12 +459,14 @@ void _writeMarkdown(
     ..writeln('## ${_escape(strings.answerKeyHeading)}')
     ..writeln();
   for (final (i, q) in questions.indexed) {
-    out.writeln('${i + 1}. ${_escape(_labelledAnswer(q, options, strings))}');
+    final marker = '${i + 1}. ';
+    final indent = ' ' * marker.length;
+    out.writeln('$marker${_escape(_labelledAnswer(q, options, strings))}');
     if (options.showSteps) {
       out.writeln();
       for (final step in q.steps) {
         final latex = step.latex;
-        out.writeln('   - ${_escape(step.explanation)}'
+        out.writeln('$indent- ${_escape(step.explanation)}'
             '${options.latex && latex != null ? ' \$$latex\$' : ''}');
       }
       out.writeln();

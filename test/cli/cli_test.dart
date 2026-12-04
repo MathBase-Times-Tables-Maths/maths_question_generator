@@ -77,6 +77,16 @@ void main() {
       '1 choice': ['-t', 'addition', '-c', '1'],
       '8 choices': ['-t', 'addition', '-c', '8'],
       'topic id in the wrong case': ['-t', 'Addition'],
+      'fewer questions than topics': [
+        '-t', 'addition', '-t', 'fractions', '-t', 'division', '-n', '2', //
+      ],
+      'hex count': ['-t', 'addition', '-n', '0x5'],
+      'count with a plus': ['-t', 'addition', '-n', '+5'],
+      'seed with a space': ['-t', 'addition', '-s', ' 42'],
+      'version with other options': ['--version', '-n', 'abc'],
+      'version with list-topics': ['--version', '--list-topics'],
+      'list-topics with a topic': ['--list-topics', '-t', 'bogus'],
+      'list-topics with an extra argument': ['--list-topics', 'stray'],
     };
     for (final MapEntry(key: name, value: args) in cases.entries) {
       test(name, () {
@@ -91,17 +101,31 @@ void main() {
     test('the message names the valid values', () {
       expect(mathgen(['-t', 'algebra']).err, contains('times_tables'));
       expect(mathgen(['-t', 'addition', '-n', '0']).err, contains('1 to 1000'));
+      expect(
+          mathgen(['-t', 'addition', '--colour']).err, contains('--difficulty'),
+          reason: 'an unknown flag lists the options');
+      expect(
+          mathgen(['-t', 'addition', '-f', 'pdf']).err, contains('[markdown]'));
+      expect(mathgen(['-t', 'addition', '-t', 'division', '-n', '1']).err,
+          contains('at least the number of topics (2)'));
     });
   });
 
   test('an unexpected failure exits with 70', () {
     final r = mathgen(
-      ['-t', 'test_impossible'],
+      ['-t', 'test_impossible', '-s', '1'],
       registry: GeneratorRegistry([const ImpossibleGenerator()]),
     );
     expect(r.code, exitInternal);
     expect(r.out, isEmpty);
     expect(r.err, startsWith('mathgen: internal error: '));
+
+    final noSeed = mathgen(
+      ['-t', 'test_impossible'],
+      registry: GeneratorRegistry([const ImpossibleGenerator()]),
+    );
+    expect(noSeed.err, matches(RegExp(r'^Seed: \d+\nmathgen: internal error')),
+        reason: 'the seed is printed first, so the failure can be repeated');
   });
 
   group('json', () {
@@ -288,6 +312,27 @@ void main() {
       expect(
           RegExp(r' \$[^$]+\$$', multiLine: true).allMatches(key), isNotEmpty,
           reason: 'steps carry LaTeX');
+    });
+
+    test('items from 10 on keep their choices and steps inside the item', () {
+      final r = mathgen([
+        '-t', 'addition', '-n', '11', '-s', '6', '-c', '3', //
+        '-f', 'markdown', '--show-steps', '--latex',
+      ]);
+      final lines = r.out.split('\n');
+      String? marker;
+      for (final line in lines) {
+        final item = RegExp(r'^(\d+)\. ').firstMatch(line);
+        if (item != null) {
+          marker = item.group(0);
+        } else if (line.startsWith(' ')) {
+          final indent = line.length - line.trimLeft().length;
+          expect(indent, marker!.length, reason: line);
+        }
+      }
+      expect(r.out, contains('\n10. '));
+      expect(r.out, contains('\n    - **A** '));
+      expect(r.out, contains('\n    \$'));
     });
 
     test('markdown characters in the text are escaped', () {
