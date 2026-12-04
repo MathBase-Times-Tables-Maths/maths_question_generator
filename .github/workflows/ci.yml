@@ -38,6 +38,12 @@ jobs:
       - name: Install dependencies
         run: dart pub get
 
+      # demo/ is a separate package with a newer language version; without
+      # its package config the formatter would use this package's 3.4 style.
+      - name: Install demo dependencies (for formatting)
+        if: matrix.sdk == 'stable'
+        run: dart pub get --directory demo
+
       - name: Check formatting
         if: matrix.sdk == 'stable'
         run: dart format --output=none --set-exit-if-changed .

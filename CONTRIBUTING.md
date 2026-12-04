@@ -27,6 +27,7 @@ Firefox too), and runs the VM tests and the examples on Dart 3.4.0 and beta.
 It fails on any problem.
 
 ```sh
+dart pub get --directory demo   # once, so `dart format .` formats demo/ in its own style
 dart format .
 dart analyze --fatal-infos
 dart test                                            # VM

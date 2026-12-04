@@ -14,6 +14,7 @@ deviating from it.
 
 ```sh
 dart pub get
+dart pub get --directory demo             # so dart format . formats demo/ correctly
 dart format .                              # CI checks: dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 dart test                                  # VM
