@@ -28,17 +28,13 @@ It has no Flutter dependency and runs on every platform: Android, iOS, web
 import 'package:maths_question_generator/maths_question_generator.dart';
 
 void main() {
-  final gen = MathsGenerator(
-    config: GeneratorConfig(seed: 42, distractorCount: 3),
-  );
+  final gen =
+      MathsGenerator(config: GeneratorConfig(seed: 42, distractorCount: 3));
   final q = gen.generate(Topic.addition, Difficulty.medium);
-
   print(q.prompt); // What is 15 + 56?
   print(q.choices.map((c) => c.display).join(', ')); // 41, 17, 71, 61
   print(q.answer.matches(' 71 ')); // true
-  for (final step in q.steps) {
-    print(step.explanation); // Add the ones: 5 + 6 = 11. Write 1 and carry 1. …
-  }
+  print(q.steps[0].explanation); // Add the ones: 5 + 6 = 11. …
 }
 ```
 <!-- quick-start:end -->
@@ -234,11 +230,16 @@ Ideas for after 0.1.0 (spec §17):
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
 - Adaptive difficulty from a learner's answer history.
-- More topics: decimals, ratio, area and perimeter, angles, simple statistics
-  and negative numbers.
-- Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`.
-- Quantities with unit conversion, curriculum tags, repeat avoidance across
-  calls and CLI flags for generator options.
+- More topics: decimals, ratio, area and perimeter, angles, simple
+  statistics, negative numbers and BIDMAS with indices.
+- Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`,
+  including answer checking that understands each locale's numbers.
+- `QuantityAnswer` with unit conversion.
+- Curriculum tags (for example UK National Curriculum year groups).
+- Repeat avoidance across calls (a `seenKeys` parameter).
+- CLI flags for generator options (times tables, currency, word contexts).
+- A Java/Kotlin port for JVM back ends, sharing the PRNG test vectors and
+  golden files.
 
 ## Contributing
 

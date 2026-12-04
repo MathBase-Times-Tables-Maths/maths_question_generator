@@ -15,9 +15,9 @@ jobs:
     name: Dart ${{ matrix.sdk }}
     runs-on: ubuntu-latest
     env:
-      # Set as a repository secret once the repo is enabled on codecov.io.
-      # Until then the upload step is skipped.
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      # CODECOV_TOKEN is a repository secret, set once the repo is enabled on
+      # codecov.io; until then the upload is skipped. Only that step gets it.
+      HAS_CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN != '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -79,11 +79,11 @@ jobs:
           path: coverage/lcov.info
 
       - name: Upload coverage to Codecov
-        if: matrix.sdk == 'stable' && env.CODECOV_TOKEN != ''
+        if: matrix.sdk == 'stable' && env.HAS_CODECOV_TOKEN == 'true'
         uses: codecov/codecov-action@v5
         with:
           files: coverage/lcov.info
-          token: ${{ env.CODECOV_TOKEN }}
+          token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
 
       - name: Check the examples and CLI run

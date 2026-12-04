@@ -1,6 +1,7 @@
 name: New topic
 description: Propose a new kind of question (see "How to add a new topic" in CONTRIBUTING.md).
-labels: [new topic]
+title: 'New topic: '
+labels: [enhancement]
 body:
   - type: input
     id: topic

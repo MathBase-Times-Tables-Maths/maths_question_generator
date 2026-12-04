@@ -33,9 +33,12 @@ String withSections(String readme, Map<String, String> sections) {
     final start = '<!-- $name:start -->';
     final end = '<!-- $name:end -->';
     final from = result.indexOf(start);
-    final to = result.indexOf(end);
-    if (from < 0 || to < from) {
+    final to = from < 0 ? -1 : result.indexOf(end, from + start.length);
+    if (to < 0) {
       throw FormatException('README.md has no $start … $end section');
+    }
+    if (result.contains(start, to)) {
+      throw FormatException('README.md has $start more than once');
     }
     result = '${result.substring(0, from + start.length)}\n$contents\n'
         '${result.substring(to)}';

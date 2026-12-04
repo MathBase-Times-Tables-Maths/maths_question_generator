@@ -22,8 +22,9 @@ dart pub get
 
 ## Checks
 
-Run these after every change. CI runs them all, on Dart 3.4.0, stable and
-beta, and fails on any problem.
+Run these after every change. CI runs them all on the stable SDK (and
+Firefox too), and runs the VM tests and the examples on Dart 3.4.0 and beta.
+It fails on any problem.
 
 ```sh
 dart format .
@@ -57,7 +58,9 @@ dart pub publish --dry-run
 - **The golden file** (`test/golden/seed_42.json`) records the output for
   seed 42. If its test fails, either you found a bug, or the output change is
   intended: then run `dart run tool/generate_golden.dart`, explain the change
-  in the pull request and add a CHANGELOG entry.
+  in the pull request and add a CHANGELOG entry. If the quick start's output
+  changed too, its test says so: update the comments in
+  `example/readme_quick_start.dart` and run `dart run tool/update_readme.dart`.
 - **Platforms.** Nothing under `lib/` may import `dart:io`, `dart:html` or
   `dart:ffi`; only `bin/` may. A test checks this.
 - **Translation.** Every word a learner sees comes from `MathsStrings`. Add

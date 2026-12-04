@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the maintainers of the MathBase-Times-Tables-Maths organization on GitHub. Please do not report conduct problems in a public issue. Instead, use GitHub's [Report content](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) option on the comment, issue or pull request concerned, or open an issue titled "Private conduct report" with no details and a maintainer will contact you privately. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the maintainers of the MathBase-Times-Tables-Maths organization on GitHub. Please do not report conduct problems in a public issue. Instead, use GitHub's [Report content](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) option on the comment, issue or pull request concerned and choose to report it to the repository maintainers; only the maintainers see these reports. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
