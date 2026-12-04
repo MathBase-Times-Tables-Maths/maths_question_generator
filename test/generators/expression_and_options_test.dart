@@ -41,6 +41,24 @@ void main() {
       expect(strings.formatPower('10', 10), '10¹⁰');
     });
 
+    test('money and lengths of time', () {
+      final money = Expr([
+        3,
+        Op.times,
+        const MoneyTerm(45, 'GBP'),
+        Op.equals,
+        const MoneyTerm(135, 'GBP'),
+        Op.minus,
+        const MoneyTerm(-5, 'EUR'),
+      ]);
+      expect(money.plain(strings), '3 × 45p = £1.35 − (−5c)');
+      expect(money.latex(strings), '3 \\times 0.45 = 1.35 - (-0.05)');
+      final time = Expr([DurationTerm(85), Op.plus, DurationTerm(60)]);
+      expect(time.plain(strings), '1 hour 25 minutes + 1 hour');
+      expect(time.latex(strings), '\\text{1 hour 25 minutes} + \\text{1 hour}');
+      expect(() => DurationTerm(-1), throwsArgumentError);
+    });
+
     test('a leading negative number has no brackets', () {
       expect(Expr([-5, Op.times, 3]).plain(strings), '−5 × 3');
     });

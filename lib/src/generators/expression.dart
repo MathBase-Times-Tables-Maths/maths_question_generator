@@ -136,11 +136,39 @@ final class DecimalTerm {
   final int decimalPlaces;
 }
 
+/// An amount of money inside an [Expr], in [minorUnits] of [currency]:
+/// written like `£1.45` or `45p` in plain text and as a decimal in LaTeX.
+final class MoneyTerm {
+  /// Creates the amount [minorUnits] (pence for GBP) in [currency].
+  const MoneyTerm(this.minorUnits, this.currency);
+
+  /// The amount in minor units.
+  final int minorUnits;
+
+  /// The ISO 4217 currency code.
+  final String currency;
+}
+
+/// A length of time inside an [Expr], such as `1 hour 25 minutes`; words
+/// come from [MathsStrings] (in `\text{…}` in LaTeX).
+final class DurationTerm {
+  /// Creates a length of [minutes], which must not be negative.
+  DurationTerm(this.minutes) {
+    if (minutes < 0) {
+      throw ArgumentError.value(minutes, 'minutes', 'must not be negative');
+    }
+  }
+
+  /// The length in minutes.
+  final int minutes;
+}
+
 /// A flat mathematical expression such as `47 + (−38) = 9`, rendered as
 /// plain text through [MathsStrings] or as LaTeX.
 ///
 /// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
-/// [DecimalTerm]s, [VarTerm]s and [PowerTerm]s. A negative number that
+/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [MoneyTerm]s and
+/// [DurationTerm]s. A negative number that
 /// follows an operator other than `=` or `(` is put in brackets. Brackets
 /// ([Op.open], [Op.close]) are written without spaces inside them.
 final class Expr {
@@ -153,7 +181,9 @@ final class Expr {
           t is! FractionTerm &&
           t is! DecimalTerm &&
           t is! VarTerm &&
-          t is! PowerTerm) {
+          t is! PowerTerm &&
+          t is! MoneyTerm &&
+          t is! DurationTerm) {
         throw ArgumentError.value(t, 'tokens', 'unsupported token');
       }
     }
@@ -183,6 +213,8 @@ final class Expr {
               : strings.formatInteger(p.base),
           p.exponent,
         ),
+        money: (m) => strings.formatMoney(m.minorUnits, m.currency),
+        duration: (d) => strings.formatDuration(d.minutes),
       );
 
   /// The expression as LaTeX. Words (the remainder marker) come from
@@ -202,6 +234,8 @@ final class Expr {
         power: (p) => p.base < 0
             ? '(${_latexNumber(p.base)})^{${p.exponent}}'
             : '${_latexNumber(p.base)}^{${p.exponent}}',
+        money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
+        duration: (d) => '\\text{${strings.formatDuration(d.minutes)}}',
       );
 
   String _render({
@@ -212,6 +246,8 @@ final class Expr {
     required String Function(DecimalTerm) decimal,
     required String Function(VarTerm) term,
     required String Function(PowerTerm) power,
+    required String Function(MoneyTerm) money,
+    required String Function(DurationTerm) duration,
   }) {
     final parts = <String>[];
     Object? previous;
@@ -224,6 +260,8 @@ final class Expr {
         final DecimalTerm x => decimal(x),
         final VarTerm v => term(v),
         final PowerTerm p => power(p),
+        final MoneyTerm m => money(m),
+        final DurationTerm d => duration(d),
         _ => throw StateError('unreachable'),
       };
       final negative = switch (t) {
@@ -231,6 +269,7 @@ final class Expr {
         final FractionTerm f => f.isNegative,
         final DecimalTerm x => x.scaledValue < 0,
         final VarTerm v => v.coefficient < 0,
+        final MoneyTerm m => m.minorUnits < 0,
         _ => false,
       };
       final bracketed = negative &&

@@ -391,6 +391,189 @@ sealed class MathsStrings {
 
   /// Describes default linear-equation questions at [difficulty].
   String describeLinearEquations(Difficulty difficulty);
+
+  // ---------------------------------------------------------------------
+  // Word problems (D24, D46–D54)
+
+  /// The singular and plural names of the built-in item [key] (one of
+  /// `builtInItemKeys`), such as `apple` and
+  /// `apples`.
+  ItemNoun itemNoun(String key);
+
+  /// [count] of [noun], such as `7 apples` or `1 apple`.
+  String countOf(int count, ItemNoun noun);
+
+  /// A whole amount of [majorUnits] in [currency] with no minor units, as
+  /// on a note: `£10`.
+  String formatNote(int majorUnits, String currency);
+
+  /// Easy: [name] has [a] items and [giver] gives them [b] more.
+  String promptGetsMore(String name, int a, ItemNoun item, String giver, int b);
+
+  /// Easy: [name] has [a] items and gives [b] to [receiver].
+  String promptGivesAway(
+      String name, int a, ItemNoun item, String receiver, int b);
+
+  /// Easy: [name] has [a] items and [other] has [b]; how many altogether?
+  String promptAltogether(
+      String name, int a, ItemNoun item, String other, int b);
+
+  /// Easy: [name] has [a] items and [other] has [b]; how many more does
+  /// [name] have?
+  String promptHowManyMore(
+      String name, int a, ItemNoun item, String other, int b);
+
+  /// Medium: [name] buys [packs] packs of [each] items and gives [given] to
+  /// [receiver].
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+      int given, String receiver);
+
+  /// Medium: [name] shares [total] items equally between [people] friends,
+  /// and each friend gives [used] away.
+  String promptShareThenGiveAway(
+      String name, int total, ItemNoun item, int people, int used);
+
+  /// Medium: [name] has [a] items, [giver] gives them [b] more, then they
+  /// give [c] to [receiver].
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+      int b, int c, String receiver);
+
+  /// Medium: [name] puts [each] items in each of [rows] rows with [extra]
+  /// left over.
+  String promptRowsAndLeftOver(
+      String name, int rows, int each, ItemNoun item, int extra);
+
+  /// Money: [name] buys [count] items at [price] each and pays with a
+  /// [note] note. [price] and [note] are already formatted.
+  String promptChange(
+      String name, int count, ItemNoun item, String price, String note);
+
+  /// Money: [name] buys [count1] of [item1] at [price1] each and [count2]
+  /// of [item2] at [price2] each. Prices are already formatted.
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+      int count2, ItemNoun item2, String price2);
+
+  /// Time: event [event] (0 to 4) starts at [start] and lasts [length];
+  /// when does it finish? Times are already formatted.
+  String promptEndTime(int event, String start, String length);
+
+  /// Time: [name]'s journey [journey] (0 to 3) leaves at [start] and
+  /// arrives at [end]; how long is it?
+  String promptTimeBetween(String name, int journey, String start, String end);
+
+  /// Time: [name] spends [length1] on activity [activity1] and [length2] on
+  /// activity [activity2] (each 0 to 4); how long altogether?
+  String promptTotalTime(String name, int activity1, String length1,
+      int activity2, String length2);
+
+  /// Measures: [name] takes [count] amounts of [each] from [whole] of
+  /// quantity [quantity] (0 mass, 1 volume, 2 length); how much is left, in
+  /// the small unit? Amounts are already formatted with units.
+  String promptMeasureLeft(
+      int quantity, String name, String whole, int count, String each);
+
+  /// Measures: [name] has [whole] and [count] more amounts of [each] of
+  /// quantity [quantity]; how much altogether, in the small unit?
+  String promptMeasureTotal(
+      int quantity, String name, String whole, int count, String each);
+
+  /// Adding on: [calculation].
+  String stepAddOn(String calculation);
+
+  /// Multiplying: [calculation].
+  String stepMultiply(String calculation);
+
+  /// Taking away: [calculation].
+  String stepTakeAway(String calculation);
+
+  /// Finding the difference: [calculation].
+  String stepFindDifference(String calculation);
+
+  /// Multiplying to find how many in all the groups: [calculation].
+  String stepMultiplyGroups(String calculation);
+
+  /// Dividing to share equally: [calculation].
+  String stepShareEqually(String calculation);
+
+  /// Finding the cost of some [item]s: [calculation].
+  String stepFindCost(ItemNoun item, String calculation);
+
+  /// Adding the costs: [calculation].
+  String stepAddCosts(String calculation);
+
+  /// Taking the cost away from the [note]: [calculation].
+  String stepTakeFromNote(String note, String calculation);
+
+  /// Adding [amount] (a length of time) gives the time [time].
+  String stepAddTime(String amount, String time);
+
+  /// From [from] to [to] is [length].
+  String stepTimeSpan(String from, String to, String length);
+
+  /// Adding the lengths of time: [calculation].
+  String stepAddTimes(String calculation);
+
+  /// Changing [from] into the small unit of quantity [quantity]: [to].
+  String stepConvert(int quantity, String from, String to);
+
+  /// The closing step: [name] has [answer] items.
+  String conclusionHas(String name, int answer, ItemNoun item);
+
+  /// The closing step: they have [answer] items altogether.
+  String conclusionAltogether(int answer, ItemNoun item);
+
+  /// The closing step: [name] has [answer] more items than [other].
+  String conclusionMore(String name, int answer, ItemNoun item, String other);
+
+  /// The closing step: each friend has [answer] items left.
+  String conclusionEach(int answer, ItemNoun item);
+
+  /// The closing step: [name] gets [amount] change.
+  String conclusionChange(String name, String amount);
+
+  /// The closing step: [name] spends [amount] altogether.
+  String conclusionSpend(String name, String amount);
+
+  /// The closing step: event [event] finishes at [time].
+  String conclusionEndTime(int event, String time);
+
+  /// The closing step: journey [journey] takes [length].
+  String conclusionTimeBetween(int journey, String length);
+
+  /// The closing step: [name] spends [length] altogether.
+  String conclusionTotalTime(String name, String length);
+
+  /// The closing step: [amount] of quantity [quantity] is left.
+  String conclusionMeasureLeft(int quantity, String amount);
+
+  /// The closing step: [amount] of quantity [quantity] altogether.
+  String conclusionMeasureTotal(int quantity, String amount);
+
+  /// Describes default word problems at [difficulty].
+  String describeWordProblems(Difficulty difficulty);
+}
+
+/// The singular and plural name of a thing counted in a word problem, such
+/// as `apple` and `apples`.
+final class ItemNoun {
+  /// Creates a noun with its [singular] and [plural] forms.
+  const ItemNoun(this.singular, this.plural);
+
+  /// The name of one, such as `apple`.
+  final String singular;
+
+  /// The name of several, such as `apples`.
+  final String plural;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ItemNoun && other.singular == singular && other.plural == plural;
+
+  @override
+  int get hashCode => Object.hash(singular, plural);
+
+  @override
+  String toString() => 'ItemNoun($singular, $plural)';
 }
 
 /// UK English text. This is the default everywhere.
@@ -999,5 +1182,278 @@ base class EnglishMathsStrings extends MathsStrings {
         Difficulty.medium => 'Solve two-step equations such as 3x + 5 = 20.',
         Difficulty.hard =>
           'Solve equations with x on both sides, such as 5x + 3 = 2x + 12.',
+      };
+
+  static const Map<String, ItemNoun> _itemNouns = {
+    'apple': ItemNoun('apple', 'apples'),
+    'banana': ItemNoun('banana', 'bananas'),
+    'pencil': ItemNoun('pencil', 'pencils'),
+    'notebook': ItemNoun('notebook', 'notebooks'),
+    'sticker': ItemNoun('sticker', 'stickers'),
+    'marble': ItemNoun('marble', 'marbles'),
+    'shell': ItemNoun('shell', 'shells'),
+    'card': ItemNoun('card', 'cards'),
+    'sweet': ItemNoun('sweet', 'sweets'),
+    'balloon': ItemNoun('balloon', 'balloons'),
+    'cupcake': ItemNoun('cupcake', 'cupcakes'),
+    'book': ItemNoun('book', 'books'),
+    'comic': ItemNoun('comic', 'comics'),
+    'badge': ItemNoun('badge', 'badges'),
+    'toy_car': ItemNoun('toy car', 'toy cars'),
+  };
+
+  @override
+  ItemNoun itemNoun(String key) =>
+      _itemNouns[key] ??
+      (throw ArgumentError.value(key, 'key', 'unknown item'));
+
+  @override
+  String countOf(int count, ItemNoun noun) =>
+      '${formatInteger(count)} ${count == 1 ? noun.singular : noun.plural}';
+
+  @override
+  String formatNote(int majorUnits, String currency) {
+    final (major, _) = currencySymbols[currency] ?? ('$currency ', '');
+    return '$major${formatInteger(majorUnits)}';
+  }
+
+  @override
+  String promptGetsMore(
+          String name, int a, ItemNoun item, String giver, int b) =>
+      '$name has ${countOf(a, item)}. $giver gives $name ${formatInteger(b)} '
+      'more. How many ${item.plural} does $name have now?';
+
+  @override
+  String promptGivesAway(
+          String name, int a, ItemNoun item, String receiver, int b) =>
+      '$name has ${countOf(a, item)} and gives ${formatInteger(b)} to '
+      '$receiver. How many ${item.plural} does $name have left?';
+
+  @override
+  String promptAltogether(
+          String name, int a, ItemNoun item, String other, int b) =>
+      '$name has ${countOf(a, item)} and $other has ${countOf(b, item)}. '
+      'How many ${item.plural} do they have altogether?';
+
+  @override
+  String promptHowManyMore(
+          String name, int a, ItemNoun item, String other, int b) =>
+      '$name has ${countOf(a, item)} and $other has ${countOf(b, item)}. '
+      'How many more ${item.plural} does $name have than $other?';
+
+  @override
+  String promptPacksGiveAway(String name, int packs, int each, ItemNoun item,
+          int given, String receiver) =>
+      '$name buys ${formatInteger(packs)} packs of ${countOf(each, item)} '
+      'and gives ${countOf(given, item)} to $receiver. '
+      'How many ${item.plural} does $name have now?';
+
+  @override
+  String promptShareThenGiveAway(
+          String name, int total, ItemNoun item, int people, int used) =>
+      '$name shares ${countOf(total, item)} equally between '
+      '${formatInteger(people)} friends. Each friend then gives '
+      '${formatInteger(used)} away. How many ${item.plural} does each '
+      'friend have left?';
+
+  @override
+  String promptMoreThenGiveAway(String name, int a, ItemNoun item, String giver,
+          int b, int c, String receiver) =>
+      '$name has ${countOf(a, item)}. $giver gives $name ${formatInteger(b)} '
+      'more, then $name gives ${formatInteger(c)} to $receiver. '
+      'How many ${item.plural} does $name have now?';
+
+  @override
+  String promptRowsAndLeftOver(
+          String name, int rows, int each, ItemNoun item, int extra) =>
+      '$name puts ${countOf(each, item)} in each of ${formatInteger(rows)} '
+      'rows and has ${formatInteger(extra)} left over. '
+      'How many ${item.plural} does $name have altogether?';
+
+  @override
+  String promptChange(
+          String name, int count, ItemNoun item, String price, String note) =>
+      '$name buys ${countOf(count, item)} at $price each and pays with a '
+      '$note note. How much change does $name get?';
+
+  @override
+  String promptTwoItems(String name, int count1, ItemNoun item1, String price1,
+          int count2, ItemNoun item2, String price2) =>
+      '$name buys ${countOf(count1, item1)} at $price1 each and '
+      '${countOf(count2, item2)} at $price2 each. '
+      'How much does $name spend altogether?';
+
+  static const List<(String, String)> _events = [
+    ('A film', 'film'),
+    ('A swimming lesson', 'swimming lesson'),
+    ('A football match', 'football match'),
+    ('A school trip', 'school trip'),
+    ('A party', 'party'),
+  ];
+
+  @override
+  String promptEndTime(int event, String start, String length) =>
+      '${_events[event].$1} starts at $start and lasts $length. '
+      'What time does it finish?';
+
+  static const List<String> _journeys = ['train', 'bus', 'coach', 'ferry'];
+
+  @override
+  String promptTimeBetween(
+          String name, int journey, String start, String end) =>
+      "$name's ${_journeys[journey]} leaves at $start and arrives at $end. "
+      'How long is the journey?';
+
+  static const List<String> _activities = [
+    'doing homework',
+    'reading',
+    'practising the piano',
+    'playing football',
+    'drawing',
+  ];
+
+  @override
+  String promptTotalTime(String name, int activity1, String length1,
+          int activity2, String length2) =>
+      '$name spends $length1 ${_activities[activity1]} and $length2 '
+      '${_activities[activity2]}. How long is that altogether?';
+
+  static const List<String> _smallUnits = [
+    'grams',
+    'millilitres',
+    'centimetres'
+  ];
+
+  @override
+  String promptMeasureLeft(
+      int quantity, String name, String whole, int count, String each) {
+    final n = formatInteger(count);
+    final story = switch (quantity) {
+      0 => 'A bag holds $whole of flour. $name uses $n scoops of $each.',
+      1 => 'A jug holds $whole of water. $name pours out $n glasses of $each.',
+      _ => 'A ribbon is $whole long. $name cuts off $n pieces of $each.',
+    };
+    return '$story How much ${_stuff(quantity)} is left, in '
+        '${_smallUnits[quantity]}?';
+  }
+
+  @override
+  String promptMeasureTotal(
+      int quantity, String name, String whole, int count, String each) {
+    final n = formatInteger(count);
+    final story = switch (quantity) {
+      0 => '$name buys a $whole bag of flour and $n bags of $each.',
+      1 => '$name has a $whole bottle of juice and $n cartons of $each.',
+      _ => '$name has a $whole piece of ribbon and $n pieces of $each.',
+    };
+    return '$story How much ${_totalStuff(quantity)} is that altogether, in '
+        '${_smallUnits[quantity]}?';
+  }
+
+  static String _totalStuff(int quantity) =>
+      const ['flour', 'juice', 'ribbon'][quantity];
+
+  static String _stuff(int quantity) =>
+      const ['flour', 'water', 'ribbon'][quantity];
+
+  @override
+  String stepAddOn(String calculation) => 'Add: $calculation.';
+
+  @override
+  String stepMultiply(String calculation) => 'Multiply: $calculation.';
+
+  @override
+  String stepTakeAway(String calculation) => 'Take away: $calculation.';
+
+  @override
+  String stepFindDifference(String calculation) =>
+      'Find the difference: $calculation.';
+
+  @override
+  String stepMultiplyGroups(String calculation) =>
+      'Multiply to find how many in all the groups: $calculation.';
+
+  @override
+  String stepShareEqually(String calculation) =>
+      'Divide to share equally: $calculation.';
+
+  @override
+  String stepFindCost(ItemNoun item, String calculation) =>
+      'Find the cost of the ${item.plural}: $calculation.';
+
+  @override
+  String stepAddCosts(String calculation) => 'Add the two costs: $calculation.';
+
+  @override
+  String stepTakeFromNote(String note, String calculation) =>
+      'Take the cost away from $note: $calculation.';
+
+  @override
+  String stepAddTime(String amount, String time) => 'Add $amount: $time.';
+
+  @override
+  String stepTimeSpan(String from, String to, String length) =>
+      'From $from to $to is $length.';
+
+  @override
+  String stepAddTimes(String calculation) => 'Add the times: $calculation.';
+
+  @override
+  String stepConvert(int quantity, String from, String to) =>
+      'Change $from to ${_smallUnits[quantity]}: $from = $to.';
+
+  @override
+  String conclusionHas(String name, int answer, ItemNoun item) =>
+      '$name has ${countOf(answer, item)}.';
+
+  @override
+  String conclusionAltogether(int answer, ItemNoun item) =>
+      'They have ${countOf(answer, item)} altogether.';
+
+  @override
+  String conclusionMore(String name, int answer, ItemNoun item, String other) =>
+      '$name has ${formatInteger(answer)} more '
+      '${answer == 1 ? item.singular : item.plural} than $other.';
+
+  @override
+  String conclusionEach(int answer, ItemNoun item) =>
+      'Each friend has ${countOf(answer, item)} left.';
+
+  @override
+  String conclusionChange(String name, String amount) =>
+      '$name gets $amount change.';
+
+  @override
+  String conclusionSpend(String name, String amount) =>
+      '$name spends $amount altogether.';
+
+  @override
+  String conclusionEndTime(int event, String time) =>
+      'The ${_events[event].$2} finishes at $time.';
+
+  @override
+  String conclusionTimeBetween(int journey, String length) =>
+      'The journey takes $length.';
+
+  @override
+  String conclusionTotalTime(String name, String length) =>
+      '$name spends $length altogether.';
+
+  @override
+  String conclusionMeasureLeft(int quantity, String amount) =>
+      '$amount of ${_stuff(quantity)} is left.';
+
+  @override
+  String conclusionMeasureTotal(int quantity, String amount) =>
+      'That is $amount of ${_totalStuff(quantity)} altogether.';
+
+  @override
+  String describeWordProblems(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'One-step + or − stories with numbers up to 20.',
+        Difficulty.medium =>
+          'Two-step stories with numbers up to 100, including × and ÷.',
+        Difficulty.hard =>
+          'Multi-step money, time and measures stories (change, clock times, '
+              'g/kg, ml/l, cm/m).',
       };
 }

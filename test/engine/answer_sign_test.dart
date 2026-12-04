@@ -62,6 +62,7 @@ void main() {
                 Topic.fractions,
                 Topic.percentages,
                 Topic.linearEquations,
+                Topic.wordProblems,
               ].contains(g.topic),
             );
           }

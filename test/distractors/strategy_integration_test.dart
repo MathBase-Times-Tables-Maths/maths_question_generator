@@ -19,6 +19,7 @@ const _withMistakes = [
   Topic.percentages,
   Topic.orderOfOperations,
   Topic.linearEquations,
+  Topic.wordProblems,
 ];
 
 List<Question> _sample(
@@ -101,7 +102,8 @@ void main() {
   // from mistake strategies: 90% for arithmetic (spec §9) and the tested
   // minimums of D34 and D39, a little below the levels measured over 2,000
   // questions (fractions 48% and 82%, percentages 99% and 70%, order of
-  // operations 74% and 64%, linear equations 97% and 73%).
+  // operations 74% and 64%, linear equations 97% and 73%, word problems
+  // 88% and 39%).
   const minimumPercent = {
     (Topic.fractions, Difficulty.medium): 40,
     (Topic.fractions, Difficulty.hard): 75,
@@ -110,6 +112,8 @@ void main() {
     (Topic.orderOfOperations, Difficulty.medium): 68,
     (Topic.orderOfOperations, Difficulty.hard): 58,
     (Topic.linearEquations, Difficulty.hard): 66,
+    (Topic.wordProblems, Difficulty.medium): 84,
+    (Topic.wordProblems, Difficulty.hard): 34,
   };
 
   group('medium and hard distractors come from mistake strategies', () {
