@@ -66,6 +66,13 @@
 | D54 | Word-problem mistakes use the §9 strategies (wrong operation, carrying and borrowing, digit swap, off by one; pounds/pence and forgot to carry pence; 100-minute hour, forgot to change the hour, am/pm) plus two new ones: **stopped after the first step** (the cost instead of the change) and **conversion slip** (1 kg = 100 g, 1 l = 100 ml, 1 m = 10 cm, or not converting). | Confirmed (before M6c) | §9 |
 | D55 | Word problems get tested minimum shares of strategy-made distractors where 90% is not reachable, measured as in D39: medium 84% (measured 88.5%). Hard was 34% (measured 39%) until D56. | Confirmed (before M6c) | §9 |
 | D56 | More word-problem mistakes: the price of one item instead of the total (change from the note minus one price; one of each of two items), an hour out and 5 minutes out for clock times and lengths of time, and off by one for measures. Hard word problems then reach 96% strategy-made distractors and use the usual 90% minimum. | Confirmed (after M6c) | §9 |
+| D57 | CLI defaults: `--topic` is required; `--difficulty` defaults to `medium`, `--count` to 10 (1 to 1,000) and `--format` to `text`. Without `--choices` there are no choices (`distractorCount` 0). `--version` prints the version. | Confirmed (before M7) | §11 |
+| D58 | With several `--topic`s, `--count` is the total, split as evenly as possible in the order given (earlier topics take any extra), and the quiz is shuffled (`generateQuiz`). Naming a topic twice counts once, and `--count` must be at least the number of topics (a usage error otherwise), so every topic named gets a question. One topic keeps the order of `generateMany`. | Confirmed (before M7) | §11 |
+| D59 | Choices are labelled A to G (up to `--choices 7`), in text and markdown. | Confirmed (before M7) | §11 |
+| D60 | Text: numbered questions, then the choices, an answer line with `--show-answers` and indented steps with `--show-steps`. Markdown: a title, a numbered list and always an Answer key at the end, with steps in the key under `--show-steps`. `--latex` adds `$…$` maths to markdown and the LaTeX fields to JSON; it does nothing in text. | Confirmed (before M7) | §11 |
+| D61 | Worksheet words a child sees (title, topic names, "Answer key", "Answer", choice labels) go through `MathsStrings`. Help, usage and error messages are for developers and stay English in the CLI. | Confirmed (before M7) | §10, §11 |
+| D62 | `--seed` must be 0 to 4294967295. Without it, text and markdown print `Seed: N` to stderr and JSON always has `"seed"`. A usage error (unknown flag or topic, bad value, extra argument, or `--version` or `--list-topics` combined with other options) exits 64 and names the valid values (the option list for a wrong flag). Numbers are digits only. Any other failure exits 70 with a short message; the seed is printed before generating, so a failure can be reproduced. | Confirmed (before M7) | §11 |
+| D63 | No per-topic option flags (times tables, currency, word contexts) in v1; they are a §17 future idea. `--list-topics` prints each id, then its easy, medium and hard descriptions. | Confirmed (before M7) | §11, §17 |
 
 ---
 
@@ -718,7 +725,7 @@ After `dart pub global activate maths_question_generator`, the command is just `
 - The parser lives in `lib/src/cli/cli.dart` as `int run(List<String> args, StringSink out, StringSink err)`. It uses `args` and no `dart:io`. `bin/mathgen.dart` only wires up stdout/stderr and calls `exit(run(...))`.
 - `--topic` accepts built-in ids and the enum names (`times_tables` or `timesTables`). It can be repeated to build a mixed quiz.
 - `--choices N` means `distractorCount = N − 1`. N must be between 2 and 7.
-- `--format markdown` prints a worksheet: a title, numbered questions, choices labelled A–D when requested, and an **Answer key** section at the end (plus steps with `--show-steps`).
+- `--format markdown` prints a worksheet: a title, numbered questions, choices labelled A–G when requested (D59), and an **Answer key** section at the end (plus steps with `--show-steps`).
 - `--format json` prints `{"seed": 42, "questions": [...]}`.
 - `--list-topics` prints each topic id with `describe()` for each difficulty.
 - If no seed is given, the CLI prints the chosen seed (to stderr in text and markdown formats; in the JSON output for json), so the output can be reproduced.
@@ -848,4 +855,5 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.
 - Repeat avoidance across calls (`seenKeys` parameter).
+- CLI flags for generator options (times tables, currency, word-problem contexts) (D63).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG known-answer vectors and golden files.

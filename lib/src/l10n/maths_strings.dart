@@ -557,6 +557,28 @@ sealed class MathsStrings {
     bool time = true,
     bool measures = true,
   });
+
+  // Worksheets (the CLI, D61)
+
+  /// The name of the topic with [topicId], for worksheet titles; for
+  /// example `Times tables`. Unknown (custom) ids are returned as they are.
+  String topicName(String topicId);
+
+  /// The name of [difficulty], for worksheet titles; for example `medium`.
+  String difficultyName(Difficulty difficulty);
+
+  /// A worksheet title from the [topics] (from [topicName]) and the
+  /// [difficulty] (from [difficultyName]).
+  String worksheetTitle(List<String> topics, String difficulty);
+
+  /// The heading of the answer key at the end of a worksheet.
+  String get answerKeyHeading;
+
+  /// The line that gives the [answer] to a question.
+  String answerLine(String answer);
+
+  /// The label of the choice at [index] (0 to 6): `A` to `G`.
+  String choiceLabel(int index);
 }
 
 /// The singular and plural name of a thing counted in a word problem, such
@@ -1470,4 +1492,42 @@ base class EnglishMathsStrings extends MathsStrings {
                 if (measures) 'measures (g/kg, ml/l, cm/m)',
               ])}.',
       };
+
+  // Worksheets
+
+  @override
+  String topicName(String topicId) => switch (topicId) {
+        'addition' => 'Addition',
+        'subtraction' => 'Subtraction',
+        'multiplication' => 'Multiplication',
+        'division' => 'Division',
+        'times_tables' => 'Times tables',
+        'fractions' => 'Fractions',
+        'percentages' => 'Percentages',
+        'order_of_operations' => 'Order of operations',
+        'linear_equations' => 'Linear equations',
+        'word_problems' => 'Word problems',
+        _ => topicId,
+      };
+
+  @override
+  String difficultyName(Difficulty difficulty) => difficulty.name;
+
+  @override
+  String worksheetTitle(List<String> topics, String difficulty) =>
+      '${formatList(topics)} ($difficulty)';
+
+  @override
+  String get answerKeyHeading => 'Answer key';
+
+  @override
+  String answerLine(String answer) => 'Answer: $answer';
+
+  @override
+  String choiceLabel(int index) {
+    if (index < 0 || index > 6) {
+      throw RangeError.range(index, 0, 6, 'index');
+    }
+    return String.fromCharCode(0x41 + index);
+  }
 }

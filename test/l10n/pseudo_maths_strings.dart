@@ -597,6 +597,26 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
         time: time,
         measures: measures,
       ));
+
+  @override
+  String topicName(String topicId) => _w(super.topicName(topicId));
+
+  @override
+  String difficultyName(Difficulty difficulty) =>
+      _w(super.difficultyName(difficulty));
+
+  @override
+  String worksheetTitle(List<String> topics, String difficulty) =>
+      _w(super.worksheetTitle(topics, difficulty));
+
+  @override
+  String get answerKeyHeading => _w(super.answerKeyHeading);
+
+  @override
+  String answerLine(String answer) => _w(super.answerLine(answer));
+
+  @override
+  String choiceLabel(int index) => _w(super.choiceLabel(index));
 }
 
 /// [text] with every ⟦…⟧ section, including nested ones, removed.

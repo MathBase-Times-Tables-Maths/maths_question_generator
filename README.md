@@ -110,7 +110,47 @@ Dart VM, the web (dart2js and Wasm) and Flutter.
 
 ## CLI
 
-_Coming in M7._
+The `mathgen` command prints questions as text, JSON or a markdown worksheet
+with an answer key.
+
+```sh
+dart run maths_question_generator:mathgen --topic times_tables --difficulty easy \
+  --count 2 --seed 42 --choices 4 --show-answers
+```
+
+```text
+1. What is 4 × 1?
+   A) 4
+   B) 8
+   C) 6
+   D) 3
+   Answer: A) 4
+
+2. What is 2 × 5?
+   A) 10
+   B) 7
+   C) 5
+   D) 12
+   Answer: A) 10
+```
+
+After `dart pub global activate maths_question_generator`, the command is just
+`mathgen`.
+
+| Option | Meaning |
+| --- | --- |
+| `-t`, `--topic` | A topic id (`times_tables`) or name (`timesTables`). Repeat it for a mixed quiz; `--count` is then the total, split between the topics. |
+| `-d`, `--difficulty` | `easy`, `medium` (default) or `hard`. |
+| `-n`, `--count` | How many questions, 1 to 1,000 (default 10). |
+| `-s`, `--seed` | 0 to 4294967295. Without it a random seed is used and printed (to stderr, or in the JSON), so the output can be reproduced. |
+| `-c`, `--choices` | Multiple choice with N options (2 to 7), labelled A to G. |
+| `-f`, `--format` | `text` (default), `json` (`{"seed": …, "questions": […]}`) or `markdown` (a worksheet that always ends with an answer key). |
+| `--show-answers`, `--show-steps` | Answers in text; worked steps in text and in the markdown answer key. |
+| `--allow-negatives`, `--latex`, `--no-unique` | Negative numbers where a topic allows them; LaTeX in markdown and JSON; allow repeated questions. |
+| `--list-topics`, `--version`, `--help` | List the topics with what each difficulty covers; print the version; show the help. |
+
+Exit codes: `0` success, `64` usage error (unknown flag or topic, bad value),
+`70` internal error.
 
 ## Writing a custom generator
 
