@@ -420,10 +420,10 @@ void main() {
           '24');
     });
 
-    test('change: the cost is offered (stopped after the first step)', () {
+    test('change: the cost, then the price of one item (D56)', () {
       expect(
-        distractors(_make('change', [3, 145, 10], MoneyAnswer(565))).take(2),
-        ['£4.35', '£565.00'],
+        distractors(_make('change', [3, 145, 10], MoneyAnswer(565))),
+        ['£4.35', '£8.55', '£565.00'],
       );
     });
 
@@ -432,13 +432,19 @@ void main() {
         distractors(_make('two_items', [1, 375, 1, 150], MoneyAnswer(525))),
         containsAll(['£3.75', '£4.25', '£2.25']),
       );
+      // 3 at 50p and 3 at 40p: one of each is 90p (D56).
+      expect(
+        distractors(_make('two_items', [3, 50, 3, 40], MoneyAnswer(270))),
+        contains('90p'),
+      );
     });
 
     test('end time: forgot to change the hour, am/pm, hours only', () {
       // 10:50 am + 1 hour 30 minutes = 12:20 pm.
       expect(
         distractors(_make('end_time', [650, 90], ClockTimeAnswer(740))),
-        ['11:20 am', '12:20 am', '11:50 am'],
+        // Then an hour out and 5 minutes out (D56).
+        ['11:20 am', '12:20 am', '11:50 am', '11:20 am', '12:15 pm'],
       );
     });
 
@@ -446,7 +452,7 @@ void main() {
       // 1:45 pm to 3:10 pm is 1 hour 25 minutes.
       expect(
         distractors(_make('time_between', [825, 910], DurationAnswer(85))),
-        ['2 hours 5 minutes', '15 minutes'],
+        ['2 hours 5 minutes', '15 minutes', '25 minutes', '1 hour 20 minutes'],
       );
     });
 
@@ -454,7 +460,12 @@ void main() {
       // 55 minutes + 1 hour 50 minutes = 2 hours 45 minutes.
       expect(
         distractors(_make('total_time', [55, 110], DurationAnswer(165))),
-        ['55 minutes', '2 hours 5 minutes'],
+        [
+          '55 minutes',
+          '2 hours 5 minutes',
+          '1 hour 45 minutes',
+          '2 hours 40 minutes',
+        ],
       );
     });
 
@@ -463,13 +474,13 @@ void main() {
       expect(
         distractors(_make(
             'measure_left', [1, 2, 3, 350], IntegerAnswer(950, unit: 'ml'))),
-        ['1,050 ml', '−850 ml', '−1,048 ml', '3,050 ml'],
+        ['1,050 ml', '−850 ml', '−1,048 ml', '3,050 ml', '949 ml'],
       );
       // 1 m + 4 × 20 cm = 180 cm.
       expect(
         distractors(_make(
             'measure_total', [2, 1, 4, 20], IntegerAnswer(180, unit: 'cm'))),
-        ['80 cm', '90 cm', '81 cm', '20 cm'],
+        ['80 cm', '90 cm', '81 cm', '20 cm', '179 cm'],
       );
     });
   });

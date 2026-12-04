@@ -120,3 +120,10 @@ questions generated for a given seed is breaking and bumps the minor version.
   and conclusions, and `formatNote`.
 - The golden file gains 30 word-problem questions; the existing 270 are
   unchanged.
+- More word-problem mistakes (D56): the price of one item instead of the
+  total, an hour or 5 minutes out for times and lengths of time, and off by
+  one for measures (`clockSlip` and `durationSlip` strategies). Hard word
+  problems now get 96% of their distractors from mistakes (was 39%).
+  **Output change:** 8 of the 300 golden questions (all hard word problems)
+  get different distractors; their prompts, answers and steps are the
+  same.

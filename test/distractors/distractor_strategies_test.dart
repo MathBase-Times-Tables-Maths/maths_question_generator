@@ -175,5 +175,25 @@ void main() {
       final strict = ClockTimeAnswer(100, acceptBare12Hour: false);
       expect(amPmError(strict).acceptBare12Hour, isFalse);
     });
+
+    test('clock and duration slips (D56)', () {
+      final seen = <ClockTimeAnswer>{};
+      final lengths = <int?>{};
+      for (var seed = 0; seed < 40; seed++) {
+        final rng = SeededRandom(seed);
+        seen.add(clockSlip(ClockTimeAnswer.hm(23, 30), 60, rng));
+        lengths.add(durationSlip(DurationAnswer(85), 60, rng)?.minutes);
+      }
+      expect(seen, {ClockTimeAnswer.hm(0, 30), ClockTimeAnswer.hm(22, 30)},
+          reason: 'wraps round midnight');
+      expect(lengths, {145, 25});
+      final strict = ClockTimeAnswer.hm(9, 0, acceptBare12Hour: false);
+      expect(clockSlip(strict, 5, SeededRandom(1)).acceptBare12Hour, isFalse);
+      final short = {
+        for (var seed = 0; seed < 40; seed++)
+          durationSlip(DurationAnswer(5), 5, SeededRandom(seed))?.minutes,
+      };
+      expect(short, {10, null}, reason: 'never 0 minutes');
+    });
   });
 }

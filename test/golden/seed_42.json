@@ -15160,11 +15160,11 @@
         },
         {
           "type": "duration",
-          "minutes": 190
+          "minutes": 265
         },
         {
           "type": "duration",
-          "minutes": 265
+          "minutes": 210
         }
       ],
       "metadata": {
@@ -15216,7 +15216,7 @@
         },
         {
           "type": "money",
-          "minorUnits": 172500
+          "minorUnits": 345
         }
       ],
       "metadata": {
@@ -15254,11 +15254,11 @@
         },
         {
           "type": "duration",
-          "minutes": 180
+          "minutes": 230
         },
         {
           "type": "duration",
-          "minutes": 185
+          "minutes": 165
         }
       ],
       "metadata": {
@@ -15365,7 +15365,7 @@
         },
         {
           "type": "duration",
-          "minutes": 286
+          "minutes": 345
         }
       ],
       "metadata": {
@@ -15401,11 +15401,11 @@
         },
         {
           "type": "duration",
-          "minutes": 190
+          "minutes": 265
         },
         {
           "type": "duration",
-          "minutes": 265
+          "minutes": 210
         }
       ],
       "metadata": {
@@ -15457,7 +15457,7 @@
         },
         {
           "type": "money",
-          "minorUnits": 172500
+          "minorUnits": 345
         }
       ],
       "metadata": {
@@ -15495,11 +15495,11 @@
         },
         {
           "type": "duration",
-          "minutes": 180
+          "minutes": 230
         },
         {
           "type": "duration",
-          "minutes": 185
+          "minutes": 165
         }
       ],
       "metadata": {
@@ -15606,7 +15606,7 @@
         },
         {
           "type": "duration",
-          "minutes": 286
+          "minutes": 345
         }
       ],
       "metadata": {

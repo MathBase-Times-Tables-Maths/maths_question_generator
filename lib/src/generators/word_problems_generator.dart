@@ -205,7 +205,9 @@ final class WordProblemsGenerator extends QuestionGenerator {
   /// exchanging errors, digit swap and off by one for counting stories;
   /// stopped after the first step; pounds/pence confusion and forgot to
   /// carry pence for money; 100-minute hour, forgot to change the hour and
-  /// am/pm error for time; and the conversion slip for measures.
+  /// am/pm error for time; and the conversion slip for measures. D56 adds
+  /// the price of one item instead of the total, an hour out, 5 minutes out
+  /// and off by one for measures.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final n = _numbers(question);
@@ -242,10 +244,12 @@ final class WordProblemsGenerator extends QuestionGenerator {
         return _counts(r * e + x, rng,
             [r * e, r * e - x, r + e + x, forgotToCarry(r * e, x)]);
       case 'change':
-        final [count, price, _] = n;
+        final [count, price, note] = n;
         final money = answer as MoneyAnswer;
         return [
           MoneyAnswer(count * price, currency: money.currency),
+          // The price of one item instead of the total (D56).
+          MoneyAnswer(note * 100 - price, currency: money.currency),
           ...poundsPenceConfusion(money),
         ];
       case 'two_items':
@@ -259,6 +263,8 @@ final class WordProblemsGenerator extends QuestionGenerator {
               case final wrong?)
             wrong,
           MoneyAnswer((c1 - c2).abs(), currency: money.currency),
+          // One of each instead of the totals (D56).
+          MoneyAnswer(p1 + p2, currency: money.currency),
           ...poundsPenceConfusion(money),
         ];
       case 'end_time':
@@ -269,6 +275,8 @@ final class WordProblemsGenerator extends QuestionGenerator {
           amPmError(time),
           if (length >= 60 && length % 60 != 0)
             ClockTimeAnswer(start + length ~/ 60 * 60),
+          clockSlip(time, 60, rng),
+          clockSlip(time, 5, rng),
         ];
       case 'time_between':
         final [start, end] = n;
@@ -276,6 +284,9 @@ final class WordProblemsGenerator extends QuestionGenerator {
         return [
           if (hundredMinuteHour(start, end) case final wrong?) wrong,
           if (spans.length > 1) DurationAnswer(spans.first.$2 - spans.first.$1),
+          if (durationSlip(answer as DurationAnswer, 60, rng) case final hour?)
+            hour,
+          if (durationSlip(answer, 5, rng) case final five?) five,
         ];
       case 'total_time':
         final [d1, d2] = n;
@@ -285,6 +296,9 @@ final class WordProblemsGenerator extends QuestionGenerator {
           // The 100-minute hour: minutes carried into the hours at 100.
           if (minutes >= 100)
             DurationAnswer((d1 ~/ 60 + d2 ~/ 60 + 1) * 60 + minutes - 100),
+          if (durationSlip(answer as DurationAnswer, 60, rng) case final hour?)
+            hour,
+          if (durationSlip(answer, 5, rng) case final five?) five,
         ];
       case 'measure_left' || 'measure_total':
         final [q, whole, count, each] = n;
@@ -296,6 +310,7 @@ final class WordProblemsGenerator extends QuestionGenerator {
           whole * f ~/ 10 + sign * count * each,
           whole + sign * count * each,
           whole * f - sign * count * each,
+          offByOne(answer.value, rng),
         ], unit: unit);
     }
     return const [];
