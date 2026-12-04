@@ -127,3 +127,13 @@ questions generated for a given seed is breaking and bumps the minor version.
   **Output change:** 8 of the 300 golden questions (all hard word problems)
   get different distractors; their prompts, answers and steps are the
   same.
+- Word-problem time steps now carry an expression and LaTeX, like every other
+  step (`4:00 pm − 3:45 pm = 15 minutes`), through a new `ClockTimeTerm` for
+  `Expr`. **Output change:** 12 steps in 6 golden questions (all hard time
+  word problems) gain `expression` and `latex`; their text is the same.
+- `describeWordProblems` takes the enabled `money`, `time` and `measures`
+  groups, so the description of hard questions matches the options.
+- `WordProblemsOptions` rejects a name or item that differs from another, or
+  from a built-in one, only by case; an item's plural is checked too.
+- `WordProblemsGenerator.verify` checks the answer type, unit and currency for
+  each kind, and returns false for broken metadata instead of throwing.

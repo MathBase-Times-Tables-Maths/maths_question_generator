@@ -549,8 +549,14 @@ sealed class MathsStrings {
   /// The closing step: [amount] of quantity [quantity] altogether.
   String conclusionMeasureTotal(int quantity, String amount);
 
-  /// Describes default word problems at [difficulty].
-  String describeWordProblems(Difficulty difficulty);
+  /// Describes word problems at [difficulty]; hard questions cover only the
+  /// enabled groups ([money], [time] and [measures]; at least one is true).
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  });
 }
 
 /// The singular and plural name of a thing counted in a word problem, such
@@ -1448,12 +1454,20 @@ base class EnglishMathsStrings extends MathsStrings {
       'That is $amount of ${_totalStuff(quantity)} altogether.';
 
   @override
-  String describeWordProblems(Difficulty difficulty) => switch (difficulty) {
+  String describeWordProblems(
+    Difficulty difficulty, {
+    bool money = true,
+    bool time = true,
+    bool measures = true,
+  }) =>
+      switch (difficulty) {
         Difficulty.easy => 'One-step + or − stories with numbers up to 20.',
         Difficulty.medium =>
           'Two-step stories with numbers up to 100, including × and ÷.',
-        Difficulty.hard =>
-          'Multi-step money, time and measures stories (change, clock times, '
-              'g/kg, ml/l, cm/m).',
+        Difficulty.hard => 'Multi-step stories about ${formatList([
+                if (money) 'money (change, two items)',
+                if (time) 'time (clock times, lengths of time)',
+                if (measures) 'measures (g/kg, ml/l, cm/m)',
+              ])}.',
       };
 }

@@ -244,6 +244,79 @@ void main() {
         isFalse,
       );
     });
+
+    test('verify checks the answer type for each kind', () {
+      bool v(String kind, List<int> n, Answer a) =>
+          generator.verify(_make(kind, n, a));
+      expect(v('change', [3, 145, 10], IntegerAnswer(565)), isFalse);
+      expect(
+          v('change', [3, 145, 10], MoneyAnswer(565, currency: 'USD')), isFalse,
+          reason: 'the currency in the options');
+      expect(v('two_items', [2, 150, 1, 75], MoneyAnswer(375)), isTrue);
+      expect(v('end_time', [915, 110], DurationAnswer(1025)), isFalse);
+      expect(v('time_between', [645, 800], ClockTimeAnswer(155)), isFalse);
+      expect(v('total_time', [85, 60], DurationAnswer(145)), isTrue);
+      expect(v('total_time', [85, 60], IntegerAnswer(145)), isFalse);
+      expect(v('more', [7, 5], IntegerAnswer(12, variable: 'x')), isFalse);
+      expect(v('measure_total', [0, 1, 2, 300], IntegerAnswer(1600, unit: 'g')),
+          isTrue);
+      expect(
+          v('measure_total', [0, 1, 2, 300], IntegerAnswer(1600, unit: 'ml')),
+          isFalse,
+          reason: 'grams, not millilitres');
+    });
+
+    test('verify returns false for broken metadata instead of throwing', () {
+      bool v(String kind, List<int> n) =>
+          generator.verify(_make(kind, n, IntegerAnswer(1)));
+      expect(v('more', [7]), isFalse);
+      expect(v('two_items', [2, 150, 1]), isFalse);
+      expect(v('packs', [4, 6, 5, 1]), isFalse);
+      expect(v('measure_left', [3, 2, 3, 350]), isFalse);
+      expect(v('measure_total', []), isFalse);
+      expect(
+        generator.verify(Question(
+          id: 'v1:1:word_problems:hard:1',
+          topicId: 'word_problems',
+          difficulty: Difficulty.hard,
+          prompt: '?',
+          answer: IntegerAnswer(1),
+          steps: [SolutionStep('.')],
+          metadata: const {'kind': 'more'},
+        )),
+        isFalse,
+      );
+      expect(
+        generator.verify(Question(
+          id: 'v1:1:word_problems:hard:1',
+          topicId: 'word_problems',
+          difficulty: Difficulty.hard,
+          prompt: '?',
+          answer: IntegerAnswer(12),
+          steps: [SolutionStep('.')],
+          metadata: const {
+            'kind': 'more',
+            'numbers': ['7', 5],
+          },
+        )),
+        isFalse,
+      );
+    });
+
+    test('time steps have expressions and LaTeX', () {
+      final hard = _withOptions(
+          WordProblemsOptions(contexts: {WordContext.time}), Difficulty.hard);
+      final seen = <String>{};
+      for (final q in hard) {
+        seen.add(q.metadata['kind']! as String);
+        for (final step in q.steps.where((s) => s.expression != null)) {
+          expect(step.expression, matches(RegExp(r'(am|pm|minutes?|hours?)$')));
+        }
+        expect(q.steps.where((s) => s.expression != null), isNotEmpty,
+            reason: q.prompt);
+      }
+      expect(seen, {'end_time', 'time_between', 'total_time'});
+    });
   });
 
   group('options', () {
@@ -287,6 +360,12 @@ void main() {
           reason: 'already built in');
       expect(() => WordProblemsOptions(extraNames: ['Ade', 'Ade']),
           throwsArgumentError);
+      expect(() => WordProblemsOptions(extraNames: ['Ade', 'ADE']),
+          throwsArgumentError,
+          reason: 'case does not make a new name');
+      expect(
+          () => WordProblemsOptions(extraNames: ['ben']), throwsArgumentError,
+          reason: 'Ben is built in');
       for (final bad in ['', ' Ade', 'Ade ', 'R2D2', 'a' * 31, 'Ade!']) {
         expect(
             () => WordProblemsOptions(extraNames: [bad]), throwsArgumentError,
@@ -318,6 +397,18 @@ void main() {
         ),
         throwsArgumentError,
       );
+      for (final second in [
+        WordItem('Kite', 'Kites'),
+        WordItem('kitez', 'kites'),
+      ]) {
+        expect(
+          () => WordProblemsOptions(
+            extraItems: [WordItem('kite', 'kites'), second],
+          ),
+          throwsArgumentError,
+          reason: '$second',
+        );
+      }
       expect(
           WordItem("O'Neill-style hat", 'hats').singular, "O'Neill-style hat");
       final kite = WordItem('kite', 'kites', minPrice: 3, maxPrice: 9);

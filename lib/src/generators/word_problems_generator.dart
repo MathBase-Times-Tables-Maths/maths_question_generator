@@ -64,7 +64,12 @@ final class WordProblemsGenerator extends QuestionGenerator {
 
   @override
   String describeWith(Difficulty difficulty, MathsStrings strings) =>
-      strings.describeWordProblems(difficulty);
+      strings.describeWordProblems(
+        difficulty,
+        money: options.contexts.contains(WordContext.money),
+        time: options.contexts.contains(WordContext.time),
+        measures: options.contexts.contains(WordContext.measures),
+      );
 
   static List<int> _numbers(Question question) =>
       (question.metadata['numbers']! as List<Object>).cast<int>();
@@ -323,14 +328,18 @@ final class WordProblemsGenerator extends QuestionGenerator {
 
   @override
   bool verify(Question question) {
-    final n = _numbers(question);
-    final answer = question.answer;
-    if (n.any((v) => v < 0)) return false;
-    final expected = switch (question.metadata['kind']) {
+    final kind = question.metadata['kind'];
+    final raw = question.metadata['numbers'];
+    if (raw is! List || raw.length != _lengths[kind]) return false;
+    if (raw.any((v) => v is! int || v < 0)) return false;
+    final n = raw.cast<int>();
+    final measure = kind == 'measure_left' || kind == 'measure_total';
+    if (measure && n[0] > 2) return false;
+    final expected = switch (kind) {
       'more' || 'together' => n[0] + n[1],
       'away' || 'compare' => n[0] - n[1],
       'packs' => n[0] * n[1] - n[2],
-      'share' => n[1] > 0 && n[0] % n[1] == 0 ? n[0] ~/ n[1] - n[2] : null,
+      'share' => n[1] > 0 && n[0] % n[1] == 0 ? n[0] ~/ n[1] - n[2] : 0,
       'more_then_away' => n[0] + n[1] - n[2],
       'rows' => n[0] * n[1] + n[2],
       'change' => n[2] * 100 - n[0] * n[1],
@@ -339,24 +348,48 @@ final class WordProblemsGenerator extends QuestionGenerator {
       'time_between' => n[1] - n[0],
       'total_time' => n[0] + n[1],
       'measure_left' => n[1] * _factor[n[0]] - n[2] * n[3],
-      'measure_total' => n[1] * _factor[n[0]] + n[2] * n[3],
-      _ => null,
+      _ => n[1] * _factor[n[0]] + n[2] * n[3],
     };
-    if (expected == null || expected < 1) return false;
-    return switch (answer) {
-      IntegerAnswer(:final value, :final unit, variable: null) =>
-        value == expected &&
-            unit ==
-                (question.metadata['kind'].toString().startsWith('measure')
-                    ? _smallUnits[n[0]]
-                    : null),
-      MoneyAnswer(:final minorUnits) => minorUnits == expected,
-      ClockTimeAnswer(:final minutesSinceMidnight) =>
+    if (expected < 1) return false;
+    return switch ((kind, question.answer)) {
+      (
+        'change' || 'two_items',
+        MoneyAnswer(:final minorUnits, :final currency)
+      ) =>
+        minorUnits == expected && currency == options.currency,
+      ('end_time', ClockTimeAnswer(:final minutesSinceMidnight)) =>
         minutesSinceMidnight == expected,
-      DurationAnswer(:final minutes) => minutes == expected,
+      ('time_between' || 'total_time', DurationAnswer(:final minutes)) =>
+        minutes == expected,
+      (
+        'change' || 'two_items' || 'end_time' || 'time_between' || 'total_time',
+        _
+      ) =>
+        false,
+      (_, IntegerAnswer(:final value, :final unit, variable: null)) =>
+        value == expected && unit == (measure ? _smallUnits[n[0]] : null),
       _ => false,
     };
   }
+
+  /// How many numbers each kind of story has.
+  static const Map<Object?, int> _lengths = {
+    'more': 2,
+    'away': 2,
+    'together': 2,
+    'compare': 2,
+    'packs': 3,
+    'share': 3,
+    'more_then_away': 3,
+    'rows': 3,
+    'change': 3,
+    'two_items': 4,
+    'end_time': 2,
+    'time_between': 2,
+    'total_time': 2,
+    'measure_left': 4,
+    'measure_total': 4,
+  };
 
   static const List<int> _factor = [1000, 1000, 100];
   static const List<String> _smallUnits = ['g', 'ml', 'cm'];
@@ -580,13 +613,21 @@ final class _Story {
     final start = _time(_earliest, _latest - length);
     final end = start + length;
     final hours = length ~/ 60 * 60;
-    if (hours > 0) {
-      w.add(s.stepAddTime(
-          s.formatDuration(hours), s.formatClockTime(start + hours)));
-    }
-    if (length % 60 > 0) {
+    // Add the whole hours, then the minutes.
+    var time = start;
+    for (final part in [hours, length % 60]) {
+      if (part == 0) continue;
       w.add(
-          s.stepAddTime(s.formatDuration(length % 60), s.formatClockTime(end)));
+        s.stepAddTime(s.formatDuration(part), s.formatClockTime(time + part)),
+        Expr([
+          ClockTimeTerm(time),
+          Op.plus,
+          DurationTerm(part),
+          Op.equals,
+          ClockTimeTerm(time + part),
+        ]),
+      );
+      time += part;
     }
     _finish(
       s.promptEndTime(
@@ -604,21 +645,31 @@ final class _Story {
     final end = start + length;
     final spans = WordProblemsGenerator._spans(start, end);
     for (final (from, to) in spans) {
-      w.add(s.stepTimeSpan(
-        s.formatClockTime(from),
-        s.formatClockTime(to),
-        s.formatDuration(to - from),
-      ));
+      w.add(
+        s.stepTimeSpan(
+          s.formatClockTime(from),
+          s.formatClockTime(to),
+          s.formatDuration(to - from),
+        ),
+        Expr([
+          ClockTimeTerm(to),
+          Op.minus,
+          ClockTimeTerm(from),
+          Op.equals,
+          DurationTerm(to - from),
+        ]),
+      );
     }
     if (spans.length > 1) {
-      w.add(s.stepAddTimes(_calc([
-        for (final (i, (f, t)) in spans.indexed) ...[
-          if (i > 0) Op.plus,
-          DurationTerm(t - f),
-        ],
-        Op.equals,
-        DurationTerm(length),
-      ])));
+      step(
+          s.stepAddTimes,
+          [
+            for (final (i, (f, t)) in spans.indexed) ...[
+              if (i > 0) Op.plus,
+              DurationTerm(t - f),
+            ],
+          ],
+          DurationTerm(length));
     }
     _finish(
       s.promptTimeBetween(
@@ -634,13 +685,11 @@ final class _Story {
     final second = (first + rng.nextIntInRange(1, 4)) % 5;
     final d1 = rng.nextIntInRange(4, 35) * 5;
     final d2 = rng.nextIntInRange(3, 23) * 5;
-    w.add(s.stepAddTimes(_calc([
-      DurationTerm(d1),
-      Op.plus,
-      DurationTerm(d2),
-      Op.equals,
+    step(
+      s.stepAddTimes,
+      [DurationTerm(d1), Op.plus, DurationTerm(d2)],
       DurationTerm(d1 + d2),
-    ])));
+    );
     _finish(
       s.promptTotalTime(
           name, first, s.formatDuration(d1), second, s.formatDuration(d2)),

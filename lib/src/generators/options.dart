@@ -302,7 +302,7 @@ final class WordProblemsOptions {
   ///
   /// Throws an [ArgumentError] for an unsupported currency, empty
   /// [contexts], an invalid name, or a name or item given twice or already
-  /// built in.
+  /// built in (ignoring case).
   WordProblemsOptions({
     this.currency = 'GBP',
     Set<WordContext>? contexts,
@@ -328,10 +328,10 @@ final class WordProblemsOptions {
     if (this.contexts.isEmpty) {
       throw ArgumentError.value(contexts, 'contexts', 'must not be empty');
     }
-    final names = <String>{...builtInWordNames};
+    final names = {for (final n in builtInWordNames) n.toLowerCase()};
     for (final name in this.extraNames) {
       checkWordName(name, 'extraNames');
-      if (!names.add(name)) {
+      if (!names.add(name.toLowerCase())) {
         throw ArgumentError.value(name, 'extraNames', 'is already a name');
       }
     }
@@ -353,7 +353,8 @@ final class WordProblemsOptions {
           'is already a built-in item',
         );
       }
-      if (!items.add(item.singular)) {
+      if (!items.add(item.singular.toLowerCase()) ||
+          !items.add(item.plural.toLowerCase())) {
         throw ArgumentError.value(
           item.singular,
           'extraItems',

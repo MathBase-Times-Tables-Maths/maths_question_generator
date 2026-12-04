@@ -648,7 +648,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Power as multiplication (D38) | 3² → 6, 2³ → 6 | order of operations (hard) |
 | Forgot to divide | 3x + 5 = 20 → x = 15 | linear equations |
 | Wrong inverse operation | 3x + 5 = 20 → x = 25/3 (used only when it is a whole number); multiplied instead of dividing, 3x = 15 → x = 45 (D45) | linear equations |
-| Stopped after the first step (D54) | change from £10 for 3 × £1.45 → £4.35 (the cost); 4 packs of 6, gives 5 away → 24 | word problems |
+| Stopped after the first step (D54) | change from £10 for 3 × £1.45 → £4.35 (the cost); 4 packs of 6, gives 5 away → 24; 3:15 pm + 1 hour 50 minutes → 4:15 pm (only the whole hours added); 1:30 pm to 3:10 pm → 30 minutes (only counted on to the next hour) | word problems |
 | Price of one item (D56) | change from £10 for 3 × £1.45 → £10 − £1.45 = £8.55; 3 at 50p and 3 at 40p → 90p | word problems (money) |
 | Hour or 5 minutes out (D56) | 5:05 pm → 6:05 pm or 4:05 pm; 5:00 pm or 5:10 pm; 1 hour 40 minutes → 40 minutes or 2 hours 40 minutes | word problems (time) |
 | Conversion slip (D54) | 2 l − 3 × 350 ml → 2 × 100 − 1,050 (1 l = 100 ml); 1 m + 4 × 20 cm → 1 + 80 (not converted) | word problems (measures) |

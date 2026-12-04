@@ -15147,7 +15147,9 @@
       },
       "steps": [
         {
-          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes."
+          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes.",
+          "expression": "2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes",
+          "latex": "\\text{2 hours 15 minutes} + \\text{1 hour 10 minutes} = \\text{3 hours 25 minutes}"
         },
         {
           "explanation": "Leila spends 3 hours 25 minutes altogether."
@@ -15241,7 +15243,9 @@
       },
       "steps": [
         {
-          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes."
+          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes.",
+          "expression": "1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes",
+          "latex": "\\text{1 hour 15 minutes} + \\text{1 hour 35 minutes} = \\text{2 hours 50 minutes}"
         },
         {
           "explanation": "Sami spends 2 hours 50 minutes altogether."
@@ -15339,16 +15343,24 @@
       },
       "steps": [
         {
-          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes."
+          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes.",
+          "expression": "4:00 pm − 3:45 pm = 15 minutes",
+          "latex": "\\text{4:00 pm} - \\text{3:45 pm} = \\text{15 minutes}"
         },
         {
-          "explanation": "From 4:00 pm to 8:00 pm is 4 hours."
+          "explanation": "From 4:00 pm to 8:00 pm is 4 hours.",
+          "expression": "8:00 pm − 4:00 pm = 4 hours",
+          "latex": "\\text{8:00 pm} - \\text{4:00 pm} = \\text{4 hours}"
         },
         {
-          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes."
+          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes.",
+          "expression": "8:30 pm − 8:00 pm = 30 minutes",
+          "latex": "\\text{8:30 pm} - \\text{8:00 pm} = \\text{30 minutes}"
         },
         {
-          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes."
+          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes.",
+          "expression": "15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes",
+          "latex": "\\text{15 minutes} + \\text{4 hours} + \\text{30 minutes} = \\text{4 hours 45 minutes}"
         },
         {
           "explanation": "The journey takes 4 hours 45 minutes."
@@ -15388,7 +15400,9 @@
       },
       "steps": [
         {
-          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes."
+          "explanation": "Add the times: 2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes.",
+          "expression": "2 hours 15 minutes + 1 hour 10 minutes = 3 hours 25 minutes",
+          "latex": "\\text{2 hours 15 minutes} + \\text{1 hour 10 minutes} = \\text{3 hours 25 minutes}"
         },
         {
           "explanation": "Leila spends 3 hours 25 minutes altogether."
@@ -15482,7 +15496,9 @@
       },
       "steps": [
         {
-          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes."
+          "explanation": "Add the times: 1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes.",
+          "expression": "1 hour 15 minutes + 1 hour 35 minutes = 2 hours 50 minutes",
+          "latex": "\\text{1 hour 15 minutes} + \\text{1 hour 35 minutes} = \\text{2 hours 50 minutes}"
         },
         {
           "explanation": "Sami spends 2 hours 50 minutes altogether."
@@ -15580,16 +15596,24 @@
       },
       "steps": [
         {
-          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes."
+          "explanation": "From 3:45 pm to 4:00 pm is 15 minutes.",
+          "expression": "4:00 pm − 3:45 pm = 15 minutes",
+          "latex": "\\text{4:00 pm} - \\text{3:45 pm} = \\text{15 minutes}"
         },
         {
-          "explanation": "From 4:00 pm to 8:00 pm is 4 hours."
+          "explanation": "From 4:00 pm to 8:00 pm is 4 hours.",
+          "expression": "8:00 pm − 4:00 pm = 4 hours",
+          "latex": "\\text{8:00 pm} - \\text{4:00 pm} = \\text{4 hours}"
         },
         {
-          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes."
+          "explanation": "From 8:00 pm to 8:30 pm is 30 minutes.",
+          "expression": "8:30 pm − 8:00 pm = 30 minutes",
+          "latex": "\\text{8:30 pm} - \\text{8:00 pm} = \\text{30 minutes}"
         },
         {
-          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes."
+          "explanation": "Add the times: 15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes.",
+          "expression": "15 minutes + 4 hours + 30 minutes = 4 hours 45 minutes",
+          "latex": "\\text{15 minutes} + \\text{4 hours} + \\text{30 minutes} = \\text{4 hours 45 minutes}"
         },
         {
           "explanation": "The journey takes 4 hours 45 minutes."

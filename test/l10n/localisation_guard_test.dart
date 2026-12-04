@@ -46,6 +46,9 @@ void main() {
         options: TimesTablesOptions(tables: {3}, missingFactorPercent: 50),
       ),
       TimesTablesGenerator(options: TimesTablesOptions(tables: {3, 4})),
+      WordProblemsGenerator(
+        options: WordProblemsOptions(contexts: {WordContext.money}),
+      ),
     ];
     for (final g in custom) {
       for (final d in Difficulty.values) {
