@@ -68,6 +68,8 @@ void main() {
     expect(en.worksheetTitle(['Addition', 'Fractions'], 'easy'),
         'Addition and Fractions (easy)');
     expect(en.answerKeyHeading, 'Answer key');
+    expect(en.worksheetNameLabel, 'Name');
+    expect(en.worksheetDateLabel, 'Date');
     expect(en.answerLine('B) 12'), 'Answer: B) 12');
     expect([for (var i = 0; i < 7; i++) en.choiceLabel(i)].join(), 'ABCDEFG');
     expect(() => en.choiceLabel(7), throwsRangeError);
