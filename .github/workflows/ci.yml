@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main, develop]
 
+# CI only reads the code. The token stays read-only whatever the repository
+# or organisation defaults are (upload-artifact and Codecov need no write).
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

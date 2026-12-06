@@ -75,6 +75,7 @@
 | D63 | No per-topic option flags (times tables, currency, word contexts) in v1; they are a §17 future idea. `--list-topics` prints each id, then its easy, medium and hard descriptions. | Confirmed (before M7) | §11, §17 |
 | D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content", sent to the repository maintainers (this needs "Reported content" turned on in the repository's moderation settings), and no email address is published. | Confirmed (before M8) | §12 |
 | D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`); tests fail if they are out of date or if the quick start no longer prints what its comments say. Line endings are LF everywhere (`.gitattributes`). | Confirmed (before M8) | §12 |
+| D74 | The worksheets website (`worksheets.mathslikeanengineer.com`, which replaces the earlier D66–D73) is a separate project in a private repository, because it will carry ads and its code should not be freely reusable. It depends on this package like any other user. This repository keeps only the library and the CLI; the website's own decisions live in its repository. | Confirmed (before M9) | §15 |
 
 ---
 
@@ -827,6 +828,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
    - **M6c:** word problems (including money, time and measures).
 7. **M7: CLI.** `lib/src/cli/cli.dart` and `bin/mathgen.dart` with text, JSON and markdown output, plus tests.
 8. **M8: Polish and release prep.** Full dartdoc, README, CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), issue and PR templates, CHANGELOG `0.1.0`, `dart pub publish --dry-run` clean. Then a release PR `develop` → `main`.
+9. **M9: Worksheets website.** Built outside this repository (D74). Library changes it needs, such as worksheet words in `MathsStrings` (D61), come here as normal PRs.
 
 ---
 
