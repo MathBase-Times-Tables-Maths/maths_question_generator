@@ -5,6 +5,17 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.2.0
+
+Breaking only for custom `MathsStrings` implementations; the questions for
+every seed are the same as in 0.1.0.
+
+- **Breaking:** `MathsStrings` gains `worksheetNameLabel` and
+  `worksheetDateLabel` (`Name`, `Date` in `EnglishMathsStrings`): the labels
+  of the name and date lines on a printed worksheet (D61). A class that
+  implements `MathsStrings` must add them.
+- CI runs with a read-only `GITHUB_TOKEN` (`permissions: contents: read`).
+
 ## 0.1.0
 
 First release: 10 topics at 3 difficulties with worked steps, mistake-based
@@ -153,7 +164,3 @@ question ids and the `mathgen` CLI.
   not export.
 - `MathsStrings` gains the worksheet words: `topicName`, `difficultyName`,
   `worksheetTitle`, `answerKeyHeading`, `answerLine` and `choiceLabel`.
-- `MathsStrings.worksheetNameLabel` and `worksheetDateLabel` (`Name`,
-  `Date`): the labels of the name and date lines on a printed worksheet
-  (D61).
-- CI runs with a read-only `GITHUB_TOKEN` (`permissions: contents: read`).
