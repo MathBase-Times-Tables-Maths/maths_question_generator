@@ -47,6 +47,7 @@ void main() {
               Topic.multiplication =>
                 _involvesNegative(q),
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
+              Topic.decimals => (q.answer as DecimalAnswer).scaledValue < 0,
               Topic.orderOfOperations =>
                 q.metadata['negative'] == true || _intAnswer(q) < 0,
               Topic.linearEquations => _intAnswer(q) < 0 ||
@@ -63,6 +64,7 @@ void main() {
                 Topic.percentages,
                 Topic.linearEquations,
                 Topic.wordProblems,
+                Topic.decimals,
               ].contains(g.topic),
             );
           }
@@ -125,7 +127,9 @@ void main() {
             final hasNegative = _involvesNegative(q) ||
                 q.metadata['negative'] == true ||
                 (q.answer is FractionAnswer &&
-                    (q.answer as FractionAnswer).numerator < 0);
+                    (q.answer as FractionAnswer).numerator < 0) ||
+                (q.answer is DecimalAnswer &&
+                    (q.answer as DecimalAnswer).scaledValue < 0);
             for (final x in q.distractors) {
               if (!hasNegative || !g.negativeAnswersPossible(q)) {
                 expect(isNegativeAnswer(x), isFalse,

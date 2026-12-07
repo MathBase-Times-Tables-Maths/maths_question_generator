@@ -62,7 +62,10 @@ enum Topic implements TopicKey {
   linearEquations('linear_equations'),
 
   /// Word problems involving counts, money, time and measures.
-  wordProblems('word_problems');
+  wordProblems('word_problems'),
+
+  /// Adding, subtracting, multiplying and dividing decimals.
+  decimals('decimals');
 
   const Topic(this.id);
 

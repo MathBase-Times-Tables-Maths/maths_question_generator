@@ -395,6 +395,7 @@ void main() {
         'order_of_operations',
         'linear_equations',
         'word_problems',
+        'decimals',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);

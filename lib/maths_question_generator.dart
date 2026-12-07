@@ -31,6 +31,7 @@ export 'src/engine/generator_registry.dart' show GeneratorRegistry;
 export 'src/engine/maths_generator.dart' show MathsGenerator, builtInGenerators;
 export 'src/engine/question_id.dart' show QuestionId;
 export 'src/generators/addition_generator.dart' show AdditionGenerator;
+export 'src/generators/decimals_generator.dart' show DecimalsGenerator;
 export 'src/generators/division_generator.dart' show DivisionGenerator;
 export 'src/generators/fractions_generator.dart' show FractionsGenerator;
 export 'src/generators/linear_equations_generator.dart'
