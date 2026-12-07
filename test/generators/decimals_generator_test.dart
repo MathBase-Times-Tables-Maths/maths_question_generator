@@ -316,6 +316,8 @@ void main() {
     expect(en.placeName(-2, plural: false), 'hundredth');
     expect(en.placeName(-4), 'ten-thousandths');
     expect(en.placeName(-7), '10^-7s');
+    expect(en.placeName(7), '10^7s');
+    expect(en.placeName(6, plural: false), 'million');
     expect(en.stepExchange('2', '7', 0, -1),
         '2 is smaller than 7, so exchange 1 one for 10 tenths.');
   });
