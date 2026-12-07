@@ -21,9 +21,26 @@ List<int> placeValueParts(int n) {
   ];
 }
 
+/// A place value of [scaled] / 10^[decimalPlaces] for an [Expr]: an [int]
+/// when it is whole, otherwise a [DecimalTerm] without trailing zeros.
+Object placeValueTerm(int scaled, int decimalPlaces) {
+  var v = scaled;
+  var places = decimalPlaces;
+  while (places > 0 && v % 10 == 0) {
+    v ~/= 10;
+    places--;
+  }
+  return places == 0 ? v : DecimalTerm(v, places);
+}
+
 /// Writes column addition of [a] + [b] (both non-negative), one step per
 /// column, starting with the ones.
-void columnAddition(StepWriter w, int a, int b) {
+///
+/// With [decimalPlaces], [a] and [b] are scaled by 10^[decimalPlaces] and
+/// lined up on the decimal point, so the first columns are the tenths,
+/// hundredths and so on.
+void columnAddition(StepWriter w, int a, int b, {int decimalPlaces = 0}) {
+  final dp = decimalPlaces;
   final da = digitsOf(a);
   final db = digitsOf(b);
   final columns = da.length > db.length ? da.length : db.length;
@@ -36,7 +53,7 @@ void columnAddition(StepWriter w, int a, int b) {
     final total = digits.fold(carry, (s, d) => s + d);
     final pv = _pow10(p);
     if (digits.length == 1 && carry == 0) {
-      w.add(w.strings.stepCopyColumn(p, w.n(total)));
+      w.add(w.strings.stepCopyColumn(p - dp, w.n(total)));
       continue;
     }
     final last = p == columns - 1;
@@ -44,18 +61,18 @@ void columnAddition(StepWriter w, int a, int b) {
     final terms = <Object>[];
     for (final d in [...digits, if (carry > 0) carry]) {
       if (terms.isNotEmpty) terms.add(Op.plus);
-      terms.add(d * pv);
+      terms.add(placeValueTerm(d * pv, dp));
     }
     w.add(
       w.strings.stepAddColumn(
-        p,
+        p - dp,
         [for (final d in digits) w.n(d)],
         carry > 0 ? w.n(carry) : null,
         w.n(total),
         write: carriesOut ? w.n(total % 10) : null,
         carry: carriesOut ? w.n(total ~/ 10) : null,
       ),
-      Expr(terms).equals(total * pv),
+      Expr(terms).equals(placeValueTerm(total * pv, dp)),
     );
     carry = carriesOut ? total ~/ 10 : 0;
   }
@@ -66,7 +83,16 @@ void columnAddition(StepWriter w, int a, int b) {
 ///
 /// Returns whether an exchange had to pass through a zero digit of [a] (for
 /// example 503 − 128).
-bool columnSubtraction(StepWriter? w, int a, int b) {
+///
+/// With [decimalPlaces], [a] and [b] are scaled by 10^[decimalPlaces] and
+/// lined up on the decimal point, as in [columnAddition].
+bool columnSubtraction(
+  StepWriter? w,
+  int a,
+  int b, {
+  int decimalPlaces = 0,
+}) {
+  final dp = decimalPlaces;
   if (b < 0 || a < b) {
     throw ArgumentError('columnSubtraction needs a >= b >= 0, got $a, $b');
   }
@@ -89,13 +115,16 @@ bool columnSubtraction(StepWriter? w, int a, int b) {
       }
       working[p] += 10;
       if (w != null) {
-        final terms = <Object>[a, Op.equals];
+        final terms = <Object>[placeValueTerm(a, dp), Op.equals];
         for (var k = columns - 1; k >= 0; k--) {
           if (working[k] == 0) continue;
           if (terms.length > 2) terms.add(Op.plus);
-          terms.add(working[k] * _pow10(k));
+          terms.add(placeValueTerm(working[k] * _pow10(k), dp));
         }
-        w.add(w.strings.stepExchange(w.n(top), w.n(bottom), j, p), Expr(terms));
+        w.add(
+          w.strings.stepExchange(w.n(top), w.n(bottom), j - dp, p - dp),
+          Expr(terms),
+        );
       }
     }
     if (w == null) continue;
@@ -103,17 +132,21 @@ bool columnSubtraction(StepWriter? w, int a, int b) {
     if (bottom == null) {
       // A leading zero left by an exchange is not written.
       if (working[p] == 0 && p == columns - 1) continue;
-      w.add(w.strings.stepCopyColumn(p, w.n(working[p])));
+      w.add(w.strings.stepCopyColumn(p - dp, w.n(working[p])));
     } else {
       final result = working[p] - bottom;
       w.add(
         w.strings.stepSubtractColumn(
-          p,
+          p - dp,
           w.n(working[p]),
           w.n(bottom),
           w.n(result),
         ),
-        Expr([working[p] * pv, Op.minus, bottom * pv]).equals(result * pv),
+        Expr([
+          placeValueTerm(working[p] * pv, dp),
+          Op.minus,
+          placeValueTerm(bottom * pv, dp),
+        ]).equals(placeValueTerm(result * pv, dp)),
       );
     }
   }

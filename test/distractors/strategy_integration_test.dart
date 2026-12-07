@@ -20,6 +20,7 @@ const _withMistakes = [
   Topic.orderOfOperations,
   Topic.linearEquations,
   Topic.wordProblems,
+  Topic.decimals,
 ];
 
 List<Question> _sample(

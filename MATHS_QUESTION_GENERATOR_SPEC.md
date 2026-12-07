@@ -76,6 +76,7 @@
 | D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content", sent to the repository maintainers (this needs "Reported content" turned on in the repository's moderation settings), and no email address is published. | Confirmed (before M8) | §12 |
 | D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`); tests fail if they are out of date or if the quick start no longer prints what its comments say. Line endings are LF everywhere (`.gitattributes`). | Confirmed (before M8) | §12 |
 | D74 | The worksheets website (`worksheets.mathslikeanengineer.com`, which replaces the earlier D66–D73) is a separate project in a private repository, because it will carry ads and its code should not be freely reusable. It depends on this package like any other user. This repository keeps only the library and the CLI; the website's own decisions live in its repository. | Confirmed (before M9) | §15 |
+| D76 | New topic **decimals** (`Topic.decimals`, id `decimals`, added after `wordProblems` so existing values keep their order). Easy: + or − of numbers 1.1–9.9 with 1 decimal place; addition carries from the tenths, subtraction exchanges. Medium: × or ÷ by 10, 100 or 1,000, or + and − of a number with 1 decimal place and one with 2 (below 100). Hard: a decimal × 2–9, a decimal ÷ 2–9 with an exact answer below 100, or a 1-place decimal × 0.2–0.9. Answers are `DecimalAnswer`s that never end in 0 and are never whole numbers. With `allowNegatives`, about 25% of medium subtractions have a negative answer (hard has no subtraction). Steps use the column method lined up on the point (the column helpers take `decimalPlaces`, and `placeName` names the tenths, hundredths…), "moves every digit" for powers of ten, and "leave out the points, then count the decimal places" for × and ÷. Distractors in §9. Existing questions for a seed do not change; the golden file only gains decimals entries. Adding an enum value breaks exhaustive `switch`es over `Topic` in user code, so it ships in a minor version before 1.0. | Confirmed (0.3.0) | §8, §9 |
 
 ---
 
@@ -243,7 +244,8 @@ enum Topic implements TopicKey {
   percentages('percentages'),
   orderOfOperations('order_of_operations'),
   linearEquations('linear_equations'),
-  wordProblems('word_problems');
+  wordProblems('word_problems'),
+  decimals('decimals');
 
   const Topic(this.id);
   @override
@@ -605,6 +607,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Order of operations** | 2 operations, no brackets; at least one × or ÷ that must come first | 3 operations, one pair of brackets | 4–6 operations, nested brackets, powers (squares base ≤ 12, cubes base ≤ 5) | intermediate and final results may be negative |
 | **Linear equations** | `x + a = b` or `x − a = b`; x, a ∈ 1–20 | `ax ± b = c`; a ∈ 2–10, x ∈ 1–12, b ∈ 1–30 | `ax + b = cx + d`, a ≠ c, a, c ∈ 2–10, integer x ∈ 1–12 | x ∈ −12…12 (≠ 0); negative coefficients allowed |
 | **Word problems** | single-step + or −; values ≤ 20 | two steps; values ≤ 100 | multi-step money (`MoneyAnswer`), time (`DurationAnswer` / `ClockTimeAnswer`) or measures (g/kg, ml/l, cm/m with the answer unit stated in the prompt) | never negative |
+| **Decimals** (D76) | + or − with 1 decimal place, 1.1–9.9; + carries from the tenths, − exchanges | × or ÷ by 10, 100 or 1,000; + or − of a 1-place and a 2-place decimal below 100 | decimal (1–2 places) × 2–9; decimal ÷ 2–9, exact, below 100; 1-place decimal × 0.2–0.9. Answers never end in 0 | medium subtraction may go negative (about 25%) |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -669,6 +672,11 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | 100-minute hour | 1:45 to 2:10 subtracted as decimals (2.10 − 1.45 = 0.65) → 65 minutes (correct: 25 minutes); 1:45 to 3:10 → 1.65 → 1 hour 65 minutes = 125 minutes. Only when the minutes need an exchange. | duration |
 | Forgot to change the hour | 10:50 am + 30 minutes → 10:20 am (correct: 11:20 am); whole hours are still added, so + 90 minutes → 11:20 am | clock time |
 | am/pm error | 3:45 pm → 3:45 am | clock time |
+| Digits lined up on the right (D76) | 4.5 + 2.37 → 2.82 | decimals (+ and − with different numbers of places) |
+| Forgot to carry or exchange across the point (D76) | 3.4 + 2.7 → 5.1; 4.2 − 2.7 → 2.5 | decimals |
+| Digits moved the wrong way or too far (D76) | 0.457 × 10 = 4.57 → 0.0457 (wrong way), 45.7 (one place too far), 0.457 (one too few); whole-number results are skipped | decimals (× and ÷ by 10, 100, 1,000) |
+| Point in the wrong place (D76) | 0.3 × 0.4 → 1.2 or 0.012; 7.2 ÷ 4 → 0.18 | decimals (× and ÷) |
+| Parts multiplied separately (D76) | 3.4 × 6 → 18.24 (3 × 6 = 18 and 4 × 6 = 24 written side by side) | decimals (1-place decimal × whole number) |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
@@ -692,6 +700,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Times tables | neighbours, wrong operation, digit swap, the other neighbours, off by one; missing factor: product, subtracted, off by one, known factor, product + known factor |
 | Fractions (M6a, D32) | simplify: partially simplified; "what fraction?": part over the rest; + and −: added (or subtracted) denominators, whole parts kept separate for mixed numbers; numerators not converted; denominators multiplied without scaling; whole parts dropped; wrong operation; ×: numerators only (as-is, with each denominator); ÷: not inverted; then for all: upside down, simplified on the top only or the bottom only, sign error for a negative answer. Wrong values are simplified except the forms that are the mistake itself |
 | Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
+| Decimals (D76) | (negative answer: sign error); + and −: digits lined up on the right, no carry or exchange, the other operation, the point one place out; × and ÷ by 10, 100, 1,000: wrong way, one place too far, one too few, two too far; × whole number or decimal: parts multiplied separately, the point one place out either way, added instead; ÷ whole number: the point one place out either way, subtracted instead; then off by one in the last place. Candidates that end in 0 or are whole are dropped by the generator |
 
 Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
@@ -854,7 +863,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics: decimals, ratio, area and perimeter, angles, simple statistics, negative numbers, BIDMAS with indices.
+- More topics: ratio, area and perimeter, angles, simple statistics, negative numbers, BIDMAS with indices (decimals arrived in 0.3.0, D76).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.

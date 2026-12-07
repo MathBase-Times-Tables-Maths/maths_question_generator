@@ -15640,6 +15640,2090 @@
           1230
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:0",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 8.5 − 2.8?",
+      "latex": "8.5 - 2.8",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 57,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "5 is smaller than 8, so exchange 1 one for 10 tenths.",
+          "expression": "8.5 = 7 + 1.5",
+          "latex": "8.5 = 7 + 1.5"
+        },
+        {
+          "explanation": "Subtract the tenths: 15 − 8 = 7.",
+          "expression": "1.5 − 0.8 = 0.7",
+          "latex": "1.5 - 0.8 = 0.7"
+        },
+        {
+          "explanation": "Subtract the ones: 7 − 2 = 5.",
+          "expression": "7 − 2 = 5",
+          "latex": "7 - 2 = 5"
+        },
+        {
+          "explanation": "So 8.5 − 2.8 = 5.7.",
+          "expression": "8.5 − 2.8 = 5.7",
+          "latex": "8.5 - 2.8 = 5.7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 63,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 113,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 57,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            85,
+            1
+          ],
+          [
+            28,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:1",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 9.6 − 7.7?",
+      "latex": "9.6 - 7.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 19,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "6 is smaller than 7, so exchange 1 one for 10 tenths.",
+          "expression": "9.6 = 8 + 1.6",
+          "latex": "9.6 = 8 + 1.6"
+        },
+        {
+          "explanation": "Subtract the tenths: 16 − 7 = 9.",
+          "expression": "1.6 − 0.7 = 0.9",
+          "latex": "1.6 - 0.7 = 0.9"
+        },
+        {
+          "explanation": "Subtract the ones: 8 − 7 = 1.",
+          "expression": "8 − 7 = 1",
+          "latex": "8 - 7 = 1"
+        },
+        {
+          "explanation": "So 9.6 − 7.7 = 1.9.",
+          "expression": "9.6 − 7.7 = 1.9",
+          "latex": "9.6 - 7.7 = 1.9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 21,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 173,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 19,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            96,
+            1
+          ],
+          [
+            77,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:2",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 5.9 + 9.2?",
+      "latex": "5.9 + 9.2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 151,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Add the tenths: 9 + 2 = 11. Write 1 and carry 1.",
+          "expression": "0.9 + 0.2 = 1.1",
+          "latex": "0.9 + 0.2 = 1.1"
+        },
+        {
+          "explanation": "Add the ones: 5 + 9 + 1 (carried) = 15.",
+          "expression": "5 + 9 + 1 = 15",
+          "latex": "5 + 9 + 1 = 15"
+        },
+        {
+          "explanation": "So 5.9 + 9.2 = 15.1.",
+          "expression": "5.9 + 9.2 = 15.1",
+          "latex": "5.9 + 9.2 = 15.1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 41,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 33,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 151,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            59,
+            1
+          ],
+          [
+            92,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:3",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 7.1 − 4.3?",
+      "latex": "7.1 - 4.3",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 28,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "1 is smaller than 3, so exchange 1 one for 10 tenths.",
+          "expression": "7.1 = 6 + 1.1",
+          "latex": "7.1 = 6 + 1.1"
+        },
+        {
+          "explanation": "Subtract the tenths: 11 − 3 = 8.",
+          "expression": "1.1 − 0.3 = 0.8",
+          "latex": "1.1 - 0.3 = 0.8"
+        },
+        {
+          "explanation": "Subtract the ones: 6 − 4 = 2.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "explanation": "So 7.1 − 4.3 = 2.8.",
+          "expression": "7.1 − 4.3 = 2.8",
+          "latex": "7.1 - 4.3 = 2.8"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 32,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 114,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 28,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            71,
+            1
+          ],
+          [
+            43,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:4",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 7.6 + 4.9?",
+      "latex": "7.6 + 4.9",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 125,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Add the tenths: 6 + 9 = 15. Write 5 and carry 1.",
+          "expression": "0.6 + 0.9 = 1.5",
+          "latex": "0.6 + 0.9 = 1.5"
+        },
+        {
+          "explanation": "Add the ones: 7 + 4 + 1 (carried) = 12.",
+          "expression": "7 + 4 + 1 = 12",
+          "latex": "7 + 4 + 1 = 12"
+        },
+        {
+          "explanation": "So 7.6 + 4.9 = 12.5.",
+          "expression": "7.6 + 4.9 = 12.5",
+          "latex": "7.6 + 4.9 = 12.5"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 15,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 27,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 125,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            76,
+            1
+          ],
+          [
+            49,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:0:neg",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 8.5 − 2.8?",
+      "latex": "8.5 - 2.8",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 57,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "5 is smaller than 8, so exchange 1 one for 10 tenths.",
+          "expression": "8.5 = 7 + 1.5",
+          "latex": "8.5 = 7 + 1.5"
+        },
+        {
+          "explanation": "Subtract the tenths: 15 − 8 = 7.",
+          "expression": "1.5 − 0.8 = 0.7",
+          "latex": "1.5 - 0.8 = 0.7"
+        },
+        {
+          "explanation": "Subtract the ones: 7 − 2 = 5.",
+          "expression": "7 − 2 = 5",
+          "latex": "7 - 2 = 5"
+        },
+        {
+          "explanation": "So 8.5 − 2.8 = 5.7.",
+          "expression": "8.5 − 2.8 = 5.7",
+          "latex": "8.5 - 2.8 = 5.7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 63,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 113,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 57,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            85,
+            1
+          ],
+          [
+            28,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:1:neg",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 9.6 − 7.7?",
+      "latex": "9.6 - 7.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 19,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "6 is smaller than 7, so exchange 1 one for 10 tenths.",
+          "expression": "9.6 = 8 + 1.6",
+          "latex": "9.6 = 8 + 1.6"
+        },
+        {
+          "explanation": "Subtract the tenths: 16 − 7 = 9.",
+          "expression": "1.6 − 0.7 = 0.9",
+          "latex": "1.6 - 0.7 = 0.9"
+        },
+        {
+          "explanation": "Subtract the ones: 8 − 7 = 1.",
+          "expression": "8 − 7 = 1",
+          "latex": "8 - 7 = 1"
+        },
+        {
+          "explanation": "So 9.6 − 7.7 = 1.9.",
+          "expression": "9.6 − 7.7 = 1.9",
+          "latex": "9.6 - 7.7 = 1.9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 21,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 173,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 19,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            96,
+            1
+          ],
+          [
+            77,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:2:neg",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 5.9 + 9.2?",
+      "latex": "5.9 + 9.2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 151,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Add the tenths: 9 + 2 = 11. Write 1 and carry 1.",
+          "expression": "0.9 + 0.2 = 1.1",
+          "latex": "0.9 + 0.2 = 1.1"
+        },
+        {
+          "explanation": "Add the ones: 5 + 9 + 1 (carried) = 15.",
+          "expression": "5 + 9 + 1 = 15",
+          "latex": "5 + 9 + 1 = 15"
+        },
+        {
+          "explanation": "So 5.9 + 9.2 = 15.1.",
+          "expression": "5.9 + 9.2 = 15.1",
+          "latex": "5.9 + 9.2 = 15.1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 41,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 33,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 151,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            59,
+            1
+          ],
+          [
+            92,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:3:neg",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 7.1 − 4.3?",
+      "latex": "7.1 - 4.3",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 28,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "1 is smaller than 3, so exchange 1 one for 10 tenths.",
+          "expression": "7.1 = 6 + 1.1",
+          "latex": "7.1 = 6 + 1.1"
+        },
+        {
+          "explanation": "Subtract the tenths: 11 − 3 = 8.",
+          "expression": "1.1 − 0.3 = 0.8",
+          "latex": "1.1 - 0.3 = 0.8"
+        },
+        {
+          "explanation": "Subtract the ones: 6 − 4 = 2.",
+          "expression": "6 − 4 = 2",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "explanation": "So 7.1 − 4.3 = 2.8.",
+          "expression": "7.1 − 4.3 = 2.8",
+          "latex": "7.1 - 4.3 = 2.8"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 32,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 114,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 28,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          [
+            71,
+            1
+          ],
+          [
+            43,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:easy:4:neg",
+      "topicId": "decimals",
+      "difficulty": "easy",
+      "prompt": "What is 7.6 + 4.9?",
+      "latex": "7.6 + 4.9",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 125,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Add the tenths: 6 + 9 = 15. Write 5 and carry 1.",
+          "expression": "0.6 + 0.9 = 1.5",
+          "latex": "0.6 + 0.9 = 1.5"
+        },
+        {
+          "explanation": "Add the ones: 7 + 4 + 1 (carried) = 12.",
+          "expression": "7 + 4 + 1 = 12",
+          "latex": "7 + 4 + 1 = 12"
+        },
+        {
+          "explanation": "So 7.6 + 4.9 = 12.5.",
+          "expression": "7.6 + 4.9 = 12.5",
+          "latex": "7.6 + 4.9 = 12.5"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 15,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 27,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 125,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            76,
+            1
+          ],
+          [
+            49,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:0",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 38.28 + 86.7?",
+      "latex": "38.28 + 86.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 12498,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 86.7 as 86.70 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 8 + 0 = 8.",
+          "expression": "0.08 + 0 = 0.08",
+          "latex": "0.08 + 0 = 0.08"
+        },
+        {
+          "explanation": "Add the tenths: 2 + 7 = 9.",
+          "expression": "0.2 + 0.7 = 0.9",
+          "latex": "0.2 + 0.7 = 0.9"
+        },
+        {
+          "explanation": "Add the ones: 8 + 6 = 14. Write 4 and carry 1.",
+          "expression": "8 + 6 = 14",
+          "latex": "8 + 6 = 14"
+        },
+        {
+          "explanation": "Add the tens: 3 + 8 + 1 (carried) = 12.",
+          "expression": "30 + 80 + 10 = 120",
+          "latex": "30 + 80 + 10 = 120"
+        },
+        {
+          "explanation": "So 38.28 + 86.7 = 124.98.",
+          "expression": "38.28 + 86.7 = 124.98",
+          "latex": "38.28 + 86.7 = 124.98"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 4695,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1498,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 4842,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            3828,
+            2
+          ],
+          [
+            867,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:1",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 6.32 × 10?",
+      "latex": "6.32 \\times 10",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 632,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Multiplying by 10 moves every digit 1 place to the left."
+        },
+        {
+          "explanation": "So 6.32 × 10 = 63.2.",
+          "expression": "6.32 × 10 = 63.2",
+          "latex": "6.32 \\times 10 = 63.2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 632,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 632,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 631,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            632,
+            2
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:2",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 95.33 + 15.1?",
+      "latex": "95.33 + 15.1",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 11043,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 15.1 as 15.10 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 3 + 0 = 3.",
+          "expression": "0.03 + 0 = 0.03",
+          "latex": "0.03 + 0 = 0.03"
+        },
+        {
+          "explanation": "Add the tenths: 3 + 1 = 4.",
+          "expression": "0.3 + 0.1 = 0.4",
+          "latex": "0.3 + 0.1 = 0.4"
+        },
+        {
+          "explanation": "Add the ones: 5 + 5 = 10. Write 0 and carry 1.",
+          "expression": "5 + 5 = 10",
+          "latex": "5 + 5 = 10"
+        },
+        {
+          "explanation": "Add the tens: 9 + 1 + 1 (carried) = 11.",
+          "expression": "90 + 10 + 10 = 110",
+          "latex": "90 + 10 + 10 = 110"
+        },
+        {
+          "explanation": "So 95.33 + 15.1 = 110.43.",
+          "expression": "95.33 + 15.1 = 110.43",
+          "latex": "95.33 + 15.1 = 110.43"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 9684,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 43,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 8023,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            9533,
+            2
+          ],
+          [
+            151,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:3",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 7,287 ÷ 1,000?",
+      "latex": "7{,}287 \\div 1{,}000",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 7287,
+        "decimalPlaces": 3
+      },
+      "steps": [
+        {
+          "explanation": "Dividing by 1,000 moves every digit 3 places to the right."
+        },
+        {
+          "explanation": "So 7,287 ÷ 1,000 = 7.287.",
+          "expression": "7,287 ÷ 1,000 = 7.287",
+          "latex": "7{,}287 \\div 1{,}000 = 7.287"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 4
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 5
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            7287,
+            0
+          ],
+          [
+            1000,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:4",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 49.6 + 57.27?",
+      "latex": "49.6 + 57.27",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 10687,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 49.6 as 49.60 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 0 + 7 = 7.",
+          "expression": "0 + 0.07 = 0.07",
+          "latex": "0 + 0.07 = 0.07"
+        },
+        {
+          "explanation": "Add the tenths: 6 + 2 = 8.",
+          "expression": "0.6 + 0.2 = 0.8",
+          "latex": "0.6 + 0.2 = 0.8"
+        },
+        {
+          "explanation": "Add the ones: 9 + 7 = 16. Write 6 and carry 1.",
+          "expression": "9 + 7 = 16",
+          "latex": "9 + 7 = 16"
+        },
+        {
+          "explanation": "Add the tens: 4 + 5 + 1 (carried) = 10.",
+          "expression": "40 + 50 + 10 = 100",
+          "latex": "40 + 50 + 10 = 100"
+        },
+        {
+          "explanation": "So 49.6 + 57.27 = 106.87.",
+          "expression": "49.6 + 57.27 = 106.87",
+          "latex": "49.6 + 57.27 = 106.87"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 6223,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 9687,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 767,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            496,
+            1
+          ],
+          [
+            5727,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:0:neg",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 38.28 + 86.7?",
+      "latex": "38.28 + 86.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 12498,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 86.7 as 86.70 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 8 + 0 = 8.",
+          "expression": "0.08 + 0 = 0.08",
+          "latex": "0.08 + 0 = 0.08"
+        },
+        {
+          "explanation": "Add the tenths: 2 + 7 = 9.",
+          "expression": "0.2 + 0.7 = 0.9",
+          "latex": "0.2 + 0.7 = 0.9"
+        },
+        {
+          "explanation": "Add the ones: 8 + 6 = 14. Write 4 and carry 1.",
+          "expression": "8 + 6 = 14",
+          "latex": "8 + 6 = 14"
+        },
+        {
+          "explanation": "Add the tens: 3 + 8 + 1 (carried) = 12.",
+          "expression": "30 + 80 + 10 = 120",
+          "latex": "30 + 80 + 10 = 120"
+        },
+        {
+          "explanation": "So 38.28 + 86.7 = 124.98.",
+          "expression": "38.28 + 86.7 = 124.98",
+          "latex": "38.28 + 86.7 = 124.98"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 4695,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1498,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 4842,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            3828,
+            2
+          ],
+          [
+            867,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:1:neg",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 6.32 × 10?",
+      "latex": "6.32 \\times 10",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 632,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Multiplying by 10 moves every digit 1 place to the left."
+        },
+        {
+          "explanation": "So 6.32 × 10 = 63.2.",
+          "expression": "6.32 × 10 = 63.2",
+          "latex": "6.32 \\times 10 = 63.2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 632,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 632,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 631,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            632,
+            2
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:2:neg",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 95.33 + 15.1?",
+      "latex": "95.33 + 15.1",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 11043,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 15.1 as 15.10 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 3 + 0 = 3.",
+          "expression": "0.03 + 0 = 0.03",
+          "latex": "0.03 + 0 = 0.03"
+        },
+        {
+          "explanation": "Add the tenths: 3 + 1 = 4.",
+          "expression": "0.3 + 0.1 = 0.4",
+          "latex": "0.3 + 0.1 = 0.4"
+        },
+        {
+          "explanation": "Add the ones: 5 + 5 = 10. Write 0 and carry 1.",
+          "expression": "5 + 5 = 10",
+          "latex": "5 + 5 = 10"
+        },
+        {
+          "explanation": "Add the tens: 9 + 1 + 1 (carried) = 11.",
+          "expression": "90 + 10 + 10 = 110",
+          "latex": "90 + 10 + 10 = 110"
+        },
+        {
+          "explanation": "So 95.33 + 15.1 = 110.43.",
+          "expression": "95.33 + 15.1 = 110.43",
+          "latex": "95.33 + 15.1 = 110.43"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 9684,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 43,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 8023,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            9533,
+            2
+          ],
+          [
+            151,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:3:neg",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 7,287 ÷ 1,000?",
+      "latex": "7{,}287 \\div 1{,}000",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 7287,
+        "decimalPlaces": 3
+      },
+      "steps": [
+        {
+          "explanation": "Dividing by 1,000 moves every digit 3 places to the right."
+        },
+        {
+          "explanation": "So 7,287 ÷ 1,000 = 7.287.",
+          "expression": "7,287 ÷ 1,000 = 7.287",
+          "latex": "7{,}287 \\div 1{,}000 = 7.287"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 4
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 5
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            7287,
+            0
+          ],
+          [
+            1000,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:medium:4:neg",
+      "topicId": "decimals",
+      "difficulty": "medium",
+      "prompt": "What is 49.6 + 57.27?",
+      "latex": "49.6 + 57.27",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 10687,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Line up the decimal points."
+        },
+        {
+          "explanation": "Write 49.6 as 49.60 so both numbers have 2 decimal places."
+        },
+        {
+          "explanation": "Add the hundredths: 0 + 7 = 7.",
+          "expression": "0 + 0.07 = 0.07",
+          "latex": "0 + 0.07 = 0.07"
+        },
+        {
+          "explanation": "Add the tenths: 6 + 2 = 8.",
+          "expression": "0.6 + 0.2 = 0.8",
+          "latex": "0.6 + 0.2 = 0.8"
+        },
+        {
+          "explanation": "Add the ones: 9 + 7 = 16. Write 6 and carry 1.",
+          "expression": "9 + 7 = 16",
+          "latex": "9 + 7 = 16"
+        },
+        {
+          "explanation": "Add the tens: 4 + 5 + 1 (carried) = 10.",
+          "expression": "40 + 50 + 10 = 100",
+          "latex": "40 + 50 + 10 = 100"
+        },
+        {
+          "explanation": "So 49.6 + 57.27 = 106.87.",
+          "expression": "49.6 + 57.27 = 106.87",
+          "latex": "49.6 + 57.27 = 106.87"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 6223,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 9687,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 767,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          [
+            496,
+            1
+          ],
+          [
+            5727,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:0",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 5.87 × 4?",
+      "latex": "5.87 \\times 4",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 2348,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 587 × 4."
+        },
+        {
+          "explanation": "Split 587 into 500 + 80 + 7.",
+          "expression": "587 = 500 + 80 + 7",
+          "latex": "587 = 500 + 80 + 7"
+        },
+        {
+          "explanation": "Multiply 500 by 4.",
+          "expression": "500 × 4 = 2,000",
+          "latex": "500 \\times 4 = 2{,}000"
+        },
+        {
+          "explanation": "Multiply 80 by 4.",
+          "expression": "80 × 4 = 320",
+          "latex": "80 \\times 4 = 320"
+        },
+        {
+          "explanation": "Multiply 7 by 4.",
+          "expression": "7 × 4 = 28",
+          "latex": "7 \\times 4 = 28"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "2,000 + 320 + 28 = 2,348",
+          "latex": "2{,}000 + 320 + 28 = 2{,}348"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 23.48."
+        },
+        {
+          "explanation": "So 5.87 × 4 = 23.48.",
+          "expression": "5.87 × 4 = 23.48",
+          "latex": "5.87 \\times 4 = 23.48"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 2348,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2348,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 987,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            587,
+            2
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:1",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 66.2 ÷ 2?",
+      "latex": "66.2 \\div 2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 331,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 662 ÷ 2."
+        },
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 2? 1 exactly.",
+          "expression": "2 ÷ 2 = 1",
+          "latex": "2 \\div 2 = 1"
+        },
+        {
+          "explanation": "Put the decimal point in the answer in line with the point in 66.2: 33.1."
+        },
+        {
+          "explanation": "So 66.2 ÷ 2 = 33.1.",
+          "expression": "66.2 ÷ 2 = 33.1",
+          "latex": "66.2 \\div 2 = 33.1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 331,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 642,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 333,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            662,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:2",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 0.9 × 4.7?",
+      "latex": "0.9 \\times 4.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 423,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 9 × 47."
+        },
+        {
+          "explanation": "Split 47 into 40 + 7.",
+          "expression": "47 = 40 + 7",
+          "latex": "47 = 40 + 7"
+        },
+        {
+          "explanation": "Multiply 40 by 9.",
+          "expression": "40 × 9 = 360",
+          "latex": "40 \\times 9 = 360"
+        },
+        {
+          "explanation": "Multiply 7 by 9.",
+          "expression": "7 × 9 = 63",
+          "latex": "7 \\times 9 = 63"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "360 + 63 = 423",
+          "latex": "360 + 63 = 423"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 4.23."
+        },
+        {
+          "explanation": "So 0.9 × 4.7 = 4.23.",
+          "expression": "0.9 × 4.7 = 4.23",
+          "latex": "0.9 \\times 4.7 = 4.23"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 423,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 423,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 56,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            9,
+            1
+          ],
+          [
+            47,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:3",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 5.5 × 0.9?",
+      "latex": "5.5 \\times 0.9",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 495,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 55 × 9."
+        },
+        {
+          "explanation": "Split 55 into 50 + 5.",
+          "expression": "55 = 50 + 5",
+          "latex": "55 = 50 + 5"
+        },
+        {
+          "explanation": "Multiply 50 by 9.",
+          "expression": "50 × 9 = 450",
+          "latex": "50 \\times 9 = 450"
+        },
+        {
+          "explanation": "Multiply 5 by 9.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "450 + 45 = 495",
+          "latex": "450 + 45 = 495"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 4.95."
+        },
+        {
+          "explanation": "So 5.5 × 0.9 = 4.95.",
+          "expression": "5.5 × 0.9 = 4.95",
+          "latex": "5.5 \\times 0.9 = 4.95"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 495,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 495,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 64,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            55,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:4",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 19.94 ÷ 2?",
+      "latex": "19.94 \\div 2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 997,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 1,994 ÷ 2."
+        },
+        {
+          "explanation": "2 does not go into 1, so start with 19."
+        },
+        {
+          "explanation": "How many 2s go into 19? 9, with 1 left over. Carry the 1.",
+          "expression": "19 ÷ 2 = 9 r 1",
+          "latex": "19 \\div 2 = 9 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 19? 9, with 1 left over. Carry the 1.",
+          "expression": "19 ÷ 2 = 9 r 1",
+          "latex": "19 \\div 2 = 9 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 14? 7 exactly.",
+          "expression": "14 ÷ 2 = 7",
+          "latex": "14 \\div 2 = 7"
+        },
+        {
+          "explanation": "Put the decimal point in the answer in line with the point in 19.94: 9.97."
+        },
+        {
+          "explanation": "So 19.94 ÷ 2 = 9.97.",
+          "expression": "19.94 ÷ 2 = 9.97",
+          "latex": "19.94 \\div 2 = 9.97"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 997,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 997,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1794,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            1994,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:0:neg",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 5.87 × 4?",
+      "latex": "5.87 \\times 4",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 2348,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 587 × 4."
+        },
+        {
+          "explanation": "Split 587 into 500 + 80 + 7.",
+          "expression": "587 = 500 + 80 + 7",
+          "latex": "587 = 500 + 80 + 7"
+        },
+        {
+          "explanation": "Multiply 500 by 4.",
+          "expression": "500 × 4 = 2,000",
+          "latex": "500 \\times 4 = 2{,}000"
+        },
+        {
+          "explanation": "Multiply 80 by 4.",
+          "expression": "80 × 4 = 320",
+          "latex": "80 \\times 4 = 320"
+        },
+        {
+          "explanation": "Multiply 7 by 4.",
+          "expression": "7 × 4 = 28",
+          "latex": "7 \\times 4 = 28"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "2,000 + 320 + 28 = 2,348",
+          "latex": "2{,}000 + 320 + 28 = 2{,}348"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 23.48."
+        },
+        {
+          "explanation": "So 5.87 × 4 = 23.48.",
+          "expression": "5.87 × 4 = 23.48",
+          "latex": "5.87 \\times 4 = 23.48"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 2348,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2348,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 987,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            587,
+            2
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:1:neg",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 66.2 ÷ 2?",
+      "latex": "66.2 \\div 2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 331,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 662 ÷ 2."
+        },
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 6? 3 exactly.",
+          "expression": "6 ÷ 2 = 3",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "explanation": "How many 2s go into 2? 1 exactly.",
+          "expression": "2 ÷ 2 = 1",
+          "latex": "2 \\div 2 = 1"
+        },
+        {
+          "explanation": "Put the decimal point in the answer in line with the point in 66.2: 33.1."
+        },
+        {
+          "explanation": "So 66.2 ÷ 2 = 33.1.",
+          "expression": "66.2 ÷ 2 = 33.1",
+          "latex": "66.2 \\div 2 = 33.1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 331,
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 642,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 333,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            662,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:2:neg",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 0.9 × 4.7?",
+      "latex": "0.9 \\times 4.7",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 423,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 9 × 47."
+        },
+        {
+          "explanation": "Split 47 into 40 + 7.",
+          "expression": "47 = 40 + 7",
+          "latex": "47 = 40 + 7"
+        },
+        {
+          "explanation": "Multiply 40 by 9.",
+          "expression": "40 × 9 = 360",
+          "latex": "40 \\times 9 = 360"
+        },
+        {
+          "explanation": "Multiply 7 by 9.",
+          "expression": "7 × 9 = 63",
+          "latex": "7 \\times 9 = 63"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "360 + 63 = 423",
+          "latex": "360 + 63 = 423"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 4.23."
+        },
+        {
+          "explanation": "So 0.9 × 4.7 = 4.23.",
+          "expression": "0.9 × 4.7 = 4.23",
+          "latex": "0.9 \\times 4.7 = 4.23"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 423,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 423,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 56,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            9,
+            1
+          ],
+          [
+            47,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:3:neg",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 5.5 × 0.9?",
+      "latex": "5.5 \\times 0.9",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 495,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 55 × 9."
+        },
+        {
+          "explanation": "Split 55 into 50 + 5.",
+          "expression": "55 = 50 + 5",
+          "latex": "55 = 50 + 5"
+        },
+        {
+          "explanation": "Multiply 50 by 9.",
+          "expression": "50 × 9 = 450",
+          "latex": "50 \\times 9 = 450"
+        },
+        {
+          "explanation": "Multiply 5 by 9.",
+          "expression": "5 × 9 = 45",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "explanation": "Add the parts together.",
+          "expression": "450 + 45 = 495",
+          "latex": "450 + 45 = 495"
+        },
+        {
+          "explanation": "The numbers being multiplied have 2 decimal places altogether, so the answer has 2 decimal places too: 4.95."
+        },
+        {
+          "explanation": "So 5.5 × 0.9 = 4.95.",
+          "expression": "5.5 × 0.9 = 4.95",
+          "latex": "5.5 \\times 0.9 = 4.95"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 495,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 495,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 64,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          [
+            55,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:decimals:hard:4:neg",
+      "topicId": "decimals",
+      "difficulty": "hard",
+      "prompt": "What is 19.94 ÷ 2?",
+      "latex": "19.94 \\div 2",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 997,
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Leave out the decimal points and work out 1,994 ÷ 2."
+        },
+        {
+          "explanation": "2 does not go into 1, so start with 19."
+        },
+        {
+          "explanation": "How many 2s go into 19? 9, with 1 left over. Carry the 1.",
+          "expression": "19 ÷ 2 = 9 r 1",
+          "latex": "19 \\div 2 = 9 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 19? 9, with 1 left over. Carry the 1.",
+          "expression": "19 ÷ 2 = 9 r 1",
+          "latex": "19 \\div 2 = 9 \\text{ r } 1"
+        },
+        {
+          "explanation": "How many 2s go into 14? 7 exactly.",
+          "expression": "14 ÷ 2 = 7",
+          "latex": "14 \\div 2 = 7"
+        },
+        {
+          "explanation": "Put the decimal point in the answer in line with the point in 19.94: 9.97."
+        },
+        {
+          "explanation": "So 19.94 ÷ 2 = 9.97.",
+          "expression": "19.94 ÷ 2 = 9.97",
+          "latex": "19.94 \\div 2 = 9.97"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 997,
+          "decimalPlaces": 3
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 997,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1794,
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          [
+            1994,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
     }
   ]
 }
