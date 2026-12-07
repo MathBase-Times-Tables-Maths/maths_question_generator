@@ -102,6 +102,14 @@ final class MathsGenerator {
   /// topic runs out of distinct questions, repeats are allowed again, spread
   /// evenly, so this never fails or loops forever.
   ///
+  /// [seenKeys] avoids repeats across calls (spec §7.6, D75): questions
+  /// whose [repeatKey] is in it are skipped, and the keys of the questions
+  /// returned are added to it, so passing the same set to every call keeps a
+  /// learner from seeing a question twice. It must be modifiable. If every
+  /// remaining question has been seen, this call stops avoiding them (it
+  /// still avoids repeats within the batch when [unique] is true). Without
+  /// [seenKeys] the questions are exactly as before.
+  ///
   /// Throws an [ArgumentError] if [count] is negative or no generator is
   /// registered for [topic].
   List<Question> generateMany(
@@ -109,6 +117,7 @@ final class MathsGenerator {
     Difficulty difficulty, {
     required int count,
     bool unique = true,
+    Set<String>? seenKeys,
   }) {
     if (count < 0) {
       throw ArgumentError.value(count, 'count', 'must not be negative');
@@ -116,18 +125,31 @@ final class MathsGenerator {
     final generator = registry[topic];
     final result = <Question>[];
     final seen = <String>{};
+    var avoidHistory = seenKeys != null;
     var repeats = 0;
     while (result.length < count) {
       final question =
           _build(generator, difficulty, _takeIndex(topic, difficulty));
-      if (unique) {
-        final key = generator.dedupeKey(question);
-        if (seen.contains(key)) {
+      if (unique || seenKeys != null) {
+        final key = _repeatKey(generator, question);
+        bool isRepeat() =>
+            (unique && seen.contains(key)) ||
+            (avoidHistory && seenKeys!.contains(key));
+        if (isRepeat()) {
           if (++repeats < maxConsecutiveRepeats) continue;
-          // The pool is used up: start a new round of distinct questions.
-          seen.clear();
+          repeats = 0;
+          if (avoidHistory) {
+            // Every remaining question has been seen before: allow them
+            // again, but still not twice in this batch.
+            avoidHistory = false;
+            if (isRepeat()) continue;
+          } else {
+            // The pool is used up: start a new round of distinct questions.
+            seen.clear();
+          }
         }
         seen.add(key);
+        seenKeys?.add(key);
         repeats = 0;
       }
       result.add(question);
@@ -141,7 +163,8 @@ final class MathsGenerator {
   /// Questions are generated topic by topic in the map's order, each topic
   /// using its own counter. When [shuffle] is true (the default), the quiz is
   /// shuffled deterministically from the questions' ids. [unique] works as in
-  /// [generateMany], per topic.
+  /// [generateMany], per topic, and so does [seenKeys], shared by all the
+  /// topics.
   ///
   /// Throws an [ArgumentError] if a count is negative or a topic has no
   /// generator.
@@ -150,6 +173,7 @@ final class MathsGenerator {
     required Difficulty difficulty,
     bool shuffle = true,
     bool unique = true,
+    Set<String>? seenKeys,
   }) {
     for (final MapEntry(key: topic, value: count)
         in questionsPerTopic.entries) {
@@ -165,7 +189,13 @@ final class MathsGenerator {
     final quiz = [
       for (final MapEntry(key: topic, value: count)
           in questionsPerTopic.entries)
-        ...generateMany(topic, difficulty, count: count, unique: unique),
+        ...generateMany(
+          topic,
+          difficulty,
+          count: count,
+          unique: unique,
+          seenKeys: seenKeys,
+        ),
     ];
     if (shuffle && quiz.length > 1) {
       SeededRandom(fnv1a32(quiz.map((q) => q.id).join(','))).shuffle(quiz);
@@ -199,6 +229,22 @@ final class MathsGenerator {
       config.copyWith(seed: parsed.seed, allowNegatives: parsed.allowNegatives),
     );
   }
+
+  /// The key that marks [question] as a repeat (spec §7.6, D75): its topic
+  /// id, `|`, and the generator's `dedupeKey` (the prompt for most topics).
+  ///
+  /// Two questions with the same key count as the same question, whatever
+  /// their difficulty or seed. Keys depend on the wording, so questions in
+  /// another language (other [MathsStrings]) have other keys. Store these
+  /// keys to remember what a learner has seen and pass them as `seenKeys`.
+  ///
+  /// Throws an [ArgumentError] if no generator is registered for the
+  /// question's topic.
+  String repeatKey(Question question) =>
+      _repeatKey(registry.byId(question.topicId), question);
+
+  static String _repeatKey(QuestionGenerator generator, Question question) =>
+      '${generator.topic.id}|${generator.dedupeKey(question)}';
 
   /// The index the next [generate] call for [topic] and [difficulty] will
   /// use.

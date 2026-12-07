@@ -123,6 +123,10 @@ Dart VM, the web (dart2js and Wasm) and Flutter.
 - `generateMany` and `generateQuiz` skip repeats within a call by default
   (`unique: true`). If a topic runs out of distinct questions, repeats come
   back evenly instead of failing.
+- To avoid repeats across calls, keep one set and pass it as `seenKeys`.
+  Each call skips the questions in it and adds the ones it returns, so a
+  learner pressing "new questions" again and again never sees one twice
+  until a topic runs out. `gen.repeatKey(question)` gives the key to store.
 
 ## CLI
 
@@ -225,7 +229,7 @@ worksheets:
 
 ## Roadmap
 
-Ideas for after 0.1.0 (spec §17):
+Ideas for future versions (spec §17):
 
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
@@ -236,7 +240,6 @@ Ideas for after 0.1.0 (spec §17):
   including answer checking that understands each locale's numbers.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tags (for example UK National Curriculum year groups).
-- Repeat avoidance across calls (a `seenKeys` parameter).
 - CLI flags for generator options (times tables, currency, word contexts).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG test vectors and
   golden files.

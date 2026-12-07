@@ -76,6 +76,7 @@
 | D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content", sent to the repository maintainers (this needs "Reported content" turned on in the repository's moderation settings), and no email address is published. | Confirmed (before M8) | §12 |
 | D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`); tests fail if they are out of date or if the quick start no longer prints what its comments say. Line endings are LF everywhere (`.gitattributes`). | Confirmed (before M8) | §12 |
 | D74 | The worksheets website (`worksheets.mathslikeanengineer.com`, which replaces the earlier D66–D73) is a separate project in a private repository, because it will carry ads and its code should not be freely reusable. It depends on this package like any other user. This repository keeps only the library and the CLI; the website's own decisions live in its repository. | Confirmed (before M9) | §15 |
+| D75 | Repeat avoidance across calls: an optional `seenKeys` set on `generateMany` and `generateQuiz`, filled in with the keys of the questions returned (agreed with the maintainer over a read-only set), and `MathsGenerator.repeatKey(question)` = `topicId|dedupeKey`, without the difficulty. When everything left has been seen, the call allows those questions again rather than failing. Not breaking: without `seenKeys` every seed gives the same questions. The CLI gets no option for it. | Confirmed | §7.6 |
 
 ---
 
@@ -531,10 +532,10 @@ id           = 'v1:<seed>:<topicPart>:<difficulty.name>:<index>'   (+ ':neg' whe
 2. If the key was already seen in this call, skip the question. The counter still advances.
 3. After **50 skips in a row**, treat the pool as exhausted. Clear the seen-set and continue. Each distinct question then appears once before any appears twice, so the call never throws and never loops forever.
 4. `generateQuiz` removes repeats per topic within the call. A single `generate()` does not check for repeats.
-5. There is no repeat checking across separate calls (documented).
+5. **Across calls (D75):** `generateMany` and `generateQuiz` take an optional, modifiable `Set<String> seenKeys`. A question whose `repeatKey` is in it is skipped like a repeat within the batch, and the key of every question returned is added to it, so one set passed to every call remembers what a learner has seen. After 50 skips in a row, the call stops avoiding the history (still avoiding repeats within the batch when `unique` is true), then, if needed, clears the batch's seen-set as in step 3. `seenKeys` works with `unique: false` too. Without it, or with an empty set, the questions are exactly as before.
 6. `unique: false` uses consecutive indices.
 
-Default key: `prompt`. Built-in word problems override it to use only their numbers, ignoring names and items. `3 × 4` and `4 × 3` are **not** repeats.
+Default key: `prompt`. Built-in word problems override it to use only their numbers, ignoring names and items. `3 × 4` and `4 × 3` are **not** repeats. `MathsGenerator.repeatKey(question)` is `topicId|dedupeKey`: the difficulty and seed are not part of it, and it depends on the wording, so another `MathsStrings` gives other keys.
 
 ### 7.7 Generator options and variants (D13)
 
@@ -858,6 +859,5 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.
-- Repeat avoidance across calls (`seenKeys` parameter).
 - CLI flags for generator options (times tables, currency, word-problem contexts) (D63).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG known-answer vectors and golden files.

@@ -5,6 +5,14 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+- `generateMany` and `generateQuiz` take an optional `seenKeys` set to avoid
+  repeats across calls: questions in it are skipped, and the keys of the
+  questions returned are added to it. `MathsGenerator.repeatKey(question)`
+  gives a question's key (D75). Without `seenKeys`, every seed gives the same
+  questions as before.
+
 ## 0.2.0
 
 Breaking only for custom `MathsStrings` implementations; the questions for
