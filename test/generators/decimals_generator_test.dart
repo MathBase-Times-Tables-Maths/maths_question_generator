@@ -71,8 +71,8 @@ void main() {
           case Difficulty.easy:
             expect(kind, anyOf('add', 'subtract'));
             expect((da, db), (1, 1));
-            expect(sa, inInclusiveRange(1, 99));
-            expect(sb, inInclusiveRange(1, 99));
+            expect(sa, inInclusiveRange(11, 99));
+            expect(sb, inInclusiveRange(11, 99));
             if (kind == 'add') {
               expect(sa % 10 + sb % 10, greaterThan(10), reason: q.id);
             } else {
@@ -225,7 +225,7 @@ void main() {
       test('÷ 100: moved one place too far or too few', () {
         expect(
           candidates('divide', (1781, 0), (100, 0), DecimalAnswer(1781, 2)),
-          containsAllInOrder(['1.781', '178.1', '0.1781']),
+          containsAllInOrder(['1.781', '178.1', '0.1781', '0.01781']),
         );
       });
 
@@ -252,6 +252,21 @@ void main() {
           candidates('divide', (72, 1), (4, 0), DecimalAnswer(18, 1)),
           containsAllInOrder(['0.18', '3.2']),
         );
+      });
+
+      test('no choice ends in 0 or is whole, even with the most choices', () {
+        for (final d in Difficulty.values) {
+          for (final q in sample(Topic.decimals, d,
+              count: 500,
+              allowNegatives: true,
+              distractorCount: GeneratorConfig.maxDistractors)) {
+            for (final x in q.distractors) {
+              final shown = x.display;
+              expect(shown, contains('.'), reason: q.id);
+              expect(shown, isNot(endsWith('0')), reason: q.id);
+            }
+          }
+        }
       });
 
       test('candidates never end in 0', () {

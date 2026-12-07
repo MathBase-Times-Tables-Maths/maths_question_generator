@@ -109,8 +109,8 @@ final class DecimalsGenerator extends QuestionGenerator {
     final rng = ctx.rng;
     final (a, b) = ctx.retry(
       () {
-        final a = rng.nextIntInRange(12, 99);
-        final b = rng.nextIntInRange(1, a - 1);
+        final a = rng.nextIntInRange(21, 99);
+        final b = rng.nextIntInRange(11, a - 1);
         return a % 10 != 0 && b % 10 != 0 && a % 10 < b % 10 ? (a, b) : null;
       },
       what: 'an exchange in the tenths',
@@ -195,9 +195,9 @@ final class DecimalsGenerator extends QuestionGenerator {
       what: 'a non-zero last digit',
     );
     // Multiplying: the answer keeps 1 or 2 decimal places. Dividing: the
-    // number has 0 or 1 decimal places.
+    // number has 0 to 2 decimal places.
     final places =
-        multiply ? power + rng.nextIntInRange(1, 2) : rng.nextIntInRange(0, 1);
+        multiply ? power + rng.nextIntInRange(1, 2) : rng.nextIntInRange(0, 2);
     final number = (digits, places);
     final factor = _pow10(power);
     final question =
@@ -370,15 +370,16 @@ final class DecimalsGenerator extends QuestionGenerator {
   ///   the point (4.5 + 2.37 → 2.82), no carry or exchange (3.4 + 2.7 →
   ///   5.1), the other operation, then the point one place out.
   /// - × or ÷ by 10, 100 or 1,000: digits moved the wrong way, one place
-  ///   too far, one place too few, two places too far.
+  ///   too few or too far, two places out, not at all, three places out.
   /// - Multiplying: the whole number and decimal parts multiplied
   ///   separately (3.4 × 6 → 18.24), the point one place out either way
-  ///   (0.3 × 0.4 → 1.2 or 0.012), added instead.
+  ///   (0.3 × 0.4 → 1.2 or 0.012), added instead, the point two places out.
   /// - Dividing by a whole number: the point one place out either way,
-  ///   subtracted instead.
+  ///   subtracted instead, the point two places out.
   ///
-  /// Then off by one in the last decimal place. A sign error comes first
-  /// for a negative answer.
+  /// Then off by one in the last decimal place, and last nearby values in
+  /// the last decimal place that do not end in 0, which the engine would
+  /// otherwise fill in. A sign error comes first for a negative answer.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final (kind, (sa, da), (sb, db)) = _read(question);
@@ -406,29 +407,23 @@ final class DecimalsGenerator extends QuestionGenerator {
               _decimal(_sameSign(v, r), places),
             _decimal(x + y, places),
           ],
-        'multiply' when shift => [
-            _decimal(sa, da + _placesOf(sb)),
-            _decimal(r, rp - 1),
-            _decimal(r, rp + 1),
-            _decimal(r, rp - 2),
-          ],
-        'divide' when shift => [
-            _decimal(sa, da - _placesOf(sb)),
-            _decimal(r, rp + 1),
-            _decimal(r, rp - 1),
-            _decimal(r, rp + 2),
-          ],
+        'multiply' when shift => _missedShifts(r, rp, _placesOf(sb), 1),
+        'divide' when shift => _missedShifts(r, rp, _placesOf(sb), -1),
         'multiply' => [
             ..._separateParts((sa, da), (sb, db)),
             ..._separateParts((sb, db), (sa, da)),
             _decimal(r, rp - 1),
             _decimal(r, rp + 1),
             _decimal(x + y, places),
+            _decimal(r, rp - 2),
+            _decimal(r, rp + 2),
           ],
         _ => [
             _decimal(r, rp + 1),
             _decimal(r, rp - 1),
-            _decimal(x - y, places),
+            _decimal((x - y).abs(), places),
+            _decimal(r, rp + 2),
+            _decimal(r, rp - 2),
           ],
       },
       if (kind == 'add' || kind == 'subtract') ...[
@@ -436,11 +431,36 @@ final class DecimalsGenerator extends QuestionGenerator {
         _decimal(r, rp - 1),
       ],
       _decimal(offByOne(r, ctx.rng), rp),
+      // Nearby values, so the engine never has to fill in values such as
+      // 7.0 that end in 0 and give themselves away.
+      for (final d in const [2, 3, 4, 11, 12, 13, 21, 22, 23]) ...[
+        _decimal(r + d, rp),
+        _decimal(r - d, rp),
+      ],
     ];
     return [
       for (final c in candidates)
         if (c != null) c,
     ];
+  }
+
+  /// The digits of the answer [r] (with [rp] decimal places) moved the
+  /// wrong number of places when multiplying ([sign] 1) or dividing
+  /// ([sign] −1) by 10^[power]: the wrong way, one place too few or too
+  /// far, two places out, not at all, three places out.
+  static List<DecimalAnswer?> _missedShifts(
+    int r,
+    int rp,
+    int power,
+    int sign,
+  ) {
+    // How many more decimal places each mistake leaves than the answer has,
+    // when multiplying.
+    final extra = <int>[];
+    for (final e in [2 * power, -1, 1, -2, 2, power, -3, 3]) {
+      if (e != 0 && !extra.contains(e)) extra.add(e);
+    }
+    return [for (final e in extra) _decimal(r, rp + sign * e)];
   }
 
   /// The whole-number and decimal parts of [a] multiplied by the whole

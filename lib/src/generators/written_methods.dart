@@ -34,7 +34,8 @@ Object placeValueTerm(int scaled, int decimalPlaces) {
 }
 
 /// Writes column addition of [a] + [b] (both non-negative), one step per
-/// column, starting with the ones.
+/// column, starting with the rightmost column: the ones, or with
+/// [decimalPlaces] the smallest decimal place.
 ///
 /// With [decimalPlaces], [a] and [b] are scaled by 10^[decimalPlaces] and
 /// lined up on the decimal point, so the first columns are the tenths,
