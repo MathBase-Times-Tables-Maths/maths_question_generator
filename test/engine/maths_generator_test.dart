@@ -250,10 +250,38 @@ void main() {
 
   group('repeats across calls (spec §7.6, D75)', () {
     test('an empty or missing history changes nothing', () {
-      final plain = fakeGenerator().generateMany(_addition, _easy, count: 20);
-      final empty = fakeGenerator()
-          .generateMany(_addition, _easy, count: 20, seenKeys: <String>{});
-      expect(empty.map((q) => q.id), plain.map((q) => q.id));
+      for (final (topic, count, unique) in [
+        (_addition, 20, true),
+        (_tiny, 9, true), // runs out of questions
+        (_tiny, 5, false),
+      ]) {
+        final plain = fakeGenerator()
+            .generateMany(topic, _easy, count: count, unique: unique);
+        final gen = fakeGenerator();
+        final empty = gen.generateMany(topic, _easy,
+            count: count, unique: unique, seenKeys: <String>{});
+        expect(empty.map((q) => q.id), plain.map((q) => q.id),
+            reason: '${topic.id} $count $unique');
+        final next = fakeGenerator()
+          ..generateMany(topic, _easy, count: count, unique: unique);
+        expect(gen.nextIndexFor(topic, _easy), next.nextIndexFor(topic, _easy));
+      }
+    });
+
+    test('the history is only changed when the whole call succeeds', () {
+      final seen = <String>{'kept'};
+      final gen = fakeGenerator();
+      expect(
+        () => gen.generateQuiz({_addition: 3, const CustomTopic('nope'): 1},
+            difficulty: _easy, seenKeys: seen),
+        throwsArgumentError,
+      );
+      expect(seen, {'kept'});
+      expect(
+        () => gen.generateMany(_addition, _easy,
+            count: 2, seenKeys: const <String>{}),
+        throwsUnsupportedError,
+      );
     });
 
     test('questions seen before are skipped, and new ones are recorded', () {
@@ -290,6 +318,13 @@ void main() {
       final seen = <String>{};
       fakeGenerator().generateMany(_tiny, _easy, count: 3, seenKeys: seen);
       expect(seen, hasLength(3));
+      // Some questions are new, the rest seen: the new ones come first.
+      final partial = {seen.first};
+      final mixed = fakeGenerator()
+          .generateMany(_tiny, _easy, count: 3, seenKeys: partial);
+      final gen = fakeGenerator();
+      expect(mixed.take(2).map(gen.repeatKey), isNot(contains(seen.first)));
+      expect(mixed.map((q) => q.prompt).toSet(), hasLength(3));
       final again =
           fakeGenerator().generateMany(_tiny, _easy, count: 3, seenKeys: seen);
       expect(again, hasLength(3));
@@ -304,14 +339,27 @@ void main() {
       expect(counts.values, everyElement(3));
     });
 
-    test('unique: false still avoids the history while it can', () {
+    test('unique: false still avoids the history, but not the batch', () {
       final seen = <String>{};
       final first =
           fakeGenerator().generateMany(_tiny, _easy, count: 1, seenKeys: seen);
       final rest = fakeGenerator()
-          .generateMany(_tiny, _easy, count: 4, unique: false, seenKeys: seen);
-      expect(rest, hasLength(4));
-      expect(rest.first.prompt, isNot(first.single.prompt));
+          .generateMany(_tiny, _easy, count: 6, unique: false, seenKeys: seen);
+      expect(rest, hasLength(6));
+      expect(rest.map((q) => q.prompt), isNot(contains(first.single.prompt)));
+      // Repeats within the batch are allowed, so the other two recur.
+      expect(rest.map((q) => q.prompt).toSet(), hasLength(2));
+    });
+
+    test('a mostly seen pool still prefers the unseen questions', () {
+      // 1,000 distinct additions; 980 of them already seen.
+      final gen = fakeGenerator();
+      final pool = gen.generateMany(_addition, _easy, count: 1000);
+      final seen = {for (final q in pool.skip(20)) gen.repeatKey(q)};
+      final unseen = {for (final q in pool.take(20)) gen.repeatKey(q)};
+      final batch = fakeGenerator()
+          .generateMany(_addition, _easy, count: 5, seenKeys: seen);
+      expect(batch.map(gen.repeatKey).every(unseen.contains), isTrue);
     });
 
     test('generateQuiz shares one history between its topics', () {

@@ -103,12 +103,14 @@ final class MathsGenerator {
   /// evenly, so this never fails or loops forever.
   ///
   /// [seenKeys] avoids repeats across calls (spec §7.6, D75): questions
-  /// whose [repeatKey] is in it are skipped, and the keys of the questions
-  /// returned are added to it, so passing the same set to every call keeps a
-  /// learner from seeing a question twice. It must be modifiable. If every
-  /// remaining question has been seen, this call stops avoiding them (it
-  /// still avoids repeats within the batch when [unique] is true). Without
-  /// [seenKeys] the questions are exactly as before.
+  /// whose [repeatKey] is in it are skipped, and once the call succeeds the
+  /// keys of the questions returned are added to it, so passing the same set
+  /// to every call keeps a learner from seeing a question twice. It must be
+  /// modifiable. A question seen before is let through only after
+  /// [maxConsecutiveRepeats] seen ones in a row, which in practice means the
+  /// topic has run out of new questions; this costs about that many skipped
+  /// questions each time. Without [seenKeys], or with an empty set, the
+  /// questions are exactly as before.
   ///
   /// Throws an [ArgumentError] if [count] is negative or no generator is
   /// registered for [topic].
@@ -122,35 +124,65 @@ final class MathsGenerator {
     if (count < 0) {
       throw ArgumentError.value(count, 'count', 'must not be negative');
     }
+    final added = <String>{};
+    final result = _generateMany(
+      topic,
+      difficulty,
+      count: count,
+      unique: unique,
+      history: seenKeys,
+      added: added,
+    );
+    seenKeys?.addAll(added);
+    return result;
+  }
+
+  /// [generateMany] without the checks: [history] is only read, and the keys
+  /// of the questions returned are added to [added].
+  List<Question> _generateMany(
+    TopicKey topic,
+    Difficulty difficulty, {
+    required int count,
+    required bool unique,
+    required Set<String>? history,
+    required Set<String> added,
+  }) {
     final generator = registry[topic];
     final result = <Question>[];
     final seen = <String>{};
-    var avoidHistory = seenKeys != null;
+    // Consecutive skips, and how many of them were only in the history.
     var repeats = 0;
+    var historyOnly = 0;
+    // Whether the next question may be one seen in an earlier call.
+    var allowSeen = false;
     while (result.length < count) {
       final question =
           _build(generator, difficulty, _takeIndex(topic, difficulty));
-      if (unique || seenKeys != null) {
+      if (unique || history != null) {
         final key = _repeatKey(generator, question);
-        bool isRepeat() =>
-            (unique && seen.contains(key)) ||
-            (avoidHistory && seenKeys!.contains(key));
-        if (isRepeat()) {
+        final inBatch = unique && seen.contains(key);
+        final inHistory = !allowSeen && (history?.contains(key) ?? false);
+        if (inBatch || inHistory) {
+          if (!inBatch) historyOnly++;
           if (++repeats < maxConsecutiveRepeats) continue;
-          repeats = 0;
-          if (avoidHistory) {
-            // Every remaining question has been seen before: allow them
-            // again, but still not twice in this batch.
-            avoidHistory = false;
-            if (isRepeat()) continue;
-          } else {
-            // The pool is used up: start a new round of distinct questions.
+          // Out of new questions.
+          if (inBatch) {
+            if (historyOnly > 0 && !allowSeen) {
+              // Some questions not yet in this batch were seen in an
+              // earlier call: let one of those through first.
+              allowSeen = true;
+              repeats = historyOnly = 0;
+              continue;
+            }
+            // Everything is in this batch: start a new round.
             seen.clear();
           }
+          // Otherwise this one was only seen in an earlier call: let it in.
         }
         seen.add(key);
-        seenKeys?.add(key);
-        repeats = 0;
+        added.add(key);
+        repeats = historyOnly = 0;
+        allowSeen = false;
       }
       result.add(question);
     }
@@ -164,7 +196,7 @@ final class MathsGenerator {
   /// using its own counter. When [shuffle] is true (the default), the quiz is
   /// shuffled deterministically from the questions' ids. [unique] works as in
   /// [generateMany], per topic, and so does [seenKeys], shared by all the
-  /// topics.
+  /// topics; it is only changed if the whole quiz is made.
   ///
   /// Throws an [ArgumentError] if a count is negative or a topic has no
   /// generator.
@@ -186,17 +218,20 @@ final class MathsGenerator {
       }
       registry.byId(topic.id); // fail before generating anything
     }
+    final added = <String>{};
     final quiz = [
       for (final MapEntry(key: topic, value: count)
           in questionsPerTopic.entries)
-        ...generateMany(
+        ..._generateMany(
           topic,
           difficulty,
           count: count,
           unique: unique,
-          seenKeys: seenKeys,
+          history: seenKeys,
+          added: added,
         ),
     ];
+    seenKeys?.addAll(added);
     if (shuffle && quiz.length > 1) {
       SeededRandom(fnv1a32(quiz.map((q) => q.id).join(','))).shuffle(quiz);
     }
