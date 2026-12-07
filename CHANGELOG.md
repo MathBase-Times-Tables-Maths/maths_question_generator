@@ -12,6 +12,22 @@ questions generated for a given seed is breaking and bumps the minor version.
   questions returned are added to it. `MathsGenerator.repeatKey(question)`
   gives a question's key (D75). Without `seenKeys`, every seed gives the same
   questions as before.
+- New topic: **decimals** (`Topic.decimals`, `DecimalsGenerator`, D76).
+  Easy: add and subtract with 1 decimal place. Medium: × and ÷ by 10, 100
+  and 1,000, and add and subtract with 1 and 2 decimal places. Hard: a
+  decimal × a whole number or a decimal, and a decimal ÷ a whole number.
+  Worked steps use the column method lined up on the decimal point, and the
+  wrong answers come from real mistakes such as digits lined up on the right
+  (4.5 + 2.37 → 2.82) and the point in the wrong place (0.3 × 0.4 → 1.2).
+- **Breaking:** `Topic` gains the value `decimals`, so an exhaustive
+  `switch` over `Topic` needs a new case. The questions for every existing
+  topic and seed are unchanged.
+- `MathsStrings` gains `describeDecimals`, `stepLineUpPoints`,
+  `stepPadWithZeros`, `stepMoveDigits`, `stepIgnorePoints`,
+  `stepCountDecimalPlaces` and `stepDivisionPoint`, with English text in
+  `EnglishMathsStrings`; `placeName` now also names the decimal columns
+  (−1 is the tenths). `EnglishMathsStrings.topicName('decimals')` is
+  `Decimals`.
 
 ## 0.2.0
 

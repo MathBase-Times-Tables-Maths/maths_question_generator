@@ -10,6 +10,7 @@ import '../core/seeded_random.dart';
 import '../core/solution_step.dart';
 import '../core/topic.dart';
 import '../generators/addition_generator.dart';
+import '../generators/decimals_generator.dart';
 import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
 import '../generators/linear_equations_generator.dart';
@@ -396,10 +397,7 @@ final class MathsGenerator {
 }
 
 /// The generators registered by default, with default options: one per
-/// built-in [Topic] that is available so far.
-///
-/// The arithmetic topics, fractions, percentages, order of operations and
-/// linear equations are available; word problems arrive later in M6.
+/// built-in [Topic], in the order of [Topic.values].
 List<QuestionGenerator> builtInGenerators() => [
       const AdditionGenerator(),
       SubtractionGenerator(),
@@ -411,4 +409,5 @@ List<QuestionGenerator> builtInGenerators() => [
       const OrderOfOperationsGenerator(),
       const LinearEquationsGenerator(),
       WordProblemsGenerator(),
+      const DecimalsGenerator(),
     ];

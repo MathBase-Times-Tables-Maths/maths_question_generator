@@ -132,6 +132,7 @@ void main() {
         Topic.orderOfOperations: 'order_of_operations',
         Topic.linearEquations: 'linear_equations',
         Topic.wordProblems: 'word_problems',
+        Topic.decimals: 'decimals',
       });
     });
 
