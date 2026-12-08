@@ -53,7 +53,7 @@ final json = q.toJson(); // and Question.fromJson(json)
 
 All topics are built in: arithmetic (addition, subtraction, multiplication,
 division and times tables), fractions, percentages, order of operations,
-linear equations and word problems. See
+linear equations, word problems and decimals. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -73,12 +73,14 @@ Generated from each generator's `describe()`:
 | `order_of_operations` | Two operations where × or ÷ comes first (3 + 4 × 2). | Three operations with one pair of brackets ((3 + 4) × 2 − 5). | Five or six operations with nested brackets, squares and cubes. |
 | `linear_equations` | Solve x + a = b and x − a = b. | Solve two-step equations such as 3x + 5 = 20. | Solve equations with x on both sides, such as 5x + 3 = 2x + 12. |
 | `word_problems` | One-step + or − stories with numbers up to 20. | Two-step stories with numbers up to 100, including × and ÷. | Multi-step stories about money (change, two items), time (clock times, lengths of time) and measures (g/kg, ml/l, cm/m). |
+| `decimals` | Add or subtract numbers with 1 decimal place, carrying or exchanging (3.4 + 2.7). | Multiply or divide by 10, 100 or 1,000, and add or subtract numbers with 1 and 2 decimal places (4.5 + 2.37). | Multiply a decimal by a whole number or a decimal (0.3 × 0.4), and divide a decimal by a whole number (7.2 ÷ 4). |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
 (medium and hard) and multiplication (hard) sometimes use negative numbers;
-order of operations may have negative numbers and results, and linear
-equations have x from −12 to 12 with negative coefficients and constants.
+order of operations may have negative numbers and results, linear
+equations have x from −12 to 12 with negative coefficients and constants,
+and decimal subtraction (medium) sometimes has a negative answer.
 Linear equation answers are shown as `x = 5`; `5` is accepted too.
 
 The arithmetic and times-tables generators take options. For example, to practise only the 7
@@ -123,6 +125,10 @@ Dart VM, the web (dart2js and Wasm) and Flutter.
 - `generateMany` and `generateQuiz` skip repeats within a call by default
   (`unique: true`). If a topic runs out of distinct questions, repeats come
   back evenly instead of failing.
+- To avoid repeats across calls, keep one set and pass it as `seenKeys`.
+  Each call skips the questions in it and adds the ones it returns, so a
+  learner pressing "new questions" again and again never sees one twice
+  until a topic runs out. `gen.repeatKey(question)` gives the key to store.
 
 ## CLI
 
@@ -215,7 +221,7 @@ worksheets:
 
 | | `maths_question_generator` | `random_math_quiz` |
 |---|---|---|
-| Topics | 10, from times tables to linear equations and word problems | +, −, ×, ÷ on integers, fractions and decimals |
+| Topics | 11, from times tables to linear equations, word problems and decimals | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
 | Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …) | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |
@@ -225,18 +231,17 @@ worksheets:
 
 ## Roadmap
 
-Ideas for after 0.1.0 (spec §17):
+Ideas for future versions (spec §17):
 
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
 - Adaptive difficulty from a learner's answer history.
-- More topics: decimals, ratio, area and perimeter, angles, simple
-  statistics, negative numbers and BIDMAS with indices.
+- More topics: ratio, area and perimeter, angles, simple statistics,
+  negative numbers and BIDMAS with indices.
 - Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`,
   including answer checking that understands each locale's numbers.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tags (for example UK National Curriculum year groups).
-- Repeat avoidance across calls (a `seenKeys` parameter).
 - CLI flags for generator options (times tables, currency, word contexts).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG test vectors and
   golden files.

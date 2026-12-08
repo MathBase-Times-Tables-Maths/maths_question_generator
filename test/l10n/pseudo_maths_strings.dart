@@ -98,6 +98,29 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepExchange(top, bottom, fromPower, toPower));
 
   @override
+  String stepLineUpPoints() => _w(super.stepLineUpPoints());
+
+  @override
+  String stepPadWithZeros(String number, String padded, int places) =>
+      _w(super.stepPadWithZeros(number, padded, places));
+
+  @override
+  String stepMoveDigits(String power, int places, {required bool multiply}) =>
+      _w(super.stepMoveDigits(power, places, multiply: multiply));
+
+  @override
+  String stepIgnorePoints(String calculation) =>
+      _w(super.stepIgnorePoints(calculation));
+
+  @override
+  String stepCountDecimalPlaces(int places, String result) =>
+      _w(super.stepCountDecimalPlaces(places, result));
+
+  @override
+  String stepDivisionPoint(String dividend, String result) =>
+      _w(super.stepDivisionPoint(dividend, result));
+
+  @override
   String stepSwapForNegative(String smaller, String larger) =>
       _w(super.stepSwapForNegative(smaller, larger));
 
@@ -401,6 +424,11 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   @override
   String describeLinearEquations(Difficulty difficulty) =>
       _w(super.describeLinearEquations(difficulty));
+
+  @override
+  String describeDecimals(Difficulty difficulty) =>
+      _w(super.describeDecimals(difficulty));
+
   @override
   ItemNoun itemNoun(String key) {
     final noun = super.itemNoun(key);

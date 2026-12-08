@@ -76,6 +76,8 @@
 | D64 | The Code of Conduct (Contributor Covenant 2.1) names the maintainers of the MathBase-Times-Tables-Maths GitHub organization as its contact: reports go through GitHub's "Report content", sent to the repository maintainers (this needs "Reported content" turned on in the repository's moderation settings), and no email address is published. | Confirmed (before M8) | §12 |
 | D65 | The coverage badge is Codecov's. CI uploads `coverage/lcov.info` when a `CODECOV_TOKEN` secret is set and skips the upload otherwise; the 90% minimum stays enforced by `tool/check_coverage.dart`. The README's topics table and quick start are generated (`tool/update_readme.dart`); tests fail if they are out of date or if the quick start no longer prints what its comments say. Line endings are LF everywhere (`.gitattributes`). | Confirmed (before M8) | §12 |
 | D74 | The worksheets website (`worksheets.mathslikeanengineer.com`, which replaces the earlier D66–D73) is a separate project in a private repository, because it will carry ads and its code should not be freely reusable. It depends on this package like any other user. This repository keeps only the library and the CLI; the website's own decisions live in its repository. | Confirmed (before M9) | §15 |
+| D75 | Repeat avoidance across calls: an optional `seenKeys` set on `generateMany` and `generateQuiz`, filled in with the keys of the questions returned (agreed with the maintainer over a read-only set), and `MathsGenerator.repeatKey(question)` = `topicId|dedupeKey`, without the difficulty. The set is only read during the call and updated when it succeeds. When everything left has been seen, a seen question is let in after 50 skips in a row, rather than failing. Not breaking: without `seenKeys` every seed gives the same questions. The CLI gets no option for it. | Confirmed | §7.6 |
+| D76 | New topic **decimals** (`Topic.decimals`, id `decimals`, added after `wordProblems` so existing values keep their order). Easy: + or − of numbers 1.1–9.9 with 1 decimal place; addition carries from the tenths, subtraction exchanges. Medium: × or ÷ by 10, 100 or 1,000 (multiplying leaves 1 or 2 decimal places; a number divided has 0 to 2), or + and − of a number with 1 decimal place and one with 2 (below 100). Hard: a decimal × 2–9, a decimal ÷ 2–9 with an exact answer below 100, or a 1-place decimal × 0.2–0.9. Answers are `DecimalAnswer`s that never end in 0 and are never whole numbers. With `allowNegatives`, about 25% of medium subtractions have a negative answer (hard has no subtraction). Steps use the column method lined up on the point (the column helpers take `decimalPlaces`, and `placeName` names the tenths, hundredths…), "moves every digit" for powers of ten, and "leave out the points, then count the decimal places" for × and ÷. Distractors in §9. Existing questions for a seed do not change; the golden file only gains decimals entries. Adding an enum value breaks exhaustive `switch`es over `Topic` in user code, so it ships in a minor version before 1.0. | Confirmed (0.3.0) | §8, §9 |
 
 ---
 
@@ -243,7 +245,8 @@ enum Topic implements TopicKey {
   percentages('percentages'),
   orderOfOperations('order_of_operations'),
   linearEquations('linear_equations'),
-  wordProblems('word_problems');
+  wordProblems('word_problems'),
+  decimals('decimals');
 
   const Topic(this.id);
   @override
@@ -531,10 +534,10 @@ id           = 'v1:<seed>:<topicPart>:<difficulty.name>:<index>'   (+ ':neg' whe
 2. If the key was already seen in this call, skip the question. The counter still advances.
 3. After **50 skips in a row**, treat the pool as exhausted. Clear the seen-set and continue. Each distinct question then appears once before any appears twice, so the call never throws and never loops forever.
 4. `generateQuiz` removes repeats per topic within the call. A single `generate()` does not check for repeats.
-5. There is no repeat checking across separate calls (documented).
+5. **Across calls (D75):** `generateMany` and `generateQuiz` take an optional, modifiable `Set<String> seenKeys`. During the call it is only read: a question whose `repeatKey` is in it is skipped like a repeat, and the keys of the questions returned are added to it only when the whole call succeeds. After 50 skips in a row the pool counts as exhausted: if the current question was only seen in an earlier call, it is let in; if it is already in this batch and some skips were of history-only questions, the next history-only question is let in; otherwise step 3 applies. Avoidance resumes for the following question, so a mostly seen pool still prefers unseen questions. `seenKeys` works with `unique: false` too (the history is avoided, the batch is not). Without it, or with an empty set, the questions and counters are exactly as before.
 6. `unique: false` uses consecutive indices.
 
-Default key: `prompt`. Built-in word problems override it to use only their numbers, ignoring names and items. `3 × 4` and `4 × 3` are **not** repeats.
+Default key: `prompt`. Built-in word problems override it to use only their numbers, ignoring names and items. `3 × 4` and `4 × 3` are **not** repeats. `MathsGenerator.repeatKey(question)` is `topicId|dedupeKey`: the difficulty and seed are not part of it, and it depends on the wording, so another `MathsStrings` gives other keys.
 
 ### 7.7 Generator options and variants (D13)
 
@@ -605,6 +608,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Order of operations** | 2 operations, no brackets; at least one × or ÷ that must come first | 3 operations, one pair of brackets | 4–6 operations, nested brackets, powers (squares base ≤ 12, cubes base ≤ 5) | intermediate and final results may be negative |
 | **Linear equations** | `x + a = b` or `x − a = b`; x, a ∈ 1–20 | `ax ± b = c`; a ∈ 2–10, x ∈ 1–12, b ∈ 1–30 | `ax + b = cx + d`, a ≠ c, a, c ∈ 2–10, integer x ∈ 1–12 | x ∈ −12…12 (≠ 0); negative coefficients allowed |
 | **Word problems** | single-step + or −; values ≤ 20 | two steps; values ≤ 100 | multi-step money (`MoneyAnswer`), time (`DurationAnswer` / `ClockTimeAnswer`) or measures (g/kg, ml/l, cm/m with the answer unit stated in the prompt) | never negative |
+| **Decimals** (D76) | + or − with 1 decimal place, 1.1–9.9; + carries from the tenths, − exchanges | × or ÷ by 10, 100 or 1,000; + or − of a 1-place and a 2-place decimal below 100 | decimal (1–2 places) × 2–9; decimal ÷ 2–9, exact, below 100; 1-place decimal × 0.2–0.9. Answers never end in 0 | medium subtraction may go negative (about 25%) |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -669,6 +673,11 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | 100-minute hour | 1:45 to 2:10 subtracted as decimals (2.10 − 1.45 = 0.65) → 65 minutes (correct: 25 minutes); 1:45 to 3:10 → 1.65 → 1 hour 65 minutes = 125 minutes. Only when the minutes need an exchange. | duration |
 | Forgot to change the hour | 10:50 am + 30 minutes → 10:20 am (correct: 11:20 am); whole hours are still added, so + 90 minutes → 11:20 am | clock time |
 | am/pm error | 3:45 pm → 3:45 am | clock time |
+| Digits lined up on the right (D76) | 4.5 + 2.37 → 2.82 | decimals (+ and − with different numbers of places) |
+| Forgot to carry or exchange across the point (D76) | 3.4 + 2.7 → 5.1; 4.2 − 2.7 → 2.5 | decimals |
+| Digits moved the wrong number of places (D76) | 0.457 × 10 = 4.57 → 0.0457 (wrong way), 0.457 (one place too few, here not at all), 45.7 (one too far); 47.25 ÷ 10 = 4.725 → 472.5 (wrong way); whole-number results are skipped | decimals (× and ÷ by 10, 100, 1,000) |
+| Point in the wrong place (D76) | 0.3 × 0.4 → 1.2 or 0.012; 7.2 ÷ 4 → 0.18 | decimals (× and ÷) |
+| Parts multiplied separately (D76) | 3.4 × 6 → 18.24 (3 × 6 = 18 and 4 × 6 = 24 written side by side) | decimals (1-place decimal × whole number) |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
@@ -692,6 +701,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Times tables | neighbours, wrong operation, digit swap, the other neighbours, off by one; missing factor: product, subtracted, off by one, known factor, product + known factor |
 | Fractions (M6a, D32) | simplify: partially simplified; "what fraction?": part over the rest; + and −: added (or subtracted) denominators, whole parts kept separate for mixed numbers; numerators not converted; denominators multiplied without scaling; whole parts dropped; wrong operation; ×: numerators only (as-is, with each denominator); ÷: not inverted; then for all: upside down, simplified on the top only or the bottom only, sign error for a negative answer. Wrong values are simplified except the forms that are the mistake itself |
 | Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
+| Decimals (D76) | (negative answer: sign error); + and −: digits lined up on the right, no carry or exchange, the other operation, the point one place out; × and ÷ by 10, 100, 1,000: wrong way, one place too few or too far, two places out, not at all, three places out; × whole number or decimal: parts multiplied separately, the point one place out either way, added instead, the point two places out; ÷ whole number: the point one place out either way, subtracted instead, the point two places out; then off by one in the last place; last, nearby values in the last place, so the engine never fills in a value such as 7.0. Candidates that end in 0 or are whole are dropped by the generator |
 
 Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
@@ -854,10 +864,9 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics: decimals, ratio, area and perimeter, angles, simple statistics, negative numbers, BIDMAS with indices.
+- More topics: ratio, area and perimeter, angles, simple statistics, negative numbers, BIDMAS with indices (decimals arrived in 0.3.0, D76).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.
-- Repeat avoidance across calls (`seenKeys` parameter).
 - CLI flags for generator options (times tables, currency, word-problem contexts) (D63).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG known-answer vectors and golden files.

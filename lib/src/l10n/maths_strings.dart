@@ -51,8 +51,9 @@ sealed class MathsStrings {
   // Prompts and worked steps. Numbers and expressions arrive already
   // formatted; these members only supply the words around them.
 
-  /// The name of a place-value column: 0 is the ones, 1 the tens and so on.
-  /// [plural] gives "tens" rather than "ten".
+  /// The name of a place-value column: 0 is the ones, 1 the tens and so on;
+  /// −1 is the tenths, −2 the hundredths and so on. [plural] gives "tens"
+  /// rather than "ten".
   String placeName(int power, {bool plural = true});
 
   /// Asks for the value of [expression], for example `What is 47 + 38?`.
@@ -108,6 +109,30 @@ sealed class MathsStrings {
   /// [bottom], so one unit is exchanged from column [fromPower] down to
   /// column [toPower], through any empty (zero) columns between them.
   String stepExchange(String top, String bottom, int fromPower, int toPower);
+
+  /// Starts a decimal column calculation: line up the decimal points.
+  String stepLineUpPoints();
+
+  /// Writes [number] as [padded], with zeros added so it has [places]
+  /// decimal places like the other number.
+  String stepPadWithZeros(String number, String padded, int places);
+
+  /// Multiplying ([multiply] true) or dividing by [power] (10, 100 or
+  /// 1,000, already formatted) moves every digit [places] places left or
+  /// right.
+  String stepMoveDigits(String power, int places, {required bool multiply});
+
+  /// Works out [calculation] (already formatted) with the decimal points
+  /// left out.
+  String stepIgnorePoints(String calculation);
+
+  /// The numbers being multiplied have [places] decimal places altogether,
+  /// so the answer, [result], has [places] decimal places too.
+  String stepCountDecimalPlaces(int places, String result);
+
+  /// Puts the decimal point of the quotient [result] in line with the point
+  /// in the [dividend].
+  String stepDivisionPoint(String dividend, String result);
 
   /// Explains that [smaller] − [larger] is negative, so the calculation is
   /// done the other way round and the sign changed.
@@ -391,6 +416,9 @@ sealed class MathsStrings {
 
   /// Describes default linear-equation questions at [difficulty].
   String describeLinearEquations(Difficulty difficulty);
+
+  /// Describes default decimals questions at [difficulty].
+  String describeDecimals(Difficulty difficulty);
 
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
@@ -713,10 +741,24 @@ base class EnglishMathsStrings extends MathsStrings {
     'million',
   ];
 
+  static const List<String> _decimalPlacesSingular = [
+    'tenth',
+    'hundredth',
+    'thousandth',
+    'ten-thousandth',
+    'hundred-thousandth',
+    'millionth',
+  ];
+
   @override
   String placeName(int power, {bool plural = true}) {
-    final name =
-        power < _placesSingular.length ? _placesSingular[power] : '10^$power';
+    final name = power < 0
+        ? (-power <= _decimalPlacesSingular.length
+            ? _decimalPlacesSingular[-power - 1]
+            : '10^$power')
+        : power < _placesSingular.length
+            ? _placesSingular[power]
+            : '10^$power';
     return plural ? '${name}s' : name;
   }
 
@@ -790,6 +832,38 @@ base class EnglishMathsStrings extends MathsStrings {
         : ', but there are no ${empty.join(' or ')}, so exchange';
     return '$top is smaller than $bottom$because ${exchanges.join(', then ')}.';
   }
+
+  @override
+  String stepLineUpPoints() => 'Line up the decimal points.';
+
+  @override
+  String stepPadWithZeros(String number, String padded, int places) =>
+      'Write $number as $padded so both numbers have $places decimal '
+      'places.';
+
+  @override
+  String stepMoveDigits(String power, int places, {required bool multiply}) {
+    final verb = multiply ? 'Multiplying' : 'Dividing';
+    final distance = places == 1 ? '1 place' : '$places places';
+    return '$verb by $power moves every digit $distance to the '
+        '${multiply ? 'left' : 'right'}.';
+  }
+
+  @override
+  String stepIgnorePoints(String calculation) =>
+      'Leave out the decimal points and work out $calculation.';
+
+  @override
+  String stepCountDecimalPlaces(int places, String result) {
+    final count = places == 1 ? '1 decimal place' : '$places decimal places';
+    return 'The numbers being multiplied have $count altogether, so the '
+        'answer has $count too: $result.';
+  }
+
+  @override
+  String stepDivisionPoint(String dividend, String result) =>
+      'Put the decimal point in the answer in line with the point in '
+      '$dividend: $result.';
 
   @override
   String stepSwapForNegative(String smaller, String larger) =>
@@ -1220,6 +1294,19 @@ base class EnglishMathsStrings extends MathsStrings {
           'Solve equations with x on both sides, such as 5x + 3 = 2x + 12.',
       };
 
+  @override
+  String describeDecimals(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'Add or subtract numbers with 1 decimal place, carrying or '
+              'exchanging (3.4 + 2.7).',
+        Difficulty.medium =>
+          'Multiply or divide by 10, 100 or 1,000, and add or subtract '
+              'numbers with 1 and 2 decimal places (4.5 + 2.37).',
+        Difficulty.hard =>
+          'Multiply a decimal by a whole number or a decimal (0.3 × 0.4), '
+              'and divide a decimal by a whole number (7.2 ÷ 4).',
+      };
+
   static const Map<String, ItemNoun> _itemNouns = {
     'apple': ItemNoun('apple', 'apples'),
     'banana': ItemNoun('banana', 'bananas'),
@@ -1515,6 +1602,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'order_of_operations' => 'Order of operations',
         'linear_equations' => 'Linear equations',
         'word_problems' => 'Word problems',
+        'decimals' => 'Decimals',
         _ => topicId,
       };
 

@@ -248,6 +248,151 @@ void main() {
     });
   });
 
+  group('repeats across calls (spec §7.6, D75)', () {
+    test('an empty or missing history changes nothing', () {
+      for (final (topic, count, unique) in [
+        (_addition, 20, true),
+        (_tiny, 9, true), // runs out of questions
+        (_tiny, 5, false),
+      ]) {
+        final plain = fakeGenerator()
+            .generateMany(topic, _easy, count: count, unique: unique);
+        final gen = fakeGenerator();
+        final empty = gen.generateMany(topic, _easy,
+            count: count, unique: unique, seenKeys: <String>{});
+        expect(empty.map((q) => q.id), plain.map((q) => q.id),
+            reason: '${topic.id} $count $unique');
+        final next = fakeGenerator()
+          ..generateMany(topic, _easy, count: count, unique: unique);
+        expect(gen.nextIndexFor(topic, _easy), next.nextIndexFor(topic, _easy));
+      }
+    });
+
+    test('the history is only changed when the whole call succeeds', () {
+      final seen = <String>{'kept'};
+      final gen = fakeGenerator();
+      expect(
+        () => gen.generateQuiz({_addition: 3, const CustomTopic('nope'): 1},
+            difficulty: _easy, seenKeys: seen),
+        throwsArgumentError,
+      );
+      expect(seen, {'kept'});
+      expect(
+        () => gen.generateMany(_addition, _easy,
+            count: 2, seenKeys: const <String>{}),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('questions seen before are skipped, and new ones are recorded', () {
+      final seen = <String>{};
+      final first = fakeGenerator()
+          .generateMany(_addition, _easy, count: 20, seenKeys: seen);
+      expect(seen, {for (final q in first) 'addition|${q.prompt}'});
+      // The same seed again would give the same questions; the history
+      // keeps them out.
+      final gen = fakeGenerator();
+      final second =
+          gen.generateMany(_addition, _easy, count: 20, seenKeys: seen);
+      final firstPrompts = first.map((q) => q.prompt).toSet();
+      expect(second.where((q) => firstPrompts.contains(q.prompt)), isEmpty);
+      expect(seen, hasLength(40));
+      expect(second.map(gen.repeatKey).toSet(), hasLength(20));
+    });
+
+    test('repeatKey is the topic id and the dedupe key', () {
+      final gen = fakeGenerator();
+      final q = gen.generate(_addition, _easy);
+      expect(gen.repeatKey(q), 'addition|${q.prompt}');
+      expect(
+        () => MathsGenerator(
+          config: GeneratorConfig(seed: 1),
+          registry: GeneratorRegistry(),
+        ).repeatKey(q),
+        throwsArgumentError,
+      );
+    });
+
+    test('when everything has been seen, it allows them again but not twice',
+        () {
+      final seen = <String>{};
+      fakeGenerator().generateMany(_tiny, _easy, count: 3, seenKeys: seen);
+      expect(seen, hasLength(3));
+      // Some questions are new, the rest seen: the new ones come first.
+      final partial = {seen.first};
+      final mixed = fakeGenerator()
+          .generateMany(_tiny, _easy, count: 3, seenKeys: partial);
+      final gen = fakeGenerator();
+      expect(mixed.take(2).map(gen.repeatKey), isNot(contains(seen.first)));
+      expect(mixed.map((q) => q.prompt).toSet(), hasLength(3));
+      final again =
+          fakeGenerator().generateMany(_tiny, _easy, count: 3, seenKeys: seen);
+      expect(again, hasLength(3));
+      expect(again.map((q) => q.prompt).toSet(), hasLength(3));
+      // Longer than the pool: repeats spread evenly, as without a history.
+      final long =
+          fakeGenerator().generateMany(_tiny, _easy, count: 9, seenKeys: seen);
+      final counts = <String, int>{};
+      for (final q in long) {
+        counts[q.prompt] = (counts[q.prompt] ?? 0) + 1;
+      }
+      expect(counts.values, everyElement(3));
+    });
+
+    test('unique: false still avoids the history, but not the batch', () {
+      final seen = <String>{};
+      final first =
+          fakeGenerator().generateMany(_tiny, _easy, count: 1, seenKeys: seen);
+      final rest = fakeGenerator()
+          .generateMany(_tiny, _easy, count: 6, unique: false, seenKeys: seen);
+      expect(rest, hasLength(6));
+      expect(rest.map((q) => q.prompt), isNot(contains(first.single.prompt)));
+      // Repeats within the batch are allowed, so the other two recur.
+      expect(rest.map((q) => q.prompt).toSet(), hasLength(2));
+    });
+
+    test('a mostly seen pool still prefers the unseen questions', () {
+      // 1,000 distinct additions; 980 of them already seen.
+      final gen = fakeGenerator();
+      final pool = gen.generateMany(_addition, _easy, count: 1000);
+      final seen = {for (final q in pool.skip(20)) gen.repeatKey(q)};
+      final unseen = {for (final q in pool.take(20)) gen.repeatKey(q)};
+      final batch = fakeGenerator()
+          .generateMany(_addition, _easy, count: 5, seenKeys: seen);
+      expect(batch.map(gen.repeatKey).every(unseen.contains), isTrue);
+    });
+
+    test('generateQuiz shares one history between its topics', () {
+      final seen = <String>{};
+      final quiz = {_addition: 5, _doubling: 3, _tiny: 2};
+      final a =
+          fakeGenerator().generateQuiz(quiz, difficulty: _easy, seenKeys: seen);
+      expect(seen, hasLength(10));
+      final gen = fakeGenerator();
+      final b = gen.generateQuiz(quiz, difficulty: _easy, seenKeys: seen);
+      final keysA = a.map(gen.repeatKey).toSet();
+      // The tiny pool has only 3 questions, so it may repeat; others not.
+      expect(
+        b
+            .where((q) => q.topicId != _tiny.id)
+            .map(gen.repeatKey)
+            .where(keysA.contains),
+        isEmpty,
+      );
+    });
+
+    test('built-in topics: five calls of 10 never repeat a question', () {
+      for (final topic in Topic.values) {
+        final seen = <String>{};
+        final gen = MathsGenerator(config: GeneratorConfig(seed: 75));
+        for (var i = 0; i < 5; i++) {
+          gen.generateMany(topic, Difficulty.medium, count: 10, seenKeys: seen);
+        }
+        expect(seen, hasLength(50), reason: topic.id);
+      }
+    });
+  });
+
   group('generateQuiz', () {
     test('has the requested questions per topic, shuffled deterministically',
         () {
@@ -395,6 +540,7 @@ void main() {
         'order_of_operations',
         'linear_equations',
         'word_problems',
+        'decimals',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);
