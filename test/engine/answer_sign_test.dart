@@ -48,6 +48,7 @@ void main() {
                 _involvesNegative(q),
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
               Topic.decimals => (q.answer as DecimalAnswer).scaledValue < 0,
+              Topic.negativeNumbers => true,
               Topic.orderOfOperations =>
                 q.metadata['negative'] == true || _intAnswer(q) < 0,
               Topic.linearEquations => _intAnswer(q) < 0 ||
@@ -65,6 +66,7 @@ void main() {
                 Topic.linearEquations,
                 Topic.wordProblems,
                 Topic.decimals,
+                Topic.negativeNumbers,
               ].contains(g.topic),
             );
           }

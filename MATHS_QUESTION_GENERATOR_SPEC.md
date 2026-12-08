@@ -78,6 +78,8 @@
 | D74 | The worksheets website (`worksheets.mathslikeanengineer.com`, which replaces the earlier D66–D73) is a separate project in a private repository, because it will carry ads and its code should not be freely reusable. It depends on this package like any other user. This repository keeps only the library and the CLI; the website's own decisions live in its repository. | Confirmed (before M9) | §15 |
 | D75 | Repeat avoidance across calls: an optional `seenKeys` set on `generateMany` and `generateQuiz`, filled in with the keys of the questions returned (agreed with the maintainer over a read-only set), and `MathsGenerator.repeatKey(question)` = `topicId|dedupeKey`, without the difficulty. The set is only read during the call and updated when it succeeds. When everything left has been seen, a seen question is let in after 50 skips in a row, rather than failing. Not breaking: without `seenKeys` every seed gives the same questions. The CLI gets no option for it. | Confirmed | §7.6 |
 | D76 | New topic **decimals** (`Topic.decimals`, id `decimals`, added after `wordProblems` so existing values keep their order). Easy: + or − of numbers 1.1–9.9 with 1 decimal place; addition carries from the tenths, subtraction exchanges. Medium: × or ÷ by 10, 100 or 1,000 (multiplying leaves 1 or 2 decimal places; a number divided has 0 to 2), or + and − of a number with 1 decimal place and one with 2 (below 100). Hard: a decimal × 2–9, a decimal ÷ 2–9 with an exact answer below 100, or a 1-place decimal × 0.2–0.9. Answers are `DecimalAnswer`s that never end in 0 and are never whole numbers. With `allowNegatives`, about 25% of medium subtractions have a negative answer (hard has no subtraction). Steps use the column method lined up on the point (the column helpers take `decimalPlaces`, and `placeName` names the tenths, hundredths…), "moves every digit" for powers of ten, and "leave out the points, then count the decimal places" for × and ÷. Distractors in §9. Existing questions for a seed do not change; the golden file only gains decimals entries. Adding an enum value breaks exhaustive `switch`es over `Topic` in user code, so it ships in a minor version before 1.0. | Confirmed (0.3.0) | §8, §9 |
+| D77 | New topic **negative numbers** (`Topic.negativeNumbers`, id `negative_numbers`, after `decimals`), whole-number answers, never 0. Easy: + or − of 1–10 from a number in −10…10 that crosses zero, answer in −10…10, worked by counting along the number line with every stop listed; about 50% are temperature changes ("The temperature is 3°C. It falls by 7°C…", `IntegerAnswer` with unit `°C`, written `−4°C` with no space, prompt in words so no LaTeX). Medium: + or − with sizes 1–20 and at least one negative number, six forms equally likely (−x + y, x + (−y), −x + (−y), −x − y, x − (−y), −x − (−y)); a negative second number is first rewritten ("subtracting −6 is the same as adding 6"), then counted on or back. Hard: × or ÷ with sizes 2–12 and at least one negative number (three sign patterns equally likely), worked as "without the minus sign first", then the sign rule. The topic always uses negative numbers, whatever `allowNegatives` says (D78). Distractors in §9. Existing questions for a seed do not change. | Confirmed (0.4.0) | §8, §9 |
+| D78 | `QuestionGenerator.alwaysUsesNegatives` (default `false`): a generator whose topic is about negative numbers returns `true`, and the engine then offers negative distractors whatever `allowNegatives` says, still subject to `negativeAnswersPossible` (D33). Without it, a negative answer to a negatives question would be the only negative choice when `allowNegatives` is off. A new member with a default, so no existing generator changes (§7.9). | Confirmed (0.4.0) | §7, §9 |
 
 ---
 
@@ -246,7 +248,8 @@ enum Topic implements TopicKey {
   orderOfOperations('order_of_operations'),
   linearEquations('linear_equations'),
   wordProblems('word_problems'),
-  decimals('decimals');
+  decimals('decimals'),
+  negativeNumbers('negative_numbers');
 
   const Topic(this.id);
   @override
@@ -430,6 +433,10 @@ abstract base class QuestionGenerator {
   bool negativeAnswersPossible(Question question) => true;
   bool zeroAnswersPossible(Question question) => true;
 
+  /// Whether the topic is about negative numbers, so negative distractors
+  /// are offered whatever allowNegatives says (D78). Default: false.
+  bool get alwaysUsesNegatives => false;
+
   /// Recomputes the answer independently (§7.8). Default: true.
   bool verify(Question q) => true;
 }
@@ -609,6 +616,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Linear equations** | `x + a = b` or `x − a = b`; x, a ∈ 1–20 | `ax ± b = c`; a ∈ 2–10, x ∈ 1–12, b ∈ 1–30 | `ax + b = cx + d`, a ≠ c, a, c ∈ 2–10, integer x ∈ 1–12 | x ∈ −12…12 (≠ 0); negative coefficients allowed |
 | **Word problems** | single-step + or −; values ≤ 20 | two steps; values ≤ 100 | multi-step money (`MoneyAnswer`), time (`DurationAnswer` / `ClockTimeAnswer`) or measures (g/kg, ml/l, cm/m with the answer unit stated in the prompt) | never negative |
 | **Decimals** (D76) | + or − with 1 decimal place, 1.1–9.9; + carries from the tenths, − exchanges | × or ÷ by 10, 100 or 1,000; + or − of a 1-place and a 2-place decimal below 100 | decimal (1–2 places) × 2–9; decimal ÷ 2–9, exact, below 100; 1-place decimal × 0.2–0.9. Answers never end in 0 | medium subtraction may go negative (about 25%) |
+| **Negative numbers** (D77) | + or − of 1–10 crossing zero, −10…10; about half are temperature changes in °C | + and − with sizes 1–20 and at least one negative number, including subtracting a negative | × and ÷ with sizes 2–12 and at least one negative number | always negative, whatever the setting (D78) |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -678,12 +686,16 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Digits moved the wrong number of places (D76) | 0.457 × 10 = 4.57 → 0.0457 (wrong way), 0.457 (one place too few, here not at all), 45.7 (one too far); 47.25 ÷ 10 = 4.725 → 472.5 (wrong way); whole-number results are skipped | decimals (× and ÷ by 10, 100, 1,000) |
 | Point in the wrong place (D76) | 0.3 × 0.4 → 1.2 or 0.012; 7.2 ÷ 4 → 0.18 | decimals (× and ÷) |
 | Parts multiplied separately (D76) | 3.4 × 6 → 18.24 (3 × 6 = 18 and 4 × 6 = 24 written side by side) | decimals (1-place decimal × whole number) |
+| Counted the wrong way (D77) | −3 + 5 → −8; 4 − (−6) → −2 (subtracting a negative treated as subtracting) | negative numbers (+ and −) |
+| Zero counted twice or skipped (D77) | −3 + 5 → 1 or 3, only when the count crosses zero | negative numbers (+ and −) |
+| Wrong sign rule (D77) | −6 × −4 → −24; −24 ÷ (−3) → −8 | negative numbers (× and ÷) |
+| Added instead (D77) | −6 × 4 → −2 | negative numbers (×) |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
 - A candidate is dropped if `answer.matches(candidate.display)` is true. This one rule covers equal values, equivalent fractions and the `requireSimplest` exception.
 - A candidate is dropped if it duplicates an earlier candidate's `display`.
-- A candidate is dropped if it is negative and `allowNegatives` is false, or the generator's `negativeAnswersPossible(question)` is false (D33).
+- A candidate is dropped if it is negative and `allowNegatives` is false (unless the generator's `alwaysUsesNegatives` is true, D78), or the generator's `negativeAnswersPossible(question)` is false (D33).
 - A candidate is dropped if it is zero and the generator's `zeroAnswersPossible(question)` is false (D33).
 - Candidates are tried in strategy order, then in order of the forked RNG. If fewer than `distractorCount` remain, the rest are filled with **plausible nearby values** of the same type: integers ±1…±10, nearby fractions with the same denominator, ±1p/±10p/±£1, ±5/±10/±60 minutes.
 - A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions). Values are compared, not displays, so `4/8` and `1/2` (or `8.5` and `8.50`) count as the same. Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
@@ -702,6 +714,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Fractions (M6a, D32) | simplify: partially simplified; "what fraction?": part over the rest; + and −: added (or subtracted) denominators, whole parts kept separate for mixed numbers; numerators not converted; denominators multiplied without scaling; whole parts dropped; wrong operation; ×: numerators only (as-is, with each denominator); ÷: not inverted; then for all: upside down, simplified on the top only or the bottom only, sign error for a negative answer. Wrong values are simplified except the forms that are the mistake itself |
 | Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
 | Decimals (D76) | (negative answer: sign error); + and −: digits lined up on the right, no carry or exchange, the other operation, the point one place out; × and ÷ by 10, 100, 1,000: wrong way, one place too few or too far, two places out, not at all, three places out; × whole number or decimal: parts multiplied separately, the point one place out either way, added instead, the point two places out; ÷ whole number: the point one place out either way, subtracted instead, the point two places out; then off by one in the last place; last, nearby values in the last place, so the engine never fills in a value such as 7.0. Candidates that end in 0 or are whole are dropped by the generator |
+| Negative numbers (D77) | + and −: sign error, counted the wrong way, zero counted twice, zero skipped (only when crossing zero), both the wrong way and the wrong sign, off by one; ×: sign error, added instead, the two times-table neighbours, off by one; ÷: sign error, the next table fact with the right and the wrong sign, subtracted instead |
 
 Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
@@ -864,7 +877,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics: ratio, area and perimeter, angles, simple statistics, negative numbers, BIDMAS with indices (decimals arrived in 0.3.0, D76).
+- More topics: ratio, area and perimeter, angles, simple statistics, BIDMAS with indices (decimals arrived in 0.3.0, D76; negative numbers in 0.4.0, D77).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.

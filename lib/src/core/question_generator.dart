@@ -79,6 +79,15 @@ abstract base class QuestionGenerator {
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) =>
       const [];
 
+  /// Whether this generator's topic is about negative numbers, so its
+  /// questions use them whatever `allowNegatives` says (spec D78).
+  ///
+  /// When it is `true`, the engine offers negative distractors even with
+  /// `allowNegatives` off, still subject to [negativeAnswersPossible];
+  /// otherwise a negative answer would be the only negative choice. The
+  /// default is `false`.
+  bool get alwaysUsesNegatives => false;
+
   /// Whether a negative answer is plausible for [question] when
   /// `allowNegatives` is on (spec D33): for the built-in generators, when
   /// the question involves a negative number.

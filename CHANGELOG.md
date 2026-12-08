@@ -5,6 +5,29 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+- New topic: **negative numbers** (`Topic.negativeNumbers`,
+  `NegativeNumbersGenerator`, D77). Easy: add or subtract across zero, by
+  counting along the number line, and about half are temperature changes
+  (`The temperature is 3°C. It falls by 7°C…`). Medium: add and subtract
+  negative numbers, including subtracting a negative. Hard: multiply and
+  divide with negative numbers. Wrong answers come from real mistakes such
+  as counting the wrong way (−3 + 5 → −8), counting zero twice (→ 1) and
+  the wrong sign rule (−6 × −4 → −24).
+- `QuestionGenerator.alwaysUsesNegatives` (default `false`, D78): when
+  `true`, negative distractors are offered whatever `allowNegatives` says.
+  The negative numbers topic uses it, so its questions always have negative
+  numbers.
+- **Breaking:** `Topic` gains the value `negativeNumbers`, so an exhaustive
+  `switch` over `Topic` needs a new case. The questions for every existing
+  topic and seed are unchanged.
+- `MathsStrings` gains `describeNegativeNumbers`, `promptTemperatureChange`,
+  `stepCountAlong`, `stepAddingNegative`, `stepSubtractingNegative`,
+  `stepSignRule` and `stepTemperatureIs`. `EnglishMathsStrings.withUnit`
+  writes `°C` without a space (`−4°C`), and `topicName('negative_numbers')`
+  is `Negative numbers`.
+
 ## 0.3.0
 
 Breaking only for exhaustive `switch`es over `Topic` (a new value); the

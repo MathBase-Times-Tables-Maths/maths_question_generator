@@ -17724,6 +17724,1422 @@
           ]
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:0",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "What is 2 − 3?",
+      "latex": "2 - 3",
+      "answer": {
+        "type": "integer",
+        "value": -1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 2 and count back 3: 1, 0, −1.",
+          "expression": "2 − 3 = −1",
+          "latex": "2 - 3 = -1"
+        },
+        {
+          "explanation": "So 2 − 3 = −1.",
+          "expression": "2 − 3 = −1",
+          "latex": "2 - 3 = -1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": -2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:1",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −4°C. It rises by 5°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 1,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −4 and count on 5: −3, −2, −1, 0, 1.",
+          "expression": "−4 + 5 = 1",
+          "latex": "-4 + 5 = 1"
+        },
+        {
+          "explanation": "So the temperature is now 1°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -1,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -9,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -4,
+          5
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:2",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is 1°C. It falls by 9°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": -8,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at 1 and count back 9: 0, −1, −2, −3, −4, −5, −6, −7, −8.",
+          "expression": "1 − 9 = −8",
+          "latex": "1 - 9 = -8"
+        },
+        {
+          "explanation": "So the temperature is now −8°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 10,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -7,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          1,
+          9
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:3",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −4°C. It rises by 6°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −4 and count on 6: −3, −2, −1, 0, 1, 2.",
+          "expression": "−4 + 6 = 2",
+          "latex": "-4 + 6 = 2"
+        },
+        {
+          "explanation": "So the temperature is now 2°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -2,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -10,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -4,
+          6
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:4",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −3°C. It rises by 9°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −3 and count on 9: −2, −1, 0, 1, 2, 3, 4, 5, 6.",
+          "expression": "−3 + 9 = 6",
+          "latex": "-3 + 9 = 6"
+        },
+        {
+          "explanation": "So the temperature is now 6°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -6,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -12,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -3,
+          9
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:0:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "What is 2 − 3?",
+      "latex": "2 - 3",
+      "answer": {
+        "type": "integer",
+        "value": -1
+      },
+      "steps": [
+        {
+          "explanation": "Start at 2 and count back 3: 1, 0, −1.",
+          "expression": "2 − 3 = −1",
+          "latex": "2 - 3 = -1"
+        },
+        {
+          "explanation": "So 2 − 3 = −1.",
+          "expression": "2 − 3 = −1",
+          "latex": "2 - 3 = -1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": -2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:1:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −4°C. It rises by 5°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 1,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −4 and count on 5: −3, −2, −1, 0, 1.",
+          "expression": "−4 + 5 = 1",
+          "latex": "-4 + 5 = 1"
+        },
+        {
+          "explanation": "So the temperature is now 1°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -1,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -9,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -4,
+          5
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:2:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is 1°C. It falls by 9°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": -8,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at 1 and count back 9: 0, −1, −2, −3, −4, −5, −6, −7, −8.",
+          "expression": "1 − 9 = −8",
+          "latex": "1 - 9 = -8"
+        },
+        {
+          "explanation": "So the temperature is now −8°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 10,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -7,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          1,
+          9
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:3:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −4°C. It rises by 6°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 2,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −4 and count on 6: −3, −2, −1, 0, 1, 2.",
+          "expression": "−4 + 6 = 2",
+          "latex": "-4 + 6 = 2"
+        },
+        {
+          "explanation": "So the temperature is now 2°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -2,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -10,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -4,
+          6
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:easy:4:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "easy",
+      "prompt": "The temperature is −3°C. It rises by 9°C. What is the temperature now?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "unit": "°C"
+      },
+      "steps": [
+        {
+          "explanation": "Start at −3 and count on 9: −2, −1, 0, 1, 2, 3, 4, 5, 6.",
+          "expression": "−3 + 9 = 6",
+          "latex": "-3 + 9 = 6"
+        },
+        {
+          "explanation": "So the temperature is now 6°C."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -6,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": -12,
+          "unit": "°C"
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "unit": "°C"
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -3,
+          9
+        ],
+        "context": "temperature"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:0",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is 4 − (−14)?",
+      "latex": "4 - (-14)",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "Subtracting −14 is the same as adding 14.",
+          "expression": "4 − (−14) = 4 + 14",
+          "latex": "4 - (-14) = 4 + 14"
+        },
+        {
+          "explanation": "Start at 4 and count on 14.",
+          "expression": "4 + 14 = 18",
+          "latex": "4 + 14 = 18"
+        },
+        {
+          "explanation": "So 4 − (−14) = 18.",
+          "expression": "4 − (−14) = 18",
+          "latex": "4 - (-14) = 18"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -18
+        },
+        {
+          "type": "integer",
+          "value": -10
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          4,
+          -14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:1",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −1 + 12?",
+      "latex": "-1 + 12",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Start at −1 and count on 12.",
+          "expression": "−1 + 12 = 11",
+          "latex": "-1 + 12 = 11"
+        },
+        {
+          "explanation": "So −1 + 12 = 11.",
+          "expression": "−1 + 12 = 11",
+          "latex": "-1 + 12 = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": -13
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -1,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:2",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −17 − 19?",
+      "latex": "-17 - 19",
+      "answer": {
+        "type": "integer",
+        "value": -36
+      },
+      "steps": [
+        {
+          "explanation": "Start at −17 and count back 19.",
+          "expression": "−17 − 19 = −36",
+          "latex": "-17 - 19 = -36"
+        },
+        {
+          "explanation": "So −17 − 19 = −36.",
+          "expression": "−17 − 19 = −36",
+          "latex": "-17 - 19 = -36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": -2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          -17,
+          19
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:3",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is 6 − (−5)?",
+      "latex": "6 - (-5)",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Subtracting −5 is the same as adding 5.",
+          "expression": "6 − (−5) = 6 + 5",
+          "latex": "6 - (-5) = 6 + 5"
+        },
+        {
+          "explanation": "Start at 6 and count on 5.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        },
+        {
+          "explanation": "So 6 − (−5) = 11.",
+          "expression": "6 − (−5) = 11",
+          "latex": "6 - (-5) = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": -1
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          6,
+          -5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:4",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −8 − 4?",
+      "latex": "-8 - 4",
+      "answer": {
+        "type": "integer",
+        "value": -12
+      },
+      "steps": [
+        {
+          "explanation": "Start at −8 and count back 4.",
+          "expression": "−8 − 4 = −12",
+          "latex": "-8 - 4 = -12"
+        },
+        {
+          "explanation": "So −8 − 4 = −12.",
+          "expression": "−8 − 4 = −12",
+          "latex": "-8 - 4 = -12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": -4
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          -8,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:0:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is 4 − (−14)?",
+      "latex": "4 - (-14)",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "Subtracting −14 is the same as adding 14.",
+          "expression": "4 − (−14) = 4 + 14",
+          "latex": "4 - (-14) = 4 + 14"
+        },
+        {
+          "explanation": "Start at 4 and count on 14.",
+          "expression": "4 + 14 = 18",
+          "latex": "4 + 14 = 18"
+        },
+        {
+          "explanation": "So 4 − (−14) = 18.",
+          "expression": "4 − (−14) = 18",
+          "latex": "4 - (-14) = 18"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -18
+        },
+        {
+          "type": "integer",
+          "value": -10
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          4,
+          -14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:1:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −1 + 12?",
+      "latex": "-1 + 12",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Start at −1 and count on 12.",
+          "expression": "−1 + 12 = 11",
+          "latex": "-1 + 12 = 11"
+        },
+        {
+          "explanation": "So −1 + 12 = 11.",
+          "expression": "−1 + 12 = 11",
+          "latex": "-1 + 12 = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": -13
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "add",
+        "operands": [
+          -1,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:2:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −17 − 19?",
+      "latex": "-17 - 19",
+      "answer": {
+        "type": "integer",
+        "value": -36
+      },
+      "steps": [
+        {
+          "explanation": "Start at −17 and count back 19.",
+          "expression": "−17 − 19 = −36",
+          "latex": "-17 - 19 = -36"
+        },
+        {
+          "explanation": "So −17 − 19 = −36.",
+          "expression": "−17 − 19 = −36",
+          "latex": "-17 - 19 = -36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 36
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": -2
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          -17,
+          19
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:3:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is 6 − (−5)?",
+      "latex": "6 - (-5)",
+      "answer": {
+        "type": "integer",
+        "value": 11
+      },
+      "steps": [
+        {
+          "explanation": "Subtracting −5 is the same as adding 5.",
+          "expression": "6 − (−5) = 6 + 5",
+          "latex": "6 - (-5) = 6 + 5"
+        },
+        {
+          "explanation": "Start at 6 and count on 5.",
+          "expression": "6 + 5 = 11",
+          "latex": "6 + 5 = 11"
+        },
+        {
+          "explanation": "So 6 − (−5) = 11.",
+          "expression": "6 − (−5) = 11",
+          "latex": "6 - (-5) = 11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": -1
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          6,
+          -5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:medium:4:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "medium",
+      "prompt": "What is −8 − 4?",
+      "latex": "-8 - 4",
+      "answer": {
+        "type": "integer",
+        "value": -12
+      },
+      "steps": [
+        {
+          "explanation": "Start at −8 and count back 4.",
+          "expression": "−8 − 4 = −12",
+          "latex": "-8 - 4 = -12"
+        },
+        {
+          "explanation": "So −8 − 4 = −12.",
+          "expression": "−8 − 4 = −12",
+          "latex": "-8 - 4 = -12"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": -4
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "subtract",
+        "operands": [
+          -8,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:0",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is 100 ÷ (−10)?",
+      "latex": "100 \\div (-10)",
+      "answer": {
+        "type": "integer",
+        "value": -10
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "100 ÷ 10 = 10",
+          "latex": "100 \\div 10 = 10"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −10."
+        },
+        {
+          "explanation": "So 100 ÷ (−10) = −10.",
+          "expression": "100 ÷ (−10) = −10",
+          "latex": "100 \\div (-10) = -10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          100,
+          -10
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:1",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −10 × 5?",
+      "latex": "-10 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": -50
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "10 × 5 = 50",
+          "latex": "10 \\times 5 = 50"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −50."
+        },
+        {
+          "explanation": "So −10 × 5 = −50.",
+          "expression": "−10 × 5 = −50",
+          "latex": "-10 \\times 5 = -50"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": -5
+        },
+        {
+          "type": "integer",
+          "value": -45
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -10,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:2",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −11 × 4?",
+      "latex": "-11 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": -44
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "11 × 4 = 44",
+          "latex": "11 \\times 4 = 44"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −44."
+        },
+        {
+          "explanation": "So −11 × 4 = −44.",
+          "expression": "−11 × 4 = −44",
+          "latex": "-11 \\times 4 = -44"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44
+        },
+        {
+          "type": "integer",
+          "value": -7
+        },
+        {
+          "type": "integer",
+          "value": -40
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:3",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −5 × (−4)?",
+      "latex": "-5 \\times (-4)",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "The signs are the same, so the answer is positive: 20."
+        },
+        {
+          "explanation": "So −5 × (−4) = 20.",
+          "expression": "−5 × (−4) = 20",
+          "latex": "-5 \\times (-4) = 20"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -20
+        },
+        {
+          "type": "integer",
+          "value": -9
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:4",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is 5 × (−2)?",
+      "latex": "5 \\times (-2)",
+      "answer": {
+        "type": "integer",
+        "value": -10
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "5 × 2 = 10",
+          "latex": "5 \\times 2 = 10"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −10."
+        },
+        {
+          "explanation": "So 5 × (−2) = −10.",
+          "expression": "5 × (−2) = −10",
+          "latex": "5 \\times (-2) = -10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": -8
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          5,
+          -2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:0:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is 100 ÷ (−10)?",
+      "latex": "100 \\div (-10)",
+      "answer": {
+        "type": "integer",
+        "value": -10
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "100 ÷ 10 = 10",
+          "latex": "100 \\div 10 = 10"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −10."
+        },
+        {
+          "explanation": "So 100 ÷ (−10) = −10.",
+          "expression": "100 ÷ (−10) = −10",
+          "latex": "100 \\div (-10) = -10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": 11
+        }
+      ],
+      "metadata": {
+        "kind": "divide",
+        "operands": [
+          100,
+          -10
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:1:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −10 × 5?",
+      "latex": "-10 \\times 5",
+      "answer": {
+        "type": "integer",
+        "value": -50
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "10 × 5 = 50",
+          "latex": "10 \\times 5 = 50"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −50."
+        },
+        {
+          "explanation": "So −10 × 5 = −50.",
+          "expression": "−10 × 5 = −50",
+          "latex": "-10 \\times 5 = -50"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": -5
+        },
+        {
+          "type": "integer",
+          "value": -45
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -10,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:2:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −11 × 4?",
+      "latex": "-11 \\times 4",
+      "answer": {
+        "type": "integer",
+        "value": -44
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "11 × 4 = 44",
+          "latex": "11 \\times 4 = 44"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −44."
+        },
+        {
+          "explanation": "So −11 × 4 = −44.",
+          "expression": "−11 × 4 = −44",
+          "latex": "-11 \\times 4 = -44"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44
+        },
+        {
+          "type": "integer",
+          "value": -7
+        },
+        {
+          "type": "integer",
+          "value": -40
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:3:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is −5 × (−4)?",
+      "latex": "-5 \\times (-4)",
+      "answer": {
+        "type": "integer",
+        "value": 20
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "The signs are the same, so the answer is positive: 20."
+        },
+        {
+          "explanation": "So −5 × (−4) = 20.",
+          "expression": "−5 × (−4) = 20",
+          "latex": "-5 \\times (-4) = 20"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -20
+        },
+        {
+          "type": "integer",
+          "value": -9
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:negative_numbers:hard:4:neg",
+      "topicId": "negative_numbers",
+      "difficulty": "hard",
+      "prompt": "What is 5 × (−2)?",
+      "latex": "5 \\times (-2)",
+      "answer": {
+        "type": "integer",
+        "value": -10
+      },
+      "steps": [
+        {
+          "explanation": "Work out the answer without the minus sign first.",
+          "expression": "5 × 2 = 10",
+          "latex": "5 \\times 2 = 10"
+        },
+        {
+          "explanation": "The signs are different, so the answer is negative: −10."
+        },
+        {
+          "explanation": "So 5 × (−2) = −10.",
+          "expression": "5 × (−2) = −10",
+          "latex": "5 \\times (-2) = -10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": -8
+        }
+      ],
+      "metadata": {
+        "kind": "multiply",
+        "operands": [
+          5,
+          -2
+        ]
+      }
     }
   ]
 }
