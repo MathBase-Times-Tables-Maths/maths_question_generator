@@ -98,6 +98,9 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepExchange(top, bottom, fromPower, toPower));
 
   @override
+  String stepIgnoreSigns() => _w(super.stepIgnoreSigns());
+
+  @override
   String stepLineUpPoints() => _w(super.stepLineUpPoints());
 
   @override

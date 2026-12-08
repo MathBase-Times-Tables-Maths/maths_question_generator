@@ -76,28 +76,27 @@ final class NegativeNumbersGenerator extends QuestionGenerator {
     final question = Expr([a, add ? Op.plus : Op.minus, b]);
     final strings = ctx.strings;
     final unit = temperature ? temperatureUnit : null;
-    String n(int v) => unit == null
-        ? strings.formatInteger(v)
-        : strings.withUnit(strings.formatInteger(v), unit);
+    String degrees(int v) =>
+        strings.withUnit(strings.formatInteger(v), temperatureUnit);
 
     final w = StepWriter(ctx);
-    w.add(
-      strings.stepCountAlong(
-        w.n(a),
-        w.n(b),
-        [for (var i = 1; i <= b; i++) w.n(add ? a + i : a - i)],
-        up: add,
-      ),
-      question.equals(result),
+    final count = strings.stepCountAlong(
+      w.n(a),
+      w.n(b),
+      [for (var i = 1; i <= b; i++) w.n(add ? a + i : a - i)],
+      up: add,
     );
+    // The closing step shows the equation, so a plain question does not
+    // repeat it here; a temperature question shows it here only.
+    w.add(count, temperature ? question.equals(result) : null);
     if (temperature) {
-      w.add(strings.stepTemperatureIs(n(result)));
+      w.add(strings.stepTemperatureIs(degrees(result)));
     } else {
       w.so(question.equals(result));
     }
     return ctx.question(
       prompt: temperature
-          ? strings.promptTemperatureChange(n(a), n(b), rise: add)
+          ? strings.promptTemperatureChange(degrees(a), degrees(b), rise: add)
           : strings.promptCalculate(question.plain(strings)),
       latex: ctx.includeLatex && !temperature ? question.latex(strings) : null,
       answer: IntegerAnswer(result, unit: unit),
@@ -207,7 +206,7 @@ final class NegativeNumbersGenerator extends QuestionGenerator {
     final question = Expr([a, op, b]);
     final w = StepWriter(ctx);
     w.add(
-      w.strings.stepIgnoreSign(),
+      a < 0 && b < 0 ? w.strings.stepIgnoreSigns() : w.strings.stepIgnoreSign(),
       Expr([a.abs(), op, b.abs()]).equals(result.abs()),
     );
     w.add(w.strings.stepSignRule(w.n(result), sameSigns: (a < 0) == (b < 0)));
@@ -236,8 +235,10 @@ final class NegativeNumbersGenerator extends QuestionGenerator {
   /// - Adding and subtracting: the sign forgotten (−4 → 4), counted the
   ///   wrong way along the number line (−3 + 5 → −8; for 4 − (−6) this is
   ///   treating subtracting a negative as subtracting, → −2), zero counted
-  ///   twice or skipped when crossing it (−3 + 5 → 1 or 3), both mistakes
-  ///   at once (−3 + 5 → 8), off by one.
+  ///   twice or skipped when crossing it (−3 + 5 → 1 or 3, one of the two,
+  ///   chosen by `ctx.rng`, since the answer lies halfway between them),
+  ///   both mistakes at once (−3 + 5 → 8), off by one when the count does
+  ///   not cross zero (crossing, off by one is the zero mistake).
   /// - Multiplying: the wrong sign rule (−6 × −4 → −24), added instead
   ///   (−6 × 4 → −2), a neighbouring table fact, off by one.
   /// - Dividing: the wrong sign rule, a neighbouring table fact with the
@@ -255,9 +256,11 @@ final class NegativeNumbersGenerator extends QuestionGenerator {
         return integerCandidates([
           -r,
           wrongWay,
-          if (crosses) ...[r - direction, r + direction],
+          if (crosses)
+            ctx.rng.nextBool() ? r - direction : r + direction
+          else
+            offByOne(r, ctx.rng),
           -wrongWay,
-          offByOne(r, ctx.rng),
         ], unit: answer.unit);
       case 'multiply':
         final [lower, higher, ...] = timesTableNeighbours(a, b);

@@ -26,7 +26,9 @@ questions generated for a given seed is breaking and bumps the minor version.
   `stepCountAlong`, `stepAddingNegative`, `stepSubtractingNegative`,
   `stepSignRule` and `stepTemperatureIs`. `EnglishMathsStrings.withUnit`
   writes `°C` without a space (`−4°C`), and `topicName('negative_numbers')`
-  is `Negative numbers`.
+  is `Negative numbers`. `MathsStrings` also gains `stepIgnoreSigns`.
+- An answer in `°C` also accepts the unit typed as `C`, `°` or `degrees`
+  (`-4C`, `-4 degrees`).
 
 ## 0.3.0
 

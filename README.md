@@ -74,7 +74,7 @@ Generated from each generator's `describe()`:
 | `linear_equations` | Solve x + a = b and x − a = b. | Solve two-step equations such as 3x + 5 = 20. | Solve equations with x on both sides, such as 5x + 3 = 2x + 12. |
 | `word_problems` | One-step + or − stories with numbers up to 20. | Two-step stories with numbers up to 100, including × and ÷. | Multi-step stories about money (change, two items), time (clock times, lengths of time) and measures (g/kg, ml/l, cm/m). |
 | `decimals` | Add or subtract numbers with 1 decimal place, carrying or exchanging (3.4 + 2.7). | Multiply or divide by 10, 100 or 1,000, and add or subtract numbers with 1 and 2 decimal places (4.5 + 2.37). | Multiply a decimal by a whole number or a decimal (0.3 × 0.4), and divide a decimal by a whole number (7.2 ÷ 4). |
-| `negative_numbers` | Add or subtract across zero with numbers from −10 to 10, including temperature changes (−3 + 5). | Add and subtract negative numbers from −20 to 20, including subtracting a negative (4 − (−6)). | Multiply and divide with negative numbers up to 12 × 12 (−6 × 4, −24 ÷ −3). |
+| `negative_numbers` | Add or subtract across zero with numbers from −10 to 10, including temperature changes (−3 + 5). | Add and subtract negative numbers from −20 to 20, including subtracting a negative (4 − (−6)). | Multiply and divide with negative numbers up to 12 × 12 (−6 × 4, −24 ÷ (−3)). |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction

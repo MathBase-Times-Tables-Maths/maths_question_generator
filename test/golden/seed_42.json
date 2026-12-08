@@ -17738,9 +17738,7 @@
       },
       "steps": [
         {
-          "explanation": "Start at 2 and count back 3: 1, 0, −1.",
-          "expression": "2 − 3 = −1",
-          "latex": "2 - 3 = -1"
+          "explanation": "Start at 2 and count back 3: 1, 0, −1."
         },
         {
           "explanation": "So 2 − 3 = −1.",
@@ -17759,7 +17757,7 @@
         },
         {
           "type": "integer",
-          "value": -2
+          "value": -5
         }
       ],
       "metadata": {
@@ -17851,7 +17849,7 @@
         },
         {
           "type": "integer",
-          "value": -7,
+          "value": -9,
           "unit": "°C"
         }
       ],
@@ -17898,7 +17896,7 @@
         },
         {
           "type": "integer",
-          "value": 1,
+          "value": 3,
           "unit": "°C"
         }
       ],
@@ -17971,9 +17969,7 @@
       },
       "steps": [
         {
-          "explanation": "Start at 2 and count back 3: 1, 0, −1.",
-          "expression": "2 − 3 = −1",
-          "latex": "2 - 3 = -1"
+          "explanation": "Start at 2 and count back 3: 1, 0, −1."
         },
         {
           "explanation": "So 2 − 3 = −1.",
@@ -17992,7 +17988,7 @@
         },
         {
           "type": "integer",
-          "value": -2
+          "value": -5
         }
       ],
       "metadata": {
@@ -18084,7 +18080,7 @@
         },
         {
           "type": "integer",
-          "value": -7,
+          "value": -9,
           "unit": "°C"
         }
       ],
@@ -18131,7 +18127,7 @@
         },
         {
           "type": "integer",
-          "value": 1,
+          "value": 3,
           "unit": "°C"
         }
       ],
@@ -18230,7 +18226,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 17
         }
       ],
       "metadata": {
@@ -18320,7 +18316,7 @@
         },
         {
           "type": "integer",
-          "value": -2
+          "value": -37
         }
       ],
       "metadata": {
@@ -18370,7 +18366,7 @@
         },
         {
           "type": "integer",
-          "value": -1
+          "value": 10
         }
       ],
       "metadata": {
@@ -18415,7 +18411,7 @@
         },
         {
           "type": "integer",
-          "value": 4
+          "value": -11
         }
       ],
       "metadata": {
@@ -18465,7 +18461,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 17
         }
       ],
       "metadata": {
@@ -18555,7 +18551,7 @@
         },
         {
           "type": "integer",
-          "value": -2
+          "value": -37
         }
       ],
       "metadata": {
@@ -18605,7 +18601,7 @@
         },
         {
           "type": "integer",
-          "value": -1
+          "value": 10
         }
       ],
       "metadata": {
@@ -18650,7 +18646,7 @@
         },
         {
           "type": "integer",
-          "value": 4
+          "value": -11
         }
       ],
       "metadata": {
@@ -18818,7 +18814,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the answer without the minus sign first.",
+          "explanation": "Work out the answer without the minus signs first.",
           "expression": "5 × 4 = 20",
           "latex": "5 \\times 4 = 20"
         },
@@ -19058,7 +19054,7 @@
       },
       "steps": [
         {
-          "explanation": "Work out the answer without the minus sign first.",
+          "explanation": "Work out the answer without the minus signs first.",
           "expression": "5 × 4 = 20",
           "latex": "5 \\times 4 = 20"
         },

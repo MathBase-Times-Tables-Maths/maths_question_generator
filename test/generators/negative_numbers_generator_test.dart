@@ -134,6 +134,8 @@ void main() {
       final easy = sample(Topic.negativeNumbers, Difficulty.easy)
           .firstWhere((q) => !_temperature(q) && _kind(q) == 'add');
       final (a, b) = operands(easy);
+      expect(easy.steps.first.expression, isNull,
+          reason: 'the closing step shows the equation');
       expect(
         easy.steps.first.explanation,
         'Start at ${_n(a)} and count on $b: '
@@ -152,14 +154,23 @@ void main() {
         final (a, b) = operands(q);
         expect(q.steps[1].explanation,
             contains((a < 0) == (b < 0) ? 'the same' : 'different'));
+        expect(q.steps.first.explanation,
+            contains(a < 0 && b < 0 ? 'minus signs' : 'minus sign first'));
       }
     });
 
     group('distractors (spec §9, D77)', () {
       test('−3 + 5: wrong way, zero counted twice or skipped', () {
+        final c = candidates('add', -3, 5, IntegerAnswer(2));
+        expect(c, hasLength(4));
+        expect(c.take(2), ['−2', '−8']);
+        // The answer is halfway between 1 and 3, so only one is offered.
+        expect(c[2], anyOf('1', '3'));
+        expect(c.last, '8');
+        // Without crossing zero, off by one takes that place.
         expect(
-          candidates('add', -3, 5, IntegerAnswer(2)),
-          containsAllInOrder(['−2', '−8', '1', '3', '8']),
+          candidates('add', -9, 5, IntegerAnswer(-4))[2],
+          anyOf('−3', '−5'),
         );
       });
 

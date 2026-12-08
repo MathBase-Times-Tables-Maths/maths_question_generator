@@ -88,14 +88,16 @@ abstract base class QuestionGenerator {
   /// default is `false`.
   bool get alwaysUsesNegatives => false;
 
-  /// Whether a negative answer is plausible for [question] when
-  /// `allowNegatives` is on (spec D33): for the built-in generators, when
-  /// the question involves a negative number.
+  /// Whether a negative answer is plausible for [question] when negative
+  /// numbers are in use, that is when `allowNegatives` is on or
+  /// [alwaysUsesNegatives] is `true` (spec D33, D78): for the built-in
+  /// generators, when the question involves a negative number.
   ///
   /// When it returns `false`, the engine never offers a negative
   /// distractor for [question], because a negative choice for a question
   /// whose answer cannot be negative gives the answer away. The default is
-  /// `true`, so negative distractors follow `allowNegatives` alone.
+  /// `true`, so negative distractors follow `allowNegatives` (or
+  /// [alwaysUsesNegatives]) alone.
   bool negativeAnswersPossible(Question question) => true;
 
   /// Whether zero is a plausible answer for [question] (spec D33).

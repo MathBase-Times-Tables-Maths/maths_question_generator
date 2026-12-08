@@ -68,6 +68,12 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
   return negative ? -scaled : scaled;
 }
 
+/// Other ways learners write a unit, by normalised unit: `°C` may be typed
+/// as `C`, `°` or `degrees` (D77). Longer forms come first.
+const Map<String, List<String>> _unitAliases = {
+  '°c': ['°c', 'degrees c', 'degrees', '°', 'c'],
+};
+
 /// Removes an optional [unit] suffix (case-insensitive) from already
 /// normalised [text]. Returns the remaining number text, or `null` if the text
 /// carries some other unit.
@@ -77,8 +83,11 @@ String? stripUnit(String text, String? unit) {
   var rest = text;
   if (unit != null) {
     final u = normaliseInput(unit);
-    if (rest.endsWith(u)) {
-      rest = rest.substring(0, rest.length - u.length).trimRight();
+    for (final suffix in _unitAliases[u] ?? [u]) {
+      if (rest.endsWith(suffix)) {
+        rest = rest.substring(0, rest.length - suffix.length).trimRight();
+        break;
+      }
     }
   }
   if (RegExp(r'[a-z%£$€]').hasMatch(rest)) return null;

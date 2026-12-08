@@ -199,6 +199,10 @@ sealed class MathsStrings {
   /// Working with the sizes of the numbers, ignoring a minus sign.
   String stepIgnoreSign();
 
+  /// Starts a multiplication or division of two negative numbers by working
+  /// without both minus signs.
+  String stepIgnoreSigns();
+
   /// One factor is negative, so the product is negative.
   String stepNegativeProduct();
 
@@ -978,6 +982,10 @@ base class EnglishMathsStrings extends MathsStrings {
       'Work out the answer without the minus sign first.';
 
   @override
+  String stepIgnoreSigns() =>
+      'Work out the answer without the minus signs first.';
+
+  @override
   String stepNegativeProduct() =>
       'One of the numbers is negative, so the answer is negative.';
 
@@ -1389,7 +1397,7 @@ base class EnglishMathsStrings extends MathsStrings {
               'subtracting a negative (4 − (−6)).',
         Difficulty.hard =>
           'Multiply and divide with negative numbers up to 12 × 12 '
-              '(−6 × 4, −24 ÷ −3).',
+              '(−6 × 4, −24 ÷ (−3)).',
       };
 
   static const Map<String, ItemNoun> _itemNouns = {
