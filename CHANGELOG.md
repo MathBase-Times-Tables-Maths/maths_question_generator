@@ -5,7 +5,10 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.3.0
+
+Breaking only for exhaustive `switch`es over `Topic` (a new value); the
+questions for every existing topic and seed are the same as in 0.2.0.
 
 - `generateMany` and `generateQuiz` take an optional `seenKeys` set to avoid
   repeats across calls: questions in it are skipped, and the keys of the
