@@ -7,6 +7,11 @@ questions generated for a given seed is breaking and bumps the minor version.
 
 ## Unreleased
 
+- `generateMany` and `generateQuiz` take an optional `seenKeys` set to avoid
+  repeats across calls: questions in it are skipped, and the keys of the
+  questions returned are added to it. `MathsGenerator.repeatKey(question)`
+  gives a question's key (D75). Without `seenKeys`, every seed gives the same
+  questions as before.
 - New topic: **decimals** (`Topic.decimals`, `DecimalsGenerator`, D76).
   Easy: add and subtract with 1 decimal place. Medium: × and ÷ by 10, 100
   and 1,000, and add and subtract with 1 and 2 decimal places. Hard: a
