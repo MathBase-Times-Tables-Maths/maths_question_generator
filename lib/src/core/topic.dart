@@ -65,7 +65,10 @@ enum Topic implements TopicKey {
   wordProblems('word_problems'),
 
   /// Adding, subtracting, multiplying and dividing decimals.
-  decimals('decimals');
+  decimals('decimals'),
+
+  /// Adding, subtracting, multiplying and dividing with negative numbers.
+  negativeNumbers('negative_numbers');
 
   const Topic(this.id);
 

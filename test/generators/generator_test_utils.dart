@@ -59,13 +59,15 @@ int intAnswer(Question q) => (q.answer as IntegerAnswer).value;
 /// every difficulty with and without negatives, multiple-choice rules,
 /// fromId round trips and determinism. [check] adds the topic's own rules
 /// for each question. [wordPrompt] tells which questions have a prompt in
-/// words, with no LaTeX.
+/// words, with no LaTeX. [alwaysNegative] is for a topic that uses negative
+/// numbers whatever `allowNegatives` says (D78).
 void sharedGeneratorTests(
   TopicKey topic,
   QuestionGenerator generator, {
   required void Function(Question q, Difficulty d, bool negatives) check,
   required bool Function(Difficulty d) negativesPossible,
   bool Function(Question q) wordPrompt = _never,
+  bool alwaysNegative = false,
 }) {
   for (final d in Difficulty.values) {
     for (final negatives in [false, true]) {
@@ -84,7 +86,7 @@ void sharedGeneratorTests(
         }
         expect(
           sawNegative,
-          negatives && negativesPossible(d),
+          alwaysNegative || (negatives && negativesPossible(d)),
           reason: 'negative numbers appear only when allowed',
         );
       });

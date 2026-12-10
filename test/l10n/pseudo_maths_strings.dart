@@ -98,6 +98,9 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepExchange(top, bottom, fromPower, toPower));
 
   @override
+  String stepIgnoreSigns() => _w(super.stepIgnoreSigns());
+
+  @override
   String stepLineUpPoints() => _w(super.stepLineUpPoints());
 
   @override
@@ -119,6 +122,39 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   @override
   String stepDivisionPoint(String dividend, String result) =>
       _w(super.stepDivisionPoint(dividend, result));
+
+  @override
+  String promptTemperatureChange(
+    String start,
+    String change, {
+    required bool rise,
+  }) =>
+      _w(super.promptTemperatureChange(start, change, rise: rise));
+
+  @override
+  String stepCountAlong(
+    String start,
+    String count,
+    List<String> stops, {
+    required bool up,
+  }) =>
+      _w(super.stepCountAlong(start, count, stops, up: up));
+
+  @override
+  String stepAddingNegative(String negative, String size) =>
+      _w(super.stepAddingNegative(negative, size));
+
+  @override
+  String stepSubtractingNegative(String negative, String size) =>
+      _w(super.stepSubtractingNegative(negative, size));
+
+  @override
+  String stepSignRule(String result, {required bool sameSigns}) =>
+      _w(super.stepSignRule(result, sameSigns: sameSigns));
+
+  @override
+  String stepTemperatureIs(String temperature) =>
+      _w(super.stepTemperatureIs(temperature));
 
   @override
   String stepSwapForNegative(String smaller, String larger) =>
@@ -428,6 +464,10 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   @override
   String describeDecimals(Difficulty difficulty) =>
       _w(super.describeDecimals(difficulty));
+
+  @override
+  String describeNegativeNumbers(Difficulty difficulty) =>
+      _w(super.describeNegativeNumbers(difficulty));
 
   @override
   ItemNoun itemNoun(String key) {

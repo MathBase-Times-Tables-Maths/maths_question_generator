@@ -134,6 +134,39 @@ sealed class MathsStrings {
   /// in the [dividend].
   String stepDivisionPoint(String dividend, String result);
 
+  /// Asks for a temperature after a change: it starts at [start] and rises
+  /// ([rise] true) or falls by [change]. Both are already formatted with
+  /// their unit, such as `3°C`.
+  String promptTemperatureChange(
+    String start,
+    String change, {
+    required bool rise,
+  });
+
+  /// Counting along a number line from [start], on ([up] true) or back, by
+  /// [count], passing [stops]: `Start at −3 and count on 5: −2, −1, 0, 1, 2.`
+  String stepCountAlong(
+    String start,
+    String count,
+    List<String> stops, {
+    required bool up,
+  });
+
+  /// Adding the negative number [negative] is the same as subtracting its
+  /// size [size].
+  String stepAddingNegative(String negative, String size);
+
+  /// Subtracting the negative number [negative] is the same as adding its
+  /// size [size].
+  String stepSubtractingNegative(String negative, String size);
+
+  /// Multiplying or dividing: the signs are the same ([sameSigns] true), so
+  /// the answer, [result], is positive, or different, so it is negative.
+  String stepSignRule(String result, {required bool sameSigns});
+
+  /// The final temperature, already formatted with its unit.
+  String stepTemperatureIs(String temperature);
+
   /// Explains that [smaller] − [larger] is negative, so the calculation is
   /// done the other way round and the sign changed.
   String stepSwapForNegative(String smaller, String larger);
@@ -165,6 +198,10 @@ sealed class MathsStrings {
 
   /// Working with the sizes of the numbers, ignoring a minus sign.
   String stepIgnoreSign();
+
+  /// Starts a multiplication or division of two negative numbers by working
+  /// without both minus signs.
+  String stepIgnoreSigns();
 
   /// One factor is negative, so the product is negative.
   String stepNegativeProduct();
@@ -419,6 +456,9 @@ sealed class MathsStrings {
 
   /// Describes default decimals questions at [difficulty].
   String describeDecimals(Difficulty difficulty);
+
+  /// Describes default negative-numbers questions at [difficulty].
+  String describeNegativeNumbers(Difficulty difficulty);
 
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
@@ -678,7 +718,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String withUnit(String number, String unit) =>
-      unit == '%' ? '$number%' : '$number $unit';
+      unit == '%' || unit == '°C' ? '$number$unit' : '$number $unit';
 
   @override
   String formatFraction(int numerator, int denominator, {bool mixed = false}) {
@@ -866,6 +906,42 @@ base class EnglishMathsStrings extends MathsStrings {
       '$dividend: $result.';
 
   @override
+  String promptTemperatureChange(
+    String start,
+    String change, {
+    required bool rise,
+  }) =>
+      'The temperature is $start. It ${rise ? 'rises' : 'falls'} by $change. '
+      'What is the temperature now?';
+
+  @override
+  String stepCountAlong(
+    String start,
+    String count,
+    List<String> stops, {
+    required bool up,
+  }) =>
+      'Start at $start and count ${up ? 'on' : 'back'} $count: '
+      '${stops.join(', ')}.';
+
+  @override
+  String stepAddingNegative(String negative, String size) =>
+      'Adding $negative is the same as subtracting $size.';
+
+  @override
+  String stepSubtractingNegative(String negative, String size) =>
+      'Subtracting $negative is the same as adding $size.';
+
+  @override
+  String stepSignRule(String result, {required bool sameSigns}) => sameSigns
+      ? 'The signs are the same, so the answer is positive: $result.'
+      : 'The signs are different, so the answer is negative: $result.';
+
+  @override
+  String stepTemperatureIs(String temperature) =>
+      'So the temperature is now $temperature.';
+
+  @override
   String stepSwapForNegative(String smaller, String larger) =>
       '$larger is bigger than $smaller, so work out $larger \u2212 $smaller '
       'and make the answer negative.';
@@ -904,6 +980,10 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String stepIgnoreSign() =>
       'Work out the answer without the minus sign first.';
+
+  @override
+  String stepIgnoreSigns() =>
+      'Work out the answer without the minus signs first.';
 
   @override
   String stepNegativeProduct() =>
@@ -1307,6 +1387,19 @@ base class EnglishMathsStrings extends MathsStrings {
               'and divide a decimal by a whole number (7.2 ÷ 4).',
       };
 
+  @override
+  String describeNegativeNumbers(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'Add or subtract across zero with numbers from −10 to 10, '
+              'including temperature changes (−3 + 5).',
+        Difficulty.medium =>
+          'Add and subtract negative numbers from −20 to 20, including '
+              'subtracting a negative (4 − (−6)).',
+        Difficulty.hard =>
+          'Multiply and divide with negative numbers up to 12 × 12 '
+              '(−6 × 4, −24 ÷ (−3)).',
+      };
+
   static const Map<String, ItemNoun> _itemNouns = {
     'apple': ItemNoun('apple', 'apples'),
     'banana': ItemNoun('banana', 'bananas'),
@@ -1603,6 +1696,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'linear_equations' => 'Linear equations',
         'word_problems' => 'Word problems',
         'decimals' => 'Decimals',
+        'negative_numbers' => 'Negative numbers',
         _ => topicId,
       };
 

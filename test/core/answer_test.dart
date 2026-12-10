@@ -27,6 +27,24 @@ void expectMatching(
 
 void main() {
   group('IntegerAnswer', () {
+    test('a temperature accepts the ways °C is typed (D77)', () {
+      expectMatching(
+        IntegerAnswer(-4, unit: '°C'),
+        accept: [
+          '-4',
+          '−4°C',
+          '-4 °c',
+          '-4C',
+          '-4 c',
+          '-4°',
+          '-4 degrees',
+          '-4 Degrees C',
+        ],
+        reject: ['4', '-4 kg', '-4 f', '-4cc', 'c'],
+      );
+      expect(IntegerAnswer(-4, unit: '°C').display, '−4°C');
+    });
+
     test('with a variable (D36)', () {
       final a = IntegerAnswer(-5, variable: 'x');
       expect(a.display, 'x = −5');

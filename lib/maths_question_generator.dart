@@ -38,6 +38,8 @@ export 'src/generators/linear_equations_generator.dart'
     show LinearEquationsGenerator;
 export 'src/generators/multiplication_generator.dart'
     show MultiplicationGenerator;
+export 'src/generators/negative_numbers_generator.dart'
+    show NegativeNumbersGenerator;
 export 'src/generators/options.dart'
     show
         ArithmeticOptions,
