@@ -20806,12 +20806,12 @@
         },
         {
           "type": "integer",
-          "value": 15,
+          "value": 26,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 26,
+          "value": 15,
           "unit": "cm"
         }
       ],
@@ -20854,7 +20854,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 25,
           "unit": "cm²"
         },
         {
@@ -20902,7 +20902,7 @@
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 36,
           "unit": "cm"
         },
         {
@@ -20950,12 +20950,12 @@
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 144,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 216,
+          "value": 81,
           "unit": "cm²"
         }
       ],
@@ -20998,12 +20998,12 @@
         },
         {
           "type": "integer",
-          "value": 13,
+          "value": 20,
           "unit": "m"
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 24,
           "unit": "m"
         }
       ],
@@ -21046,12 +21046,12 @@
         },
         {
           "type": "integer",
-          "value": 15,
+          "value": 26,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 26,
+          "value": 15,
           "unit": "cm"
         }
       ],
@@ -21094,7 +21094,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 25,
           "unit": "cm²"
         },
         {
@@ -21142,7 +21142,7 @@
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 36,
           "unit": "cm"
         },
         {
@@ -21190,12 +21190,12 @@
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 144,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 216,
+          "value": 81,
           "unit": "cm²"
         }
       ],
@@ -21238,12 +21238,12 @@
         },
         {
           "type": "integer",
-          "value": 13,
+          "value": 20,
           "unit": "m"
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 24,
           "unit": "m"
         }
       ],
@@ -21291,12 +21291,12 @@
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 16,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 128,
+          "value": 20,
           "unit": "cm²"
         }
       ],
@@ -21339,12 +21339,12 @@
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 48,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 896,
+          "value": 56,
           "unit": "cm"
         }
       ],
@@ -21445,7 +21445,7 @@
         },
         {
           "type": "integer",
-          "value": 28,
+          "value": 6,
           "unit": "cm"
         }
       ],
@@ -21488,12 +21488,12 @@
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 12,
+          "value": 56,
           "unit": "cm"
         }
       ],
@@ -21541,12 +21541,12 @@
         },
         {
           "type": "integer",
-          "value": 20,
+          "value": 16,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 128,
+          "value": 20,
           "unit": "cm²"
         }
       ],
@@ -21589,12 +21589,12 @@
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 48,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 896,
+          "value": 56,
           "unit": "cm"
         }
       ],
@@ -21695,7 +21695,7 @@
         },
         {
           "type": "integer",
-          "value": 28,
+          "value": 6,
           "unit": "cm"
         }
       ],
@@ -21738,12 +21738,12 @@
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 12,
+          "value": 56,
           "unit": "cm"
         }
       ],
@@ -21791,7 +21791,7 @@
         },
         {
           "type": "integer",
-          "value": 46,
+          "value": 63,
           "unit": "cm²"
         }
       ],
@@ -21835,12 +21835,12 @@
         },
         {
           "type": "integer",
-          "value": 42,
+          "value": 21,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 42,
           "unit": "cm²"
         }
       ],
@@ -21884,7 +21884,7 @@
         },
         {
           "type": "integer",
-          "value": 54,
+          "value": 24,
           "unit": "m²"
         },
         {
@@ -21933,12 +21933,12 @@
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 34,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 34,
+          "value": 60,
           "unit": "cm²"
         }
       ],
@@ -21987,7 +21987,7 @@
         },
         {
           "type": "integer",
-          "value": 12,
+          "value": 44,
           "unit": "cm"
         }
       ],
@@ -22037,7 +22037,7 @@
         },
         {
           "type": "integer",
-          "value": 46,
+          "value": 63,
           "unit": "cm²"
         }
       ],
@@ -22081,12 +22081,12 @@
         },
         {
           "type": "integer",
-          "value": 42,
+          "value": 21,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 42,
           "unit": "cm²"
         }
       ],
@@ -22130,7 +22130,7 @@
         },
         {
           "type": "integer",
-          "value": 54,
+          "value": 24,
           "unit": "m²"
         },
         {
@@ -22179,12 +22179,12 @@
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 34,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 34,
+          "value": 60,
           "unit": "cm²"
         }
       ],
@@ -22233,7 +22233,7 @@
         },
         {
           "type": "integer",
-          "value": 12,
+          "value": 44,
           "unit": "cm"
         }
       ],

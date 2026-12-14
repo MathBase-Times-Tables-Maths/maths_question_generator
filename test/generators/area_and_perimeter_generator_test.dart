@@ -13,6 +13,13 @@ String _asks(Question q) => q.metadata['asks']! as String;
 List<int> _sides(Question q) =>
     [for (final v in q.metadata['sides']! as List<Object>) v as int];
 
+/// The most instructive mistake comes first; the rest come in a seeded
+/// order.
+Matcher _firstThenAnyOrder(String first, List<String> all) => allOf(
+      predicate<List<String>>((c) => c.first == first, 'starts with $first'),
+      unorderedEquals(all),
+    );
+
 void main() {
   final generator = AreaAndPerimeterGenerator();
 
@@ -201,6 +208,11 @@ void main() {
         '28 square cm',
         '28 square centimetres',
         '28 Square Centimeters',
+        '28 square centimetre',
+        '28 sq.cm',
+        '28 sqcm',
+        '28 cm sq',
+        '28 cm ^2',
       ]) {
         expect(area.matches(typed), isTrue, reason: typed);
       }
@@ -208,7 +220,15 @@ void main() {
         expect(area.matches(typed), isFalse, reason: typed);
       }
       final length = IntegerAnswer(6, unit: 'm');
-      for (final typed in ['6', '6 m', '6m', '6 metres', '6 meters']) {
+      for (final typed in [
+        '6',
+        '6 m',
+        '6m',
+        '6 metres',
+        '6 meters',
+        '6 metre',
+        '6 meter'
+      ]) {
         expect(length.matches(typed), isTrue, reason: typed);
       }
       for (final typed in ['6 cm', '6 m²', '6 mm']) {
@@ -216,6 +236,9 @@ void main() {
       }
       expect(IntegerAnswer(4, unit: 'm²').matches('4 sq m'), isTrue);
       expect(IntegerAnswer(4, unit: 'cm').matches('4 centimetres'), isTrue);
+      expect(IntegerAnswer(4, unit: 'cm').matches('4 cms'), isTrue);
+      expect(IntegerAnswer(4, unit: 'cm').matches('4 centimetre'), isTrue);
+      expect(IntegerAnswer(4, unit: 'm').matches('4 centimetre'), isFalse);
     });
 
     test('the same shape in another unit is a repeat', () {
@@ -254,11 +277,13 @@ void main() {
           };
       expect(
         candidates(rect('area'), IntegerAnswer(28, unit: 'cm²')),
-        ['22 cm²', '11 cm²', '56 cm²'],
+        _firstThenAnyOrder(
+            '22 cm²', ['22 cm²', '11 cm²', '56 cm²', '49 cm²', '16 cm²']),
       );
       expect(
         candidates(rect('perimeter'), IntegerAnswer(22, unit: 'cm')),
-        ['28 cm', '11 cm', '18 cm'],
+        _firstThenAnyOrder(
+            '28 cm', ['28 cm', '11 cm', '18 cm', '28 cm', '16 cm']),
       );
     });
 
@@ -271,7 +296,8 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(6, unit: 'cm')),
-        ['16 cm', '10 cm', '12 cm', '5 cm'],
+        _firstThenAnyOrder(
+            '16 cm', ['16 cm', '10 cm', '12 cm', '5 cm', '2 cm', '5 cm']),
       );
       // Area 24 cm², 4 cm wide → 6 cm.
       expect(
@@ -281,7 +307,8 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(6, unit: 'cm')),
-        ['20 cm', '12 cm', '96 cm', '8 cm'],
+        _firstThenAnyOrder(
+            '20 cm', ['20 cm', '12 cm', '96 cm', '8 cm', '3 cm', '2 cm']),
       );
     });
 
@@ -293,7 +320,7 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(12, unit: 'cm²')),
-        ['24 cm²', '10 cm²', '48 cm²'],
+        _firstThenAnyOrder('24 cm²', ['24 cm²', '10 cm²', '48 cm²', '6 cm²']),
       );
       expect(
         candidates({
@@ -302,7 +329,8 @@ void main() {
           'unit': 'm',
           'sides': [3, 5, 4],
         }, IntegerAnswer(16, unit: 'm²')),
-        ['32 m²', '20 m²', '30 m²', '12 m²'],
+        _firstThenAnyOrder(
+            '32 m²', ['32 m²', '20 m²', '30 m²', '12 m²', '4 m²']),
       );
       expect(
         candidates({
@@ -311,7 +339,8 @@ void main() {
           'unit': 'cm',
           'sides': [8, 6, 5],
         }, IntegerAnswer(40, unit: 'cm²')),
-        ['48 cm²', '20 cm²', '28 cm²', '14 cm²'],
+        _firstThenAnyOrder(
+            '48 cm²', ['48 cm²', '20 cm²', '28 cm²', '14 cm²', '30 cm²']),
       );
     });
 
@@ -325,11 +354,12 @@ void main() {
           };
       expect(
         candidates(l('area'), IntegerAnswer(68, unit: 'cm²')),
-        ['92 cm²', '80 cm²', '36 cm²'],
+        _firstThenAnyOrder(
+            '92 cm²', ['92 cm²', '80 cm²', '50 cm²', '48 cm²', '36 cm²']),
       );
       expect(
         candidates(l('perimeter'), IntegerAnswer(36, unit: 'cm')),
-        ['29 cm', '68 cm', '22 cm'],
+        _firstThenAnyOrder('29 cm', ['29 cm', '68 cm', '50 cm', '22 cm']),
       );
     });
   });

@@ -368,42 +368,66 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
   static List<int> _sides(Question q) =>
       [for (final v in q.metadata['sides']! as List<Object>) v as int];
 
-  /// Mistake-based distractors (spec §9, D81), best first.
+  /// Mistake-based distractors (spec §9, D81). The first is the most
+  /// instructive mistake; the others follow in a seeded order, so that the
+  /// answer's place among the sorted choices does not give it away.
   ///
   /// - Rectangles and squares: the area given for the perimeter or the
-  ///   perimeter for the area (7 by 4: 28 ↔ 22), then the perimeter as
-  ///   only two sides (7 + 4 = 11), then double the area (for an area)
-  ///   or three sides (for a perimeter).
+  ///   perimeter for the area (7 by 4: 28 ↔ 22); then two sides added
+  ///   (11), double the area, the length or width squared (areas), three
+  ///   sides, four lengths or four widths (perimeters).
   /// - Missing side from the perimeter: the perimeter not halved (P 20,
-  ///   width 4 → 16), stopped at half the perimeter (10), took away both
-  ///   widths without halving (12), divided by the width as if it were
-  ///   an area. From the area: took the width away instead of dividing,
-  ///   halved the area, multiplied by the width, worked as if it were a
-  ///   perimeter (half the area take away the width).
-  /// - Triangles: not halved, then base + height, then doubled instead of
-  ///   halved. Trapeziums: not halved, then the longer side × the height,
-  ///   the parallel sides multiplied instead of added, all three added.
-  /// - L-shapes: for the area, the cut-out added instead of taken away,
-  ///   then the whole rectangle; for the perimeter, the cut-out's sides
-  ///   taken away (once, then twice), then the area.
-  /// - Parallelograms: the slanted side used instead of the height, then
-  ///   halved as if a triangle, then the perimeter, then two sides added.
+  ///   width 4 → 16); then stopped at half the perimeter, both widths taken
+  ///   away without halving, divided by 4 as if a square, the width taken
+  ///   away twice after halving, divided by the width as if an area. From
+  ///   the area: the width taken away instead of dividing; then the area
+  ///   halved, multiplied by the width, worked as a perimeter, halved as if
+  ///   a triangle, the width taken away again.
+  /// - Triangles: not halved; then base + height, doubled instead of
+  ///   halved, halved twice.
+  /// - Trapeziums: not halved; then the longer side × the height, the
+  ///   parallel sides multiplied instead of added, all three added, the
+  ///   parallel sides taken away instead of added.
+  /// - Parallelograms: the slanted side instead of the height; then halved
+  ///   as if a triangle, the perimeter, two sides added, slant × height.
+  /// - L-shapes: for the area, the cut-out added instead of taken away;
+  ///   then the whole rectangle, only one of the two rectangles the L
+  ///   splits into, the perimeter. For the perimeter, the cut-out's sides
+  ///   taken away; then the area, the cut-out's perimeter added or taken
+  ///   away.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final sides = _sides(question);
     final unit = question.metadata['unit']! as String;
     final asks = question.metadata['asks']! as String;
+    final square = question.metadata['kind'] == 'square';
     final List<int> values;
     switch (question.metadata['kind']) {
       case 'rectangle' || 'square':
         final [l, w] = sides;
         values = asks == 'area'
-            ? [2 * (l + w), l + w, 2 * l * w]
-            : [l * w, l + w, l + w + l];
+            ? [
+                2 * (l + w),
+                l + w,
+                2 * l * w,
+                if (!square) ...[l * l, w * w],
+              ]
+            : [
+                l * w,
+                l + w,
+                if (square) 3 * l else ...[l + w + l, 4 * l, 4 * w],
+              ];
       case 'side_from_perimeter':
         final [l, w] = sides;
         final p = 2 * (l + w);
-        values = [p - w, p ~/ 2, p - 2 * w, if (p % w == 0) p ~/ w];
+        values = [
+          p - w,
+          p ~/ 2,
+          p - 2 * w,
+          if (p % 4 == 0) p ~/ 4,
+          l - w,
+          if (p % w == 0) p ~/ w,
+        ];
       case 'side_from_area':
         final [l, w] = sides;
         final a = l * w;
@@ -412,10 +436,17 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
           if (a.isEven) a ~/ 2,
           a * w,
           if (a.isEven) a ~/ 2 - w,
+          if (l.isEven) l ~/ 2,
+          l - w,
         ];
       case 'triangle':
         final [b, h] = sides;
-        values = [b * h, b + h, 2 * b * h];
+        values = [
+          b * h,
+          b + h,
+          2 * b * h,
+          if (b * h % 4 == 0) b * h ~/ 4,
+        ];
       case 'trapezium':
         final [a, b, h] = sides;
         // Not a * h as well: the answer is always halfway between it and
@@ -425,6 +456,7 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
           b * h,
           if ((a * b * h).isEven) a * b * h ~/ 2,
           a + b + h,
+          if (((b - a) * h).isEven) (b - a) * h ~/ 2,
         ];
       case 'parallelogram':
         final [b, slant, h] = sides;
@@ -433,19 +465,35 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
           if ((b * h).isEven) b * h ~/ 2,
           2 * (b + slant),
           b + slant,
+          slant * h,
         ];
       default: // l_shape
         final [l, w, cl, cw] = sides;
+        final p = 2 * (l + w);
+        // For the perimeter, not p + cl + cw: the answer is always halfway
+        // between it and p - cl - cw.
         values = asks == 'area'
-            ? [l * w + cl * cw, l * w, 2 * (l + w)]
+            ? [
+                l * w + cl * cw,
+                l * w,
+                l * (w - cw),
+                (l - cl) * w,
+                p,
+              ]
             : [
-                2 * (l + w) - cl - cw,
+                p - cl - cw,
                 l * w - cl * cw,
-                2 * (l + w) - 2 * (cl + cw),
+                p + 2 * (cl + cw),
+                p - 2 * (cl + cw),
               ];
     }
+    // The first mistake is the most instructive and always comes first;
+    // the rest are taken in a seeded order, so the answer's place among
+    // the sorted choices does not give it away.
+    final rest = values.sublist(1);
+    ctx.rng.shuffle(rest);
     return [
-      for (final v in values)
+      for (final v in [values.first, ...rest])
         if (v > 0) _answer(v, unit, asks),
     ];
   }
