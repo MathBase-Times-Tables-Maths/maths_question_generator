@@ -80,6 +80,8 @@
 | D76 | New topic **decimals** (`Topic.decimals`, id `decimals`, added after `wordProblems` so existing values keep their order). Easy: + or − of numbers 1.1–9.9 with 1 decimal place; addition carries from the tenths, subtraction exchanges. Medium: × or ÷ by 10, 100 or 1,000 (multiplying leaves 1 or 2 decimal places; a number divided has 0 to 2), or + and − of a number with 1 decimal place and one with 2 (below 100). Hard: a decimal × 2–9, a decimal ÷ 2–9 with an exact answer below 100, or a 1-place decimal × 0.2–0.9. Answers are `DecimalAnswer`s that never end in 0 and are never whole numbers. With `allowNegatives`, about 25% of medium subtractions have a negative answer (hard has no subtraction). Steps use the column method lined up on the point (the column helpers take `decimalPlaces`, and `placeName` names the tenths, hundredths…), "moves every digit" for powers of ten, and "leave out the points, then count the decimal places" for × and ÷. Distractors in §9. Existing questions for a seed do not change; the golden file only gains decimals entries. Adding an enum value breaks exhaustive `switch`es over `Topic` in user code, so it ships in a minor version before 1.0. | Confirmed (0.3.0) | §8, §9 |
 | D77 | New topic **negative numbers** (`Topic.negativeNumbers`, id `negative_numbers`, after `decimals`), whole-number answers, never 0. Easy: + or − of 1–10 from a number in −10…10 that crosses zero, answer in −10…10, worked by counting along the number line with every stop listed; about 50% are temperature changes ("The temperature is 3°C. It falls by 7°C…", `IntegerAnswer` with unit `°C`, written `−4°C` with no space, prompt in words so no LaTeX; a typed answer may write the unit as `°C`, `C`, `°` or `degrees`). Medium: + or − with sizes 1–20 and at least one negative number, six forms equally likely (−x + y, x + (−y), −x + (−y), −x − y, x − (−y), −x − (−y)); a negative second number is first rewritten ("subtracting −6 is the same as adding 6"), then counted on or back. Hard: × or ÷ with sizes 2–12 and at least one negative number (three sign patterns equally likely), worked as "without the minus sign(s) first", then the sign rule. The topic always uses negative numbers, whatever `allowNegatives` says (D78). Distractors in §9. Existing questions for a seed do not change. | Confirmed (0.4.0) | §8, §9 |
 | D78 | `QuestionGenerator.alwaysUsesNegatives` (default `false`): a generator whose topic is about negative numbers returns `true`, and the engine then offers negative distractors whatever `allowNegatives` says, still subject to `negativeAnswersPossible` (D33). Without it, a negative answer to a negatives question would be the only negative choice when `allowNegatives` is off. A new member with a default, so no existing generator changes (§7.9). | Confirmed (0.4.0) | §7, §9 |
+| D79 | New topic **ratio** (`Topic.ratio`, id `ratio`, after `negative_numbers`); answers always positive and never 0 (`allowNegatives` has no effect). Easy: simplify a:b with a highest common factor of 2–10, parts up to 60 and simplest parts 1–12 (`RatioAnswer`, D80), worked as "the HCF is h; divide both parts by h"; or a "for every" story with simplest parts 2–9 scaled by 2–10 (`IntegerAnswer`), five stories (red and blue counters, boys and girls, apples and pears, cars and vans, adults and children). Medium: share whole pounds in a two-part ratio (parts 1–9, one part £1–£20), asking for one share; or from one share find the other share or the total. Hard: share in a three-part ratio, share from the difference between two shares, or a two-part ratio as a fraction of the whole (`FractionAnswer`, already simplest). Steps: add the parts, find one part, multiply. Money is a `MoneyAnswer` in `RatioOptions.currency` (GBP default; variant `c<code>`, as for word problems). Names come from the word-problem names. Prompts are in words, so there is no LaTeX. Distractors in §9. Existing questions for a seed do not change. | Confirmed (0.4.0) | §7.7, §8, §9 |
+| D80 | New answer type **`RatioAnswer`** (JSON type `ratio`, field `parts`): 2 or 3 positive whole-number parts in order, displayed `2:3`. `matches` accepts exactly those parts in that order, separated by `:` or `to` with any spacing (`2:3`, `2 : 3`, `2 to 3`); an equivalent ratio such as `4:6` does not match, because ratio questions ask for the simplest form. Ratios have no natural order, so the halfway rule does not apply; nearby values change the last part. Adding a subtype to the sealed `Answer` breaks exhaustive `switch`es over it, which fits the 0.4.0 minor release. | Confirmed (0.4.0) | §6.3, §9 |
 
 ---
 
@@ -249,7 +251,8 @@ enum Topic implements TopicKey {
   linearEquations('linear_equations'),
   wordProblems('word_problems'),
   decimals('decimals'),
-  negativeNumbers('negative_numbers');
+  negativeNumbers('negative_numbers'),
+  ratio('ratio');
 
   const Topic(this.id);
   @override
@@ -291,6 +294,7 @@ sealed class Answer {
 | `MoneyAnswer` | `int minorUnits` (pence for GBP), `String currency` (`GBP` default; `EUR`, `USD`) | `money` | `£12.50`, `45p` |
 | `DurationAnswer` | `int minutes` | `duration` | `1 hour 20 minutes` |
 | `ClockTimeAnswer` | `int minutesSinceMidnight` (0–1439) | `clock_time` | `3:45 pm` |
+| `RatioAnswer` (D80) | `List<int> parts` (2 or 3, all positive) | `ratio` | `2:3`, `1:8:4` |
 
 Notes:
 - `DecimalAnswer` exposes `double get value` for convenience only. Equality, JSON and matching all use `scaledValue`. This keeps floats out of determinism.
@@ -563,6 +567,7 @@ Options in v1 (more can be added later without breaking anything, because each o
 | Times tables | `tables`, `maxFactor` (2–100), `missingFactorPercent` (0–100, a whole percentage, never a double). Each applies to every difficulty; `null` keeps the difficulty's default. |
 | Addition / subtraction / multiplication / division | `ArithmeticOptions(easy:, medium:, hard:)`, each an optional `OperandRanges(first, second)` of `OperandRange(min, max)` (1–999,999). First/second are a and b for +, −, ×, and the divisor and quotient for ÷ (hard adds a remainder 1…d − 1). A custom range **replaces** that difficulty's default numbers, including its carrying, borrowing or exchanging rule. The sensible-question rules still apply: b < a for subtraction and, above easy, no `× 1`, no `÷ 1`, quotient ≥ 2 and no answer equal to an operand. Ranges that cannot meet them throw `ArgumentError` in the constructor. Variant: `e1-20.1-20_h100-999.2-9`. |
 | Word problems | `currency` (GBP default), `contexts` (money, time, measures), `extraNames`, `extraItems` |
+| Ratio (D79) | `RatioOptions(currency:)` (GBP default). Variant: `ceur`. |
 | All | none required |
 
 **Variants:** each generator exposes `String get variant`. It is `''` for default options. Otherwise it is a canonical, stable encoding of the options (for example `t7.8-m12-r50`).
@@ -617,6 +622,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Word problems** | single-step + or −; values ≤ 20 | two steps; values ≤ 100 | multi-step money (`MoneyAnswer`), time (`DurationAnswer` / `ClockTimeAnswer`) or measures (g/kg, ml/l, cm/m with the answer unit stated in the prompt) | never negative |
 | **Decimals** (D76) | + or − with 1 decimal place, 1.1–9.9; + carries from the tenths, − exchanges | × or ÷ by 10, 100 or 1,000; + or − of a 1-place and a 2-place decimal below 100 | decimal (1–2 places) × 2–9; decimal ÷ 2–9, exact, below 100; 1-place decimal × 0.2–0.9. Answers never end in 0 | medium subtraction may go negative (about 25%) |
 | **Negative numbers** (D77) | + or − of 1–10 crossing zero, −10…10; about half are temperature changes in °C | + and − with sizes 1–20 and at least one negative number, including subtracting a negative | × and ÷ with sizes 2–12 and at least one negative number | always negative, whatever the setting (D78) |
+| **Ratio** (D79) | simplify a:b (HCF 2–10, parts ≤ 60) → `RatioAnswer`; "for every" scaling (parts 2–9, × 2–10) | share whole pounds in a two-part ratio; a share or the total from one share | share in a three-part ratio; share from a difference; a ratio as a fraction | never negative |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -690,6 +696,13 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Zero counted twice or skipped (D77) | −3 + 5 → 1 or 3 (one of them, chosen at random: the answer is halfway between), only when the count crosses zero | negative numbers (+ and −) |
 | Wrong sign rule (D77) | −6 × −4 → −24; −24 ÷ (−3) → −8 | negative numbers (× and ÷) |
 | Added instead (D77) | −6 × 4 → −2 | negative numbers (×) |
+| Ratio the wrong way round (D79) | simplify 12:18 → 3:2; 3 red for every 2 blue, 12 red → 18 blue | ratio |
+| Only partly simplified (D79) | 12:18 → 6:9 or 4:6 (each proper factor of the HCF), then not simplified at all | ratio (simplify) |
+| Added instead of scaling (D79) | 3 red for every 2 blue, 12 red → 2 + (12 − 3) = 11 blue | ratio (for every) |
+| Divided by one part instead of the total (D79) | £40 in 3:5, the smaller share → £40 ÷ 5 × 3 = £24 (only when whole pence) | ratio (sharing) |
+| Another person's share (D79) | £40 in 3:5, the larger share → £15 | ratio (sharing) |
+| Shared equally (D79) | £40 in 3:5 → £20 (only when whole pence) | ratio (sharing) |
+| Part over part (D79) | 3:5 as a fraction → 3/5 (left out when it would be whole) | ratio (to a fraction) |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
@@ -698,7 +711,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 - A candidate is dropped if it is negative and `allowNegatives` is false (unless the generator's `alwaysUsesNegatives` is true, D78), or the generator's `negativeAnswersPossible(question)` is false (D33).
 - A candidate is dropped if it is zero and the generator's `zeroAnswersPossible(question)` is false (D33).
 - Candidates are tried in strategy order, then in order of the forked RNG. If fewer than `distractorCount` remain, the rest are filled with **plausible nearby values** of the same type: integers ±1…±10, nearby fractions with the same denominator, ±1p/±10p/±£1, ±5/±10/±60 minutes.
-- A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions). Values are compared, not displays, so `4/8` and `1/2` (or `8.5` and `8.50`) count as the same. Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
+- A candidate is dropped if the answer would be exactly halfway between it and an earlier distractor (for numeric answers: integers, decimals, money, durations, clock times, fractions; not ratios, D80). Values are compared, not displays, so `4/8` and `1/2` (or `8.5` and `8.50`) count as the same. Otherwise choices such as 84, 85, 86 would give the answer away as the middle value.
 - The result has exactly `distractorCount` items.
 
 **Strategy order per topic (M5).** The first `distractorCount` valid candidates are used, so the most instructive mistakes come first:
@@ -715,6 +728,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Percentages (M6a) | of an amount: the percentage as a number, amount + percentage, place-value error, digit swap, off by one; change: wrong base (÷ new amount), the change as a percentage, digit swap, off by one; reverse: wrong base (the change taken from the new amount), divided by p instead of 100 ± p (D34), then digit swap, place-value error, off by one, or pounds and pence confusion for prices |
 | Decimals (D76) | (negative answer: sign error); + and −: digits lined up on the right, no carry or exchange, the other operation, the point one place out; × and ÷ by 10, 100, 1,000: wrong way, one place too few or too far, two places out, not at all, three places out; × whole number or decimal: parts multiplied separately, the point one place out either way, added instead, the point two places out; ÷ whole number: the point one place out either way, subtracted instead, the point two places out; then off by one in the last place; last, nearby values in the last place, so the engine never fills in a value such as 7.0. Candidates that end in 0 or are whole are dropped by the generator |
 | Negative numbers (D77) | + and −: sign error, counted the wrong way, zero counted twice or skipped (one, at random; only when crossing zero, otherwise off by one), both the wrong way and the wrong sign; ×: sign error, added instead, the two times-table neighbours, off by one; ÷: sign error, the next table fact with the right and the wrong sign, subtracted instead |
+| Ratio (D79) | simplify: the wrong way round, partly simplified (largest proper factor of the HCF first), not simplified; for every: added instead of scaling, the wrong way round, stopped at the scale factor; share: divided by one part instead of the total, the other shares, shared equally, stopped at one part; from one share, the total: the other share, multiplied instead of divided, added the number of parts as pounds, one part; from one share, the other share: the known share, added the difference in parts as pounds, the wrong way round, one part; from a difference: the other share, the difference, the difference taken as one part, one part; then nearby whole-pound amounts (±£1, ±£2, ±£5). To a fraction: part over part, the other fraction, part over part the other way, then nearby fractions that are never whole |
 
 Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
@@ -877,7 +891,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics: ratio, area and perimeter, angles, simple statistics, BIDMAS with indices (decimals arrived in 0.3.0, D76; negative numbers in 0.4.0, D77).
+- More topics: area and perimeter, angles, simple statistics, BIDMAS with indices (decimals arrived in 0.3.0, D76; negative numbers and ratio in 0.4.0, D77 and D79).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.

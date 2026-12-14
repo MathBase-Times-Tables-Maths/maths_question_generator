@@ -68,7 +68,8 @@ List<Answer> selectDistractors({
 
 /// A key for the value of [answer] that does not depend on how it is
 /// displayed: `4/8` and `1/2` share a key, as do `8.5` and `8.50`. Returns
-/// `null` for answer types with no natural order (quotient and remainder).
+/// `null` for answer types with no natural order (quotient and remainder,
+/// ratios).
 String? valueKey(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => 'i$value',
       DecimalAnswer(:final scaledValue, :final decimalPlaces) =>
@@ -78,7 +79,7 @@ String? valueKey(Answer answer) => switch (answer) {
       DurationAnswer(:final minutes) => 't$minutes',
       ClockTimeAnswer(:final minutesSinceMidnight) => 'c$minutesSinceMidnight',
       FractionAnswer() => _fractionKey(answer.value),
-      QuotientRemainderAnswer() => null,
+      QuotientRemainderAnswer() || RatioAnswer() => null,
     };
 
 /// The [valueKey] of the value on the other side of [answer] from
@@ -134,7 +135,7 @@ bool isZeroAnswer(Answer answer) => switch (answer) {
       QuotientRemainderAnswer(:final quotient, :final remainder) =>
         quotient == 0 && remainder == 0,
       DurationAnswer(:final minutes) => minutes == 0,
-      ClockTimeAnswer() => false,
+      ClockTimeAnswer() || RatioAnswer() => false,
     };
 
 /// Whether [answer] is a negative value.
@@ -145,7 +146,8 @@ bool isNegativeAnswer(Answer answer) => switch (answer) {
       MoneyAnswer(:final minorUnits) => minorUnits < 0,
       QuotientRemainderAnswer() ||
       DurationAnswer() ||
-      ClockTimeAnswer() =>
+      ClockTimeAnswer() ||
+      RatioAnswer() =>
         false,
     };
 
@@ -190,6 +192,13 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
     DurationAnswer(:final minutes) => (
         const [1, 5, 10, 15, 30, 60],
         (int d) => minutes + d < 0 ? null : DurationAnswer(minutes + d),
+      ),
+    // A ratio's last part is moved; its parts stay positive.
+    RatioAnswer(:final parts) => (
+        const [1, 2],
+        (int d) => parts.last + d <= 0
+            ? null
+            : RatioAnswer([...parts.take(parts.length - 1), parts.last + d]),
       ),
     ClockTimeAnswer(:final minutesSinceMidnight, :final acceptBare12Hour) => (
         const [5, 10, 15, 30, 60],

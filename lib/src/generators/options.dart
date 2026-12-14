@@ -414,3 +414,43 @@ final class WordProblemsOptions {
   @override
   String toString() => 'WordProblemsOptions($variant)';
 }
+
+/// Options for the ratio generator (spec D79).
+@immutable
+final class RatioOptions {
+  /// Creates ratio options.
+  ///
+  /// [currency] is an ISO 4217 code supported by `MoneyAnswer`, used for
+  /// the money in sharing questions. Throws an [ArgumentError] for an
+  /// unsupported currency.
+  RatioOptions({this.currency = 'GBP'}) {
+    if (!EnglishMathsStrings.currencySymbols.containsKey(currency)) {
+      throw ArgumentError.value(
+        currency,
+        'currency',
+        'must be one of '
+            '${EnglishMathsStrings.currencySymbols.keys.join(', ')}',
+      );
+    }
+  }
+
+  /// The default options.
+  static final RatioOptions defaults = RatioOptions();
+
+  /// The currency of money answers.
+  final String currency;
+
+  /// The canonical, stable encoding of these options used in question ids:
+  /// empty for the defaults, otherwise for example `ceur`.
+  String get variant => currency == 'GBP' ? '' : 'c${currency.toLowerCase()}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is RatioOptions && other.currency == currency;
+
+  @override
+  int get hashCode => currency.hashCode;
+
+  @override
+  String toString() => 'RatioOptions($variant)';
+}

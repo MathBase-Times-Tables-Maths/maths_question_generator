@@ -19136,6 +19136,1646 @@
           -2
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:0",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 12:28 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          3,
+          7
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 12 and 28 is 4."
+        },
+        {
+          "explanation": "Divide both parts by 4."
+        },
+        {
+          "explanation": "So 12:28 = 3:7.",
+          "expression": "12:28 = 3:7",
+          "latex": "12:28 = 3:7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            7,
+            3
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            6,
+            14
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            12,
+            28
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          12,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:1",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "There are 7 apples for every 6 pears. There are 49 apples. How many pears are there?",
+      "answer": {
+        "type": "integer",
+        "value": 42
+      },
+      "steps": [
+        {
+          "explanation": "Divide to find how many times bigger the numbers are.",
+          "expression": "49 ÷ 7 = 7",
+          "latex": "49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Multiply the other part of the ratio by the same number.",
+          "expression": "6 × 7 = 42",
+          "latex": "6 \\times 7 = 42"
+        },
+        {
+          "explanation": "So there are 42 pears."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 48
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 39
+        }
+      ],
+      "metadata": {
+        "kind": "scale",
+        "parts": [
+          7,
+          6
+        ],
+        "known": 0,
+        "value": 49,
+        "story": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:2",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 36:33 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          12,
+          11
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 36 and 33 is 3."
+        },
+        {
+          "explanation": "Divide both parts by 3."
+        },
+        {
+          "explanation": "So 36:33 = 12:11.",
+          "expression": "36:33 = 12:11",
+          "latex": "36:33 = 12:11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            36,
+            33
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            12,
+            12
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          36,
+          33
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:3",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "There are 7 boys for every 9 girls. There are 63 boys. How many girls are there?",
+      "answer": {
+        "type": "integer",
+        "value": 81
+      },
+      "steps": [
+        {
+          "explanation": "Divide to find how many times bigger the numbers are.",
+          "expression": "63 ÷ 7 = 9",
+          "latex": "63 \\div 7 = 9"
+        },
+        {
+          "explanation": "Multiply the other part of the ratio by the same number.",
+          "expression": "9 × 9 = 81",
+          "latex": "9 \\times 9 = 81"
+        },
+        {
+          "explanation": "So there are 81 girls."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 65
+        },
+        {
+          "type": "integer",
+          "value": 49
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "kind": "scale",
+        "parts": [
+          7,
+          9
+        ],
+        "known": 0,
+        "value": 63,
+        "story": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:4",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 4:40 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          1,
+          10
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 4 and 40 is 4."
+        },
+        {
+          "explanation": "Divide both parts by 4."
+        },
+        {
+          "explanation": "So 4:40 = 1:10.",
+          "expression": "4:40 = 1:10",
+          "latex": "4:40 = 1:10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            10,
+            1
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            2,
+            20
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            4,
+            40
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          4,
+          40
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:0:neg",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 12:28 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          3,
+          7
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 12 and 28 is 4."
+        },
+        {
+          "explanation": "Divide both parts by 4."
+        },
+        {
+          "explanation": "So 12:28 = 3:7.",
+          "expression": "12:28 = 3:7",
+          "latex": "12:28 = 3:7"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            7,
+            3
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            6,
+            14
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            12,
+            28
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          12,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:1:neg",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "There are 7 apples for every 6 pears. There are 49 apples. How many pears are there?",
+      "answer": {
+        "type": "integer",
+        "value": 42
+      },
+      "steps": [
+        {
+          "explanation": "Divide to find how many times bigger the numbers are.",
+          "expression": "49 ÷ 7 = 7",
+          "latex": "49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Multiply the other part of the ratio by the same number.",
+          "expression": "6 × 7 = 42",
+          "latex": "6 \\times 7 = 42"
+        },
+        {
+          "explanation": "So there are 42 pears."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 48
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 39
+        }
+      ],
+      "metadata": {
+        "kind": "scale",
+        "parts": [
+          7,
+          6
+        ],
+        "known": 0,
+        "value": 49,
+        "story": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:2:neg",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 36:33 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          12,
+          11
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 36 and 33 is 3."
+        },
+        {
+          "explanation": "Divide both parts by 3."
+        },
+        {
+          "explanation": "So 36:33 = 12:11.",
+          "expression": "36:33 = 12:11",
+          "latex": "36:33 = 12:11"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            36,
+            33
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            12,
+            12
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          36,
+          33
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:3:neg",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "There are 7 boys for every 9 girls. There are 63 boys. How many girls are there?",
+      "answer": {
+        "type": "integer",
+        "value": 81
+      },
+      "steps": [
+        {
+          "explanation": "Divide to find how many times bigger the numbers are.",
+          "expression": "63 ÷ 7 = 9",
+          "latex": "63 \\div 7 = 9"
+        },
+        {
+          "explanation": "Multiply the other part of the ratio by the same number.",
+          "expression": "9 × 9 = 81",
+          "latex": "9 \\times 9 = 81"
+        },
+        {
+          "explanation": "So there are 81 girls."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 65
+        },
+        {
+          "type": "integer",
+          "value": 49
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "kind": "scale",
+        "parts": [
+          7,
+          9
+        ],
+        "known": 0,
+        "value": 63,
+        "story": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:easy:4:neg",
+      "topicId": "ratio",
+      "difficulty": "easy",
+      "prompt": "Write 4:40 in its simplest form.",
+      "answer": {
+        "type": "ratio",
+        "parts": [
+          1,
+          10
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "The highest common factor of 4 and 40 is 4."
+        },
+        {
+          "explanation": "Divide both parts by 4."
+        },
+        {
+          "explanation": "So 4:40 = 1:10.",
+          "expression": "4:40 = 1:10",
+          "latex": "4:40 = 1:10"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "ratio",
+          "parts": [
+            10,
+            1
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            2,
+            20
+          ]
+        },
+        {
+          "type": "ratio",
+          "parts": [
+            4,
+            40
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "simplify",
+        "parts": [
+          4,
+          40
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:0",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Chen and Rosa share some money in the ratio 2:5. Chen gets £14.00. How much does Rosa get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 3500
+      },
+      "steps": [
+        {
+          "explanation": "Chen's 2 parts are worth £14.00, so divide to find one part.",
+          "expression": "£14.00 ÷ 2 = £7.00",
+          "latex": "14.00 \\div 2 = 7.00"
+        },
+        {
+          "explanation": "Rosa gets 5 parts, so multiply one part by 5.",
+          "expression": "5 × £7.00 = £35.00",
+          "latex": "5 \\times 7.00 = 35.00"
+        },
+        {
+          "explanation": "So Rosa gets £35.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1400
+        },
+        {
+          "type": "money",
+          "minorUnits": 1700
+        },
+        {
+          "type": "money",
+          "minorUnits": 560
+        }
+      ],
+      "metadata": {
+        "kind": "from_part",
+        "parts": [
+          2,
+          5
+        ],
+        "known": 0,
+        "value": 1400,
+        "asked": 1,
+        "names": [
+          "Chen",
+          "Rosa"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:1",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Mateo and Priya share £96.00 in the ratio 1:7. How much does Mateo get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1200
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "1 + 7 = 8",
+          "latex": "1 + 7 = 8"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£96.00 ÷ 8 = £12.00",
+          "latex": "96.00 \\div 8 = 12.00"
+        },
+        {
+          "explanation": "Mateo gets 1 part, so multiply one part by 1.",
+          "expression": "1 × £12.00 = £12.00",
+          "latex": "1 \\times 12.00 = 12.00"
+        },
+        {
+          "explanation": "So Mateo gets £12.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 8400
+        },
+        {
+          "type": "money",
+          "minorUnits": 4800
+        },
+        {
+          "type": "money",
+          "minorUnits": 1400
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          1,
+          7
+        ],
+        "value": 9600,
+        "asked": 0,
+        "names": [
+          "Mateo",
+          "Priya"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:2",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Isla and Eli share £25.00 in the ratio 3:2. How much does Isla get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1500
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "3 + 2 = 5",
+          "latex": "3 + 2 = 5"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£25.00 ÷ 5 = £5.00",
+          "latex": "25.00 \\div 5 = 5.00"
+        },
+        {
+          "explanation": "Isla gets 3 parts, so multiply one part by 3.",
+          "expression": "3 × £5.00 = £15.00",
+          "latex": "3 \\times 5.00 = 15.00"
+        },
+        {
+          "explanation": "So Isla gets £15.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 3750
+        },
+        {
+          "type": "money",
+          "minorUnits": 1000
+        },
+        {
+          "type": "money",
+          "minorUnits": 1250
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          3,
+          2
+        ],
+        "value": 2500,
+        "asked": 0,
+        "names": [
+          "Isla",
+          "Eli"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:3",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Aisha and Nia share £285.00 in the ratio 8:7. How much does Nia get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 13300
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "8 + 7 = 15",
+          "latex": "8 + 7 = 15"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£285.00 ÷ 15 = £19.00",
+          "latex": "285.00 \\div 15 = 19.00"
+        },
+        {
+          "explanation": "Nia gets 7 parts, so multiply one part by 7.",
+          "expression": "7 × £19.00 = £133.00",
+          "latex": "7 \\times 19.00 = 133.00"
+        },
+        {
+          "explanation": "So Nia gets £133.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 15200
+        },
+        {
+          "type": "money",
+          "minorUnits": 14250
+        },
+        {
+          "type": "money",
+          "minorUnits": 1900
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          8,
+          7
+        ],
+        "value": 28500,
+        "asked": 1,
+        "names": [
+          "Aisha",
+          "Nia"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:4",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Chen and Omar share some money in the ratio 5:3. Chen gets £35.00. How much money do they share altogether?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 5600
+      },
+      "steps": [
+        {
+          "explanation": "Chen's 5 parts are worth £35.00, so divide to find one part.",
+          "expression": "£35.00 ÷ 5 = £7.00",
+          "latex": "35.00 \\div 5 = 7.00"
+        },
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 3 = 8",
+          "latex": "5 + 3 = 8"
+        },
+        {
+          "explanation": "Multiply one part by the total number of parts.",
+          "expression": "8 × £7.00 = £56.00",
+          "latex": "8 \\times 7.00 = 56.00"
+        },
+        {
+          "explanation": "So they share £56.00 altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 2100
+        },
+        {
+          "type": "money",
+          "minorUnits": 28000
+        },
+        {
+          "type": "money",
+          "minorUnits": 4300
+        }
+      ],
+      "metadata": {
+        "kind": "from_part",
+        "parts": [
+          5,
+          3
+        ],
+        "known": 0,
+        "value": 3500,
+        "asked": -1,
+        "names": [
+          "Chen",
+          "Omar"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:0:neg",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Chen and Rosa share some money in the ratio 2:5. Chen gets £14.00. How much does Rosa get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 3500
+      },
+      "steps": [
+        {
+          "explanation": "Chen's 2 parts are worth £14.00, so divide to find one part.",
+          "expression": "£14.00 ÷ 2 = £7.00",
+          "latex": "14.00 \\div 2 = 7.00"
+        },
+        {
+          "explanation": "Rosa gets 5 parts, so multiply one part by 5.",
+          "expression": "5 × £7.00 = £35.00",
+          "latex": "5 \\times 7.00 = 35.00"
+        },
+        {
+          "explanation": "So Rosa gets £35.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 1400
+        },
+        {
+          "type": "money",
+          "minorUnits": 1700
+        },
+        {
+          "type": "money",
+          "minorUnits": 560
+        }
+      ],
+      "metadata": {
+        "kind": "from_part",
+        "parts": [
+          2,
+          5
+        ],
+        "known": 0,
+        "value": 1400,
+        "asked": 1,
+        "names": [
+          "Chen",
+          "Rosa"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:1:neg",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Mateo and Priya share £96.00 in the ratio 1:7. How much does Mateo get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1200
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "1 + 7 = 8",
+          "latex": "1 + 7 = 8"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£96.00 ÷ 8 = £12.00",
+          "latex": "96.00 \\div 8 = 12.00"
+        },
+        {
+          "explanation": "Mateo gets 1 part, so multiply one part by 1.",
+          "expression": "1 × £12.00 = £12.00",
+          "latex": "1 \\times 12.00 = 12.00"
+        },
+        {
+          "explanation": "So Mateo gets £12.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 8400
+        },
+        {
+          "type": "money",
+          "minorUnits": 4800
+        },
+        {
+          "type": "money",
+          "minorUnits": 1400
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          1,
+          7
+        ],
+        "value": 9600,
+        "asked": 0,
+        "names": [
+          "Mateo",
+          "Priya"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:2:neg",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Isla and Eli share £25.00 in the ratio 3:2. How much does Isla get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1500
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "3 + 2 = 5",
+          "latex": "3 + 2 = 5"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£25.00 ÷ 5 = £5.00",
+          "latex": "25.00 \\div 5 = 5.00"
+        },
+        {
+          "explanation": "Isla gets 3 parts, so multiply one part by 3.",
+          "expression": "3 × £5.00 = £15.00",
+          "latex": "3 \\times 5.00 = 15.00"
+        },
+        {
+          "explanation": "So Isla gets £15.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 3750
+        },
+        {
+          "type": "money",
+          "minorUnits": 1000
+        },
+        {
+          "type": "money",
+          "minorUnits": 1250
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          3,
+          2
+        ],
+        "value": 2500,
+        "asked": 0,
+        "names": [
+          "Isla",
+          "Eli"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:3:neg",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Aisha and Nia share £285.00 in the ratio 8:7. How much does Nia get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 13300
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "8 + 7 = 15",
+          "latex": "8 + 7 = 15"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£285.00 ÷ 15 = £19.00",
+          "latex": "285.00 \\div 15 = 19.00"
+        },
+        {
+          "explanation": "Nia gets 7 parts, so multiply one part by 7.",
+          "expression": "7 × £19.00 = £133.00",
+          "latex": "7 \\times 19.00 = 133.00"
+        },
+        {
+          "explanation": "So Nia gets £133.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 15200
+        },
+        {
+          "type": "money",
+          "minorUnits": 14250
+        },
+        {
+          "type": "money",
+          "minorUnits": 1900
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          8,
+          7
+        ],
+        "value": 28500,
+        "asked": 1,
+        "names": [
+          "Aisha",
+          "Nia"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:medium:4:neg",
+      "topicId": "ratio",
+      "difficulty": "medium",
+      "prompt": "Chen and Omar share some money in the ratio 5:3. Chen gets £35.00. How much money do they share altogether?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 5600
+      },
+      "steps": [
+        {
+          "explanation": "Chen's 5 parts are worth £35.00, so divide to find one part.",
+          "expression": "£35.00 ÷ 5 = £7.00",
+          "latex": "35.00 \\div 5 = 7.00"
+        },
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 3 = 8",
+          "latex": "5 + 3 = 8"
+        },
+        {
+          "explanation": "Multiply one part by the total number of parts.",
+          "expression": "8 × £7.00 = £56.00",
+          "latex": "8 \\times 7.00 = 56.00"
+        },
+        {
+          "explanation": "So they share £56.00 altogether."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 2100
+        },
+        {
+          "type": "money",
+          "minorUnits": 28000
+        },
+        {
+          "type": "money",
+          "minorUnits": 4300
+        }
+      ],
+      "metadata": {
+        "kind": "from_part",
+        "parts": [
+          5,
+          3
+        ],
+        "known": 0,
+        "value": 3500,
+        "asked": -1,
+        "names": [
+          "Chen",
+          "Omar"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:0",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "Aisha, Chen and Kai share £300.00 in the ratio 6:8:1. How much does Chen get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 16000
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "6 + 8 + 1 = 15",
+          "latex": "6 + 8 + 1 = 15"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£300.00 ÷ 15 = £20.00",
+          "latex": "300.00 \\div 15 = 20.00"
+        },
+        {
+          "explanation": "Chen gets 8 parts, so multiply one part by 8.",
+          "expression": "8 × £20.00 = £160.00",
+          "latex": "8 \\times 20.00 = 160.00"
+        },
+        {
+          "explanation": "So Chen gets £160.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 40000
+        },
+        {
+          "type": "money",
+          "minorUnits": 240000
+        },
+        {
+          "type": "money",
+          "minorUnits": 12000
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          6,
+          8,
+          1
+        ],
+        "value": 30000,
+        "asked": 1,
+        "names": [
+          "Aisha",
+          "Chen",
+          "Kai"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:1",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of red counters to blue counters is 3:8. What fraction of the counters are blue?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 8,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "3 + 8 = 11",
+          "latex": "3 + 8 = 11"
+        },
+        {
+          "explanation": "The blue counters are 8 of the 11 parts, so the fraction is 8/11."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 8,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 8
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          3,
+          8
+        ],
+        "asked": 1,
+        "story": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:2",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "Priya and Zara share some money in the ratio 1:4. Zara gets £42.00 more than Priya. How much does Priya get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1400
+      },
+      "steps": [
+        {
+          "explanation": "Find how many more parts Zara gets than Priya.",
+          "expression": "4 − 1 = 3",
+          "latex": "4 - 1 = 3"
+        },
+        {
+          "explanation": "The difference of 3 parts is worth £42.00, so divide to find one part.",
+          "expression": "£42.00 ÷ 3 = £14.00",
+          "latex": "42.00 \\div 3 = 14.00"
+        },
+        {
+          "explanation": "Priya gets 1 part, so multiply one part by 1.",
+          "expression": "1 × £14.00 = £14.00",
+          "latex": "1 \\times 14.00 = 14.00"
+        },
+        {
+          "explanation": "So Priya gets £14.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 5600
+        },
+        {
+          "type": "money",
+          "minorUnits": 4200
+        },
+        {
+          "type": "money",
+          "minorUnits": 1500
+        }
+      ],
+      "metadata": {
+        "kind": "difference",
+        "parts": [
+          1,
+          4
+        ],
+        "value": 4200,
+        "asked": 0,
+        "names": [
+          "Priya",
+          "Zara"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:3",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of adults to children is 5:6. What fraction of the people are adults?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 6 = 11",
+          "latex": "5 + 6 = 11"
+        },
+        {
+          "explanation": "The adults are 5 of the 11 parts, so the fraction is 5/11."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 6
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          5,
+          6
+        ],
+        "asked": 0,
+        "story": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:4",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of cars to vans is 5:2. What fraction of the vehicles are cars?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 7
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 2 = 7",
+          "latex": "5 + 2 = 7"
+        },
+        {
+          "explanation": "The cars are 5 of the 7 parts, so the fraction is 5/7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 7
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          5,
+          2
+        ],
+        "asked": 0,
+        "story": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:0:neg",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "Aisha, Chen and Kai share £300.00 in the ratio 6:8:1. How much does Chen get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 16000
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "6 + 8 + 1 = 15",
+          "latex": "6 + 8 + 1 = 15"
+        },
+        {
+          "explanation": "Divide by the number of parts to find one part.",
+          "expression": "£300.00 ÷ 15 = £20.00",
+          "latex": "300.00 \\div 15 = 20.00"
+        },
+        {
+          "explanation": "Chen gets 8 parts, so multiply one part by 8.",
+          "expression": "8 × £20.00 = £160.00",
+          "latex": "8 \\times 20.00 = 160.00"
+        },
+        {
+          "explanation": "So Chen gets £160.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 40000
+        },
+        {
+          "type": "money",
+          "minorUnits": 240000
+        },
+        {
+          "type": "money",
+          "minorUnits": 12000
+        }
+      ],
+      "metadata": {
+        "kind": "share",
+        "parts": [
+          6,
+          8,
+          1
+        ],
+        "value": 30000,
+        "asked": 1,
+        "names": [
+          "Aisha",
+          "Chen",
+          "Kai"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:1:neg",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of red counters to blue counters is 3:8. What fraction of the counters are blue?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 8,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "3 + 8 = 11",
+          "latex": "3 + 8 = 11"
+        },
+        {
+          "explanation": "The blue counters are 8 of the 11 parts, so the fraction is 8/11."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 8,
+          "denominator": 3
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 8
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          3,
+          8
+        ],
+        "asked": 1,
+        "story": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:2:neg",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "Priya and Zara share some money in the ratio 1:4. Zara gets £42.00 more than Priya. How much does Priya get?",
+      "answer": {
+        "type": "money",
+        "minorUnits": 1400
+      },
+      "steps": [
+        {
+          "explanation": "Find how many more parts Zara gets than Priya.",
+          "expression": "4 − 1 = 3",
+          "latex": "4 - 1 = 3"
+        },
+        {
+          "explanation": "The difference of 3 parts is worth £42.00, so divide to find one part.",
+          "expression": "£42.00 ÷ 3 = £14.00",
+          "latex": "42.00 \\div 3 = 14.00"
+        },
+        {
+          "explanation": "Priya gets 1 part, so multiply one part by 1.",
+          "expression": "1 × £14.00 = £14.00",
+          "latex": "1 \\times 14.00 = 14.00"
+        },
+        {
+          "explanation": "So Priya gets £14.00."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "money",
+          "minorUnits": 5600
+        },
+        {
+          "type": "money",
+          "minorUnits": 4200
+        },
+        {
+          "type": "money",
+          "minorUnits": 1500
+        }
+      ],
+      "metadata": {
+        "kind": "difference",
+        "parts": [
+          1,
+          4
+        ],
+        "value": 4200,
+        "asked": 0,
+        "names": [
+          "Priya",
+          "Zara"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:3:neg",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of adults to children is 5:6. What fraction of the people are adults?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 11
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 6 = 11",
+          "latex": "5 + 6 = 11"
+        },
+        {
+          "explanation": "The adults are 5 of the 11 parts, so the fraction is 5/11."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 6
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 6,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          5,
+          6
+        ],
+        "asked": 0,
+        "story": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:ratio:hard:4:neg",
+      "topicId": "ratio",
+      "difficulty": "hard",
+      "prompt": "The ratio of cars to vans is 5:2. What fraction of the vehicles are cars?",
+      "answer": {
+        "type": "fraction",
+        "numerator": 5,
+        "denominator": 7
+      },
+      "steps": [
+        {
+          "explanation": "Add the parts to find the total number of parts.",
+          "expression": "5 + 2 = 7",
+          "latex": "5 + 2 = 7"
+        },
+        {
+          "explanation": "The cars are 5 of the 7 parts, so the fraction is 5/7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "fraction",
+          "numerator": 5,
+          "denominator": 2
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 7
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
+          "denominator": 5
+        }
+      ],
+      "metadata": {
+        "kind": "fraction",
+        "parts": [
+          5,
+          2
+        ],
+        "asked": 0,
+        "story": 3
+      }
     }
   ]
 }

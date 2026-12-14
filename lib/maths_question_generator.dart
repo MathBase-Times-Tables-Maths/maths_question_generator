@@ -18,7 +18,8 @@ export 'src/core/answer.dart'
         FractionAnswer,
         IntegerAnswer,
         MoneyAnswer,
-        QuotientRemainderAnswer;
+        QuotientRemainderAnswer,
+        RatioAnswer;
 export 'src/core/difficulty.dart' show Difficulty;
 export 'src/core/generator_config.dart' show GeneratorConfig;
 export 'src/core/question.dart' show Question;
@@ -45,6 +46,7 @@ export 'src/generators/options.dart'
         ArithmeticOptions,
         OperandRange,
         OperandRanges,
+        RatioOptions,
         TimesTablesOptions,
         WordContext,
         WordItem,
@@ -52,6 +54,7 @@ export 'src/generators/options.dart'
 export 'src/generators/order_of_operations_generator.dart'
     show OrderOfOperationsGenerator;
 export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
+export 'src/generators/ratio_generator.dart' show RatioGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;
 export 'src/generators/word_problem_data.dart'
