@@ -39,6 +39,21 @@ final class RatioGenerator extends QuestionGenerator {
   @override
   String get variant => options.variant;
 
+  /// The same question with other names is a repeat (§7.6), so the key is
+  /// the kind and the numbers, without the names.
+  @override
+  String dedupeKey(Question question) => [
+        for (final key in const [
+          'kind',
+          'parts',
+          'value',
+          'known',
+          'asked',
+          'story'
+        ])
+          '${question.metadata[key]}',
+      ].join('|');
+
   /// Answers are never negative.
   @override
   bool negativeAnswersPossible(Question question) => false;
@@ -190,7 +205,8 @@ final class RatioGenerator extends QuestionGenerator {
               final p = [
                 for (var i = 0; i < 3; i++) rng.nextIntInRange(1, 9),
               ];
-              final distinct = p.toSet().length > 1;
+              // Three different parts, as two-part ratios have two.
+              final distinct = p.toSet().length == 3;
               return distinct && gcd(gcd(p[0], p[1]), p[2]) == 1 ? p : null;
             },
             what: 'a three-part ratio in its simplest form',
@@ -230,7 +246,7 @@ final class RatioGenerator extends QuestionGenerator {
   void _closeWithShare(StepWriter w, String name, int parts, int one) {
     final s = w.strings;
     w.add(
-      s.stepPartsOf(name, w.n(parts)),
+      s.stepPartsOf(name, parts),
       Expr([parts, Op.times, _m(one)]).equals(_m(parts * one)),
     );
     w.add(s.stepGets(name, _money(s, parts * one)));
@@ -252,7 +268,7 @@ final class RatioGenerator extends QuestionGenerator {
     w.add(
       s.stepOnePartFrom(
         names[knownIndex],
-        w.n(parts[knownIndex]),
+        parts[knownIndex],
         _money(s, known),
       ),
       Expr([_m(known), Op.divide, parts[knownIndex]]).equals(_m(one)),
@@ -307,7 +323,7 @@ final class RatioGenerator extends QuestionGenerator {
       Expr([parts[more], Op.minus, parts[less]]).equals(gap),
     );
     w.add(
-      s.stepOnePartFromDifference(w.n(gap), _money(s, difference)),
+      s.stepOnePartFromDifference(gap, _money(s, difference)),
       Expr([_m(difference), Op.divide, gap]).equals(_m(one)),
     );
     _closeWithShare(w, names[asked], parts[asked], one);

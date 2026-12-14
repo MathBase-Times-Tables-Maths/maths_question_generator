@@ -294,7 +294,10 @@ void main() {
     expect(isNegativeAnswer(ClockTimeAnswer(5)), isFalse);
     expect(isNegativeAnswer(RatioAnswer([1, 2])), isFalse);
     expect(isZeroAnswer(RatioAnswer([1, 2])), isFalse);
-    expect(valueKey(RatioAnswer([1, 2])), isNull);
-    expect(mirrorKey(RatioAnswer([1, 2]), RatioAnswer([1, 3])), isNull);
+    expect(valueKey(RatioAnswer([1, 2])), 'r1:2');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([2, 4])), 'r2:2');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([1, 3])), 'r3:3');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([3, 2])), isNull);
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([2, 3, 1])), isNull);
   });
 }

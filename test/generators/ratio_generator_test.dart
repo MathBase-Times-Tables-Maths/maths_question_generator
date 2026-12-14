@@ -114,6 +114,44 @@ void main() {
       expect(q.steps.last.expression, '$a:$b = ${q.answer.display}');
     });
 
+    test('one part is singular', () {
+      const en = EnglishMathsStrings();
+      expect(en.stepOnePartFromDifference(1, '£17.00'),
+          startsWith('The difference of 1 part is worth'));
+      expect(en.stepOnePartFrom('Femi', 1, '£7.00'),
+          "Femi's 1 part is worth £7.00, so divide to find one part.");
+      expect(en.stepPartsOf('Femi', 1), startsWith('Femi gets 1 part,'));
+      expect(en.stepPartsOf('Femi', 3), startsWith('Femi gets 3 parts,'));
+    });
+
+    test('three-part ratios have three different parts', () {
+      for (final q in sample(Topic.ratio, Difficulty.hard)) {
+        final parts = _parts(q);
+        if (parts.length == 3) expect(parts.toSet(), hasLength(3));
+      }
+    });
+
+    test('the same question with other names is a repeat', () {
+      final q = sample(Topic.ratio, Difficulty.medium)
+          .firstWhere((q) => _kind(q) == 'share');
+      final renamed = Question(
+        id: q.id,
+        topicId: q.topicId,
+        difficulty: q.difficulty,
+        prompt: 'another prompt',
+        answer: q.answer,
+        steps: q.steps,
+        metadata: {
+          ...q.metadata,
+          'names': ['X', 'Y']
+        },
+      );
+      expect(generator.dedupeKey(renamed), generator.dedupeKey(q));
+      final batch = MathsGenerator(config: GeneratorConfig(seed: 5))
+          .generateMany(Topic.ratio, Difficulty.medium, count: 40);
+      expect({for (final q in batch) generator.dedupeKey(q)}, hasLength(40));
+    });
+
     test('distractors: simplify', () {
       expect(
         candidates({

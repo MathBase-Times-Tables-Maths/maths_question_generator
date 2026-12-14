@@ -536,17 +536,17 @@ sealed class MathsStrings {
   String stepOnePart();
 
   /// [name]'s [parts] parts are worth [amount], so divide to find one part.
-  String stepOnePartFrom(String name, String parts, String amount);
+  String stepOnePartFrom(String name, int parts, String amount);
 
   /// Find how many parts more [more] gets than [less].
   String stepDifferenceInParts(String more, String less);
 
   /// The difference of [parts] parts is worth [amount], so divide to find
   /// one part.
-  String stepOnePartFromDifference(String parts, String amount);
+  String stepOnePartFromDifference(int parts, String amount);
 
   /// [name] gets [parts] parts: multiply one part by [parts].
-  String stepPartsOf(String name, String parts);
+  String stepPartsOf(String name, int parts);
 
   /// Multiply one part by the total number of parts.
   String stepTotalParts();
@@ -1601,24 +1601,27 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepOnePart() => 'Divide by the number of parts to find one part.';
 
   @override
-  String stepOnePartFrom(String name, String parts, String amount) =>
-      "$name's $parts ${_parts(parts)} ${parts == '1' ? 'is' : 'are'} worth "
+  String stepOnePartFrom(String name, int parts, String amount) =>
+      "$name's ${_parts(parts)} ${parts == 1 ? 'is' : 'are'} worth "
       '$amount, so divide to find one part.';
 
-  static String _parts(String count) => count == '1' ? 'part' : 'parts';
+  /// [count] parts, for example `1 part` or `3 parts`.
+  String _parts(int count) =>
+      '${formatInteger(count)} ${count == 1 ? 'part' : 'parts'}';
 
   @override
   String stepDifferenceInParts(String more, String less) =>
       'Find how many more parts $more gets than $less.';
 
   @override
-  String stepOnePartFromDifference(String parts, String amount) =>
-      'The difference of $parts parts is worth $amount, '
+  String stepOnePartFromDifference(int parts, String amount) =>
+      'The difference of ${_parts(parts)} is worth $amount, '
       'so divide to find one part.';
 
   @override
-  String stepPartsOf(String name, String parts) =>
-      '$name gets $parts ${_parts(parts)}, so multiply one part by $parts.';
+  String stepPartsOf(String name, int parts) =>
+      '$name gets ${_parts(parts)}, so multiply one part by '
+      '${formatInteger(parts)}.';
 
   @override
   String stepTotalParts() => 'Multiply one part by the total number of parts.';

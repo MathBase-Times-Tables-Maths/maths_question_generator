@@ -68,8 +68,8 @@ List<Answer> selectDistractors({
 
 /// A key for the value of [answer] that does not depend on how it is
 /// displayed: `4/8` and `1/2` share a key, as do `8.5` and `8.50`. Returns
-/// `null` for answer types with no natural order (quotient and remainder,
-/// ratios).
+/// `null` for answer types with no natural order (quotient and remainder).
+/// A ratio's key is its parts as written, so `4:6` and `2:3` differ.
 String? valueKey(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => 'i$value',
       DecimalAnswer(:final scaledValue, :final decimalPlaces) =>
@@ -79,7 +79,8 @@ String? valueKey(Answer answer) => switch (answer) {
       DurationAnswer(:final minutes) => 't$minutes',
       ClockTimeAnswer(:final minutesSinceMidnight) => 'c$minutesSinceMidnight',
       FractionAnswer() => _fractionKey(answer.value),
-      QuotientRemainderAnswer() || RatioAnswer() => null,
+      RatioAnswer(:final parts) => 'r${parts.join(':')}',
+      QuotientRemainderAnswer() => null,
     };
 
 /// The [valueKey] of the value on the other side of [answer] from
@@ -111,8 +112,25 @@ String? mirrorKey(Answer answer, Answer candidate) =>
         'c${((2 * minutesSinceMidnight - c) % 1440 + 1440) % 1440}',
       (final FractionAnswer a, final FractionAnswer c) =>
         _fractionKey(a.value + a.value - c.value),
+      (RatioAnswer(:final parts), RatioAnswer(parts: final c)) =>
+        _ratioMirror(parts, c),
       _ => null,
     };
+
+/// For ratios that differ in exactly one part, the ratio with that part
+/// mirrored: for 2:3 and 2:4 it is 2:2 (D80). Otherwise `null`.
+String? _ratioMirror(List<int> answer, List<int> candidate) {
+  if (answer.length != candidate.length) return null;
+  final differing = [
+    for (var i = 0; i < answer.length; i++)
+      if (answer[i] != candidate[i]) i,
+  ];
+  if (differing.length != 1) return null;
+  final mirrored = [...answer];
+  final i = differing.single;
+  mirrored[i] = 2 * answer[i] - candidate[i];
+  return 'r${mirrored.join(':')}';
+}
 
 int _toMillionths(int scaledValue, int decimalPlaces) {
   var v = scaledValue;

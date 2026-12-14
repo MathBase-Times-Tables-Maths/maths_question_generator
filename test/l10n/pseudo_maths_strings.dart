@@ -544,7 +544,7 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   String stepOnePart() => _w(super.stepOnePart());
 
   @override
-  String stepOnePartFrom(String name, String parts, String amount) =>
+  String stepOnePartFrom(String name, int parts, String amount) =>
       _w(super.stepOnePartFrom(name, parts, amount));
 
   @override
@@ -552,11 +552,11 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepDifferenceInParts(more, less));
 
   @override
-  String stepOnePartFromDifference(String parts, String amount) =>
+  String stepOnePartFromDifference(int parts, String amount) =>
       _w(super.stepOnePartFromDifference(parts, amount));
 
   @override
-  String stepPartsOf(String name, String parts) =>
+  String stepPartsOf(String name, int parts) =>
       _w(super.stepPartsOf(name, parts));
 
   @override
