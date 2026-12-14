@@ -67,6 +67,7 @@ void main() {
                 Topic.wordProblems,
                 Topic.decimals,
                 Topic.negativeNumbers,
+                Topic.ratio,
               ].contains(g.topic),
             );
           }

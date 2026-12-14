@@ -470,6 +470,121 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeNegativeNumbers(difficulty));
 
   @override
+  String formatRatio(List<int> parts) => _w(super.formatRatio(parts));
+
+  @override
+  String promptSimplifyRatio(String ratio) =>
+      _w(super.promptSimplifyRatio(ratio));
+
+  @override
+  String promptForEvery(
+    int story,
+    String first,
+    String second,
+    String known, {
+    required bool knowFirst,
+  }) =>
+      _w(super
+          .promptForEvery(story, first, second, known, knowFirst: knowFirst));
+
+  @override
+  String promptShareTotal(
+    List<String> names,
+    String ratio,
+    String total,
+    String asked,
+  ) =>
+      _w(super.promptShareTotal(names, ratio, total, asked));
+
+  @override
+  String promptShareFromPart(
+    List<String> names,
+    String ratio,
+    String knownName,
+    String known,
+    String? asked,
+  ) =>
+      _w(super.promptShareFromPart(names, ratio, knownName, known, asked));
+
+  @override
+  String promptShareDifference(
+    List<String> names,
+    String ratio,
+    String more,
+    String less,
+    String difference,
+    String asked,
+  ) =>
+      _w(super
+          .promptShareDifference(names, ratio, more, less, difference, asked));
+
+  @override
+  String promptRatioToFraction(int story, String ratio,
+          {required bool first}) =>
+      _w(super.promptRatioToFraction(story, ratio, first: first));
+
+  @override
+  String stepDivideRatioByHcf(String hcf) =>
+      _w(super.stepDivideRatioByHcf(hcf));
+
+  @override
+  String stepScaleFactor() => _w(super.stepScaleFactor());
+
+  @override
+  String stepScaleOtherPart() => _w(super.stepScaleOtherPart());
+
+  @override
+  String stepThereAre(int story, String count, {required bool first}) =>
+      _w(super.stepThereAre(story, count, first: first));
+
+  @override
+  String stepAddRatioParts() => _w(super.stepAddRatioParts());
+
+  @override
+  String stepOnePart() => _w(super.stepOnePart());
+
+  @override
+  String stepOnePartFrom(String name, int parts, String amount) =>
+      _w(super.stepOnePartFrom(name, parts, amount));
+
+  @override
+  String stepDifferenceInParts(String more, String less) =>
+      _w(super.stepDifferenceInParts(more, less));
+
+  @override
+  String stepOnePartFromDifference(int parts, String amount) =>
+      _w(super.stepOnePartFromDifference(parts, amount));
+
+  @override
+  String stepPartsOf(String name, int parts) =>
+      _w(super.stepPartsOf(name, parts));
+
+  @override
+  String stepTotalParts() => _w(super.stepTotalParts());
+
+  @override
+  String stepGets(String name, String amount) =>
+      _w(super.stepGets(name, amount));
+
+  @override
+  String stepSharedAltogether(String amount) =>
+      _w(super.stepSharedAltogether(amount));
+
+  @override
+  String stepRatioFraction(
+    int story,
+    String part,
+    String total,
+    String fraction, {
+    required bool first,
+  }) =>
+      _w(super.stepRatioFraction(story, part, total, fraction, first: first));
+
+  @override
+  String describeRatio(Difficulty difficulty) =>
+      _w(super.describeRatio(difficulty));
+
+  @override
   ItemNoun itemNoun(String key) {
     final noun = super.itemNoun(key);
     return ItemNoun(_w(noun.singular), _w(noun.plural));

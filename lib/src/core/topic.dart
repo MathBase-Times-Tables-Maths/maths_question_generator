@@ -68,7 +68,10 @@ enum Topic implements TopicKey {
   decimals('decimals'),
 
   /// Adding, subtracting, multiplying and dividing with negative numbers.
-  negativeNumbers('negative_numbers');
+  negativeNumbers('negative_numbers'),
+
+  /// Ratio: simplifying, scaling, sharing and ratios as fractions.
+  ratio('ratio');
 
   const Topic(this.id);
 

@@ -149,6 +149,19 @@ final class MoneyTerm {
   final String currency;
 }
 
+/// A ratio inside an [Expr], such as `2:3`.
+final class RatioTerm {
+  /// Creates a ratio of positive [parts].
+  RatioTerm(List<int> parts) : parts = List.unmodifiable(parts) {
+    if (parts.length < 2 || parts.any((p) => p <= 0)) {
+      throw ArgumentError.value(parts, 'parts', 'must be 2 or more positive');
+    }
+  }
+
+  /// The parts, in order.
+  final List<int> parts;
+}
+
 /// A length of time inside an [Expr], such as `1 hour 25 minutes`; words
 /// come from [MathsStrings] (in `\text{…}` in LaTeX).
 final class DurationTerm {
@@ -201,6 +214,7 @@ final class Expr {
           t is! VarTerm &&
           t is! PowerTerm &&
           t is! MoneyTerm &&
+          t is! RatioTerm &&
           t is! DurationTerm &&
           t is! ClockTimeTerm) {
         throw ArgumentError.value(t, 'tokens', 'unsupported token');
@@ -233,6 +247,7 @@ final class Expr {
           p.exponent,
         ),
         money: (m) => strings.formatMoney(m.minorUnits, m.currency),
+        ratio: (r) => strings.formatRatio(r.parts),
         duration: (d) => strings.formatDuration(d.minutes),
         clock: (c) => strings.formatClockTime(c.minutesSinceMidnight),
       );
@@ -255,6 +270,7 @@ final class Expr {
             ? '(${_latexNumber(p.base)})^{${p.exponent}}'
             : '${_latexNumber(p.base)}^{${p.exponent}}',
         money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
+        ratio: (r) => r.parts.map(_latexNumber).join(':'),
         duration: (d) => '\\text{${strings.formatDuration(d.minutes)}}',
         clock: (c) =>
             '\\text{${strings.formatClockTime(c.minutesSinceMidnight)}}',
@@ -269,6 +285,7 @@ final class Expr {
     required String Function(VarTerm) term,
     required String Function(PowerTerm) power,
     required String Function(MoneyTerm) money,
+    required String Function(RatioTerm) ratio,
     required String Function(DurationTerm) duration,
     required String Function(ClockTimeTerm) clock,
   }) {
@@ -284,6 +301,7 @@ final class Expr {
         final VarTerm v => term(v),
         final PowerTerm p => power(p),
         final MoneyTerm m => money(m),
+        final RatioTerm r => ratio(r),
         final DurationTerm d => duration(d),
         final ClockTimeTerm c => clock(c),
         _ => throw StateError('unreachable'),

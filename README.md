@@ -53,7 +53,7 @@ final json = q.toJson(); // and Question.fromJson(json)
 
 All topics are built in: arithmetic (addition, subtraction, multiplication,
 division and times tables), fractions, percentages, order of operations,
-linear equations, word problems, decimals and negative numbers. See
+linear equations, word problems, decimals, negative numbers and ratio. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -75,6 +75,7 @@ Generated from each generator's `describe()`:
 | `word_problems` | One-step + or − stories with numbers up to 20. | Two-step stories with numbers up to 100, including × and ÷. | Multi-step stories about money (change, two items), time (clock times, lengths of time) and measures (g/kg, ml/l, cm/m). |
 | `decimals` | Add or subtract numbers with 1 decimal place, carrying or exchanging (3.4 + 2.7). | Multiply or divide by 10, 100 or 1,000, and add or subtract numbers with 1 and 2 decimal places (4.5 + 2.37). | Multiply a decimal by a whole number or a decimal (0.3 × 0.4), and divide a decimal by a whole number (7.2 ÷ 4). |
 | `negative_numbers` | Add or subtract across zero with numbers from −10 to 10, including temperature changes (−3 + 5). | Add and subtract negative numbers from −20 to 20, including subtracting a negative (4 − (−6)). | Multiply and divide with negative numbers up to 12 × 12 (−6 × 4, −24 ÷ (−3)). |
+| `ratio` | Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up. | Share an amount in a ratio (£40 in the ratio 3:5), and find the total or another share from one share. | Share in a three-part ratio, share from a difference, and write a ratio as a fraction (3:5 → 3/8). |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
@@ -111,6 +112,10 @@ gen.registry.replace(WordProblemsGenerator(
   ),
 ));
 ```
+
+Ratio sharing questions use `RatioOptions(currency: 'EUR')` the same way.
+Simplified ratios are answered with a `RatioAnswer`, which accepts `2:3`,
+`2 : 3` or `2 to 3`, but not an equivalent ratio such as `4:6`.
 
 ## Determinism
 
@@ -223,7 +228,7 @@ worksheets:
 
 | | `maths_question_generator` | `random_math_quiz` |
 |---|---|---|
-| Topics | 12, from times tables to linear equations, decimals and negative numbers | +, −, ×, ÷ on integers, fractions and decimals |
+| Topics | 13, from times tables to linear equations, decimals, negative numbers and ratio | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
 | Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …) | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |
@@ -238,13 +243,14 @@ Ideas for future versions (spec §17):
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
 - Adaptive difficulty from a learner's answer history.
-- More topics: ratio, area and perimeter, angles, simple statistics and
-  BIDMAS with indices.
+- More topics: area and perimeter, angles, simple statistics and BIDMAS
+  with indices.
 - Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`,
   including answer checking that understands each locale's numbers.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tags (for example UK National Curriculum year groups).
-- CLI flags for generator options (times tables, currency, word contexts).
+- CLI flags for generator options (times tables, currency, word contexts,
+  ratio currency).
 - A Java/Kotlin port for JVM back ends, sharing the PRNG test vectors and
   golden files.
 

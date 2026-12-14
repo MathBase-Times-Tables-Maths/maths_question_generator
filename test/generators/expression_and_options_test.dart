@@ -53,6 +53,15 @@ void main() {
       ]);
       expect(money.plain(strings), '3 × 45p = £1.35 − (−5c)');
       expect(money.latex(strings), '3 \\times 0.45 = 1.35 - (-0.05)');
+      final ratio = Expr([
+        RatioTerm([12, 1800]),
+        Op.equals,
+        RatioTerm([1, 150]),
+      ]);
+      expect(ratio.plain(strings), '12:1,800 = 1:150');
+      expect(ratio.latex(strings), '12:1{,}800 = 1:150');
+      expect(() => RatioTerm([2]), throwsArgumentError);
+      expect(() => RatioTerm([2, 0]), throwsArgumentError);
       final time = Expr([DurationTerm(85), Op.plus, DurationTerm(60)]);
       expect(time.plain(strings), '1 hour 25 minutes + 1 hour');
       expect(time.latex(strings), '\\text{1 hour 25 minutes} + \\text{1 hour}');

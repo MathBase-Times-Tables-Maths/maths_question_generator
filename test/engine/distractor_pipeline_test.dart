@@ -24,6 +24,8 @@ final _answers = <String, Answer>{
   'clock': ClockTimeAnswer.hm(9, 30),
   'clock midnight': ClockTimeAnswer(0),
   'clock late': ClockTimeAnswer(1435),
+  'ratio': RatioAnswer([2, 3]),
+  'ratio of ones': RatioAnswer([1, 1, 1]),
 };
 
 void main() {
@@ -150,6 +152,14 @@ void main() {
       expect(first(QuotientRemainderAnswer(4, 3), 2), {'4 r 4', '4 r 2'});
       expect(first(DurationAnswer(60), 12), hasLength(12));
       expect(first(ClockTimeAnswer(0), 10), contains('11:55 pm'));
+      expect(first(RatioAnswer([2, 3]), 3), {'2:4', '2:2', '2:5'});
+      expect(
+        nearbyValues(RatioAnswer([1, 1]), SeededRandom(1)).take(30),
+        everyElement(
+          isA<RatioAnswer>()
+              .having((r) => r.parts.last, 'last part', isPositive),
+        ),
+      );
     });
 
     test('never yields invalid values near zero', () {
@@ -282,5 +292,12 @@ void main() {
     expect(isNegativeAnswer(QuotientRemainderAnswer(1, 0)), isFalse);
     expect(isNegativeAnswer(DurationAnswer(5)), isFalse);
     expect(isNegativeAnswer(ClockTimeAnswer(5)), isFalse);
+    expect(isNegativeAnswer(RatioAnswer([1, 2])), isFalse);
+    expect(isZeroAnswer(RatioAnswer([1, 2])), isFalse);
+    expect(valueKey(RatioAnswer([1, 2])), 'r1:2');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([2, 4])), 'r2:2');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([1, 3])), 'r3:3');
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([3, 2])), isNull);
+    expect(mirrorKey(RatioAnswer([2, 3]), RatioAnswer([2, 3, 1])), isNull);
   });
 }

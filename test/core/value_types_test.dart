@@ -134,6 +134,7 @@ void main() {
         Topic.wordProblems: 'word_problems',
         Topic.decimals: 'decimals',
         Topic.negativeNumbers: 'negative_numbers',
+        Topic.ratio: 'ratio',
       });
     });
 

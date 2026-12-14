@@ -542,6 +542,7 @@ void main() {
         'word_problems',
         'decimals',
         'negative_numbers',
+        'ratio',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);

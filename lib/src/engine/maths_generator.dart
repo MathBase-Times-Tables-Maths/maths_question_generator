@@ -18,6 +18,7 @@ import '../generators/multiplication_generator.dart';
 import '../generators/negative_numbers_generator.dart';
 import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
+import '../generators/ratio_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
 import '../generators/word_problems_generator.dart';
@@ -413,4 +414,5 @@ List<QuestionGenerator> builtInGenerators() => [
       WordProblemsGenerator(),
       const DecimalsGenerator(),
       const NegativeNumbersGenerator(),
+      RatioGenerator(),
     ];
