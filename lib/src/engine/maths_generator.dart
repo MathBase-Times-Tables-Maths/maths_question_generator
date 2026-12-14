@@ -15,8 +15,10 @@ import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
 import '../generators/linear_equations_generator.dart';
 import '../generators/multiplication_generator.dart';
+import '../generators/negative_numbers_generator.dart';
 import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
+import '../generators/ratio_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
 import '../generators/word_problems_generator.dart';
@@ -345,8 +347,9 @@ final class MathsGenerator {
           answer: question.answer,
           candidates: generator.distractorCandidates(question, distractorCtx),
           count: config.distractorCount,
-          allowNegatives: config.allowNegatives &&
-              generator.negativeAnswersPossible(question),
+          allowNegatives:
+              (config.allowNegatives || generator.alwaysUsesNegatives) &&
+                  generator.negativeAnswersPossible(question),
           allowZero: generator.zeroAnswersPossible(question),
           rng: distractorCtx.rng,
         ),
@@ -410,4 +413,6 @@ List<QuestionGenerator> builtInGenerators() => [
       const LinearEquationsGenerator(),
       WordProblemsGenerator(),
       const DecimalsGenerator(),
+      const NegativeNumbersGenerator(),
+      RatioGenerator(),
     ];

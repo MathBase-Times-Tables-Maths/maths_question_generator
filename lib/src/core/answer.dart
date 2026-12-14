@@ -48,6 +48,7 @@ sealed class Answer {
             _int(json, 'minorUnits'),
             currency: _optionalString(json, 'currency') ?? 'GBP',
           ),
+        RatioAnswer.jsonType => RatioAnswer(_intList(json, 'parts')),
         DurationAnswer.jsonType => DurationAnswer(_int(json, 'minutes')),
         ClockTimeAnswer.jsonType => ClockTimeAnswer(
             _int(json, 'minutesSinceMidnight'),
@@ -351,6 +352,73 @@ final class FractionAnswer extends Answer {
         requireSimplest,
         preferMixed,
       );
+}
+
+// `:`, the ratio sign `∶` (U+2236), a full-width colon `：` (U+FF1A) or
+// `to`.
+final RegExp _ratioSeparator = RegExp(' ?(?:[:\u2236\uff1a]|to) ?');
+
+/// A ratio such as `2:3` or `2:3:4`, in the order the question names the
+/// parts (spec D80).
+///
+/// [matches] accepts exactly these parts in this order, written with `:`
+/// (or the ratio sign `∶`, or a full-width colon) or `to` and any spacing
+/// (`2:3`, `2 : 3`, `2 to 3`). An equivalent ratio
+/// such as `4:6` does not match, because ratio questions ask for the
+/// simplest form.
+final class RatioAnswer extends Answer {
+  /// Creates a ratio answer from two or three positive whole-number
+  /// [parts].
+  RatioAnswer(List<int> parts) : parts = List.unmodifiable(parts) {
+    if (parts.length < 2 || parts.length > 3) {
+      throw ArgumentError.value(parts, 'parts', 'must have 2 or 3 parts');
+    }
+    for (final p in parts) {
+      if (p <= 0) {
+        throw ArgumentError.value(parts, 'parts', 'must all be positive');
+      }
+    }
+  }
+
+  /// The JSON `type` of this answer.
+  static const String jsonType = 'ratio';
+
+  /// The parts, in order.
+  final List<int> parts;
+
+  @override
+  String displayWith(MathsStrings strings) => strings.formatRatio(parts);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': jsonType,
+        'parts': [...parts]
+      };
+
+  @override
+  bool matches(String userInput) {
+    final pieces = normaliseInput(userInput).split(_ratioSeparator);
+    if (pieces.length != parts.length) return false;
+    for (var i = 0; i < parts.length; i++) {
+      if (parseInteger(pieces[i]) != parts[i]) return false;
+    }
+    return true;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is RatioAnswer && _sameList(other.parts, parts);
+
+  @override
+  int get hashCode => Object.hash(jsonType, Object.hashAll(parts));
+}
+
+bool _sameList(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 final RegExp _quotientRemainder =
@@ -659,6 +727,12 @@ int _int(Map<String, dynamic> json, String key) {
   // JSON decoders on the web may produce whole doubles such as 12.0.
   if (value is double && value == value.roundToDouble()) return value.toInt();
   throw FormatException('Field "$key" must be an integer, got $value');
+}
+
+List<int> _intList(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is List && value.every((v) => v is int)) return value.cast<int>();
+  throw FormatException('Field "$key" must be a list of integers, got $value');
 }
 
 String? _optionalString(Map<String, dynamic> json, String key) {

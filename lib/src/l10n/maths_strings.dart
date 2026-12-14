@@ -34,6 +34,9 @@ sealed class MathsStrings {
   /// Formats a quotient with a remainder, for example `7 r 2`.
   String formatQuotientRemainder(int quotient, int remainder);
 
+  /// Formats a ratio from its [parts], for example `2:3` or `2:3:4`.
+  String formatRatio(List<int> parts);
+
   /// The word or symbol between a quotient and its remainder, such as `r`.
   String get remainderWord;
 
@@ -134,6 +137,39 @@ sealed class MathsStrings {
   /// in the [dividend].
   String stepDivisionPoint(String dividend, String result);
 
+  /// Asks for a temperature after a change: it starts at [start] and rises
+  /// ([rise] true) or falls by [change]. Both are already formatted with
+  /// their unit, such as `3°C`.
+  String promptTemperatureChange(
+    String start,
+    String change, {
+    required bool rise,
+  });
+
+  /// Counting along a number line from [start], on ([up] true) or back, by
+  /// [count], passing [stops]: `Start at −3 and count on 5: −2, −1, 0, 1, 2.`
+  String stepCountAlong(
+    String start,
+    String count,
+    List<String> stops, {
+    required bool up,
+  });
+
+  /// Adding the negative number [negative] is the same as subtracting its
+  /// size [size].
+  String stepAddingNegative(String negative, String size);
+
+  /// Subtracting the negative number [negative] is the same as adding its
+  /// size [size].
+  String stepSubtractingNegative(String negative, String size);
+
+  /// Multiplying or dividing: the signs are the same ([sameSigns] true), so
+  /// the answer, [result], is positive, or different, so it is negative.
+  String stepSignRule(String result, {required bool sameSigns});
+
+  /// The final temperature, already formatted with its unit.
+  String stepTemperatureIs(String temperature);
+
   /// Explains that [smaller] − [larger] is negative, so the calculation is
   /// done the other way round and the sign changed.
   String stepSwapForNegative(String smaller, String larger);
@@ -165,6 +201,10 @@ sealed class MathsStrings {
 
   /// Working with the sizes of the numbers, ignoring a minus sign.
   String stepIgnoreSign();
+
+  /// Starts a multiplication or division of two negative numbers by working
+  /// without both minus signs.
+  String stepIgnoreSigns();
 
   /// One factor is negative, so the product is negative.
   String stepNegativeProduct();
@@ -419,6 +459,116 @@ sealed class MathsStrings {
 
   /// Describes default decimals questions at [difficulty].
   String describeDecimals(Difficulty difficulty);
+
+  /// Describes default negative-numbers questions at [difficulty].
+  String describeNegativeNumbers(Difficulty difficulty);
+
+  /// Asks for [ratio] in its simplest form.
+  String promptSimplifyRatio(String ratio);
+
+  /// A "for every" story (D79): there are [first] of the first things for
+  /// every [second] of the second things, and [known] of one of them; asks
+  /// how many there are of the other. [knowFirst] says which is known.
+  /// [story] is 0 to 4 and picks the things (in English: red and blue
+  /// counters, boys and girls, apples and pears, cars and vans, adults and
+  /// children).
+  String promptForEvery(
+    int story,
+    String first,
+    String second,
+    String known, {
+    required bool knowFirst,
+  });
+
+  /// [names] (two or three) share [total] in the ratio [ratio]; asks how
+  /// much [asked] gets.
+  String promptShareTotal(
+    List<String> names,
+    String ratio,
+    String total,
+    String asked,
+  );
+
+  /// [names] share some money in the ratio [ratio] and [knownName] gets
+  /// [known]; asks how much [asked] gets, or the total shared when [asked]
+  /// is `null`.
+  String promptShareFromPart(
+    List<String> names,
+    String ratio,
+    String knownName,
+    String known,
+    String? asked,
+  );
+
+  /// Two [names] share some money in the ratio [ratio] and [more] gets
+  /// [difference] more than [less]; asks how much [asked] gets.
+  String promptShareDifference(
+    List<String> names,
+    String ratio,
+    String more,
+    String less,
+    String difference,
+    String asked,
+  );
+
+  /// The ratio of the first things to the second things of [story] (as in
+  /// [promptForEvery]) is [ratio]; asks what fraction are the first things,
+  /// or the second things when [first] is false.
+  String promptRatioToFraction(int story, String ratio, {required bool first});
+
+  /// Divide both parts of the ratio by [hcf].
+  String stepDivideRatioByHcf(String hcf);
+
+  /// Divide to find the scale factor between the known number and its part.
+  String stepScaleFactor();
+
+  /// Multiply the other part of the ratio by the scale factor.
+  String stepScaleOtherPart();
+
+  /// The closing step of a "for every" story: there are [count] of the
+  /// first things of [story], or the second things when [first] is false.
+  String stepThereAre(int story, String count, {required bool first});
+
+  /// Add the parts of the ratio to find the total number of parts.
+  String stepAddRatioParts();
+
+  /// Divide the amount by the number of parts to find one part.
+  String stepOnePart();
+
+  /// [name]'s [parts] parts are worth [amount], so divide to find one part.
+  String stepOnePartFrom(String name, int parts, String amount);
+
+  /// Find how many parts more [more] gets than [less].
+  String stepDifferenceInParts(String more, String less);
+
+  /// The difference of [parts] parts is worth [amount], so divide to find
+  /// one part.
+  String stepOnePartFromDifference(int parts, String amount);
+
+  /// [name] gets [parts] parts: multiply one part by [parts].
+  String stepPartsOf(String name, int parts);
+
+  /// Multiply one part by the total number of parts.
+  String stepTotalParts();
+
+  /// The closing step: [name] gets [amount].
+  String stepGets(String name, String amount);
+
+  /// The closing step: they share [amount] altogether.
+  String stepSharedAltogether(String amount);
+
+  /// The things of [story] (first or second) are [part] of the [total]
+  /// parts, so the fraction is [fraction].
+  String stepRatioFraction(
+    int story,
+    String part,
+    String total,
+    String fraction, {
+    required bool first,
+  });
+
+  /// Describes the ratio questions at [difficulty].
+  String describeRatio(Difficulty difficulty);
 
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
@@ -678,7 +828,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String withUnit(String number, String unit) =>
-      unit == '%' ? '$number%' : '$number $unit';
+      unit == '%' || unit == '°C' ? '$number$unit' : '$number $unit';
 
   @override
   String formatFraction(int numerator, int denominator, {bool mixed = false}) {
@@ -698,6 +848,9 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String formatQuotientRemainder(int quotient, int remainder) =>
       '${formatInteger(quotient)} $remainderWord ${formatInteger(remainder)}';
+
+  @override
+  String formatRatio(List<int> parts) => parts.map(formatInteger).join(':');
 
   @override
   String get remainderWord => 'r';
@@ -866,6 +1019,42 @@ base class EnglishMathsStrings extends MathsStrings {
       '$dividend: $result.';
 
   @override
+  String promptTemperatureChange(
+    String start,
+    String change, {
+    required bool rise,
+  }) =>
+      'The temperature is $start. It ${rise ? 'rises' : 'falls'} by $change. '
+      'What is the temperature now?';
+
+  @override
+  String stepCountAlong(
+    String start,
+    String count,
+    List<String> stops, {
+    required bool up,
+  }) =>
+      'Start at $start and count ${up ? 'on' : 'back'} $count: '
+      '${stops.join(', ')}.';
+
+  @override
+  String stepAddingNegative(String negative, String size) =>
+      'Adding $negative is the same as subtracting $size.';
+
+  @override
+  String stepSubtractingNegative(String negative, String size) =>
+      'Subtracting $negative is the same as adding $size.';
+
+  @override
+  String stepSignRule(String result, {required bool sameSigns}) => sameSigns
+      ? 'The signs are the same, so the answer is positive: $result.'
+      : 'The signs are different, so the answer is negative: $result.';
+
+  @override
+  String stepTemperatureIs(String temperature) =>
+      'So the temperature is now $temperature.';
+
+  @override
   String stepSwapForNegative(String smaller, String larger) =>
       '$larger is bigger than $smaller, so work out $larger \u2212 $smaller '
       'and make the answer negative.';
@@ -904,6 +1093,10 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String stepIgnoreSign() =>
       'Work out the answer without the minus sign first.';
+
+  @override
+  String stepIgnoreSigns() =>
+      'Work out the answer without the minus signs first.';
 
   @override
   String stepNegativeProduct() =>
@@ -1307,6 +1500,177 @@ base class EnglishMathsStrings extends MathsStrings {
               'and divide a decimal by a whole number (7.2 ÷ 4).',
       };
 
+  /// The things of each ratio story: the first and second things, all of
+  /// them, and short names for the first and second things.
+  static const List<(String, String, String, String, String)> _ratioStories = [
+    ('red counters', 'blue counters', 'counters', 'red', 'blue'),
+    ('boys', 'girls', 'children', 'boys', 'girls'),
+    ('apples', 'pears', 'pieces of fruit', 'apples', 'pears'),
+    ('cars', 'vans', 'vehicles', 'cars', 'vans'),
+    ('adults', 'children', 'people', 'adults', 'children'),
+  ];
+
+  static (String, String, String, String, String) _ratioStory(int story) =>
+      _ratioStories[story % _ratioStories.length];
+
+  static String _names(List<String> names) => names.length <= 2
+      ? names.join(' and ')
+      : '${names.take(names.length - 1).join(', ')} and ${names.last}';
+
+  @override
+  String promptSimplifyRatio(String ratio) =>
+      'Write $ratio in its simplest form.';
+
+  @override
+  String promptForEvery(
+    int story,
+    String first,
+    String second,
+    String known, {
+    required bool knowFirst,
+  }) {
+    final (a, b, _, _, _) = _ratioStory(story);
+    final (knownThings, askedThings) = knowFirst ? (a, b) : (b, a);
+    return 'There are $first $a for every $second $b. There are $known '
+        '$knownThings. How many $askedThings are there?';
+  }
+
+  @override
+  String promptShareTotal(
+    List<String> names,
+    String ratio,
+    String total,
+    String asked,
+  ) =>
+      '${_names(names)} share $total in the ratio $ratio. '
+      'How much does $asked get?';
+
+  @override
+  String promptShareFromPart(
+    List<String> names,
+    String ratio,
+    String knownName,
+    String known,
+    String? asked,
+  ) =>
+      '${_names(names)} share some money in the ratio $ratio. '
+      '$knownName gets $known. '
+      '${asked == null ? 'How much money do they share altogether?' : 'How much does $asked get?'}';
+
+  @override
+  String promptShareDifference(
+    List<String> names,
+    String ratio,
+    String more,
+    String less,
+    String difference,
+    String asked,
+  ) =>
+      '${_names(names)} share some money in the ratio $ratio. '
+      '$more gets $difference more than $less. How much does $asked get?';
+
+  @override
+  String promptRatioToFraction(int story, String ratio, {required bool first}) {
+    final (a, b, all, shortA, shortB) = _ratioStory(story);
+    return 'The ratio of $a to $b is $ratio. '
+        'What fraction of the $all are ${first ? shortA : shortB}?';
+  }
+
+  @override
+  String stepDivideRatioByHcf(String hcf) => 'Divide both parts by $hcf.';
+
+  @override
+  String stepScaleFactor() =>
+      'Divide to find how many times bigger the numbers are.';
+
+  @override
+  String stepScaleOtherPart() =>
+      'Multiply the other part of the ratio by the same number.';
+
+  @override
+  String stepThereAre(int story, String count, {required bool first}) {
+    final (a, b, _, _, _) = _ratioStory(story);
+    return 'So there are $count ${first ? a : b}.';
+  }
+
+  @override
+  String stepAddRatioParts() =>
+      'Add the parts to find the total number of parts.';
+
+  @override
+  String stepOnePart() => 'Divide by the number of parts to find one part.';
+
+  @override
+  String stepOnePartFrom(String name, int parts, String amount) =>
+      "$name's ${_parts(parts)} ${parts == 1 ? 'is' : 'are'} worth "
+      '$amount, so divide to find one part.';
+
+  /// [count] parts, for example `1 part` or `3 parts`.
+  String _parts(int count) =>
+      '${formatInteger(count)} ${count == 1 ? 'part' : 'parts'}';
+
+  @override
+  String stepDifferenceInParts(String more, String less) =>
+      'Find how many more parts $more gets than $less.';
+
+  @override
+  String stepOnePartFromDifference(int parts, String amount) =>
+      'The difference of ${_parts(parts)} is worth $amount, '
+      'so divide to find one part.';
+
+  @override
+  String stepPartsOf(String name, int parts) =>
+      '$name gets ${_parts(parts)}, so multiply one part by '
+      '${formatInteger(parts)}.';
+
+  @override
+  String stepTotalParts() => 'Multiply one part by the total number of parts.';
+
+  @override
+  String stepGets(String name, String amount) => 'So $name gets $amount.';
+
+  @override
+  String stepSharedAltogether(String amount) =>
+      'So they share $amount altogether.';
+
+  @override
+  String stepRatioFraction(
+    int story,
+    String part,
+    String total,
+    String fraction, {
+    required bool first,
+  }) {
+    final (a, b, _, _, _) = _ratioStory(story);
+    return 'The ${first ? a : b} are $part of the $total parts, '
+        'so the fraction is $fraction.';
+  }
+
+  @override
+  String describeRatio(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up.',
+        Difficulty.medium =>
+          'Share an amount in a ratio (£40 in the ratio 3:5), and find the '
+              'total or another share from one share.',
+        Difficulty.hard =>
+          'Share in a three-part ratio, share from a difference, and write '
+              'a ratio as a fraction (3:5 → 3/8).',
+      };
+
+  @override
+  String describeNegativeNumbers(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'Add or subtract across zero with numbers from −10 to 10, '
+              'including temperature changes (−3 + 5).',
+        Difficulty.medium =>
+          'Add and subtract negative numbers from −20 to 20, including '
+              'subtracting a negative (4 − (−6)).',
+        Difficulty.hard =>
+          'Multiply and divide with negative numbers up to 12 × 12 '
+              '(−6 × 4, −24 ÷ (−3)).',
+      };
+
   static const Map<String, ItemNoun> _itemNouns = {
     'apple': ItemNoun('apple', 'apples'),
     'banana': ItemNoun('banana', 'bananas'),
@@ -1603,6 +1967,8 @@ base class EnglishMathsStrings extends MathsStrings {
         'linear_equations' => 'Linear equations',
         'word_problems' => 'Word problems',
         'decimals' => 'Decimals',
+        'negative_numbers' => 'Negative numbers',
+        'ratio' => 'Ratio',
         _ => topicId,
       };
 

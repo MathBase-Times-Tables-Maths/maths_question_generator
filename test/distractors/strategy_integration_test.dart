@@ -21,6 +21,8 @@ const _withMistakes = [
   Topic.linearEquations,
   Topic.wordProblems,
   Topic.decimals,
+  Topic.negativeNumbers,
+  Topic.ratio,
 ];
 
 List<Question> _sample(

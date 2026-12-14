@@ -63,6 +63,8 @@ void main() {
       'Linear equations',
       'Word problems',
       'Decimals',
+      'Negative numbers',
+      'Ratio',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

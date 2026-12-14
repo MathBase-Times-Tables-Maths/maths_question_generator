@@ -5,6 +5,58 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.4.0
+
+Two new topics, negative numbers and ratio, and a new answer type,
+`RatioAnswer`. Breaking only for exhaustive `switch`es over `Topic` (two
+new values) or `Answer` (a new subtype); the questions for every existing
+topic and seed are the same as in 0.3.0.
+
+- New topic: **negative numbers** (`Topic.negativeNumbers`,
+  `NegativeNumbersGenerator`, D77). Easy: add or subtract across zero, by
+  counting along the number line, and about half are temperature changes
+  (`The temperature is 3°C. It falls by 7°C…`). Medium: add and subtract
+  negative numbers, including subtracting a negative. Hard: multiply and
+  divide with negative numbers. Wrong answers come from real mistakes such
+  as counting the wrong way (−3 + 5 → −8), counting zero twice (→ 1) and
+  the wrong sign rule (−6 × −4 → −24).
+- `QuestionGenerator.alwaysUsesNegatives` (default `false`, D78): when
+  `true`, negative distractors are offered whatever `allowNegatives` says.
+  The negative numbers topic uses it, so its questions always have negative
+  numbers.
+- **Breaking:** `Topic` gains the value `negativeNumbers`, so an exhaustive
+  `switch` over `Topic` needs a new case. The questions for every existing
+  topic and seed are unchanged.
+- `MathsStrings` gains `describeNegativeNumbers`, `promptTemperatureChange`,
+  `stepCountAlong`, `stepAddingNegative`, `stepSubtractingNegative`,
+  `stepSignRule` and `stepTemperatureIs`. `EnglishMathsStrings.withUnit`
+  writes `°C` without a space (`−4°C`), and `topicName('negative_numbers')`
+  is `Negative numbers`. `MathsStrings` also gains `stepIgnoreSigns`.
+- An answer in `°C` also accepts the unit typed as `C`, `°` or `degrees`
+  (`-4C`, `-4 degrees`).
+- New topic: **ratio** (`Topic.ratio`, `RatioGenerator`, D79). Easy:
+  simplify a ratio (12:18 = 2:3) and scale a "for every" ratio. Medium:
+  share an amount in a ratio, and find a share or the total from one share.
+  Hard: share in a three-part ratio, share from a difference, and write a
+  ratio as a fraction (3:5 → 3/8). Wrong answers come from real mistakes
+  such as dividing by one part instead of the total (£40 in 3:5 → £24), the
+  ratio the wrong way round, only partly simplifying (12:18 → 6:9) and
+  adding instead of scaling. `RatioOptions(currency:)` sets the currency of
+  sharing questions.
+- New answer type **`RatioAnswer`** (D80, JSON type `ratio`), displayed
+  `2:3`. It accepts `2:3`, `2 : 3` and `2 to 3`, but not an equivalent
+  ratio such as `4:6`.
+- **Breaking:** `Answer` gains the subtype `RatioAnswer` and `Topic` the
+  value `ratio`, so exhaustive `switch`es over either need a new case.
+- `MathsStrings` gains `formatRatio`, `describeRatio`, the ratio prompts
+  (`promptSimplifyRatio`, `promptForEvery`, `promptShareTotal`,
+  `promptShareFromPart`, `promptShareDifference`, `promptRatioToFraction`)
+  and steps (`stepDivideRatioByHcf`, `stepScaleFactor`,
+  `stepScaleOtherPart`, `stepThereAre`, `stepAddRatioParts`, `stepOnePart`,
+  `stepOnePartFrom`, `stepDifferenceInParts`, `stepOnePartFromDifference`,
+  `stepPartsOf`, `stepTotalParts`, `stepGets`, `stepSharedAltogether`,
+  `stepRatioFraction`). `topicName('ratio')` is `Ratio`.
+
 ## 0.3.0
 
 Breaking only for exhaustive `switch`es over `Topic` (a new value); the

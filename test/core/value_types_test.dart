@@ -133,6 +133,8 @@ void main() {
         Topic.linearEquations: 'linear_equations',
         Topic.wordProblems: 'word_problems',
         Topic.decimals: 'decimals',
+        Topic.negativeNumbers: 'negative_numbers',
+        Topic.ratio: 'ratio',
       });
     });
 

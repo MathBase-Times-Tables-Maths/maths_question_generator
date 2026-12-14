@@ -27,6 +27,24 @@ void expectMatching(
 
 void main() {
   group('IntegerAnswer', () {
+    test('a temperature accepts the ways °C is typed (D77)', () {
+      expectMatching(
+        IntegerAnswer(-4, unit: '°C'),
+        accept: [
+          '-4',
+          '−4°C',
+          '-4 °c',
+          '-4C',
+          '-4 c',
+          '-4°',
+          '-4 degrees',
+          '-4 Degrees C',
+        ],
+        reject: ['4', '-4 kg', '-4 f', '-4cc', 'c'],
+      );
+      expect(IntegerAnswer(-4, unit: '°C').display, '−4°C');
+    });
+
     test('with a variable (D36)', () {
       final a = IntegerAnswer(-5, variable: 'x');
       expect(a.display, 'x = −5');
@@ -243,6 +261,52 @@ void main() {
     });
   });
 
+  group('RatioAnswer', () {
+    test('matching', () {
+      expectMatching(
+        RatioAnswer([2, 3]),
+        accept: [
+          '2:3',
+          '2 : 3',
+          ' 2 :3 ',
+          '2 to 3',
+          '2 TO 3',
+          '2to3',
+          '2\u22363',
+          '2 \uff1a 3',
+        ],
+        reject: ['3:2', '4:6', '2:3:1', '2', '2/3', '2:', ':3', '2 : 3 : '],
+      );
+      expectMatching(
+        RatioAnswer([1, 8, 4]),
+        accept: ['1:8:4', '1 : 8 : 4', '1 to 8 to 4'],
+        reject: ['1:8', '2:16:8', '4:8:1'],
+      );
+      expectMatching(
+        RatioAnswer([1250, 3]),
+        accept: ['1,250:3', '1250:3'],
+        reject: ['125:3'],
+      );
+    });
+
+    test('display and invariants', () {
+      expect(RatioAnswer([2, 3]).display, '2:3');
+      expect(RatioAnswer([1250, 3, 4]).display, '1,250:3:4');
+      expect(() => RatioAnswer([2]), throwsArgumentError);
+      expect(() => RatioAnswer([1, 2, 3, 4]), throwsArgumentError);
+      expect(() => RatioAnswer([0, 2]), throwsArgumentError);
+      expect(() => RatioAnswer([-1, 2]), throwsArgumentError);
+      final parts = [2, 3];
+      final answer = RatioAnswer(parts);
+      parts[0] = 9;
+      expect(answer.display, '2:3', reason: 'the parts are copied');
+      expect(() => answer.parts[0] = 1, throwsUnsupportedError);
+      expect(RatioAnswer([2, 3]), RatioAnswer([2, 3]));
+      expect(RatioAnswer([2, 3]), isNot(RatioAnswer([3, 2])));
+      expect(RatioAnswer([2, 3]), isNot(RatioAnswer([2, 3, 1])));
+    });
+  });
+
   group('MoneyAnswer', () {
     test('matching pounds and pence', () {
       expectMatching(
@@ -410,6 +474,8 @@ void main() {
       FractionAnswer(3, 4),
       FractionAnswer(6, 8, requireSimplest: true, preferMixed: true),
       QuotientRemainderAnswer(7, 2),
+      RatioAnswer([2, 3]),
+      RatioAnswer([1, 8, 4]),
       MoneyAnswer(1250),
       MoneyAnswer(99, currency: 'EUR'),
       DurationAnswer(80),
@@ -432,6 +498,10 @@ void main() {
           {'type': 'fraction', 'numerator': 1, 'denominator': 2});
       expect(ClockTimeAnswer(1).toJson(),
           {'type': 'clock_time', 'minutesSinceMidnight': 1});
+      expect(RatioAnswer([2, 3]).toJson(), {
+        'type': 'ratio',
+        'parts': [2, 3],
+      });
     });
 
     test('ignores unknown fields', () {
@@ -463,6 +533,20 @@ void main() {
         },
         {'type': 'money', 'minorUnits': 1, 'currency': 'XYZ'},
         {'type': 'clock_time', 'minutesSinceMidnight': 2000},
+        {'type': 'ratio'},
+        {'type': 'ratio', 'parts': '2:3'},
+        {
+          'type': 'ratio',
+          'parts': [2, '3'],
+        },
+        {
+          'type': 'ratio',
+          'parts': [2],
+        },
+        {
+          'type': 'ratio',
+          'parts': [0, 3],
+        },
       ];
       for (final json in bad) {
         expect(() => Answer.fromJson(json), throwsFormatException,

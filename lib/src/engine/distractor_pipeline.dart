@@ -69,6 +69,7 @@ List<Answer> selectDistractors({
 /// A key for the value of [answer] that does not depend on how it is
 /// displayed: `4/8` and `1/2` share a key, as do `8.5` and `8.50`. Returns
 /// `null` for answer types with no natural order (quotient and remainder).
+/// A ratio's key is its parts as written, so `4:6` and `2:3` differ.
 String? valueKey(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => 'i$value',
       DecimalAnswer(:final scaledValue, :final decimalPlaces) =>
@@ -78,6 +79,7 @@ String? valueKey(Answer answer) => switch (answer) {
       DurationAnswer(:final minutes) => 't$minutes',
       ClockTimeAnswer(:final minutesSinceMidnight) => 'c$minutesSinceMidnight',
       FractionAnswer() => _fractionKey(answer.value),
+      RatioAnswer(:final parts) => 'r${parts.join(':')}',
       QuotientRemainderAnswer() => null,
     };
 
@@ -110,8 +112,25 @@ String? mirrorKey(Answer answer, Answer candidate) =>
         'c${((2 * minutesSinceMidnight - c) % 1440 + 1440) % 1440}',
       (final FractionAnswer a, final FractionAnswer c) =>
         _fractionKey(a.value + a.value - c.value),
+      (RatioAnswer(:final parts), RatioAnswer(parts: final c)) =>
+        _ratioMirror(parts, c),
       _ => null,
     };
+
+/// For ratios that differ in exactly one part, the ratio with that part
+/// mirrored: for 2:3 and 2:4 it is 2:2 (D80). Otherwise `null`.
+String? _ratioMirror(List<int> answer, List<int> candidate) {
+  if (answer.length != candidate.length) return null;
+  final differing = [
+    for (var i = 0; i < answer.length; i++)
+      if (answer[i] != candidate[i]) i,
+  ];
+  if (differing.length != 1) return null;
+  final mirrored = [...answer];
+  final i = differing.single;
+  mirrored[i] = 2 * answer[i] - candidate[i];
+  return 'r${mirrored.join(':')}';
+}
 
 int _toMillionths(int scaledValue, int decimalPlaces) {
   var v = scaledValue;
@@ -134,7 +153,7 @@ bool isZeroAnswer(Answer answer) => switch (answer) {
       QuotientRemainderAnswer(:final quotient, :final remainder) =>
         quotient == 0 && remainder == 0,
       DurationAnswer(:final minutes) => minutes == 0,
-      ClockTimeAnswer() => false,
+      ClockTimeAnswer() || RatioAnswer() => false,
     };
 
 /// Whether [answer] is a negative value.
@@ -145,7 +164,8 @@ bool isNegativeAnswer(Answer answer) => switch (answer) {
       MoneyAnswer(:final minorUnits) => minorUnits < 0,
       QuotientRemainderAnswer() ||
       DurationAnswer() ||
-      ClockTimeAnswer() =>
+      ClockTimeAnswer() ||
+      RatioAnswer() =>
         false,
     };
 
@@ -190,6 +210,13 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
     DurationAnswer(:final minutes) => (
         const [1, 5, 10, 15, 30, 60],
         (int d) => minutes + d < 0 ? null : DurationAnswer(minutes + d),
+      ),
+    // A ratio's last part is moved; its parts stay positive.
+    RatioAnswer(:final parts) => (
+        const [1, 2],
+        (int d) => parts.last + d <= 0
+            ? null
+            : RatioAnswer([...parts.take(parts.length - 1), parts.last + d]),
       ),
     ClockTimeAnswer(:final minutesSinceMidnight, :final acceptBare12Hour) => (
         const [5, 10, 15, 30, 60],
