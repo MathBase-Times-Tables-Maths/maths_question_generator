@@ -5,7 +5,12 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.4.0
+
+Two new topics, negative numbers and ratio, and a new answer type,
+`RatioAnswer`. Breaking only for exhaustive `switch`es over `Topic` (two
+new values) or `Answer` (a new subtype); the questions for every existing
+topic and seed are the same as in 0.3.0.
 
 - New topic: **negative numbers** (`Topic.negativeNumbers`,
   `NegativeNumbersGenerator`, D77). Easy: add or subtract across zero, by
