@@ -265,7 +265,16 @@ void main() {
     test('matching', () {
       expectMatching(
         RatioAnswer([2, 3]),
-        accept: ['2:3', '2 : 3', ' 2 :3 ', '2 to 3', '2 TO 3', '2to3'],
+        accept: [
+          '2:3',
+          '2 : 3',
+          ' 2 :3 ',
+          '2 to 3',
+          '2 TO 3',
+          '2to3',
+          '2\u22363',
+          '2 \uff1a 3',
+        ],
         reject: ['3:2', '4:6', '2:3:1', '2', '2/3', '2:', ':3', '2 : 3 : '],
       );
       expectMatching(

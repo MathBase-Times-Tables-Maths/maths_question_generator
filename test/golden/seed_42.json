@@ -20337,18 +20337,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 8,
-          "denominator": 3
-        },
-        {
-          "type": "fraction",
           "numerator": 3,
           "denominator": 11
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 8
+          "numerator": 9,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 10,
+          "denominator": 11
         }
       ],
       "metadata": {
@@ -20453,8 +20453,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 6,
-          "denominator": 5
+          "numerator": 7,
+          "denominator": 11
         }
       ],
       "metadata": {
@@ -20491,18 +20491,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 5,
-          "denominator": 2
-        },
-        {
-          "type": "fraction",
           "numerator": 2,
           "denominator": 7
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 5
+          "numerator": 6,
+          "denominator": 7
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 7
         }
       ],
       "metadata": {
@@ -20599,18 +20599,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 8,
-          "denominator": 3
-        },
-        {
-          "type": "fraction",
           "numerator": 3,
           "denominator": 11
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 8
+          "numerator": 9,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 10,
+          "denominator": 11
         }
       ],
       "metadata": {
@@ -20715,8 +20715,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 6,
-          "denominator": 5
+          "numerator": 7,
+          "denominator": 11
         }
       ],
       "metadata": {
@@ -20753,18 +20753,18 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 5,
-          "denominator": 2
-        },
-        {
-          "type": "fraction",
           "numerator": 2,
           "denominator": 7
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 5
+          "numerator": 6,
+          "denominator": 7
+        },
+        {
+          "type": "fraction",
+          "numerator": 3,
+          "denominator": 7
         }
       ],
       "metadata": {

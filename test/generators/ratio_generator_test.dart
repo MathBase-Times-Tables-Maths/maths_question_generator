@@ -242,7 +242,17 @@ void main() {
         'asked': 0,
         'story': 0,
       }, FractionAnswer(3, 8));
-      expect(c.take(3), ['3/5', '5/8', '5/3']);
+      expect(c.take(4), ['3/5', '5/8', '4/8', '2/8']);
+      // Part over part is left out when it would be 1 or more.
+      expect(
+        candidates({
+          'kind': 'fraction',
+          'parts': [5, 3],
+          'asked': 0,
+          'story': 0,
+        }, FractionAnswer(5, 8)),
+        isNot(contains('5/3')),
+      );
       // Part over part is left out when it would be a whole number.
       expect(
         candidates({
@@ -257,10 +267,12 @@ void main() {
 
     test('no wrong answer is a whole-number fraction or a bad ratio', () {
       for (final d in Difficulty.values) {
-        for (final q in sample(Topic.ratio, d, distractorCount: 3)) {
+        for (final q in sample(Topic.ratio, d, distractorCount: 6)) {
           for (final c in q.distractors) {
             expect(c.runtimeType, q.answer.runtimeType);
-            if (c is FractionAnswer) expect(c.denominator, isNot(1));
+            if (c is FractionAnswer) {
+              expect(c.numerator, inExclusiveRange(0, c.denominator));
+            }
             if (c is MoneyAnswer) expect(c.minorUnits, greaterThan(0));
           }
         }

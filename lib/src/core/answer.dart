@@ -354,13 +354,16 @@ final class FractionAnswer extends Answer {
       );
 }
 
-final RegExp _ratioSeparator = RegExp(r' ?(?::|to) ?');
+// `:`, the ratio sign `∶` (U+2236), a full-width colon `：` (U+FF1A) or
+// `to`.
+final RegExp _ratioSeparator = RegExp(' ?(?:[:\u2236\uff1a]|to) ?');
 
 /// A ratio such as `2:3` or `2:3:4`, in the order the question names the
 /// parts (spec D80).
 ///
 /// [matches] accepts exactly these parts in this order, written with `:`
-/// or `to` and any spacing (`2:3`, `2 : 3`, `2 to 3`). An equivalent ratio
+/// (or the ratio sign `∶`, or a full-width colon) or `to` and any spacing
+/// (`2:3`, `2 : 3`, `2 to 3`). An equivalent ratio
 /// such as `4:6` does not match, because ratio questions ask for the
 /// simplest form.
 final class RatioAnswer extends Answer {

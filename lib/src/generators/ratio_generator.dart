@@ -403,8 +403,9 @@ final class RatioGenerator extends QuestionGenerator {
   ///   the total multiplied instead of divided, and added the difference
   ///   in parts as pounds; from a difference, the difference itself, or
   ///   the difference taken as one part.
-  /// - Ratio to fraction: part over part (3:5 → 3/5), the other part's
-  ///   fraction (5/8), part over part the other way (5/3).
+  /// - Ratio to fraction: part over part (3:5 → 3/5, only when less than
+  ///   1), the other part's fraction (5/8), then nearby fractions of the
+  ///   whole; every choice is between 0 and 1.
   ///
   /// Money questions then add nearby whole-pound amounts.
   @override
@@ -438,16 +439,20 @@ final class RatioGenerator extends QuestionGenerator {
         final asked = _int(question, 'asked');
         final mine = parts[asked];
         final theirs = parts[1 - asked];
-        // Part over part is left out when it would be a whole number.
+        final n = mine + theirs;
+        // Every choice is a fraction of the whole, so between 0 and 1: part
+        // over part is left out when it would be 1 or more, which would
+        // give the answer away.
         return [
-          if (theirs > 1) FractionAnswer(mine, theirs),
-          FractionAnswer(theirs, mine + theirs),
-          if (mine > 1) FractionAnswer(theirs, mine),
-          // Nearby fractions that are never whole numbers.
-          for (final c in [mine + 1, mine - 1])
-            if (c > 0 && c < mine + theirs) FractionAnswer(c, mine + theirs),
-          FractionAnswer(mine, mine + theirs + 1),
-          if (mine < mine + theirs - 1) FractionAnswer(mine, mine + theirs - 1),
+          if (mine < theirs) FractionAnswer(mine, theirs),
+          FractionAnswer(theirs, n),
+          // Nearby fractions: other numbers of parts out of n, nearest
+          // first, then the part out of a total one to six too big.
+          for (var d = 1; d < n; d++) ...[
+            if (mine + d < n) FractionAnswer(mine + d, n),
+            if (mine - d > 0) FractionAnswer(mine - d, n),
+          ],
+          for (var k = 1; k <= 6; k++) FractionAnswer(mine, n + k),
         ];
     }
     final result = (answer as MoneyAnswer).minorUnits;
