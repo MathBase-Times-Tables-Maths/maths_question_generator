@@ -570,6 +570,99 @@ sealed class MathsStrings {
   /// Describes the ratio questions at [difficulty].
   String describeRatio(Difficulty difficulty);
 
+  /// Asks for the area (or, when [area] is false, the perimeter) of a
+  /// rectangle [length] long and [width] wide, or of a square with sides
+  /// of [length] when [width] is `null`. Lengths arrive with their unit.
+  String promptRectangle(String length, String? width, {required bool area});
+
+  /// A rectangle has an area (or, when [fromArea] is false, a perimeter)
+  /// of [given] and is [width] wide; asks how long it is.
+  String promptMissingSide(String given, String width,
+      {required bool fromArea});
+
+  /// Asks for the area of a triangle with this [base] and perpendicular
+  /// [height].
+  String promptTriangleArea(String base, String height);
+
+  /// A rectangle [length] by [width] has a rectangle [cutLength] by
+  /// [cutWidth] cut from one corner; asks for the area (or, when [area] is
+  /// false, the perimeter) of the shape that is left.
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  });
+
+  /// Asks for the area of a parallelogram with this [base], [slant] side
+  /// and perpendicular [height].
+  String promptParallelogramArea(String base, String slant, String height);
+
+  /// Asks for the area of a trapezium with parallel sides [a] and [b] and
+  /// perpendicular [height].
+  String promptTrapeziumArea(String a, String b, String height);
+
+  /// The area of a rectangle is its length × its width.
+  String stepRectangleArea();
+
+  /// The perimeter is the total of all four sides.
+  String stepAddFourSides();
+
+  /// The length is the area ÷ the width.
+  String stepLengthFromArea();
+
+  /// Half the perimeter is one length and one width.
+  String stepHalfPerimeter();
+
+  /// Take away the width to find the length.
+  String stepTakeAwayWidth();
+
+  /// Multiply the base by the perpendicular height.
+  String stepBaseTimesHeight();
+
+  /// A triangle is half of a rectangle with the same base and height, so
+  /// halve it.
+  String stepHalveTriangle();
+
+  /// The area of the whole rectangle, before the corner is cut out.
+  String stepWholeRectangle();
+
+  /// The area of the rectangle cut out.
+  String stepCutOutArea();
+
+  /// Take the cut-out away from the whole rectangle.
+  String stepTakeAwayCutOut();
+
+  /// Cutting out a corner moves two sides inwards without changing their
+  /// total, so the perimeter is the whole rectangle's.
+  String stepLShapePerimeter();
+
+  /// The area of a parallelogram is base × perpendicular height, not the
+  /// slanted side.
+  String stepParallelogramArea();
+
+  /// Add the parallel sides.
+  String stepAddParallelSides();
+
+  /// Multiply by the perpendicular height.
+  String stepTimesHeight();
+
+  /// Halve the result.
+  String stepHalve();
+
+  /// The closing step: the area is [value].
+  String stepAreaIs(String value);
+
+  /// The closing step: the perimeter is [value].
+  String stepPerimeterIs(String value);
+
+  /// The closing step: the rectangle is [value] long.
+  String stepLengthIs(String value);
+
+  /// Describes the area and perimeter questions at [difficulty].
+  String describeAreaAndPerimeter(Difficulty difficulty);
+
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
 
@@ -1647,6 +1740,130 @@ base class EnglishMathsStrings extends MathsStrings {
   }
 
   @override
+  String promptRectangle(String length, String? width, {required bool area}) {
+    final what = area ? 'area' : 'perimeter';
+    return width == null
+        ? 'A square has sides of $length. What is its $what?'
+        : 'A rectangle is $length long and $width wide. What is its $what?';
+  }
+
+  @override
+  String promptMissingSide(
+    String given,
+    String width, {
+    required bool fromArea,
+  }) =>
+      'A rectangle has ${fromArea ? 'an area' : 'a perimeter'} of $given '
+      'and is $width wide. How long is it?';
+
+  @override
+  String promptTriangleArea(String base, String height) =>
+      'A triangle has a base of $base and a perpendicular height of '
+      '$height. What is its area?';
+
+  @override
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  }) =>
+      'A rectangle $length long and $width wide has a rectangle $cutLength '
+      'long and $cutWidth wide cut from one corner. What is the '
+      '${area ? 'area' : 'perimeter'} of the shape that is left?';
+
+  @override
+  String promptParallelogramArea(String base, String slant, String height) =>
+      'A parallelogram has a base of $base, slanted sides of $slant and a '
+      'perpendicular height of $height. What is its area?';
+
+  @override
+  String promptTrapeziumArea(String a, String b, String height) =>
+      'A trapezium has parallel sides of $a and $b and a perpendicular '
+      'height of $height. What is its area?';
+
+  @override
+  String stepRectangleArea() =>
+      'The area of a rectangle is its length × its width.';
+
+  @override
+  String stepAddFourSides() => 'The perimeter is the total of all four sides.';
+
+  @override
+  String stepLengthFromArea() =>
+      'Length × width = area, so the length is the area ÷ the width.';
+
+  @override
+  String stepHalfPerimeter() =>
+      'Half the perimeter is one length and one width.';
+
+  @override
+  String stepTakeAwayWidth() => 'Take away the width to find the length.';
+
+  @override
+  String stepBaseTimesHeight() =>
+      'Multiply the base by the perpendicular height.';
+
+  @override
+  String stepHalveTriangle() =>
+      'A triangle is half of a rectangle with the same base and height, '
+      'so halve it.';
+
+  @override
+  String stepWholeRectangle() => 'Find the area of the whole rectangle first.';
+
+  @override
+  String stepCutOutArea() => 'Find the area of the rectangle cut out.';
+
+  @override
+  String stepTakeAwayCutOut() =>
+      'Take the cut-out away from the whole rectangle.';
+
+  @override
+  String stepLShapePerimeter() =>
+      'Cutting out a corner moves two sides inwards but does not change '
+      'their total length, so the perimeter is the same as the whole '
+      "rectangle's.";
+
+  @override
+  String stepParallelogramArea() =>
+      'The area of a parallelogram is base × perpendicular height. The '
+      'slanted side is not used.';
+
+  @override
+  String stepAddParallelSides() => 'Add the parallel sides.';
+
+  @override
+  String stepTimesHeight() => 'Multiply by the perpendicular height.';
+
+  @override
+  String stepHalve() => 'Halve the result.';
+
+  @override
+  String stepAreaIs(String value) => 'So the area is $value.';
+
+  @override
+  String stepPerimeterIs(String value) => 'So the perimeter is $value.';
+
+  @override
+  String stepLengthIs(String value) => 'So the rectangle is $value long.';
+
+  @override
+  String describeAreaAndPerimeter(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy =>
+          'The area or perimeter of a rectangle or square with sides up to '
+              '12 cm.',
+        Difficulty.medium =>
+          'A missing side from the area or perimeter, and the area of a '
+              'triangle.',
+        Difficulty.hard =>
+          'The area or perimeter of an L-shape, and the area of a '
+              'parallelogram or trapezium.',
+      };
+
+  @override
   String describeRatio(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy =>
           'Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up.',
@@ -1969,6 +2186,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'decimals' => 'Decimals',
         'negative_numbers' => 'Negative numbers',
         'ratio' => 'Ratio',
+        'area_and_perimeter' => 'Area and perimeter',
         _ => topicId,
       };
 

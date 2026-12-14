@@ -72,6 +72,29 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
 /// as `C`, `°` or `degrees` (D77). Longer forms come first.
 const Map<String, List<String>> _unitAliases = {
   '°c': ['°c', 'degrees c', 'degrees', '°', 'c'],
+  // Lengths and areas (D82); longer spellings first.
+  'cm': ['centimetres', 'centimeters', 'cm'],
+  'm': ['metres', 'meters', 'm'],
+  'cm²': [
+    'square centimetres',
+    'square centimeters',
+    'square cm',
+    'sq. cm',
+    'sq cm',
+    'cm²',
+    'cm^2',
+    'cm2',
+  ],
+  'm²': [
+    'square metres',
+    'square meters',
+    'square m',
+    'sq. m',
+    'sq m',
+    'm²',
+    'm^2',
+    'm2',
+  ],
 };
 
 /// Removes an optional [unit] suffix (case-insensitive) from already

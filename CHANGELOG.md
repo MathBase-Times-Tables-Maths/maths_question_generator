@@ -5,6 +5,31 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+A new topic, area and perimeter. Breaking only for exhaustive `switch`es
+over `Topic` (one new value); the questions for every existing topic and
+seed are the same as in 0.4.0.
+
+- New topic: **area and perimeter** (`Topic.areaAndPerimeter`,
+  `AreaAndPerimeterGenerator`, D81). Easy: the area or perimeter of a
+  rectangle or square. Medium: a rectangle's missing side from its area or
+  perimeter, and the area of a triangle. Hard: the area or perimeter of an
+  L-shape, and the area of a parallelogram or trapezium. Lengths are in cm
+  or m, and answers carry their unit (`28 cm²`). Wrong answers come from
+  real mistakes such as giving the perimeter for the area, not halving a
+  triangle and adding the cut-out of an L-shape instead of taking it away.
+- Typed answers accept length and area units in more forms (D82): `cm2`,
+  `cm^2`, `sq cm`, `square centimetres`, `metres` and so on.
+- **Breaking:** `Topic` gains the value `areaAndPerimeter`, so an exhaustive
+  `switch` over `Topic` needs a new case.
+- `MathsStrings` gains `describeAreaAndPerimeter`, six prompts
+  (`promptRectangle`, `promptMissingSide`, `promptTriangleArea`,
+  `promptLShape`, `promptParallelogramArea`, `promptTrapeziumArea`) and
+  eighteen steps (`stepRectangleArea` to `stepLengthIs`), so a custom
+  `MathsStrings` that implements rather than extends
+  `EnglishMathsStrings` needs them too.
+
 ## 0.4.0
 
 Two new topics, negative numbers and ratio, and a new answer type,

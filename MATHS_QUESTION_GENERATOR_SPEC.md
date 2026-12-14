@@ -82,6 +82,8 @@
 | D78 | `QuestionGenerator.alwaysUsesNegatives` (default `false`): a generator whose topic is about negative numbers returns `true`, and the engine then offers negative distractors whatever `allowNegatives` says, still subject to `negativeAnswersPossible` (D33). Without it, a negative answer to a negatives question would be the only negative choice when `allowNegatives` is off. A new member with a default, so no existing generator changes (§7.9). | Confirmed (0.4.0) | §7, §9 |
 | D79 | New topic **ratio** (`Topic.ratio`, id `ratio`, after `negative_numbers`); answers always positive and never 0 (`allowNegatives` has no effect). Easy: simplify a:b with a highest common factor of 2–10, parts up to 60 and simplest parts 1–12 (`RatioAnswer`, D80), worked as "the HCF is h; divide both parts by h"; or a "for every" story with simplest parts 2–9 scaled by 2–10 (`IntegerAnswer`), five stories (red and blue counters, boys and girls, apples and pears, cars and vans, adults and children). Medium: share whole pounds in a two-part ratio (parts 1–9, one part £1–£20), asking for one share; or from one share find the other share or the total. Hard: share in a three-part ratio (three different parts 1–9), share from the difference between two shares, or a two-part ratio as a fraction of the whole (`FractionAnswer`, already simplest). Steps: add the parts, find one part, multiply. Money is a `MoneyAnswer` in `RatioOptions.currency` (GBP default; variant `c<code>`, as for word problems). Names come from the word-problem names; the same question with other names is a repeat (§7.6), so the dedupe key leaves them out. Prompts are in words, so there is no LaTeX. Distractors in §9. Existing questions for a seed do not change. | Confirmed (0.4.0) | §7.7, §8, §9 |
 | D80 | New answer type **`RatioAnswer`** (JSON type `ratio`, field `parts`): 2 or 3 positive whole-number parts in order, displayed `2:3`. `matches` accepts exactly those parts in that order, separated by `:` or `to` with any spacing (`2:3`, `2 : 3`, `2 to 3`); an equivalent ratio such as `4:6` does not match, because ratio questions ask for the simplest form. The halfway rule compares ratios that differ from the answer in exactly one part (2:3 is halfway between 2:2 and 2:4), with parts as written (`4:6` is not `2:3`); nearby values change the last part. Adding a subtype to the sealed `Answer` breaks exhaustive `switch`es over it, which fits the 0.4.0 minor release. | Confirmed (0.4.0) | §6.3, §9 |
+| D81 | New topic **area and perimeter** (`Topic.areaAndPerimeter`, id `area_and_perimeter`, after `ratio`); answers always positive and never 0. Shapes are described in words (no pictures, no LaTeX); lengths are whole centimetres, or whole metres in about a quarter of questions. Easy: the area or perimeter of a rectangle (length 3–12, a shorter width 2–11) or, a quarter of the time, a square (side 2–12). Medium: a rectangle's length from its area or perimeter and its width (width 2–12, a longer length 3–15), or the area of a triangle (base 2–20, height 2–12, base × height even). Hard: an L-shape (a rectangle with width 5–12 and a longer length up to 15, with a rectangle cut from one corner leaving at least 2 on each side), asking its area or its perimeter (the whole rectangle's), or the area of a parallelogram (base 3–15, height 2–12, slanted side 1–4 longer than the height) or a trapezium (parallel sides 2–15, different, height 2–12, (a + b) × h even). Answers are `IntegerAnswer`s with the unit `cm`, `m`, `cm²` or `m²` (D82). Metadata `kind`, `asks` (`area`, `perimeter` or `length`), `unit` and `sides` keep the shape so that apps can draw it; the same shape and question in the other unit is a repeat. Circles are left for later, since they need rounding. Distractors in §9. Existing questions for a seed do not change. | Confirmed (0.5.0) | §8, §9 |
+| D82 | Typed units for lengths and areas: `cm` also accepts `centimetres`/`centimeters`, `m` accepts `metres`/`meters`; `cm²` accepts `cm2`, `cm^2`, `sq cm`, `sq. cm`, `square cm` and `square centimetres`/`centimeters` (and the same for `m²`). The number alone is accepted, as for every unit; another unit is rejected. | Confirmed (0.5.0) | §6.3 |
 
 ---
 
@@ -252,7 +254,8 @@ enum Topic implements TopicKey {
   wordProblems('word_problems'),
   decimals('decimals'),
   negativeNumbers('negative_numbers'),
-  ratio('ratio');
+  ratio('ratio'),
+  areaAndPerimeter('area_and_perimeter');
 
   const Topic(this.id);
   @override
@@ -307,7 +310,7 @@ All types first trim the input, collapse internal whitespace, ignore case, and t
 
 | Type | Accepts | Rejects |
 |---|---|---|
-| Integer | `42`, `+42`, `1,250`, `1 250`; an equation form `x = 5` / `x=5` (any single letter); the unit if present (`250g`, `250 g`, `15 %`) | a wrong unit, decimals such as `42.0` |
+| Integer | `42`, `+42`, `1,250`, `1 250`; an equation form `x = 5` / `x=5` (any single letter); the unit if present (`250g`, `250 g`, `15 %`; for lengths and areas also `28 cm2`, `28 sq cm`, `6 metres`, D82) | a wrong unit, decimals such as `42.0` |
 | Decimal | any decimal string parsed **exactly** (no `double`), rounded half away from zero to `decimalPlaces`, then compared as scaled integers; optional unit | — |
 | Fraction | `3/4`, ` 3 / 4 `, mixed `1 1/2`, whole numbers for whole values (`2`). If `requireSimplest == false`, equivalent forms (`6/8`). If `requireSimplest == true`, **only** the simplest form, in mixed or improper notation (`3/2` or `1 1/2`) | zero denominators; unsimplified forms when `requireSimplest` |
 | QuotientRemainder | `7 r 2`, `7r2`, `7 R 2`, `7 remainder 2`, `7 rem 2` | `7.2`, `7 2` |
@@ -624,6 +627,7 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Decimals** (D76) | + or − with 1 decimal place, 1.1–9.9; + carries from the tenths, − exchanges | × or ÷ by 10, 100 or 1,000; + or − of a 1-place and a 2-place decimal below 100 | decimal (1–2 places) × 2–9; decimal ÷ 2–9, exact, below 100; 1-place decimal × 0.2–0.9. Answers never end in 0 | medium subtraction may go negative (about 25%) |
 | **Negative numbers** (D77) | + or − of 1–10 crossing zero, −10…10; about half are temperature changes in °C | + and − with sizes 1–20 and at least one negative number, including subtracting a negative | × and ÷ with sizes 2–12 and at least one negative number | always negative, whatever the setting (D78) |
 | **Ratio** (D79) | simplify a:b (HCF 2–10, parts ≤ 60) → `RatioAnswer`; "for every" scaling (parts 2–9, × 2–10) | share whole pounds in a two-part ratio; a share or the total from one share | share in a three-part ratio; share from a difference; a ratio as a fraction | never negative |
+| **Area and perimeter** (D81) | the area or perimeter of a rectangle or square, sides 2–12 | a rectangle's missing side from its area or perimeter; the area of a triangle | the area or perimeter of an L-shape; the area of a parallelogram or trapezium | never negative |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -704,6 +708,11 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Another person's share (D79) | £40 in 3:5, the larger share → £15 | ratio (sharing) |
 | Shared equally (D79) | £40 in 3:5 → £20 (only when whole pence) | ratio (sharing) |
 | Part over part (D79) | 3:5 as a fraction → 3/5 (left out when it would be 1 or more) | ratio (to a fraction) |
+| Area and perimeter swapped (D81) | 7 cm by 4 cm, the area → 22; the perimeter → 28 | area and perimeter |
+| Perimeter as two sides (D81) | 7 cm by 4 cm → 7 + 4 = 11 | area and perimeter |
+| Not halved (D81) | a triangle with base 6 and height 4 → 24; a trapezium → (a + b) × h; a missing side from a perimeter of 20 and width 4 → 20 − 4 = 16 | area and perimeter |
+| Cut-out added, or its sides taken away (D81) | 10 by 8 with a 4 by 3 corner cut out: area → 80 + 12 = 92; perimeter → 36 − 4 − 3 = 29 | area and perimeter (L-shapes) |
+| Slanted side for the height (D81) | a parallelogram with base 8, slanted side 6 and height 5 → 48 | area and perimeter |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
@@ -730,6 +739,7 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | Decimals (D76) | (negative answer: sign error); + and −: digits lined up on the right, no carry or exchange, the other operation, the point one place out; × and ÷ by 10, 100, 1,000: wrong way, one place too few or too far, two places out, not at all, three places out; × whole number or decimal: parts multiplied separately, the point one place out either way, added instead, the point two places out; ÷ whole number: the point one place out either way, subtracted instead, the point two places out; then off by one in the last place; last, nearby values in the last place, so the engine never fills in a value such as 7.0. Candidates that end in 0 or are whole are dropped by the generator |
 | Negative numbers (D77) | + and −: sign error, counted the wrong way, zero counted twice or skipped (one, at random; only when crossing zero, otherwise off by one), both the wrong way and the wrong sign; ×: sign error, added instead, the two times-table neighbours, off by one; ÷: sign error, the next table fact with the right and the wrong sign, subtracted instead |
 | Ratio (D79) | simplify: the wrong way round, partly simplified (largest proper factor of the HCF first), not simplified; for every: added instead of scaling, the wrong way round, stopped at the scale factor; share: divided by one part instead of the total, the other shares, shared equally, stopped at one part; from one share, the total: the other share, multiplied instead of divided, added the number of parts as pounds, one part; from one share, the other share: the known share, added the difference in parts as pounds, the wrong way round, one part; from a difference: the other share, the difference, the difference taken as one part, one part; then nearby whole-pound amounts (±£1, ±£2, ±£5). To a fraction: part over part (only when less than 1), the other fraction, then other numbers of parts out of the total, nearest first, then the part out of a total 1–6 too big; every choice is between 0 and 1 |
+| Area and perimeter (D81) | rectangle or square: the perimeter for the area or the area for the perimeter, two sides added, then double the area or three sides; missing side from a perimeter: not halved, stopped at half the perimeter, both widths taken away without halving; from an area: the width taken away, the area halved, multiplied by the width; triangle: not halved, base + height; trapezium: not halved, the longer side × the height, the shorter side × the height; parallelogram: the slanted side for the height, halved, the perimeter; L-shape area: the cut-out added, the whole rectangle, the perimeter; L-shape perimeter: the cut-out's sides taken away, the area, both pairs of cut-out sides taken away. Every choice has the unit asked for |
 
 Easy questions have fewer applicable mistakes (4 − 1 has no exchange and no digits to swap), so they rely more on nearby values. At medium and hard, at least 90% of arithmetic questions with `distractorCount: 3` get all three from strategies (tested); fractions and percentages have the lower tested minimums of D34. Money and time strategies are implemented and tested in M5 and wired into the word-problem generator in M6.
 
@@ -892,7 +902,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics: area and perimeter, angles, simple statistics, BIDMAS with indices (decimals arrived in 0.3.0, D76; negative numbers and ratio in 0.4.0, D77 and D79).
+- More topics: circles, angles, simple statistics, BIDMAS with indices (decimals arrived in 0.3.0, D76; negative numbers and ratio in 0.4.0, D77 and D79; area and perimeter in 0.5.0, D81).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.

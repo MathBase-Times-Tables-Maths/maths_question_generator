@@ -20776,6 +20776,1478 @@
         "asked": 0,
         "story": 3
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 4 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 30,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 4 + 11 + 4 = 30",
+          "latex": "11 + 4 + 11 + 4 = 30"
+        },
+        {
+          "explanation": "So the perimeter is 30 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 15,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 5 cm long and 4 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 20,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "So the area is 20 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 9 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 9 + 11 + 9 = 40",
+          "latex": "11 + 9 + 11 + 9 = 40"
+        },
+        {
+          "explanation": "So the perimeter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 99,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 31,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "12 × 9 = 108",
+          "latex": "12 \\times 9 = 108"
+        },
+        {
+          "explanation": "So the area is 108 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 216,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          12,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 7 m long and 6 m wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 26,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "7 + 6 + 7 + 6 = 26",
+          "latex": "7 + 6 + 7 + 6 = 26"
+        },
+        {
+          "explanation": "So the perimeter is 26 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 13,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "m",
+        "sides": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 4 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 30,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 4 + 11 + 4 = 30",
+          "latex": "11 + 4 + 11 + 4 = 30"
+        },
+        {
+          "explanation": "So the perimeter is 30 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 15,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 5 cm long and 4 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 20,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "So the area is 20 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 9 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 9 + 11 + 9 = 40",
+          "latex": "11 + 9 + 11 + 9 = 40"
+        },
+        {
+          "explanation": "So the perimeter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 99,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 31,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "12 × 9 = 108",
+          "latex": "12 \\times 9 = 108"
+        },
+        {
+          "explanation": "So the area is 108 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 216,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          12,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 7 m long and 6 m wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 26,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "7 + 6 + 7 + 6 = 26",
+          "latex": "7 + 6 + 7 + 6 = 26"
+        },
+        {
+          "explanation": "So the perimeter is 26 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 13,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "m",
+        "sides": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A triangle has a base of 16 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 32,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the base by the perpendicular height.",
+          "expression": "16 × 4 = 64",
+          "latex": "16 \\times 4 = 64"
+        },
+        {
+          "explanation": "A triangle is half of a rectangle with the same base and height, so halve it.",
+          "expression": "64 ÷ 2 = 32",
+          "latex": "64 \\div 2 = 32"
+        },
+        {
+          "explanation": "So the area is 32 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          16,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 112 cm² and is 8 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "112 ÷ 8 = 14",
+          "latex": "112 \\div 8 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 104,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 896,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 22 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 11,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "22 ÷ 2 = 11",
+          "latex": "22 \\div 2 = 11"
+        },
+        {
+          "explanation": "So the rectangle is 11 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          11,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has a perimeter of 42 cm and is 7 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Half the perimeter is one length and one width.",
+          "expression": "42 ÷ 2 = 21",
+          "latex": "42 \\div 2 = 21"
+        },
+        {
+          "explanation": "Take away the width to find the length.",
+          "expression": "21 − 7 = 14",
+          "latex": "21 - 7 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_perimeter",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 28 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "28 ÷ 2 = 14",
+          "latex": "28 \\div 2 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 13,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A triangle has a base of 16 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 32,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the base by the perpendicular height.",
+          "expression": "16 × 4 = 64",
+          "latex": "16 \\times 4 = 64"
+        },
+        {
+          "explanation": "A triangle is half of a rectangle with the same base and height, so halve it.",
+          "expression": "64 ÷ 2 = 32",
+          "latex": "64 \\div 2 = 32"
+        },
+        {
+          "explanation": "So the area is 32 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          16,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 112 cm² and is 8 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "112 ÷ 8 = 14",
+          "latex": "112 \\div 8 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 104,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 896,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 22 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 11,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "22 ÷ 2 = 11",
+          "latex": "22 \\div 2 = 11"
+        },
+        {
+          "explanation": "So the rectangle is 11 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          11,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has a perimeter of 42 cm and is 7 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Half the perimeter is one length and one width.",
+          "expression": "42 ÷ 2 = 21",
+          "latex": "42 \\div 2 = 21"
+        },
+        {
+          "explanation": "Take away the width to find the length.",
+          "expression": "21 − 7 = 14",
+          "latex": "21 - 7 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_perimeter",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 28 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "28 ÷ 2 = 14",
+          "latex": "28 \\div 2 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 13,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 14 cm, slanted sides of 9 cm and a perpendicular height of 7 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 98,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "14 × 7 = 98",
+          "latex": "14 \\times 7 = 98"
+        },
+        {
+          "explanation": "So the area is 98 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 49,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 46,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          14,
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 15 cm, slanted sides of 6 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 60,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "15 × 4 = 60",
+          "latex": "15 \\times 4 = 60"
+        },
+        {
+          "explanation": "So the area is 60 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 57,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          15,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 9 m, slanted sides of 15 m and a perpendicular height of 12 m. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "m²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "9 × 12 = 108",
+          "latex": "9 \\times 12 = 108"
+        },
+        {
+          "explanation": "So the area is 108 m²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 135,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "m²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "m",
+        "sides": [
+          9,
+          15,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 7 cm, slanted sides of 10 cm and a perpendicular height of 6 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 42,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So the area is 42 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 34,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          7,
+          10,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a rectangle 4 cm long and 4 cm wide cut from one corner. What is the perimeter of the shape that is left?",
+      "answer": {
+        "type": "integer",
+        "value": 28,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Cutting out a corner moves two sides inwards but does not change their total length, so the perimeter is the same as the whole rectangle's.",
+          "expression": "8 + 6 + 8 + 6 = 28",
+          "latex": "8 + 6 + 8 + 6 = 28"
+        },
+        {
+          "explanation": "So the perimeter is 28 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 32,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "l_shape",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          8,
+          6,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 14 cm, slanted sides of 9 cm and a perpendicular height of 7 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 98,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "14 × 7 = 98",
+          "latex": "14 \\times 7 = 98"
+        },
+        {
+          "explanation": "So the area is 98 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 49,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 46,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          14,
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 15 cm, slanted sides of 6 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 60,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "15 × 4 = 60",
+          "latex": "15 \\times 4 = 60"
+        },
+        {
+          "explanation": "So the area is 60 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 57,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          15,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 9 m, slanted sides of 15 m and a perpendicular height of 12 m. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "m²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "9 × 12 = 108",
+          "latex": "9 \\times 12 = 108"
+        },
+        {
+          "explanation": "So the area is 108 m²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 135,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "m²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "m",
+        "sides": [
+          9,
+          15,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 7 cm, slanted sides of 10 cm and a perpendicular height of 6 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 42,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So the area is 42 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 34,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          7,
+          10,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a rectangle 4 cm long and 4 cm wide cut from one corner. What is the perimeter of the shape that is left?",
+      "answer": {
+        "type": "integer",
+        "value": 28,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Cutting out a corner moves two sides inwards but does not change their total length, so the perimeter is the same as the whole rectangle's.",
+          "expression": "8 + 6 + 8 + 6 = 28",
+          "latex": "8 + 6 + 8 + 6 = 28"
+        },
+        {
+          "explanation": "So the perimeter is 28 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 32,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "l_shape",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          8,
+          6,
+          4,
+          4
+        ]
+      }
     }
   ]
 }

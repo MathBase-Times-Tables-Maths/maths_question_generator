@@ -585,6 +585,95 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeRatio(difficulty));
 
   @override
+  String promptRectangle(String length, String? width, {required bool area}) =>
+      _w(super.promptRectangle(length, width, area: area));
+
+  @override
+  String promptMissingSide(String given, String width,
+          {required bool fromArea}) =>
+      _w(super.promptMissingSide(given, width, fromArea: fromArea));
+
+  @override
+  String promptTriangleArea(String base, String height) =>
+      _w(super.promptTriangleArea(base, height));
+
+  @override
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  }) =>
+      _w(super.promptLShape(length, width, cutLength, cutWidth, area: area));
+
+  @override
+  String promptParallelogramArea(String base, String slant, String height) =>
+      _w(super.promptParallelogramArea(base, slant, height));
+
+  @override
+  String promptTrapeziumArea(String a, String b, String height) =>
+      _w(super.promptTrapeziumArea(a, b, height));
+
+  @override
+  String stepRectangleArea() => _w(super.stepRectangleArea());
+
+  @override
+  String stepAddFourSides() => _w(super.stepAddFourSides());
+
+  @override
+  String stepLengthFromArea() => _w(super.stepLengthFromArea());
+
+  @override
+  String stepHalfPerimeter() => _w(super.stepHalfPerimeter());
+
+  @override
+  String stepTakeAwayWidth() => _w(super.stepTakeAwayWidth());
+
+  @override
+  String stepBaseTimesHeight() => _w(super.stepBaseTimesHeight());
+
+  @override
+  String stepHalveTriangle() => _w(super.stepHalveTriangle());
+
+  @override
+  String stepWholeRectangle() => _w(super.stepWholeRectangle());
+
+  @override
+  String stepCutOutArea() => _w(super.stepCutOutArea());
+
+  @override
+  String stepTakeAwayCutOut() => _w(super.stepTakeAwayCutOut());
+
+  @override
+  String stepLShapePerimeter() => _w(super.stepLShapePerimeter());
+
+  @override
+  String stepParallelogramArea() => _w(super.stepParallelogramArea());
+
+  @override
+  String stepAddParallelSides() => _w(super.stepAddParallelSides());
+
+  @override
+  String stepTimesHeight() => _w(super.stepTimesHeight());
+
+  @override
+  String stepHalve() => _w(super.stepHalve());
+
+  @override
+  String stepAreaIs(String value) => _w(super.stepAreaIs(value));
+
+  @override
+  String stepPerimeterIs(String value) => _w(super.stepPerimeterIs(value));
+
+  @override
+  String stepLengthIs(String value) => _w(super.stepLengthIs(value));
+
+  @override
+  String describeAreaAndPerimeter(Difficulty difficulty) =>
+      _w(super.describeAreaAndPerimeter(difficulty));
+
+  @override
   ItemNoun itemNoun(String key) {
     final noun = super.itemNoun(key);
     return ItemNoun(_w(noun.singular), _w(noun.plural));
