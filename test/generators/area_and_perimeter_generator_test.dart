@@ -150,6 +150,15 @@ void main() {
       expect(q.steps.last.explanation, 'So the area is ${q.answer.display}.');
     });
 
+    test('square areas are worked as side × side', () {
+      final q = sample(Topic.areaAndPerimeter, Difficulty.easy, count: 200)
+          .firstWhere((q) => _kind(q) == 'square' && _asks(q) == 'area');
+      expect(q.steps.first.explanation, contains('side × side'));
+      final r = sample(Topic.areaAndPerimeter, Difficulty.easy, count: 200)
+          .firstWhere((q) => _kind(q) == 'rectangle' && _asks(q) == 'area');
+      expect(r.steps.first.explanation, contains('length × its width'));
+    });
+
     test('worked steps for a missing side from the perimeter', () {
       final q = sample(Topic.areaAndPerimeter, Difficulty.medium)
           .firstWhere((q) => _kind(q) == 'side_from_perimeter');
@@ -172,6 +181,10 @@ void main() {
           startsWith('A rectangle has a perimeter of 20 cm'));
       expect(en.promptLShape('10 cm', '8 cm', '4 cm', '3 cm', area: false),
           contains('What is the perimeter of the shape that is left?'));
+      expect(
+          en.promptLShape('10 cm', '8 cm', '4 cm', '3 cm', area: true),
+          contains(
+              'a corner cut out, 4 cm along its length and 3 cm along its width'));
       expect(en.withUnit('28', 'cm²'), '28 cm²');
     });
 
@@ -258,7 +271,7 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(6, unit: 'cm')),
-        ['16 cm', '10 cm', '12 cm'],
+        ['16 cm', '10 cm', '12 cm', '5 cm'],
       );
       // Area 24 cm², 4 cm wide → 6 cm.
       expect(
@@ -268,7 +281,7 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(6, unit: 'cm')),
-        ['20 cm', '12 cm', '96 cm'],
+        ['20 cm', '12 cm', '96 cm', '8 cm'],
       );
     });
 
@@ -280,7 +293,7 @@ void main() {
           'unit': 'cm',
           'sides': [6, 4],
         }, IntegerAnswer(12, unit: 'cm²')),
-        ['24 cm²', '10 cm²'],
+        ['24 cm²', '10 cm²', '48 cm²'],
       );
       expect(
         candidates({
@@ -289,7 +302,7 @@ void main() {
           'unit': 'm',
           'sides': [3, 5, 4],
         }, IntegerAnswer(16, unit: 'm²')),
-        ['32 m²', '20 m²', '12 m²'],
+        ['32 m²', '20 m²', '30 m²', '12 m²'],
       );
       expect(
         candidates({
@@ -298,7 +311,7 @@ void main() {
           'unit': 'cm',
           'sides': [8, 6, 5],
         }, IntegerAnswer(40, unit: 'cm²')),
-        ['48 cm²', '20 cm²', '28 cm²'],
+        ['48 cm²', '20 cm²', '28 cm²', '14 cm²'],
       );
     });
 

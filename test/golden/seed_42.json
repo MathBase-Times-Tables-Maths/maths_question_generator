@@ -21296,7 +21296,7 @@
         },
         {
           "type": "integer",
-          "value": 42,
+          "value": 128,
           "unit": "cm²"
         }
       ],
@@ -21493,7 +21493,7 @@
         },
         {
           "type": "integer",
-          "value": 13,
+          "value": 12,
           "unit": "cm"
         }
       ],
@@ -21546,7 +21546,7 @@
         },
         {
           "type": "integer",
-          "value": 42,
+          "value": 128,
           "unit": "cm²"
         }
       ],
@@ -21743,7 +21743,7 @@
         },
         {
           "type": "integer",
-          "value": 13,
+          "value": 12,
           "unit": "cm"
         }
       ],
@@ -21840,7 +21840,7 @@
         },
         {
           "type": "integer",
-          "value": 57,
+          "value": 21,
           "unit": "cm²"
         }
       ],
@@ -21958,7 +21958,7 @@
       "id": "v1:42:area_and_perimeter:hard:4",
       "topicId": "area_and_perimeter",
       "difficulty": "hard",
-      "prompt": "A rectangle 8 cm long and 6 cm wide has a rectangle 4 cm long and 4 cm wide cut from one corner. What is the perimeter of the shape that is left?",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a corner cut out, 4 cm along its length and 4 cm along its width. What is the perimeter of the shape that is left?",
       "answer": {
         "type": "integer",
         "value": 28,
@@ -22086,7 +22086,7 @@
         },
         {
           "type": "integer",
-          "value": 57,
+          "value": 21,
           "unit": "cm²"
         }
       ],
@@ -22204,7 +22204,7 @@
       "id": "v1:42:area_and_perimeter:hard:4:neg",
       "topicId": "area_and_perimeter",
       "difficulty": "hard",
-      "prompt": "A rectangle 8 cm long and 6 cm wide has a rectangle 4 cm long and 4 cm wide cut from one corner. What is the perimeter of the shape that is left?",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a corner cut out, 4 cm along its length and 4 cm along its width. What is the perimeter of the shape that is left?",
       "answer": {
         "type": "integer",
         "value": 28,

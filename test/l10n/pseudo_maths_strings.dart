@@ -619,6 +619,9 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   String stepRectangleArea() => _w(super.stepRectangleArea());
 
   @override
+  String stepSquareArea() => _w(super.stepSquareArea());
+
+  @override
   String stepAddFourSides() => _w(super.stepAddFourSides());
 
   @override

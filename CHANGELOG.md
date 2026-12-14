@@ -26,9 +26,9 @@ seed are the same as in 0.4.0.
 - `MathsStrings` gains `describeAreaAndPerimeter`, six prompts
   (`promptRectangle`, `promptMissingSide`, `promptTriangleArea`,
   `promptLShape`, `promptParallelogramArea`, `promptTrapeziumArea`) and
-  eighteen steps (`stepRectangleArea` to `stepLengthIs`), so a custom
-  `MathsStrings` that implements rather than extends
-  `EnglishMathsStrings` needs them too.
+  nineteen steps (`stepRectangleArea` to `stepLengthIs`), and
+  `topicName('area_and_perimeter')` is "Area and perimeter". Subclasses
+  of `EnglishMathsStrings` inherit the English text.
 
 ## 0.4.0
 

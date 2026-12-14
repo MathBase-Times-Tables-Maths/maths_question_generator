@@ -584,9 +584,9 @@ sealed class MathsStrings {
   /// [height].
   String promptTriangleArea(String base, String height);
 
-  /// A rectangle [length] by [width] has a rectangle [cutLength] by
-  /// [cutWidth] cut from one corner; asks for the area (or, when [area] is
-  /// false, the perimeter) of the shape that is left.
+  /// A rectangle [length] by [width] has a corner cut out, [cutLength]
+  /// along its length and [cutWidth] along its width; asks for the area
+  /// (or, when [area] is false, the perimeter) of the shape that is left.
   String promptLShape(
     String length,
     String width,
@@ -605,6 +605,9 @@ sealed class MathsStrings {
 
   /// The area of a rectangle is its length × its width.
   String stepRectangleArea();
+
+  /// The area of a square is its side × itself.
+  String stepSquareArea();
 
   /// The perimeter is the total of all four sides.
   String stepAddFourSides();
@@ -1769,9 +1772,9 @@ base class EnglishMathsStrings extends MathsStrings {
     String cutWidth, {
     required bool area,
   }) =>
-      'A rectangle $length long and $width wide has a rectangle $cutLength '
-      'long and $cutWidth wide cut from one corner. What is the '
-      '${area ? 'area' : 'perimeter'} of the shape that is left?';
+      'A rectangle $length long and $width wide has a corner cut out, '
+      '$cutLength along its length and $cutWidth along its width. What is '
+      'the ${area ? 'area' : 'perimeter'} of the shape that is left?';
 
   @override
   String promptParallelogramArea(String base, String slant, String height) =>
@@ -1786,6 +1789,10 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String stepRectangleArea() =>
       'The area of a rectangle is its length × its width.';
+
+  @override
+  String stepSquareArea() =>
+      'All four sides of a square are the same, so its area is side × side.';
 
   @override
   String stepAddFourSides() => 'The perimeter is the total of all four sides.';
@@ -1854,7 +1861,7 @@ base class EnglishMathsStrings extends MathsStrings {
       switch (difficulty) {
         Difficulty.easy =>
           'The area or perimeter of a rectangle or square with sides up to '
-              '12 cm.',
+              '12.',
         Difficulty.medium =>
           'A missing side from the area or perimeter, and the area of a '
               'triangle.',

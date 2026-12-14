@@ -19,7 +19,10 @@ import 'expression.dart';
 /// about a quarter of questions, whole metres. Answers are
 /// [IntegerAnswer]s with the unit `cm`, `m`, `cm²` or `m²` (D82), and the
 /// metadata keeps the shape and its measurements so that a diagram can be
-/// drawn from it.
+/// drawn from it: `sides` is `[length, width]` for rectangles, squares and
+/// missing sides, `[base, height]` for triangles, `[base, slant, height]`
+/// for parallelograms, `[a, b, height]` for trapeziums and `[length,
+/// width, cut along the length, cut along the width]` for L-shapes.
 final class AreaAndPerimeterGenerator extends QuestionGenerator {
   /// Creates an area and perimeter generator.
   AreaAndPerimeterGenerator();
@@ -136,7 +139,7 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
     if (area) {
       value = length * wide;
       w.add(
-        s.stepRectangleArea(),
+        square ? s.stepSquareArea() : s.stepRectangleArea(),
         Expr([length, Op.times, wide]).equals(value),
       );
     } else {
@@ -369,18 +372,22 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
   ///
   /// - Rectangles and squares: the area given for the perimeter or the
   ///   perimeter for the area (7 by 4: 28 ↔ 22), then the perimeter as
-  ///   only two sides (7 + 4 = 11).
+  ///   only two sides (7 + 4 = 11), then double the area (for an area)
+  ///   or three sides (for a perimeter).
   /// - Missing side from the perimeter: the perimeter not halved (P 20,
   ///   width 4 → 16), stopped at half the perimeter (10), took away both
-  ///   widths without halving (12). From the area: took the width away
-  ///   instead of dividing, or halved the area.
-  /// - Triangles and trapeziums: not halved; triangles also base + height,
-  ///   trapeziums also the longer side × the height.
+  ///   widths without halving (12), divided by the width as if it were
+  ///   an area. From the area: took the width away instead of dividing,
+  ///   halved the area, multiplied by the width, worked as if it were a
+  ///   perimeter (half the area take away the width).
+  /// - Triangles: not halved, then base + height, then doubled instead of
+  ///   halved. Trapeziums: not halved, then the longer side × the height,
+  ///   the parallel sides multiplied instead of added, all three added.
   /// - L-shapes: for the area, the cut-out added instead of taken away,
   ///   then the whole rectangle; for the perimeter, the cut-out's sides
   ///   taken away (once, then twice), then the area.
   /// - Parallelograms: the slanted side used instead of the height, then
-  ///   halved as if a triangle, then the perimeter.
+  ///   halved as if a triangle, then the perimeter, then two sides added.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final sides = _sides(question);
@@ -396,23 +403,36 @@ final class AreaAndPerimeterGenerator extends QuestionGenerator {
       case 'side_from_perimeter':
         final [l, w] = sides;
         final p = 2 * (l + w);
-        values = [p - w, p ~/ 2, p - 2 * w];
+        values = [p - w, p ~/ 2, p - 2 * w, if (p % w == 0) p ~/ w];
       case 'side_from_area':
         final [l, w] = sides;
         final a = l * w;
-        values = [a - w, if (a.isEven) a ~/ 2, a * w];
+        values = [
+          a - w,
+          if (a.isEven) a ~/ 2,
+          a * w,
+          if (a.isEven) a ~/ 2 - w,
+        ];
       case 'triangle':
         final [b, h] = sides;
-        values = [b * h, b + h];
+        values = [b * h, b + h, 2 * b * h];
       case 'trapezium':
         final [a, b, h] = sides;
-        values = [(a + b) * h, b * h, a * h];
+        // Not a * h as well: the answer is always halfway between it and
+        // b * h, so the pipeline would drop it.
+        values = [
+          (a + b) * h,
+          b * h,
+          if ((a * b * h).isEven) a * b * h ~/ 2,
+          a + b + h,
+        ];
       case 'parallelogram':
         final [b, slant, h] = sides;
         values = [
           b * slant,
           if ((b * h).isEven) b * h ~/ 2,
           2 * (b + slant),
+          b + slant,
         ];
       default: // l_shape
         final [l, w, cl, cw] = sides;

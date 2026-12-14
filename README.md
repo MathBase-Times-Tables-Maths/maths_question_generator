@@ -77,7 +77,7 @@ Generated from each generator's `describe()`:
 | `decimals` | Add or subtract numbers with 1 decimal place, carrying or exchanging (3.4 + 2.7). | Multiply or divide by 10, 100 or 1,000, and add or subtract numbers with 1 and 2 decimal places (4.5 + 2.37). | Multiply a decimal by a whole number or a decimal (0.3 × 0.4), and divide a decimal by a whole number (7.2 ÷ 4). |
 | `negative_numbers` | Add or subtract across zero with numbers from −10 to 10, including temperature changes (−3 + 5). | Add and subtract negative numbers from −20 to 20, including subtracting a negative (4 − (−6)). | Multiply and divide with negative numbers up to 12 × 12 (−6 × 4, −24 ÷ (−3)). |
 | `ratio` | Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up. | Share an amount in a ratio (£40 in the ratio 3:5), and find the total or another share from one share. | Share in a three-part ratio, share from a difference, and write a ratio as a fraction (3:5 → 3/8). |
-| `area_and_perimeter` | The area or perimeter of a rectangle or square with sides up to 12 cm. | A missing side from the area or perimeter, and the area of a triangle. | The area or perimeter of an L-shape, and the area of a parallelogram or trapezium. |
+| `area_and_perimeter` | The area or perimeter of a rectangle or square with sides up to 12. | A missing side from the area or perimeter, and the area of a triangle. | The area or perimeter of an L-shape, and the area of a parallelogram or trapezium. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
