@@ -22382,17 +22382,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 320,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 40,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
           "unit": "°"
         }
       ],
@@ -22499,12 +22499,12 @@
         },
         {
           "type": "integer",
-          "value": 235,
+          "value": 145,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 145,
+          "value": 235,
           "unit": "°"
         }
       ],
@@ -22651,17 +22651,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 320,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 40,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
           "unit": "°"
         }
       ],
@@ -22768,12 +22768,12 @@
         },
         {
           "type": "integer",
-          "value": 235,
+          "value": 145,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 145,
+          "value": 235,
           "unit": "°"
         }
       ],
@@ -23021,12 +23021,12 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 213,
+          "value": 23,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 23,
+          "value": 213,
           "unit": "°"
         },
         {
@@ -23278,12 +23278,12 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 213,
+          "value": 23,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 23,
+          "value": 213,
           "unit": "°"
         },
         {
@@ -23370,17 +23370,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 1620,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 1440,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
           "unit": "°"
         }
       ],
@@ -23515,12 +23515,12 @@
         },
         {
           "type": "integer",
-          "value": 169,
+          "value": 21,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 169,
           "unit": "°"
         }
       ],
@@ -23601,17 +23601,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 1620,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 1440,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
           "unit": "°"
         }
       ],
@@ -23746,12 +23746,12 @@
         },
         {
           "type": "integer",
-          "value": 169,
+          "value": 21,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 169,
           "unit": "°"
         }
       ],

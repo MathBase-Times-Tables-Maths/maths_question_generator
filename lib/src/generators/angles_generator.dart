@@ -519,7 +519,8 @@ final class AnglesGenerator extends QuestionGenerator {
   ///
   /// A seeded share of the choices, 0, 1/3, 2/3 or all of them, goes below
   /// the answer, whatever the number of choices (weighted towards fewer): the slots follow a
-  /// repeating pattern of three, each slot taking the next mistake on its
+  /// repeating pattern of three from a seeded starting point, each slot
+  /// taking the next mistake on its
   /// side, or a nearby angle when that side has no mistakes left. Nearby
   /// angles are a multiple of [step] away (so they keep the answer's last
   /// digit), odd multiples on one side and even ones on the other (so no
@@ -555,23 +556,28 @@ final class AnglesGenerator extends QuestionGenerator {
         if (k.isOdd != oddBelow && (limit == null || answer + step * k < limit))
           answer + step * k,
     ];
-    // Thirds of the choices below the answer: 0 (35% of the time), 1/3
-    // (30%), 2/3 (20%) or all (15%). Weighted towards fewer, because most
-    // mistakes land above the answer and every choice below it beyond the
-    // mistakes there has to be a nearby angle; no place among the sorted
-    // choices holds the answer much more than a third of the time.
+    // Thirds of the choices below the answer: 0 (25% of the time), 1/3
+    // (30%), 2/3 (25%) or all (20%). Slightly weighted towards fewer,
+    // because most mistakes land above the answer and every choice below
+    // it beyond the mistakes there has to be a nearby angle, while keeping
+    // the first choice below the answer close to half the time.
     final draw = rng.nextInt(20);
-    final share = draw < 7
+    final share = draw < 5
         ? 0
-        : draw < 13
+        : draw < 11
             ? 1
-            : draw < 17
+            : draw < 16
                 ? 2
                 : 3;
+    // A seeded phase, so that the first choice (all an app showing one
+    // wrong answer uses) is below the answer share / 3 of the time, not
+    // only when every choice is.
+    final phase = rng.nextInt(3);
     final result = <int>[];
     var b = 0, a = 0;
     for (var slot = 0; slot < 12; slot++) {
-      final wantBelow = (slot + 1) * share ~/ 3 > slot * share ~/ 3;
+      final t = slot + phase;
+      final wantBelow = (t + 1) * share ~/ 3 > t * share ~/ 3;
       if (b < below.length && (wantBelow || a >= above.length)) {
         result.add(below[b++]);
       } else if (a < above.length) {

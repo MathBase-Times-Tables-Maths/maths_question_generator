@@ -207,6 +207,8 @@ void main() {
         '35',
         '35°',
         '35 °',
+        '35º',
+        '35˚',
         '35 degrees',
         '35 Degrees',
         '35 degree',
@@ -322,6 +324,21 @@ void main() {
       final sums =
           AnglesGenerator.arrange([900], 720, SeededRandom(2), step: 180);
       expect(sums.take(6).every((v) => v % 90 == 0), isTrue);
+    });
+
+    test('with one wrong answer, it is below the answer about half the time',
+        () {
+      var below = 0, total = 0;
+      for (final d in Difficulty.values) {
+        for (final q
+            in sample(Topic.angles, d, count: 400, distractorCount: 1)) {
+          total++;
+          final x = (q.distractors.single as IntegerAnswer).value;
+          if (x < (q.answer as IntegerAnswer).value) below++;
+        }
+      }
+      expect(below / total, inInclusiveRange(0.35, 0.65),
+          reason: '$below/$total');
     });
 
     test('choices: spread of the answer and share of mistakes (D83)', () {
