@@ -544,6 +544,7 @@ void main() {
         'negative_numbers',
         'ratio',
         'area_and_perimeter',
+        'angles',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);

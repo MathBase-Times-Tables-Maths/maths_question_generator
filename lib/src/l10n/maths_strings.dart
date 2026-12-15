@@ -666,6 +666,97 @@ sealed class MathsStrings {
   /// Describes the area and perimeter questions at [difficulty].
   String describeAreaAndPerimeter(Difficulty difficulty);
 
+  /// Names a regular polygon with [sides] sides, with its article, for
+  /// example "a regular hexagon", "an equilateral triangle" or "a square".
+  String regularPolygon(int sides);
+
+  /// Names any polygon with [sides] sides, with its article, for example
+  /// "a pentagon", "an octagon" or "a quadrilateral".
+  String polygon(int sides);
+
+  /// Asks for the missing angle when angles meet at [place]: `line` (a
+  /// straight line), `point` (around a point) or `right` (a right angle
+  /// split into parts). [known] are the angles given, with their unit.
+  String promptMissingAngle(String place, List<String> known);
+
+  /// Asks for the third angle of a triangle with angles [a] and [b].
+  String promptTriangleThirdAngle(String a, String b);
+
+  /// Asks for the fourth angle of a quadrilateral with angles [known].
+  String promptQuadrilateralFourthAngle(List<String> known);
+
+  /// An isosceles triangle with [angle] between its two equal sides
+  /// (when [apex] is true) or with two equal angles of [angle] each;
+  /// asks for each other angle, or the third angle.
+  String promptIsoscelesAngle(String angle, {required bool apex});
+
+  /// Two straight lines cross and one of the angles is [angle]; asks for
+  /// the angle vertically opposite it, or (when [opposite] is false) the
+  /// angle next to it.
+  String promptCrossingLines(String angle, {required bool opposite});
+
+  /// A line crosses two parallel lines and one angle is [angle]; asks for
+  /// its [relation]: `alternate`, `corresponding` or `co_interior`.
+  String promptParallelLines(String angle, String relation);
+
+  /// Asks for each exterior angle (or, when [exterior] is false, each
+  /// interior angle) of [polygon], a regular polygon from
+  /// [regularPolygon].
+  String promptPolygonAngle(String polygon, {required bool exterior});
+
+  /// Asks what the interior angles of [polygon] (from [polygon]) add up to.
+  String promptPolygonAngleSum(String polygon);
+
+  /// States the angle fact for [place]: `line`, `point`, `right`,
+  /// `triangle` or `quadrilateral`, whose angles add up to [total].
+  String stepAngleFact(String place, String total);
+
+  /// Add the angles you know.
+  String stepAddKnownAngles();
+
+  /// Take that away from [total].
+  String stepTakeFromTotal(String total);
+
+  /// In an isosceles triangle the two angles that are not between the
+  /// equal sides are equal.
+  String stepIsoscelesEqualAngles();
+
+  /// Share what is left equally between the two equal angles.
+  String stepShareBetweenTwo();
+
+  /// Add the two equal angles, then take them away from 180°.
+  String stepTwoEqualAngles();
+
+  /// Vertically opposite angles are equal.
+  String stepVerticallyOpposite();
+
+  /// States the rule for parallel lines and [relation] (`alternate`,
+  /// `corresponding` or `co_interior`).
+  String stepParallelRule(String relation);
+
+  /// The exterior angles of any polygon add up to 360°.
+  String stepExteriorAnglesSum();
+
+  /// An interior angle and its exterior angle make a straight line.
+  String stepInteriorFromExterior();
+
+  /// A polygon with [sides] sides splits into [triangles] triangles, each
+  /// with angles adding up to 180°.
+  String stepPolygonTriangles(int sides, int triangles);
+
+  /// The closing step: the angle is [value].
+  String stepAngleIs(String value);
+
+  /// The closing step for an isosceles triangle: each of the other two
+  /// angles is [value].
+  String stepEachAngleIs(String value);
+
+  /// The closing step for a sum: the interior angles add up to [value].
+  String stepAnglesAddUpTo(String value);
+
+  /// Describes the angles questions at [difficulty].
+  String describeAngles(Difficulty difficulty);
+
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
 
@@ -924,7 +1015,9 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String withUnit(String number, String unit) =>
-      unit == '%' || unit == '°C' ? '$number$unit' : '$number $unit';
+      unit == '%' || unit == '°C' || unit == '°'
+          ? '$number$unit'
+          : '$number $unit';
 
   @override
   String formatFraction(int numerator, int denominator, {bool mixed = false}) {
@@ -1856,6 +1949,172 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String stepLengthIs(String value) => 'So the rectangle is $value long.';
 
+  static const Map<int, String> _polygonNames = {
+    3: 'triangle',
+    4: 'quadrilateral',
+    5: 'pentagon',
+    6: 'hexagon',
+    7: 'heptagon',
+    8: 'octagon',
+    9: 'nonagon',
+    10: 'decagon',
+    12: 'dodecagon',
+  };
+
+  /// "an" before a vowel sound, including "8-", "11-" and "18-sided".
+  static String _withArticle(String noun) =>
+      '${RegExp(r'^([aeiou]|8|1[18]\b|1[18]-)').hasMatch(noun) ? 'an' : 'a'} '
+      '$noun';
+
+  @override
+  String regularPolygon(int sides) => switch (sides) {
+        3 => 'an equilateral triangle',
+        4 => 'a square',
+        _ => 'a regular ${_polygonNames[sides] ?? '$sides-sided shape'}',
+      };
+
+  @override
+  String polygon(int sides) =>
+      _withArticle(_polygonNames[sides] ?? '$sides-sided shape');
+
+  /// "a and b", or "a, b and c": two or more items.
+  static String _list(List<String> items) =>
+      '${items.sublist(0, items.length - 1).join(', ')} and ${items.last}';
+
+  @override
+  String promptMissingAngle(String place, List<String> known) {
+    final count = known.length + 1;
+    final given = known.length == 1
+        ? 'One of them is ${known.single}.'
+        : '${known.length == 2 ? 'Two' : 'Three'} of them are '
+            '${_list(known)}.';
+    return switch (place) {
+      'right' => 'A right angle is split into two angles. One of them is '
+          '${known.single}. What is the other angle?',
+      'point' => '${_countWord(count)} angles meet at a point. $given '
+          'What is the other angle?',
+      _ => '${_countWord(count)} angles make a straight line. $given '
+          'What is the other angle?',
+    };
+  }
+
+  static String _countWord(int n) =>
+      const {2: 'Two', 3: 'Three', 4: 'Four'}[n] ?? '$n';
+
+  @override
+  String promptTriangleThirdAngle(String a, String b) =>
+      'Two angles of a triangle are $a and $b. What is the third angle?';
+
+  @override
+  String promptQuadrilateralFourthAngle(List<String> known) =>
+      'Three angles of a quadrilateral are ${_list(known)}. What is the '
+      'fourth angle?';
+
+  @override
+  String promptIsoscelesAngle(String angle, {required bool apex}) => apex
+      ? 'In an isosceles triangle, the angle between the two equal sides '
+          'is $angle. What is each of the other two angles?'
+      : 'In an isosceles triangle, the two equal angles are $angle each. '
+          'What is the third angle?';
+
+  @override
+  String promptCrossingLines(String angle, {required bool opposite}) =>
+      'Two straight lines cross. One of the angles is $angle. What is the '
+      '${opposite ? 'angle vertically opposite it' : 'angle next to it on '
+          'the same straight line'}?';
+
+  static String _relationName(String relation) =>
+      relation == 'co_interior' ? 'co-interior' : relation;
+
+  @override
+  String promptParallelLines(String angle, String relation) =>
+      'A straight line crosses two parallel lines. One of the angles is '
+      '$angle. What is its ${_relationName(relation)} angle?';
+
+  @override
+  String promptPolygonAngle(String polygon, {required bool exterior}) =>
+      'What is each ${exterior ? 'exterior' : 'interior'} angle of '
+      '$polygon?';
+
+  @override
+  String promptPolygonAngleSum(String polygon) =>
+      'What do the interior angles of $polygon add up to?';
+
+  @override
+  String stepAngleFact(String place, String total) => switch (place) {
+        'point' => 'Angles around a point add up to $total.',
+        'right' => 'A right angle is $total.',
+        'triangle' => 'The angles in a triangle add up to $total.',
+        'quadrilateral' => 'The angles in a quadrilateral add up to $total.',
+        _ => 'Angles on a straight line add up to $total.',
+      };
+
+  @override
+  String stepAddKnownAngles() => 'Add the angles you know.';
+
+  @override
+  String stepTakeFromTotal(String total) => 'Take that away from $total.';
+
+  @override
+  String stepIsoscelesEqualAngles() =>
+      'The angles in a triangle add up to 180°, and in an isosceles '
+      'triangle the other two angles are equal.';
+
+  @override
+  String stepShareBetweenTwo() =>
+      'Share what is left equally between the two equal angles.';
+
+  @override
+  String stepTwoEqualAngles() =>
+      'Add the two equal angles, then take them away from 180°.';
+
+  @override
+  String stepVerticallyOpposite() => 'Vertically opposite angles are equal.';
+
+  @override
+  String stepParallelRule(String relation) => relation == 'co_interior'
+      ? 'Co-interior angles add up to 180°.'
+      : '${relation == 'alternate' ? 'Alternate' : 'Corresponding'} angles '
+          'are equal.';
+
+  @override
+  String stepExteriorAnglesSum() =>
+      'The exterior angles of any polygon add up to 360°, and in a regular '
+      'polygon they are all equal.';
+
+  @override
+  String stepInteriorFromExterior() =>
+      'Each interior angle and its exterior angle make a straight line, '
+      'so they add up to 180°.';
+
+  @override
+  String stepPolygonTriangles(int sides, int triangles) => triangles == 1
+      ? 'A triangle is a single triangle, and its angles add up to 180°.'
+      : 'A shape with ${formatInteger(sides)} sides splits into '
+          '${formatInteger(triangles)} triangles, and the angles in each '
+          'triangle add up to 180°.';
+
+  @override
+  String stepAngleIs(String value) => 'So the angle is $value.';
+
+  @override
+  String stepEachAngleIs(String value) =>
+      'So each of the other two angles is $value.';
+
+  @override
+  String stepAnglesAddUpTo(String value) =>
+      'So the interior angles add up to $value.';
+
+  @override
+  String describeAngles(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'The missing angle on a straight line, around a '
+            'point or in a right angle.',
+        Difficulty.medium => 'Angles in triangles (including isosceles) '
+            'and quadrilaterals, and where two lines cross.',
+        Difficulty.hard => 'Angles with parallel lines, the angles of '
+            'regular polygons and the sum of interior angles.',
+      };
+
   @override
   String describeAreaAndPerimeter(Difficulty difficulty) =>
       switch (difficulty) {
@@ -2194,6 +2453,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'negative_numbers' => 'Negative numbers',
         'ratio' => 'Ratio',
         'area_and_perimeter' => 'Area and perimeter',
+        'angles' => 'Angles',
         _ => topicId,
       };
 

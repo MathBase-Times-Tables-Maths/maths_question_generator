@@ -53,8 +53,8 @@ final json = q.toJson(); // and Question.fromJson(json)
 
 All topics are built in: arithmetic (addition, subtraction, multiplication,
 division and times tables), fractions, percentages, order of operations,
-linear equations, word problems, decimals, negative numbers, ratio, and
-area and perimeter. See
+linear equations, word problems, decimals, negative numbers, ratio, area
+and perimeter, and angles. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -78,6 +78,7 @@ Generated from each generator's `describe()`:
 | `negative_numbers` | Add or subtract across zero with numbers from −10 to 10, including temperature changes (−3 + 5). | Add and subtract negative numbers from −20 to 20, including subtracting a negative (4 − (−6)). | Multiply and divide with negative numbers up to 12 × 12 (−6 × 4, −24 ÷ (−3)). |
 | `ratio` | Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up. | Share an amount in a ratio (£40 in the ratio 3:5), and find the total or another share from one share. | Share in a three-part ratio, share from a difference, and write a ratio as a fraction (3:5 → 3/8). |
 | `area_and_perimeter` | The area or perimeter of a rectangle or square with sides up to 12. | A missing side from the area or perimeter, and the area of a triangle. | The area or perimeter of an L-shape, and the area of a parallelogram or trapezium. |
+| `angles` | The missing angle on a straight line, around a point or in a right angle. | Angles in triangles (including isosceles) and quadrilaterals, and where two lines cross. | Angles with parallel lines, the angles of regular polygons and the sum of interior angles. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
@@ -120,6 +121,8 @@ Simplified ratios are answered with a `RatioAnswer`, which accepts `2:3`,
 `2 : 3` or `2 to 3`, but not an equivalent ratio such as `4:6`.
 Area and perimeter answers carry their unit (`28 cm²`); typed answers may
 leave it out or write it as `cm2`, `cm^2`, `sq cm` or `square cm`.
+Angles are in degrees (`35°`); `35`, `35 degrees` and `35 deg` are
+accepted too.
 
 ## Determinism
 
@@ -247,8 +250,7 @@ Ideas for future versions (spec §17):
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
 - Adaptive difficulty from a learner's answer history.
-- More topics: circles, angles, simple statistics and BIDMAS with
-  indices.
+- More topics: circles, simple statistics and BIDMAS with indices.
 - Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`,
   including answer checking that understands each locale's numbers.
 - `QuantityAnswer` with unit conversion.

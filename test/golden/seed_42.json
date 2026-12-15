@@ -22248,6 +22248,1520 @@
           4
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:0",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Three angles meet at a point. Two of them are 165° and 35°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 160,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "165 + 35 = 200",
+          "latex": "165 + 35 = 200"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 200 = 160",
+          "latex": "360 - 200 = 160"
+        },
+        {
+          "explanation": "So the angle is 160°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 170,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          165,
+          35
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:1",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "A right angle is split into two angles. One of them is 80°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 10,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A right angle is 90°.",
+          "expression": "90 − 80 = 10",
+          "latex": "90 - 80 = 10"
+        },
+        {
+          "explanation": "So the angle is 10°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 100,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 280,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "right",
+        "angles": [
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:2",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 40° and 90°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 220,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 40 + 90 = 140",
+          "latex": "10 + 40 + 90 = 140"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 140 = 220",
+          "latex": "360 - 140 = 220"
+        },
+        {
+          "explanation": "So the angle is 220°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          40,
+          90
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:3",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 50°, 35° and 165°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 110,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "50 + 35 + 165 = 250",
+          "latex": "50 + 35 + 165 = 250"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 250 = 110",
+          "latex": "360 - 250 = 110"
+        },
+        {
+          "explanation": "So the angle is 110°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 310,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          50,
+          35,
+          165
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:4",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 125° and 60°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 165,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 125 + 60 = 195",
+          "latex": "10 + 125 + 60 = 195"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 195 = 165",
+          "latex": "360 - 195 = 165"
+        },
+        {
+          "explanation": "So the angle is 165°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 350,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 145,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 235,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          125,
+          60
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:0:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Three angles meet at a point. Two of them are 165° and 35°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 160,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "165 + 35 = 200",
+          "latex": "165 + 35 = 200"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 200 = 160",
+          "latex": "360 - 200 = 160"
+        },
+        {
+          "explanation": "So the angle is 160°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 170,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          165,
+          35
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:1:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "A right angle is split into two angles. One of them is 80°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 10,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A right angle is 90°.",
+          "expression": "90 − 80 = 10",
+          "latex": "90 - 80 = 10"
+        },
+        {
+          "explanation": "So the angle is 10°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 100,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 280,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "right",
+        "angles": [
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:2:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 40° and 90°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 220,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 40 + 90 = 140",
+          "latex": "10 + 40 + 90 = 140"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 140 = 220",
+          "latex": "360 - 140 = 220"
+        },
+        {
+          "explanation": "So the angle is 220°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          40,
+          90
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:3:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 50°, 35° and 165°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 110,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "50 + 35 + 165 = 250",
+          "latex": "50 + 35 + 165 = 250"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 250 = 110",
+          "latex": "360 - 250 = 110"
+        },
+        {
+          "explanation": "So the angle is 110°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 310,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          50,
+          35,
+          165
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:4:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 125° and 60°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 165,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 125 + 60 = 195",
+          "latex": "10 + 125 + 60 = 195"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 195 = 165",
+          "latex": "360 - 195 = 165"
+        },
+        {
+          "explanation": "So the angle is 165°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 350,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 145,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 235,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          125,
+          60
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:0",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 104°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 38,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 104 = 76",
+          "latex": "180 - 104 = 76"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "76 ÷ 2 = 38",
+          "latex": "76 \\div 2 = 38"
+        },
+        {
+          "explanation": "So each of the other two angles is 38°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          104
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:1",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 54°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 63,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 54 = 126",
+          "latex": "180 - 54 = 126"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "126 ÷ 2 = 63",
+          "latex": "126 \\div 2 = 63"
+        },
+        {
+          "explanation": "So each of the other two angles is 63°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 43,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:2",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two straight lines cross. One of the angles is 133°. What is the angle vertically opposite it?",
+      "answer": {
+        "type": "integer",
+        "value": 133,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Vertically opposite angles are equal."
+        },
+        {
+          "explanation": "So the angle is 133°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 227,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 153,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 173,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "crossing",
+        "detail": "opposite",
+        "angles": [
+          133
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:3",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Three angles of a quadrilateral are 40°, 62° and 96°. What is the fourth angle?",
+      "answer": {
+        "type": "integer",
+        "value": 162,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a quadrilateral add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "40 + 62 + 96 = 198",
+          "latex": "40 + 62 + 96 = 198"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 198 = 162",
+          "latex": "360 - 198 = 162"
+        },
+        {
+          "explanation": "So the angle is 162°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 152,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 132,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 112,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "quadrilateral",
+        "detail": "",
+        "angles": [
+          40,
+          62,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:4",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two angles of a triangle are 48° and 99°. What is the third angle?",
+      "answer": {
+        "type": "integer",
+        "value": 33,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "48 + 99 = 147",
+          "latex": "48 + 99 = 147"
+        },
+        {
+          "explanation": "Take that away from 180°.",
+          "expression": "180 − 147 = 33",
+          "latex": "180 - 147 = 33"
+        },
+        {
+          "explanation": "So the angle is 33°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 213,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "detail": "",
+        "angles": [
+          48,
+          99
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:0:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 104°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 38,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 104 = 76",
+          "latex": "180 - 104 = 76"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "76 ÷ 2 = 38",
+          "latex": "76 \\div 2 = 38"
+        },
+        {
+          "explanation": "So each of the other two angles is 38°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          104
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:1:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 54°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 63,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 54 = 126",
+          "latex": "180 - 54 = 126"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "126 ÷ 2 = 63",
+          "latex": "126 \\div 2 = 63"
+        },
+        {
+          "explanation": "So each of the other two angles is 63°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 43,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:2:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two straight lines cross. One of the angles is 133°. What is the angle vertically opposite it?",
+      "answer": {
+        "type": "integer",
+        "value": 133,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Vertically opposite angles are equal."
+        },
+        {
+          "explanation": "So the angle is 133°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 227,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 153,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 173,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "crossing",
+        "detail": "opposite",
+        "angles": [
+          133
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:3:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Three angles of a quadrilateral are 40°, 62° and 96°. What is the fourth angle?",
+      "answer": {
+        "type": "integer",
+        "value": 162,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a quadrilateral add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "40 + 62 + 96 = 198",
+          "latex": "40 + 62 + 96 = 198"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 198 = 162",
+          "latex": "360 - 198 = 162"
+        },
+        {
+          "explanation": "So the angle is 162°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 152,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 132,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 112,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "quadrilateral",
+        "detail": "",
+        "angles": [
+          40,
+          62,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:4:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two angles of a triangle are 48° and 99°. What is the third angle?",
+      "answer": {
+        "type": "integer",
+        "value": 33,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "48 + 99 = 147",
+          "latex": "48 + 99 = 147"
+        },
+        {
+          "explanation": "Take that away from 180°.",
+          "expression": "180 − 147 = 33",
+          "latex": "180 - 147 = 33"
+        },
+        {
+          "explanation": "So the angle is 33°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 213,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "detail": "",
+        "angles": [
+          48,
+          99
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:0",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each exterior angle of a regular decagon?",
+      "answer": {
+        "type": "integer",
+        "value": 36,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 10 = 36",
+          "latex": "360 \\div 10 = 36"
+        },
+        {
+          "explanation": "So the angle is 36°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1440,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 324,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "exterior",
+        "angles": [],
+        "sides": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:2",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a nonagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 1260,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 9 sides splits into 7 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "7 × 180 = 1,260",
+          "latex": "7 \\times 180 = 1{,}260"
+        },
+        {
+          "explanation": "So the interior angles add up to 1,260°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:3",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a hexagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 720,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 6 sides splits into 4 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "4 × 180 = 720",
+          "latex": "4 \\times 180 = 720"
+        },
+        {
+          "explanation": "So the interior angles add up to 720°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 120,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 900,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:4",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each interior angle of a regular pentagon?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 5 = 72",
+          "latex": "360 \\div 5 = 72"
+        },
+        {
+          "explanation": "Each interior angle and its exterior angle make a straight line, so they add up to 180°.",
+          "expression": "180 − 72 = 108",
+          "latex": "180 - 72 = 108"
+        },
+        {
+          "explanation": "So the angle is 108°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 540,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 288,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 128,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "interior",
+        "angles": [],
+        "sides": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:5",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "A straight line crosses two parallel lines. One of the angles is 21°. What is its co-interior angle?",
+      "answer": {
+        "type": "integer",
+        "value": 159,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Co-interior angles add up to 180°.",
+          "expression": "180 − 21 = 159",
+          "latex": "180 - 21 = 159"
+        },
+        {
+          "explanation": "So the angle is 159°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 169,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "parallel",
+        "detail": "co_interior",
+        "angles": [
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:0:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each exterior angle of a regular decagon?",
+      "answer": {
+        "type": "integer",
+        "value": 36,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 10 = 36",
+          "latex": "360 \\div 10 = 36"
+        },
+        {
+          "explanation": "So the angle is 36°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1440,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 324,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "exterior",
+        "angles": [],
+        "sides": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:2:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a nonagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 1260,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 9 sides splits into 7 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "7 × 180 = 1,260",
+          "latex": "7 \\times 180 = 1{,}260"
+        },
+        {
+          "explanation": "So the interior angles add up to 1,260°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:3:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a hexagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 720,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 6 sides splits into 4 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "4 × 180 = 720",
+          "latex": "4 \\times 180 = 720"
+        },
+        {
+          "explanation": "So the interior angles add up to 720°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 120,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 900,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:4:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each interior angle of a regular pentagon?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 5 = 72",
+          "latex": "360 \\div 5 = 72"
+        },
+        {
+          "explanation": "Each interior angle and its exterior angle make a straight line, so they add up to 180°.",
+          "expression": "180 − 72 = 108",
+          "latex": "180 - 72 = 108"
+        },
+        {
+          "explanation": "So the angle is 108°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 540,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 288,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 128,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "interior",
+        "angles": [],
+        "sides": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:5:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "A straight line crosses two parallel lines. One of the angles is 21°. What is its co-interior angle?",
+      "answer": {
+        "type": "integer",
+        "value": 159,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Co-interior angles add up to 180°.",
+          "expression": "180 − 21 = 159",
+          "latex": "180 - 21 = 159"
+        },
+        {
+          "explanation": "So the angle is 159°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 169,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "parallel",
+        "detail": "co_interior",
+        "angles": [
+          21
+        ]
+      }
     }
   ]
 }
