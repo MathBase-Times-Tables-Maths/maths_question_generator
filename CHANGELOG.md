@@ -39,7 +39,7 @@ every existing topic and seed are the same as in 0.4.0.
   `topicName('area_and_perimeter')` is "Area and perimeter". Subclasses
   of `EnglishMathsStrings` inherit the English text.
 - For angles, `MathsStrings` gains `describeAngles`, `regularPolygon`,
-  `polygon`, seven prompts (`promptMissingAngle` to
+  `polygon`, eight prompts (`promptMissingAngle` to
   `promptPolygonAngleSum`) and fourteen steps (`stepAngleFact` to
   `stepAnglesAddUpTo`); `topicName('angles')` is "Angles". `withUnit`
   writes degrees with no space (`35°`).

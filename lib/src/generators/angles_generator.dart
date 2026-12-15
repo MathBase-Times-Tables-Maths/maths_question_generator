@@ -45,11 +45,12 @@ final class AnglesGenerator extends QuestionGenerator {
   @override
   bool zeroAnswersPossible(Question question) => false;
 
+  /// The same angles in another order are the same question.
   @override
   String dedupeKey(Question question) => [
         question.metadata['kind'],
         question.metadata['detail'],
-        question.metadata['angles'],
+        (_angles(question)..sort()).join(','),
         question.metadata['sides'],
       ].join('|');
 
@@ -396,44 +397,49 @@ final class AnglesGenerator extends QuestionGenerator {
     );
   }
 
+  /// The answer for a polygon question, or `null` when a regular
+  /// polygon's angle would not be whole.
+  static int? _polygonAnswer(String detail, int sides) {
+    if (detail == 'sum') return (sides - 2) * 180;
+    if (sides < 3 || 360 % sides != 0) return null;
+    return detail == 'exterior' ? 360 ~/ sides : 180 - 360 ~/ sides;
+  }
+
   static List<int> _angles(Question q) =>
       [for (final v in q.metadata['angles']! as List<Object>) v as int];
 
-  /// Mistake-based distractors (spec §9, D83), ordered by [arrange] so
-  /// that the answer's place among the sorted choices does not give it
-  /// away, with nearby angles a multiple of 5° away where a side runs out
-  /// of mistakes (so every choice at easy is a multiple of 5°).
+  /// The mistakes for [question] (spec §9, D83), the most instructive
+  /// first. Values that are not positive are left out later.
   ///
   /// - Missing angles: the wrong total (360° for 180°, 180° for 360°, 180°
   ///   or 360° for a right angle, 90° for a line); only one of the known
   ///   angles taken away.
   /// - Triangles: 360° for the total; only one of the known angles taken
   ///   away; 90° for the total. Quadrilaterals: only two of the three
-  ///   known angles taken away.
+  ///   known angles taken away (180° for the total is left out: it is
+  ///   almost always negative).
   /// - Isosceles, the angle between the equal sides given: not halved;
   ///   the given angle taken as one of the equal pair (so the answer is the
   ///   given angle, or 180° − 2 × it); 360° shared instead of 180°.
   ///   The equal angles given: only one taken away; the answer taken as
   ///   equal to them; worked as if the given angle were between the equal
   ///   sides; 360° instead of 180°.
-  /// - Crossing lines: vertically opposite and "on the same line"
-  ///   swapped (a ↔ 180° − a); 360° − a.
-  /// - Parallel lines: equal and co-interior swapped (a ↔ 180° − a);
-  ///   360° − a.
+  /// - Crossing and parallel lines: equal and supplementary swapped
+  ///   (a ↔ 180° − a); 360° − a, and 360° − 2a for an equal angle.
   /// - Regular polygons: the exterior for the interior angle and the
   ///   other way round; the interior angle sum; 360° − the exterior angle.
-  /// - Interior angle sums: n × 180°, (n − 1) × 180°, the exterior angle
-  ///   sum 360°, (n − 2) × 360°.
-  @override
-  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+  /// - Interior angle sums: n × 180°, (n − 1) × 180°, one interior angle
+  ///   of the regular polygon instead of the sum, the exterior angle sum
+  ///   360°, (n − 2) × 360°.
+  @visibleForTesting
+  List<int> mistakes(Question question) {
     final known = _angles(question);
     final detail = question.metadata['detail']! as String;
     final answer = (question.answer as IntegerAnswer).value;
-    final List<int> values;
     switch (question.metadata['kind']) {
       case 'missing':
         final s = _sum(known);
-        values = switch (detail) {
+        return switch (detail) {
           'right' => [180 - s, 360 - s],
           'point' => [180 - s, for (final k in known) 360 - k],
           _ => [
@@ -444,25 +450,18 @@ final class AnglesGenerator extends QuestionGenerator {
         };
       case 'triangle':
         final s = _sum(known);
-        values = [360 - s, for (final k in known) 180 - k, 90 - s];
+        return [360 - s, for (final k in known) 180 - k, 90 - s];
       case 'quadrilateral':
         final [a, b, c] = known;
-        // Only two of the three known angles taken away. (Using 180° for
-        // the total would almost always give a negative angle.)
-        values = [360 - a - b, 360 - b - c, 360 - a - c];
+        return [360 - a - b, 360 - b - c, 360 - a - c];
       case 'isosceles':
         final g = known.single;
-        values = detail == 'apex'
+        return detail == 'apex'
             ? [180 - g, g, 180 - 2 * g, if (g.isEven) (360 - g) ~/ 2]
-            : [
-                180 - g,
-                g,
-                if (g.isEven) (180 - g) ~/ 2,
-                360 - 2 * g,
-              ];
+            : [180 - g, g, if (g.isEven) (180 - g) ~/ 2, 360 - 2 * g];
       case 'crossing' || 'parallel':
         final a = known.single;
-        values = [
+        return [
           if (answer == a) 180 - a else a,
           360 - a,
           if (answer == a) 360 - 2 * a,
@@ -470,14 +469,45 @@ final class AnglesGenerator extends QuestionGenerator {
       default: // polygon
         final n = question.metadata['sides']! as int;
         final e = 360 ~/ n;
-        values = switch (detail) {
+        return switch (detail) {
           'exterior' => [180 - e, (n - 2) * 180, 360 - e],
           'interior' => [e, (n - 2) * 180, 360 - e],
-          _ => [n * 180, (n - 1) * 180, 360, (n - 2) * 360],
+          _ => [
+              n * 180,
+              (n - 1) * 180,
+              if (360 % n == 0) 180 - 360 ~/ n,
+              360,
+              (n - 2) * 360,
+            ],
         };
     }
+  }
+
+  /// The [mistakes] for [question], ordered by [arrange]. Nearby angles
+  /// are 10° steps (180° for interior angle sums, which are always
+  /// multiples of 180°), below the largest the answer could be: 90° for a
+  /// part of a right angle or a base angle of an isosceles triangle, 180°
+  /// for other angles at a line, in a triangle or of a polygon, 360°
+  /// around a point or in a quadrilateral.
+  @override
+  List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
+    final detail = question.metadata['detail']! as String;
+    final answer = (question.answer as IntegerAnswer).value;
+    final sum = detail == 'sum';
+    final limit = switch (question.metadata['kind']) {
+      'missing' => _total(detail),
+      'quadrilateral' => 360,
+      'isosceles' => detail == 'apex' ? 90 : 180,
+      _ => sum ? null : 180,
+    };
     return [
-      for (final v in arrange(values, answer, ctx.rng))
+      for (final v in arrange(
+        mistakes(question),
+        answer,
+        ctx.rng,
+        step: sum ? 180 : 10,
+        limit: limit,
+      ))
         IntegerAnswer(v, unit: _unit),
     ];
   }
@@ -488,15 +518,23 @@ final class AnglesGenerator extends QuestionGenerator {
   /// so on their own they would make the answer the smallest choice.
   ///
   /// A seeded share of the choices, 0, 1/3, 2/3 or all of them, goes below
-  /// the answer, whatever the number of choices: the slots follow a
+  /// the answer, whatever the number of choices (weighted towards fewer): the slots follow a
   /// repeating pattern of three, each slot taking the next mistake on its
-  /// side, or a nearby angle (a multiple of 5° away, odd multiples on one
-  /// side and even ones on the other, so no two are mirror images) when
-  /// that side has no mistakes left. Everything left over follows, so the
-  /// pipeline always has enough. Values that are not positive, or equal to
-  /// [answer], are left out.
+  /// side, or a nearby angle when that side has no mistakes left. Nearby
+  /// angles are a multiple of [step] away (so they keep the answer's last
+  /// digit), odd multiples on one side and even ones on the other (so no
+  /// two are mirror images around the answer), positive and below [limit]
+  /// when given. Everything left over follows, then every step and half
+  /// step either side, so the pipeline always has enough. Values that are not positive, or equal to [answer], are left
+  /// out.
   @visibleForTesting
-  static List<int> arrange(List<int> mistakes, int answer, SeededRandom rng) {
+  static List<int> arrange(
+    List<int> mistakes,
+    int answer,
+    SeededRandom rng, {
+    int step = 10,
+    int? limit,
+  }) {
     final usable = [
       for (final v in mistakes)
         if (v > 0 && v != answer) v,
@@ -508,29 +546,55 @@ final class AnglesGenerator extends QuestionGenerator {
     final oddBelow = rng.nextBool();
     final below = [
       ...ordered.where((v) => v < answer),
-      for (var k = 1; k <= 11; k += 1)
-        if ((k.isOdd == oddBelow) && answer - 5 * k > 0) answer - 5 * k,
+      for (var k = 1; k <= 11; k++)
+        if (k.isOdd == oddBelow && answer - step * k > 0) answer - step * k,
     ];
     final above = [
       ...ordered.where((v) => v > answer),
-      for (var k = 1; k <= 12; k += 1)
-        if (k.isOdd != oddBelow) answer + 5 * k,
+      for (var k = 1; k <= 12; k++)
+        if (k.isOdd != oddBelow && (limit == null || answer + step * k < limit))
+          answer + step * k,
     ];
-    final share = rng.nextInt(4); // thirds of the choices below the answer
+    // Thirds of the choices below the answer: 0 (35% of the time), 1/3
+    // (30%), 2/3 (20%) or all (15%). Weighted towards fewer, because most
+    // mistakes land above the answer and every choice below it beyond the
+    // mistakes there has to be a nearby angle; no place among the sorted
+    // choices holds the answer much more than a third of the time.
+    final draw = rng.nextInt(20);
+    final share = draw < 7
+        ? 0
+        : draw < 13
+            ? 1
+            : draw < 17
+                ? 2
+                : 3;
     final result = <int>[];
     var b = 0, a = 0;
     for (var slot = 0; slot < 12; slot++) {
       final wantBelow = (slot + 1) * share ~/ 3 > slot * share ~/ 3;
-      if ((wantBelow && b < below.length) || a >= above.length) {
-        if (b < below.length) result.add(below[b++]);
-      } else {
+      if (b < below.length && (wantBelow || a >= above.length)) {
+        result.add(below[b++]);
+      } else if (a < above.length) {
         result.add(above[a++]);
       }
     }
-    result
-      ..addAll(below.skip(b))
-      ..addAll(above.skip(a));
-    return result;
+    // A last resort for many choices in a narrow range (a part of a right
+    // angle): every step, then every half step, either side. The pipeline
+    // drops any that mirror an earlier choice.
+    bool fits(int v) => v > 0 && (limit == null || v < limit);
+    final fallback = [
+      for (final size in [step, step ~/ 2])
+        for (var k = 1; k <= 18; k++) ...[
+          if (fits(answer - size * k)) answer - size * k,
+          if (fits(answer + size * k)) answer + size * k,
+        ],
+    ];
+    return {
+      ...result,
+      ...below.skip(b),
+      ...above.skip(a),
+      ...fallback,
+    }.where((v) => v != answer).toList();
   }
 
   @override
@@ -541,15 +605,14 @@ final class AnglesGenerator extends QuestionGenerator {
       'missing' => _total(detail) - _sum(known),
       'triangle' => 180 - _sum(known),
       'quadrilateral' => 360 - _sum(known),
-      'isosceles' =>
-        detail == 'apex' ? (180 - known.single) ~/ 2 : 180 - 2 * known.single,
+      'isosceles' => detail == 'base'
+          ? 180 - 2 * known.single
+          : (180 - known.single).isEven
+              ? (180 - known.single) ~/ 2
+              : null,
       'crossing' => detail == 'opposite' ? known.single : 180 - known.single,
       'parallel' => detail == 'co_interior' ? 180 - known.single : known.single,
-      'polygon' => switch (detail) {
-          'exterior' => 360 ~/ (question.metadata['sides']! as int),
-          'interior' => 180 - 360 ~/ (question.metadata['sides']! as int),
-          _ => ((question.metadata['sides']! as int) - 2) * 180,
-        },
+      'polygon' => _polygonAnswer(detail, question.metadata['sides']! as int),
       _ => null,
     };
     return expected != null &&

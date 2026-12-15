@@ -222,6 +222,48 @@ void main() {
       expect(IntegerAnswer(1800, unit: '°').matches('1800'), isTrue);
     });
 
+    test('the same angles in another order are a repeat', () {
+      final q = sample(Topic.angles, Difficulty.medium)
+          .firstWhere((q) => _kind(q) == 'triangle');
+      final swapped = rebuilt(q, {
+        ...q.metadata,
+        'angles': _angles(q).reversed.toList(),
+      });
+      expect(generator.dedupeKey(swapped), generator.dedupeKey(q));
+    });
+
+    test('verify rejects answers that would not be whole', () {
+      final q = sample(Topic.angles, Difficulty.medium)
+          .firstWhere((q) => _detail(q) == 'apex');
+      final odd = Question(
+        id: q.id,
+        topicId: q.topicId,
+        difficulty: q.difficulty,
+        prompt: q.prompt,
+        answer: IntegerAnswer(69, unit: '°'),
+        steps: q.steps,
+        metadata: {
+          ...q.metadata,
+          'angles': [41]
+        },
+      );
+      expect(generator.verify(odd), isFalse);
+      final h = sample(Topic.angles, Difficulty.hard, count: 200)
+          .firstWhere((q) => _detail(q) == 'exterior');
+      for (final (sides, answer) in [(7, 51), (2, 180)]) {
+        final bad = Question(
+          id: h.id,
+          topicId: h.topicId,
+          difficulty: h.difficulty,
+          prompt: h.prompt,
+          answer: IntegerAnswer(answer, unit: '°'),
+          steps: h.steps,
+          metadata: {...h.metadata, 'sides': sides},
+        );
+        expect(generator.verify(bad), isFalse, reason: '$sides sides');
+      }
+    });
+
     test('verify rejects a wrong answer or an unknown kind', () {
       for (final q in sample(Topic.angles, Difficulty.hard, count: 30)) {
         expect(generator.verify(q), isTrue);
@@ -244,20 +286,19 @@ void main() {
 
     test('arrange spreads choices below and above the answer', () {
       final shares = <int>{};
-      for (var seed = 0; seed < 40; seed++) {
+      for (var seed = 0; seed < 60; seed++) {
         final order =
             AnglesGenerator.arrange([290, 20, 300], 110, SeededRandom(seed));
         expect(order.every((v) => v > 0 && v != 110), isTrue);
-        expect(
-            order.every(
-                (v) => (v - 110) % 5 == 0 || v == 290 || v == 20 || v == 300),
-            isTrue);
         expect(order, containsAll([290, 20, 300]));
         expect(order.toSet(), hasLength(order.length));
-        // No two nearby angles are mirror images around the answer.
-        for (final v in order) {
-          if (v != 290 && v != 20 && v != 300) {
-            expect(order, isNot(contains(220 - v)), reason: '$v');
+        // The first choices keep the answer's last digit, unless they are
+        // mistakes, and no two of them mirror each other.
+        final head = order.take(4).toList();
+        for (final v in head) {
+          if (![290, 20, 300].contains(v)) {
+            expect(v % 10, 0, reason: '$v');
+            expect(head, isNot(contains(220 - v)), reason: '$v');
           }
         }
         shares.add(order.take(3).where((v) => v < 110).length);
@@ -265,6 +306,52 @@ void main() {
       expect(shares, {0, 1, 2, 3});
       expect(AnglesGenerator.arrange([90, -5, 10], 10, SeededRandom(1)),
           isNot(anyOf(contains(-5), contains(10))));
+    });
+
+    test('arrange keeps nearby angles below the limit, with enough choices',
+        () {
+      for (var seed = 0; seed < 30; seed++) {
+        final order = AnglesGenerator.arrange(
+            [120, 300], 30, SeededRandom(seed),
+            limit: 90);
+        final nearby = order.where((v) => v != 120 && v != 300);
+        expect(nearby.every((v) => v < 90 && v % 5 == 0), isTrue);
+        expect(
+            order.length, greaterThanOrEqualTo(GeneratorConfig.maxDistractors));
+      }
+      final sums =
+          AnglesGenerator.arrange([900], 720, SeededRandom(2), step: 180);
+      expect(sums.take(6).every((v) => v % 90 == 0), isTrue);
+    });
+
+    test('choices: spread of the answer and share of mistakes (D83)', () {
+      final places = [0, 0, 0, 0];
+      var wrong = 0, mistaken = 0;
+      for (final d in Difficulty.values) {
+        for (final q
+            in sample(Topic.angles, d, count: 400, distractorCount: 3)) {
+          final value = (q.answer as IntegerAnswer).value;
+          final sorted = [
+            for (final c in q.choices) (c as IntegerAnswer).value,
+          ]..sort();
+          places[sorted.indexOf(value)]++;
+          final mistakes = generator.mistakes(q).toSet();
+          for (final x in q.distractors) {
+            wrong++;
+            if (mistakes.contains((x as IntegerAnswer).value)) mistaken++;
+            if (d == Difficulty.easy) expect(x.value % 5, 0, reason: q.id);
+            if (q.metadata['detail'] == 'right') {
+              expect(x.value < 90 || mistakes.contains(x.value), isTrue,
+                  reason: q.id);
+            }
+          }
+        }
+      }
+      final total = places.reduce((a, b) => a + b);
+      for (final p in places) {
+        expect(p / total, inInclusiveRange(0.04, 0.5), reason: '$places');
+      }
+      expect(mistaken / wrong, greaterThan(0.6), reason: '$mistaken/$wrong');
     });
 
     test('distractors: missing angles', () {
@@ -382,7 +469,7 @@ void main() {
       );
       expect(
         candidates(poly('sum', 5), 540),
-        _offers(['900°', '720°', '360°', '1,080°']),
+        _offers(['900°', '720°', '108°', '360°', '1,080°']),
       );
     });
   });
