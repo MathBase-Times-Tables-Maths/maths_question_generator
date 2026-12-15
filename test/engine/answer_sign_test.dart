@@ -69,6 +69,7 @@ void main() {
                 Topic.negativeNumbers,
                 Topic.ratio,
                 Topic.areaAndPerimeter,
+                Topic.angles,
               ].contains(g.topic),
             );
           }

@@ -72,6 +72,8 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
 /// as `C`, `°` or `degrees` (D77). Longer forms come first.
 const Map<String, List<String>> _unitAliases = {
   '°c': ['°c', 'degrees c', 'degrees', '°', 'c'],
+  // Angles (D84).
+  '°': ['degrees', 'degree', 'degs', 'deg', '°'],
   // Lengths and areas (D82); longer spellings first.
   'cm': [
     'centimetres',

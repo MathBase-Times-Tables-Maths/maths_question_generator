@@ -7,9 +7,9 @@ questions generated for a given seed is breaking and bumps the minor version.
 
 ## Unreleased
 
-A new topic, area and perimeter. Breaking only for exhaustive `switch`es
-over `Topic` (one new value); the questions for every existing topic and
-seed are the same as in 0.4.0.
+Two new topics, area and perimeter and angles. Breaking only for
+exhaustive `switch`es over `Topic` (two new values); the questions for
+every existing topic and seed are the same as in 0.4.0.
 
 - New topic: **area and perimeter** (`Topic.areaAndPerimeter`,
   `AreaAndPerimeterGenerator`, D81). Easy: the area or perimeter of a
@@ -21,14 +21,28 @@ seed are the same as in 0.4.0.
   triangle and adding the cut-out of an L-shape instead of taking it away.
 - Typed answers accept length and area units in more forms (D82): `cm2`,
   `cm^2`, `sq cm`, `square centimetres`, `metres` and so on.
-- **Breaking:** `Topic` gains the value `areaAndPerimeter`, so an exhaustive
-  `switch` over `Topic` needs a new case.
+- New topic: **angles** (`Topic.angles`, `AnglesGenerator`, D83). Easy:
+  the missing angle on a straight line, around a point or in a right
+  angle. Medium: triangles (including isosceles), quadrilaterals and
+  crossing lines. Hard: alternate, corresponding and co-interior angles,
+  the exterior and interior angles of regular polygons and interior angle
+  sums. Answers are in degrees (`35°`), and `35`, `35 degrees` and
+  `35 deg` are accepted (D84). Wrong answers come from real mistakes such
+  as using 360° for a straight line, mixing up alternate and co-interior
+  angles and giving the exterior angle for the interior one.
+- **Breaking:** `Topic` gains the values `areaAndPerimeter` and `angles`,
+  so an exhaustive `switch` over `Topic` needs new cases.
 - `MathsStrings` gains `describeAreaAndPerimeter`, six prompts
   (`promptRectangle`, `promptMissingSide`, `promptTriangleArea`,
   `promptLShape`, `promptParallelogramArea`, `promptTrapeziumArea`) and
   nineteen steps (`stepRectangleArea` to `stepLengthIs`), and
   `topicName('area_and_perimeter')` is "Area and perimeter". Subclasses
   of `EnglishMathsStrings` inherit the English text.
+- For angles, `MathsStrings` gains `describeAngles`, `regularPolygon`,
+  `polygon`, seven prompts (`promptMissingAngle` to
+  `promptPolygonAngleSum`) and fourteen steps (`stepAngleFact` to
+  `stepAnglesAddUpTo`); `topicName('angles')` is "Angles". `withUnit`
+  writes degrees with no space (`35°`).
 
 ## 0.4.0
 
