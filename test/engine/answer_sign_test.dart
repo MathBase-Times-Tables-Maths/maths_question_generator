@@ -68,6 +68,7 @@ void main() {
                 Topic.decimals,
                 Topic.negativeNumbers,
                 Topic.ratio,
+                Topic.areaAndPerimeter,
               ].contains(g.topic),
             );
           }

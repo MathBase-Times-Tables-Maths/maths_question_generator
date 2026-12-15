@@ -135,6 +135,7 @@ void main() {
         Topic.decimals: 'decimals',
         Topic.negativeNumbers: 'negative_numbers',
         Topic.ratio: 'ratio',
+        Topic.areaAndPerimeter: 'area_and_perimeter',
       });
     });
 
