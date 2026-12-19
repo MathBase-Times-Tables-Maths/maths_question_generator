@@ -109,35 +109,46 @@ void main() {
   });
 
   group('DecimalAnswer', () {
-    test('matching rounds half away from zero', () {
+    test('matching needs the exact value (D85)', () {
       expectMatching(
         DecimalAnswer(450, 2),
-        accept: [
-          '4.5',
-          '4.50',
-          '4.500',
+        accept: ['4.5', '4.50', '4.500', '4.5000', '+4.5', 'x = 4.5'],
+        reject: [
           '4.495',
           '4.4950001',
-          '+4.5',
-          'x = 4.5'
+          '4.501',
+          '4.494',
+          '4.51',
+          '4',
+          '4,5',
+          'four',
+          '.',
         ],
-        reject: ['4.494', '4.51', '4', '4,5', 'four', '.'],
       );
       expectMatching(
         DecimalAnswer(-25, 2),
-        accept: ['-0.25', '-.25', '\u22120.25', '-0.245'],
-        reject: ['0.25', '-0.244'],
+        accept: ['-0.25', '-.25', '\u22120.25', '-0.250'],
+        reject: ['0.25', '-0.245', '-0.254', '-0.244'],
       );
       expectMatching(
         DecimalAnswer(125075, 2, unit: 'kg'),
         accept: ['1250.75', '1,250.75', '1250.75kg', '1250.75 kg'],
-        reject: ['1250.75 g', '12,50.75'],
+        reject: ['1250.75 g', '12,50.75', '1250.754 kg'],
       );
       expectMatching(
         DecimalAnswer(5, 1),
-        accept: ['.5', '0.5', '0.45'],
-        reject: ['5', '0.44'],
+        accept: ['.5', '0.5', '0.50'],
+        reject: ['5', '0.45', '0.54', '0.44'],
       );
+    });
+
+    test('a wrong answer that rounds to the right one is rejected', () {
+      // 2.45 and 2.54 both round to 2.5 at 1 decimal place.
+      final answer = DecimalAnswer(25, 1);
+      expect(answer.matches('2.45'), isFalse);
+      expect(answer.matches('2.54'), isFalse);
+      expect(DecimalAnswer(457, 2).matches('4.574'), isFalse);
+      expect(DecimalAnswer(457, 2).matches('4.565'), isFalse);
     });
 
     test('display and value', () {

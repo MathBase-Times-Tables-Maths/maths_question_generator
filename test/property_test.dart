@@ -79,7 +79,7 @@ void main() {
       expect(answer.matches('${value + 1}'), isFalse, reason: '$value');
     });
 
-    forAll('decimals: unpadded and over-precise input round correctly', (rng) {
+    forAll('decimals: extra zeros match, extra digits do not (D85)', (rng) {
       final dp = rng.nextIntInRange(1, 3);
       final scaled = rng.nextIntInRange(-1000000, 1000000);
       final answer = DecimalAnswer(scaled, dp);
@@ -88,9 +88,13 @@ void main() {
           '${digits.substring(0, digits.length - dp)}.'
           '${digits.substring(digits.length - dp)}';
       expect(answer.matches(text), isTrue, reason: text);
-      // An extra digit below 5 rounds back to the same value.
-      expect(answer.matches('${text}4'), isTrue, reason: '${text}4');
-      expect(answer.matches('${text}5'), isFalse, reason: '${text}5');
+      // Extra zeros are the same value; any other extra digit is not.
+      final zeros = '0' * rng.nextIntInRange(1, 3);
+      expect(answer.matches('$text$zeros'), isTrue, reason: '$text$zeros');
+      final extra = rng.nextIntInRange(1, 9);
+      expect(answer.matches('$text$extra'), isFalse, reason: '$text$extra');
+      expect(answer.matches('${text}0$extra'), isFalse,
+          reason: '${text}0$extra');
     });
 
     forAll('fractions: equivalent, improper and mixed forms', (rng) {

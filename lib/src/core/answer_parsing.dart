@@ -40,11 +40,13 @@ int? parseInteger(String text) {
 final RegExp _decimal =
     RegExp(r'^([+-]?)(\d{1,3}(?:,\d{3})+|\d*)(?:\.(\d+))?$');
 
-/// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75` and
-/// rounds it half away from zero to [decimalPlaces] places.
+/// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75`
+/// exactly, with no rounding (D85).
 ///
 /// Returns the value scaled by 10^[decimalPlaces] (for example `4.5` with 2
-/// places gives 450), or `null` if [text] is not a number.
+/// places gives 450), or `null` if [text] is not a number or has a non-zero
+/// digit beyond [decimalPlaces] places (`4.574` with 2 places; `4.570` is
+/// fine).
 int? parseScaledDecimal(String text, int decimalPlaces) {
   final match = _decimal.firstMatch(text);
   if (match == null) return null;
@@ -57,14 +59,14 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
     return null;
   }
 
+  if (fraction.length > decimalPlaces &&
+      fraction.substring(decimalPlaces).replaceAll('0', '').isNotEmpty) {
+    return null; // more precise than the answer: not the same value
+  }
   final kept = fraction.length >= decimalPlaces
       ? fraction.substring(0, decimalPlaces)
       : fraction.padRight(decimalPlaces, '0');
-  var scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
-  if (fraction.length > decimalPlaces &&
-      fraction.codeUnitAt(decimalPlaces) >= 0x35 /* '5' */) {
-    scaled += 1; // half away from zero: magnitude rounds up
-  }
+  final scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
   return negative ? -scaled : scaled;
 }
 
