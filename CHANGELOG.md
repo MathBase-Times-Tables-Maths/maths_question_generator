@@ -7,9 +7,10 @@ questions generated for a given seed is breaking and bumps the minor version.
 
 ## Unreleased
 
-Two new topics, area and perimeter and angles. Breaking only for
-exhaustive `switch`es over `Topic` (two new values); the questions for
-every existing topic and seed are the same as in 0.4.0.
+Two new topics, area and perimeter and angles, and exact matching for
+typed decimals. Breaking for exhaustive `switch`es over `Topic` (two new
+values) and for apps that relied on typed decimals being rounded; the
+questions for every existing topic and seed are the same as in 0.4.0.
 
 - New topic: **area and perimeter** (`Topic.areaAndPerimeter`,
   `AreaAndPerimeterGenerator`, D81). Easy: the area or perimeter of a
@@ -32,6 +33,15 @@ every existing topic and seed are the same as in 0.4.0.
   angles and giving the exterior angle for the interior one.
 - **Breaking:** `Topic` gains the values `areaAndPerimeter` and `angles`,
   so an exhaustive `switch` over `Topic` needs new cases.
+- **Breaking:** typed decimal answers must be exact (D85).
+  `DecimalAnswer.matches` no longer rounds what the learner types, so
+  `4.574` and `4.565` are no longer accepted for 4.57, and `2.45` is no
+  longer accepted for 2.5. Extra zeros still match, however many
+  (`4.500` for 4.50). Money answers are unchanged. For the same reason, a
+  custom generator's decimal distractor that only rounds to the answer
+  (0.45 for 0.5) is now kept as a wrong choice instead of being dropped.
+  No built-in topic produces one, so the questions for every seed are the
+  same.
 - `MathsStrings` gains `describeAreaAndPerimeter`, six prompts
   (`promptRectangle`, `promptMissingSide`, `promptTriangleArea`,
   `promptLShape`, `promptParallelogramArea`, `promptTrapeziumArea`) and
