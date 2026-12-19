@@ -13,7 +13,9 @@ const int maxDistractorCandidates = 10000;
 /// values drawn with [rng]. A candidate is dropped if it:
 /// - has a different type from [answer];
 /// - would be accepted by `answer.matches` (this covers equal values,
-///   equivalent fractions and the `requireSimplest` exception);
+///   equivalent fractions and the `requireSimplest` exception; a decimal
+///   that only rounds to the answer, such as 0.45 for 0.5, is a different
+///   value and is kept, D85);
 /// - displays the same as an earlier distractor;
 /// - is negative while [allowNegatives] is false;
 /// - is zero while [allowZero] is false;

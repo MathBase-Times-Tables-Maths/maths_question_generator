@@ -39,6 +39,7 @@ int? parseInteger(String text) {
 
 final RegExp _decimal =
     RegExp(r'^([+-]?)(\d{1,3}(?:,\d{3})+|\d*)(?:\.(\d+))?$');
+final RegExp _nonZeroDigit = RegExp('[1-9]');
 
 /// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75`
 /// exactly, with no rounding (D85).
@@ -52,20 +53,18 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
   if (match == null) return null;
   final negative = match.group(1) == '-';
   final whole = match.group(2)!.replaceAll(',', '');
-  final fraction = match.group(3) ?? '';
+  var fraction = match.group(3) ?? '';
   if (whole.isEmpty && fraction.isEmpty) return null;
-  if (whole.length + decimalPlaces > _maxDigits ||
-      fraction.length > _maxDigits) {
-    return null;
+  if (whole.length + decimalPlaces > _maxDigits) return null;
+  if (fraction.length > decimalPlaces) {
+    // More precise than the answer: only extra zeros are the same value,
+    // however many there are.
+    if (fraction.substring(decimalPlaces).contains(_nonZeroDigit)) {
+      return null;
+    }
+    fraction = fraction.substring(0, decimalPlaces);
   }
-
-  if (fraction.length > decimalPlaces &&
-      fraction.substring(decimalPlaces).replaceAll('0', '').isNotEmpty) {
-    return null; // more precise than the answer: not the same value
-  }
-  final kept = fraction.length >= decimalPlaces
-      ? fraction.substring(0, decimalPlaces)
-      : fraction.padRight(decimalPlaces, '0');
+  final kept = fraction.padRight(decimalPlaces, '0');
   final scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
   return negative ? -scaled : scaled;
 }

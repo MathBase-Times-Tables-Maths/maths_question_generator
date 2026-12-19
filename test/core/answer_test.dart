@@ -151,6 +151,12 @@ void main() {
       expect(DecimalAnswer(457, 2).matches('4.565'), isFalse);
     });
 
+    test('any number of extra zeros still matches', () {
+      final answer = DecimalAnswer(450, 2);
+      expect(answer.matches('4.5${'0' * 30}'), isTrue);
+      expect(answer.matches('4.5${'0' * 30}1'), isFalse);
+    });
+
     test('display and value', () {
       expect(DecimalAnswer(450, 2).display, '4.50');
       expect(DecimalAnswer(5, 2).display, '0.05');
