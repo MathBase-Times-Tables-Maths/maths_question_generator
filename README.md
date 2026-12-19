@@ -235,7 +235,7 @@ worksheets:
 
 | | `maths_question_generator` | `random_math_quiz` |
 |---|---|---|
-| Topics | 13, from times tables to linear equations, decimals, negative numbers and ratio | +, −, ×, ÷ on integers, fractions and decimals |
+| Topics | 15, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, and angles | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
 | Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …) | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |

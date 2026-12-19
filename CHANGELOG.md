@@ -5,7 +5,7 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.5.0
 
 Two new topics, area and perimeter and angles, and exact matching for
 typed decimals. Breaking for exhaustive `switch`es over `Topic` (two new
