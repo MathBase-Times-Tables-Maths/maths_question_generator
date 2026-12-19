@@ -570,6 +570,193 @@ sealed class MathsStrings {
   /// Describes the ratio questions at [difficulty].
   String describeRatio(Difficulty difficulty);
 
+  /// Asks for the area (or, when [area] is false, the perimeter) of a
+  /// rectangle [length] long and [width] wide, or of a square with sides
+  /// of [length] when [width] is `null`. Lengths arrive with their unit.
+  String promptRectangle(String length, String? width, {required bool area});
+
+  /// A rectangle has an area (or, when [fromArea] is false, a perimeter)
+  /// of [given] and is [width] wide; asks how long it is.
+  String promptMissingSide(String given, String width,
+      {required bool fromArea});
+
+  /// Asks for the area of a triangle with this [base] and perpendicular
+  /// [height].
+  String promptTriangleArea(String base, String height);
+
+  /// A rectangle [length] by [width] has a corner cut out, [cutLength]
+  /// along its length and [cutWidth] along its width; asks for the area
+  /// (or, when [area] is false, the perimeter) of the shape that is left.
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  });
+
+  /// Asks for the area of a parallelogram with this [base], [slant] side
+  /// and perpendicular [height].
+  String promptParallelogramArea(String base, String slant, String height);
+
+  /// Asks for the area of a trapezium with parallel sides [a] and [b] and
+  /// perpendicular [height].
+  String promptTrapeziumArea(String a, String b, String height);
+
+  /// The area of a rectangle is its length × its width.
+  String stepRectangleArea();
+
+  /// The area of a square is its side × itself.
+  String stepSquareArea();
+
+  /// The perimeter is the total of all four sides.
+  String stepAddFourSides();
+
+  /// The length is the area ÷ the width.
+  String stepLengthFromArea();
+
+  /// Half the perimeter is one length and one width.
+  String stepHalfPerimeter();
+
+  /// Take away the width to find the length.
+  String stepTakeAwayWidth();
+
+  /// Multiply the base by the perpendicular height.
+  String stepBaseTimesHeight();
+
+  /// A triangle is half of a rectangle with the same base and height, so
+  /// halve it.
+  String stepHalveTriangle();
+
+  /// The area of the whole rectangle, before the corner is cut out.
+  String stepWholeRectangle();
+
+  /// The area of the rectangle cut out.
+  String stepCutOutArea();
+
+  /// Take the cut-out away from the whole rectangle.
+  String stepTakeAwayCutOut();
+
+  /// Cutting out a corner moves two sides inwards without changing their
+  /// total, so the perimeter is the whole rectangle's.
+  String stepLShapePerimeter();
+
+  /// The area of a parallelogram is base × perpendicular height, not the
+  /// slanted side.
+  String stepParallelogramArea();
+
+  /// Add the parallel sides.
+  String stepAddParallelSides();
+
+  /// Multiply by the perpendicular height.
+  String stepTimesHeight();
+
+  /// Halve the result.
+  String stepHalve();
+
+  /// The closing step: the area is [value].
+  String stepAreaIs(String value);
+
+  /// The closing step: the perimeter is [value].
+  String stepPerimeterIs(String value);
+
+  /// The closing step: the rectangle is [value] long.
+  String stepLengthIs(String value);
+
+  /// Describes the area and perimeter questions at [difficulty].
+  String describeAreaAndPerimeter(Difficulty difficulty);
+
+  /// Names a regular polygon with [sides] sides, with its article, for
+  /// example "a regular hexagon", "an equilateral triangle" or "a square".
+  String regularPolygon(int sides);
+
+  /// Names any polygon with [sides] sides, with its article, for example
+  /// "a pentagon", "an octagon" or "a quadrilateral".
+  String polygon(int sides);
+
+  /// Asks for the missing angle when angles meet at [place]: `line` (a
+  /// straight line), `point` (around a point) or `right` (a right angle
+  /// split into parts). [known] are the angles given, with their unit.
+  String promptMissingAngle(String place, List<String> known);
+
+  /// Asks for the third angle of a triangle with angles [a] and [b].
+  String promptTriangleThirdAngle(String a, String b);
+
+  /// Asks for the fourth angle of a quadrilateral with angles [known].
+  String promptQuadrilateralFourthAngle(List<String> known);
+
+  /// An isosceles triangle with [angle] between its two equal sides
+  /// (when [apex] is true) or with two equal angles of [angle] each;
+  /// asks for each other angle, or the third angle.
+  String promptIsoscelesAngle(String angle, {required bool apex});
+
+  /// Two straight lines cross and one of the angles is [angle]; asks for
+  /// the angle vertically opposite it, or (when [opposite] is false) the
+  /// angle next to it.
+  String promptCrossingLines(String angle, {required bool opposite});
+
+  /// A line crosses two parallel lines and one angle is [angle]; asks for
+  /// its [relation]: `alternate`, `corresponding` or `co_interior`.
+  String promptParallelLines(String angle, String relation);
+
+  /// Asks for each exterior angle (or, when [exterior] is false, each
+  /// interior angle) of [polygon], a regular polygon from
+  /// [regularPolygon].
+  String promptPolygonAngle(String polygon, {required bool exterior});
+
+  /// Asks what the interior angles of [polygon] (from [polygon]) add up to.
+  String promptPolygonAngleSum(String polygon);
+
+  /// States the angle fact for [place]: `line`, `point`, `right`,
+  /// `triangle` or `quadrilateral`, whose angles add up to [total].
+  String stepAngleFact(String place, String total);
+
+  /// Add the angles you know.
+  String stepAddKnownAngles();
+
+  /// Take that away from [total].
+  String stepTakeFromTotal(String total);
+
+  /// In an isosceles triangle the two angles that are not between the
+  /// equal sides are equal.
+  String stepIsoscelesEqualAngles();
+
+  /// Share what is left equally between the two equal angles.
+  String stepShareBetweenTwo();
+
+  /// Add the two equal angles, then take them away from 180°.
+  String stepTwoEqualAngles();
+
+  /// Vertically opposite angles are equal.
+  String stepVerticallyOpposite();
+
+  /// States the rule for parallel lines and [relation] (`alternate`,
+  /// `corresponding` or `co_interior`).
+  String stepParallelRule(String relation);
+
+  /// The exterior angles of any polygon add up to 360°.
+  String stepExteriorAnglesSum();
+
+  /// An interior angle and its exterior angle make a straight line.
+  String stepInteriorFromExterior();
+
+  /// A polygon with [sides] sides splits into [triangles] triangles, each
+  /// with angles adding up to 180°.
+  String stepPolygonTriangles(int sides, int triangles);
+
+  /// The closing step: the angle is [value].
+  String stepAngleIs(String value);
+
+  /// The closing step for an isosceles triangle: each of the other two
+  /// angles is [value].
+  String stepEachAngleIs(String value);
+
+  /// The closing step for a sum: the interior angles add up to [value].
+  String stepAnglesAddUpTo(String value);
+
+  /// Describes the angles questions at [difficulty].
+  String describeAngles(Difficulty difficulty);
+
   // ---------------------------------------------------------------------
   // Word problems (D24, D46–D54)
 
@@ -828,7 +1015,9 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String withUnit(String number, String unit) =>
-      unit == '%' || unit == '°C' ? '$number$unit' : '$number $unit';
+      unit == '%' || unit == '°C' || unit == '°'
+          ? '$number$unit'
+          : '$number $unit';
 
   @override
   String formatFraction(int numerator, int denominator, {bool mixed = false}) {
@@ -1647,6 +1836,300 @@ base class EnglishMathsStrings extends MathsStrings {
   }
 
   @override
+  String promptRectangle(String length, String? width, {required bool area}) {
+    final what = area ? 'area' : 'perimeter';
+    return width == null
+        ? 'A square has sides of $length. What is its $what?'
+        : 'A rectangle is $length long and $width wide. What is its $what?';
+  }
+
+  @override
+  String promptMissingSide(
+    String given,
+    String width, {
+    required bool fromArea,
+  }) =>
+      'A rectangle has ${fromArea ? 'an area' : 'a perimeter'} of $given '
+      'and is $width wide. How long is it?';
+
+  @override
+  String promptTriangleArea(String base, String height) =>
+      'A triangle has a base of $base and a perpendicular height of '
+      '$height. What is its area?';
+
+  @override
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  }) =>
+      'A rectangle $length long and $width wide has a corner cut out, '
+      '$cutLength along its length and $cutWidth along its width. What is '
+      'the ${area ? 'area' : 'perimeter'} of the shape that is left?';
+
+  @override
+  String promptParallelogramArea(String base, String slant, String height) =>
+      'A parallelogram has a base of $base, slanted sides of $slant and a '
+      'perpendicular height of $height. What is its area?';
+
+  @override
+  String promptTrapeziumArea(String a, String b, String height) =>
+      'A trapezium has parallel sides of $a and $b and a perpendicular '
+      'height of $height. What is its area?';
+
+  @override
+  String stepRectangleArea() =>
+      'The area of a rectangle is its length × its width.';
+
+  @override
+  String stepSquareArea() =>
+      'All four sides of a square are the same, so its area is side × side.';
+
+  @override
+  String stepAddFourSides() => 'The perimeter is the total of all four sides.';
+
+  @override
+  String stepLengthFromArea() =>
+      'Length × width = area, so the length is the area ÷ the width.';
+
+  @override
+  String stepHalfPerimeter() =>
+      'Half the perimeter is one length and one width.';
+
+  @override
+  String stepTakeAwayWidth() => 'Take away the width to find the length.';
+
+  @override
+  String stepBaseTimesHeight() =>
+      'Multiply the base by the perpendicular height.';
+
+  @override
+  String stepHalveTriangle() =>
+      'A triangle is half of a rectangle with the same base and height, '
+      'so halve it.';
+
+  @override
+  String stepWholeRectangle() => 'Find the area of the whole rectangle first.';
+
+  @override
+  String stepCutOutArea() => 'Find the area of the rectangle cut out.';
+
+  @override
+  String stepTakeAwayCutOut() =>
+      'Take the cut-out away from the whole rectangle.';
+
+  @override
+  String stepLShapePerimeter() =>
+      'Cutting out a corner moves two sides inwards but does not change '
+      'their total length, so the perimeter is the same as the whole '
+      "rectangle's.";
+
+  @override
+  String stepParallelogramArea() =>
+      'The area of a parallelogram is base × perpendicular height. The '
+      'slanted side is not used.';
+
+  @override
+  String stepAddParallelSides() => 'Add the parallel sides.';
+
+  @override
+  String stepTimesHeight() => 'Multiply by the perpendicular height.';
+
+  @override
+  String stepHalve() => 'Halve the result.';
+
+  @override
+  String stepAreaIs(String value) => 'So the area is $value.';
+
+  @override
+  String stepPerimeterIs(String value) => 'So the perimeter is $value.';
+
+  @override
+  String stepLengthIs(String value) => 'So the rectangle is $value long.';
+
+  static const Map<int, String> _polygonNames = {
+    3: 'triangle',
+    4: 'quadrilateral',
+    5: 'pentagon',
+    6: 'hexagon',
+    7: 'heptagon',
+    8: 'octagon',
+    9: 'nonagon',
+    10: 'decagon',
+    12: 'dodecagon',
+  };
+
+  /// "an" before a vowel sound, including "8-", "11-" and "18-sided".
+  static String _withArticle(String noun) =>
+      '${RegExp(r'^([aeiou]|8|1[18]\b|1[18]-)').hasMatch(noun) ? 'an' : 'a'} '
+      '$noun';
+
+  @override
+  String regularPolygon(int sides) => switch (sides) {
+        3 => 'an equilateral triangle',
+        4 => 'a square',
+        _ => 'a regular ${_polygonNames[sides] ?? '$sides-sided shape'}',
+      };
+
+  @override
+  String polygon(int sides) =>
+      _withArticle(_polygonNames[sides] ?? '$sides-sided shape');
+
+  /// "a and b", or "a, b and c": two or more items.
+  static String _list(List<String> items) =>
+      '${items.sublist(0, items.length - 1).join(', ')} and ${items.last}';
+
+  @override
+  String promptMissingAngle(String place, List<String> known) {
+    final count = known.length + 1;
+    final given = known.length == 1
+        ? 'One of them is ${known.single}.'
+        : '${known.length == 2 ? 'Two' : 'Three'} of them are '
+            '${_list(known)}.';
+    return switch (place) {
+      'right' => 'A right angle is split into two angles. One of them is '
+          '${known.single}. What is the other angle?',
+      'point' => '${_countWord(count)} angles meet at a point. $given '
+          'What is the other angle?',
+      _ => '${_countWord(count)} angles make a straight line. $given '
+          'What is the other angle?',
+    };
+  }
+
+  static String _countWord(int n) =>
+      const {2: 'Two', 3: 'Three', 4: 'Four'}[n] ?? '$n';
+
+  @override
+  String promptTriangleThirdAngle(String a, String b) =>
+      'Two angles of a triangle are $a and $b. What is the third angle?';
+
+  @override
+  String promptQuadrilateralFourthAngle(List<String> known) =>
+      'Three angles of a quadrilateral are ${_list(known)}. What is the '
+      'fourth angle?';
+
+  @override
+  String promptIsoscelesAngle(String angle, {required bool apex}) => apex
+      ? 'In an isosceles triangle, the angle between the two equal sides '
+          'is $angle. What is each of the other two angles?'
+      : 'In an isosceles triangle, the two equal angles are $angle each. '
+          'What is the third angle?';
+
+  @override
+  String promptCrossingLines(String angle, {required bool opposite}) =>
+      'Two straight lines cross. One of the angles is $angle. What is the '
+      '${opposite ? 'angle vertically opposite it' : 'angle next to it on '
+          'the same straight line'}?';
+
+  static String _relationName(String relation) =>
+      relation == 'co_interior' ? 'co-interior' : relation;
+
+  @override
+  String promptParallelLines(String angle, String relation) =>
+      'A straight line crosses two parallel lines. One of the angles is '
+      '$angle. What is its ${_relationName(relation)} angle?';
+
+  @override
+  String promptPolygonAngle(String polygon, {required bool exterior}) =>
+      'What is each ${exterior ? 'exterior' : 'interior'} angle of '
+      '$polygon?';
+
+  @override
+  String promptPolygonAngleSum(String polygon) =>
+      'What do the interior angles of $polygon add up to?';
+
+  @override
+  String stepAngleFact(String place, String total) => switch (place) {
+        'point' => 'Angles around a point add up to $total.',
+        'right' => 'A right angle is $total.',
+        'triangle' => 'The angles in a triangle add up to $total.',
+        'quadrilateral' => 'The angles in a quadrilateral add up to $total.',
+        _ => 'Angles on a straight line add up to $total.',
+      };
+
+  @override
+  String stepAddKnownAngles() => 'Add the angles you know.';
+
+  @override
+  String stepTakeFromTotal(String total) => 'Take that away from $total.';
+
+  @override
+  String stepIsoscelesEqualAngles() =>
+      'The angles in a triangle add up to 180°, and in an isosceles '
+      'triangle the other two angles are equal.';
+
+  @override
+  String stepShareBetweenTwo() =>
+      'Share what is left equally between the two equal angles.';
+
+  @override
+  String stepTwoEqualAngles() =>
+      'Add the two equal angles, then take them away from 180°.';
+
+  @override
+  String stepVerticallyOpposite() => 'Vertically opposite angles are equal.';
+
+  @override
+  String stepParallelRule(String relation) => relation == 'co_interior'
+      ? 'Co-interior angles add up to 180°.'
+      : '${relation == 'alternate' ? 'Alternate' : 'Corresponding'} angles '
+          'are equal.';
+
+  @override
+  String stepExteriorAnglesSum() =>
+      'The exterior angles of any polygon add up to 360°, and in a regular '
+      'polygon they are all equal.';
+
+  @override
+  String stepInteriorFromExterior() =>
+      'Each interior angle and its exterior angle make a straight line, '
+      'so they add up to 180°.';
+
+  @override
+  String stepPolygonTriangles(int sides, int triangles) => triangles == 1
+      ? 'A triangle is a single triangle, and its angles add up to 180°.'
+      : 'A shape with ${formatInteger(sides)} sides splits into '
+          '${formatInteger(triangles)} triangles, and the angles in each '
+          'triangle add up to 180°.';
+
+  @override
+  String stepAngleIs(String value) => 'So the angle is $value.';
+
+  @override
+  String stepEachAngleIs(String value) =>
+      'So each of the other two angles is $value.';
+
+  @override
+  String stepAnglesAddUpTo(String value) =>
+      'So the interior angles add up to $value.';
+
+  @override
+  String describeAngles(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'The missing angle on a straight line, around a '
+            'point or in a right angle.',
+        Difficulty.medium => 'Angles in triangles (including isosceles) '
+            'and quadrilaterals, and where two lines cross.',
+        Difficulty.hard => 'Angles with parallel lines, the angles of '
+            'regular polygons and the sum of interior angles.',
+      };
+
+  @override
+  String describeAreaAndPerimeter(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy =>
+          'The area or perimeter of a rectangle or square with sides up to '
+              '12.',
+        Difficulty.medium =>
+          'A missing side from the area or perimeter, and the area of a '
+              'triangle.',
+        Difficulty.hard =>
+          'The area or perimeter of an L-shape, and the area of a '
+              'parallelogram or trapezium.',
+      };
+
+  @override
   String describeRatio(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy =>
           'Simplify a ratio (12:18 = 2:3) and scale a "for every" ratio up.',
@@ -1969,6 +2452,8 @@ base class EnglishMathsStrings extends MathsStrings {
         'decimals' => 'Decimals',
         'negative_numbers' => 'Negative numbers',
         'ratio' => 'Ratio',
+        'area_and_perimeter' => 'Area and perimeter',
+        'angles' => 'Angles',
         _ => topicId,
       };
 

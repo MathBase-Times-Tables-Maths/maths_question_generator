@@ -20776,6 +20776,2992 @@
         "asked": 0,
         "story": 3
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 4 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 30,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 4 + 11 + 4 = 30",
+          "latex": "11 + 4 + 11 + 4 = 30"
+        },
+        {
+          "explanation": "So the perimeter is 30 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 15,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 5 cm long and 4 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 20,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "So the area is 20 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 25,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 9 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 9 + 11 + 9 = 40",
+          "latex": "11 + 9 + 11 + 9 = 40"
+        },
+        {
+          "explanation": "So the perimeter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 99,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 36,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 31,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "12 × 9 = 108",
+          "latex": "12 \\times 9 = 108"
+        },
+        {
+          "explanation": "So the area is 108 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 81,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          12,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 7 m long and 6 m wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 26,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "7 + 6 + 7 + 6 = 26",
+          "latex": "7 + 6 + 7 + 6 = 26"
+        },
+        {
+          "explanation": "So the perimeter is 26 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 24,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "m",
+        "sides": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 4 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 30,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 4 + 11 + 4 = 30",
+          "latex": "11 + 4 + 11 + 4 = 30"
+        },
+        {
+          "explanation": "So the perimeter is 30 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 15,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 5 cm long and 4 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 20,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "5 × 4 = 20",
+          "latex": "5 \\times 4 = 20"
+        },
+        {
+          "explanation": "So the area is 20 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 25,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 11 cm long and 9 cm wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "11 + 9 + 11 + 9 = 40",
+          "latex": "11 + 9 + 11 + 9 = 40"
+        },
+        {
+          "explanation": "So the perimeter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 99,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 36,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 31,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          11,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 12 cm long and 9 cm wide. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a rectangle is its length × its width.",
+          "expression": "12 × 9 = 108",
+          "latex": "12 \\times 9 = 108"
+        },
+        {
+          "explanation": "So the area is 108 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 81,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          12,
+          9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:easy:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "easy",
+      "prompt": "A rectangle is 7 m long and 6 m wide. What is its perimeter?",
+      "answer": {
+        "type": "integer",
+        "value": 26,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The perimeter is the total of all four sides.",
+          "expression": "7 + 6 + 7 + 6 = 26",
+          "latex": "7 + 6 + 7 + 6 = 26"
+        },
+        {
+          "explanation": "So the perimeter is 26 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 24,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "rectangle",
+        "asks": "perimeter",
+        "unit": "m",
+        "sides": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A triangle has a base of 16 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 32,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the base by the perpendicular height.",
+          "expression": "16 × 4 = 64",
+          "latex": "16 \\times 4 = 64"
+        },
+        {
+          "explanation": "A triangle is half of a rectangle with the same base and height, so halve it.",
+          "expression": "64 ÷ 2 = 32",
+          "latex": "64 \\div 2 = 32"
+        },
+        {
+          "explanation": "So the area is 32 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 16,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          16,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 112 cm² and is 8 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "112 ÷ 8 = 14",
+          "latex": "112 \\div 8 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 104,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 22 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 11,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "22 ÷ 2 = 11",
+          "latex": "22 \\div 2 = 11"
+        },
+        {
+          "explanation": "So the rectangle is 11 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          11,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has a perimeter of 42 cm and is 7 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Half the perimeter is one length and one width.",
+          "expression": "42 ÷ 2 = 21",
+          "latex": "42 \\div 2 = 21"
+        },
+        {
+          "explanation": "Take away the width to find the length.",
+          "expression": "21 − 7 = 14",
+          "latex": "21 - 7 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_perimeter",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 28 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "28 ÷ 2 = 14",
+          "latex": "28 \\div 2 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A triangle has a base of 16 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 32,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the base by the perpendicular height.",
+          "expression": "16 × 4 = 64",
+          "latex": "16 \\times 4 = 64"
+        },
+        {
+          "explanation": "A triangle is half of a rectangle with the same base and height, so halve it.",
+          "expression": "64 ÷ 2 = 32",
+          "latex": "64 \\div 2 = 32"
+        },
+        {
+          "explanation": "So the area is 32 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 16,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          16,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 112 cm² and is 8 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "112 ÷ 8 = 14",
+          "latex": "112 \\div 8 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 104,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 22 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 11,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "22 ÷ 2 = 11",
+          "latex": "22 \\div 2 = 11"
+        },
+        {
+          "explanation": "So the rectangle is 11 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 9,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          11,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has a perimeter of 42 cm and is 7 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Half the perimeter is one length and one width.",
+          "expression": "42 ÷ 2 = 21",
+          "latex": "42 \\div 2 = 21"
+        },
+        {
+          "explanation": "Take away the width to find the length.",
+          "expression": "21 − 7 = 14",
+          "latex": "21 - 7 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_perimeter",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:medium:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "medium",
+      "prompt": "A rectangle has an area of 28 cm² and is 2 cm wide. How long is it?",
+      "answer": {
+        "type": "integer",
+        "value": 14,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Length × width = area, so the length is the area ÷ the width.",
+          "expression": "28 ÷ 2 = 14",
+          "latex": "28 \\div 2 = 14"
+        },
+        {
+          "explanation": "So the rectangle is 14 cm long."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 26,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 56,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "side_from_area",
+        "asks": "length",
+        "unit": "cm",
+        "sides": [
+          14,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:0",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 14 cm, slanted sides of 9 cm and a perpendicular height of 7 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 98,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "14 × 7 = 98",
+          "latex": "14 \\times 7 = 98"
+        },
+        {
+          "explanation": "So the area is 98 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 49,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 63,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          14,
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:1",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 15 cm, slanted sides of 6 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 60,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "15 × 4 = 60",
+          "latex": "15 \\times 4 = 60"
+        },
+        {
+          "explanation": "So the area is 60 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          15,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:2",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 9 m, slanted sides of 15 m and a perpendicular height of 12 m. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "m²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "9 × 12 = 108",
+          "latex": "9 \\times 12 = 108"
+        },
+        {
+          "explanation": "So the area is 108 m²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 135,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 24,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "m²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "m",
+        "sides": [
+          9,
+          15,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:3",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 7 cm, slanted sides of 10 cm and a perpendicular height of 6 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 42,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So the area is 42 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 34,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 60,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          7,
+          10,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:4",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a corner cut out, 4 cm along its length and 4 cm along its width. What is the perimeter of the shape that is left?",
+      "answer": {
+        "type": "integer",
+        "value": 28,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Cutting out a corner moves two sides inwards but does not change their total length, so the perimeter is the same as the whole rectangle's.",
+          "expression": "8 + 6 + 8 + 6 = 28",
+          "latex": "8 + 6 + 8 + 6 = 28"
+        },
+        {
+          "explanation": "So the perimeter is 28 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 32,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "l_shape",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          8,
+          6,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:0:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 14 cm, slanted sides of 9 cm and a perpendicular height of 7 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 98,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "14 × 7 = 98",
+          "latex": "14 \\times 7 = 98"
+        },
+        {
+          "explanation": "So the area is 98 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 49,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 63,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          14,
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:1:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 15 cm, slanted sides of 6 cm and a perpendicular height of 4 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 60,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "15 × 4 = 60",
+          "latex": "15 \\times 4 = 60"
+        },
+        {
+          "explanation": "So the area is 60 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 42,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          15,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:2:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 9 m, slanted sides of 15 m and a perpendicular height of 12 m. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "m²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "9 × 12 = 108",
+          "latex": "9 \\times 12 = 108"
+        },
+        {
+          "explanation": "So the area is 108 m²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 135,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 24,
+          "unit": "m²"
+        },
+        {
+          "type": "integer",
+          "value": 48,
+          "unit": "m²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "m",
+        "sides": [
+          9,
+          15,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:3:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A parallelogram has a base of 7 cm, slanted sides of 10 cm and a perpendicular height of 6 cm. What is its area?",
+      "answer": {
+        "type": "integer",
+        "value": 42,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a parallelogram is base × perpendicular height. The slanted side is not used.",
+          "expression": "7 × 6 = 42",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "explanation": "So the area is 42 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 34,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 60,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "parallelogram",
+        "asks": "area",
+        "unit": "cm",
+        "sides": [
+          7,
+          10,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:area_and_perimeter:hard:4:neg",
+      "topicId": "area_and_perimeter",
+      "difficulty": "hard",
+      "prompt": "A rectangle 8 cm long and 6 cm wide has a corner cut out, 4 cm along its length and 4 cm along its width. What is the perimeter of the shape that is left?",
+      "answer": {
+        "type": "integer",
+        "value": 28,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "Cutting out a corner moves two sides inwards but does not change their total length, so the perimeter is the same as the whole rectangle's.",
+          "expression": "8 + 6 + 8 + 6 = 28",
+          "latex": "8 + 6 + 8 + 6 = 28"
+        },
+        {
+          "explanation": "So the perimeter is 28 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 32,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 44,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "l_shape",
+        "asks": "perimeter",
+        "unit": "cm",
+        "sides": [
+          8,
+          6,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:0",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Three angles meet at a point. Two of them are 165° and 35°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 160,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "165 + 35 = 200",
+          "latex": "165 + 35 = 200"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 200 = 160",
+          "latex": "360 - 200 = 160"
+        },
+        {
+          "explanation": "So the angle is 160°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 170,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          165,
+          35
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:1",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "A right angle is split into two angles. One of them is 80°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 10,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A right angle is 90°.",
+          "expression": "90 − 80 = 10",
+          "latex": "90 - 80 = 10"
+        },
+        {
+          "explanation": "So the angle is 10°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 100,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 280,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "right",
+        "angles": [
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:2",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 40° and 90°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 220,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 40 + 90 = 140",
+          "latex": "10 + 40 + 90 = 140"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 140 = 220",
+          "latex": "360 - 140 = 220"
+        },
+        {
+          "explanation": "So the angle is 220°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          40,
+          90
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:3",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 50°, 35° and 165°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 110,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "50 + 35 + 165 = 250",
+          "latex": "50 + 35 + 165 = 250"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 250 = 110",
+          "latex": "360 - 250 = 110"
+        },
+        {
+          "explanation": "So the angle is 110°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 310,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          50,
+          35,
+          165
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:4",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 125° and 60°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 165,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 125 + 60 = 195",
+          "latex": "10 + 125 + 60 = 195"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 195 = 165",
+          "latex": "360 - 195 = 165"
+        },
+        {
+          "explanation": "So the angle is 165°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 350,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 145,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 235,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          125,
+          60
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:0:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Three angles meet at a point. Two of them are 165° and 35°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 160,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "165 + 35 = 200",
+          "latex": "165 + 35 = 200"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 200 = 160",
+          "latex": "360 - 200 = 160"
+        },
+        {
+          "explanation": "So the angle is 160°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 195,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 170,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          165,
+          35
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:1:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "A right angle is split into two angles. One of them is 80°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 10,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A right angle is 90°.",
+          "expression": "90 − 80 = 10",
+          "latex": "90 - 80 = 10"
+        },
+        {
+          "explanation": "So the angle is 10°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 100,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 280,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "right",
+        "angles": [
+          80
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:2:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 40° and 90°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 220,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 40 + 90 = 140",
+          "latex": "10 + 40 + 90 = 140"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 140 = 220",
+          "latex": "360 - 140 = 220"
+        },
+        {
+          "explanation": "So the angle is 220°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 40,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 200,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 320,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          40,
+          90
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:3:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 50°, 35° and 165°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 110,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "50 + 35 + 165 = 250",
+          "latex": "50 + 35 + 165 = 250"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 250 = 110",
+          "latex": "360 - 250 = 110"
+        },
+        {
+          "explanation": "So the angle is 110°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 310,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 325,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 90,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          50,
+          35,
+          165
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:easy:4:neg",
+      "topicId": "angles",
+      "difficulty": "easy",
+      "prompt": "Four angles meet at a point. Three of them are 10°, 125° and 60°. What is the other angle?",
+      "answer": {
+        "type": "integer",
+        "value": 165,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Angles around a point add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "10 + 125 + 60 = 195",
+          "latex": "10 + 125 + 60 = 195"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 195 = 165",
+          "latex": "360 - 195 = 165"
+        },
+        {
+          "explanation": "So the angle is 165°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 350,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 145,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 235,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "detail": "point",
+        "angles": [
+          10,
+          125,
+          60
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:0",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 104°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 38,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 104 = 76",
+          "latex": "180 - 104 = 76"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "76 ÷ 2 = 38",
+          "latex": "76 \\div 2 = 38"
+        },
+        {
+          "explanation": "So each of the other two angles is 38°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          104
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:1",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 54°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 63,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 54 = 126",
+          "latex": "180 - 54 = 126"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "126 ÷ 2 = 63",
+          "latex": "126 \\div 2 = 63"
+        },
+        {
+          "explanation": "So each of the other two angles is 63°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 43,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:2",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two straight lines cross. One of the angles is 133°. What is the angle vertically opposite it?",
+      "answer": {
+        "type": "integer",
+        "value": 133,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Vertically opposite angles are equal."
+        },
+        {
+          "explanation": "So the angle is 133°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 227,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 153,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 173,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "crossing",
+        "detail": "opposite",
+        "angles": [
+          133
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:3",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Three angles of a quadrilateral are 40°, 62° and 96°. What is the fourth angle?",
+      "answer": {
+        "type": "integer",
+        "value": 162,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a quadrilateral add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "40 + 62 + 96 = 198",
+          "latex": "40 + 62 + 96 = 198"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 198 = 162",
+          "latex": "360 - 198 = 162"
+        },
+        {
+          "explanation": "So the angle is 162°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 152,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 132,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 112,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "quadrilateral",
+        "detail": "",
+        "angles": [
+          40,
+          62,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:4",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two angles of a triangle are 48° and 99°. What is the third angle?",
+      "answer": {
+        "type": "integer",
+        "value": 33,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "48 + 99 = 147",
+          "latex": "48 + 99 = 147"
+        },
+        {
+          "explanation": "Take that away from 180°.",
+          "expression": "180 − 147 = 33",
+          "latex": "180 - 147 = 33"
+        },
+        {
+          "explanation": "So the angle is 33°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 213,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "detail": "",
+        "angles": [
+          48,
+          99
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:0:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 104°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 38,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 104 = 76",
+          "latex": "180 - 104 = 76"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "76 ÷ 2 = 38",
+          "latex": "76 \\div 2 = 38"
+        },
+        {
+          "explanation": "So each of the other two angles is 38°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 28,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 8,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          104
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:1:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "In an isosceles triangle, the angle between the two equal sides is 54°. What is each of the other two angles?",
+      "answer": {
+        "type": "integer",
+        "value": 63,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°, and in an isosceles triangle the other two angles are equal.",
+          "expression": "180 − 54 = 126",
+          "latex": "180 - 54 = 126"
+        },
+        {
+          "explanation": "Share what is left equally between the two equal angles.",
+          "expression": "126 ÷ 2 = 63",
+          "latex": "126 \\div 2 = 63"
+        },
+        {
+          "explanation": "So each of the other two angles is 63°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 126,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 54,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 43,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "isosceles",
+        "detail": "apex",
+        "angles": [
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:2:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two straight lines cross. One of the angles is 133°. What is the angle vertically opposite it?",
+      "answer": {
+        "type": "integer",
+        "value": 133,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Vertically opposite angles are equal."
+        },
+        {
+          "explanation": "So the angle is 133°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 227,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 153,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 173,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "crossing",
+        "detail": "opposite",
+        "angles": [
+          133
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:3:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Three angles of a quadrilateral are 40°, 62° and 96°. What is the fourth angle?",
+      "answer": {
+        "type": "integer",
+        "value": 162,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a quadrilateral add up to 360°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "40 + 62 + 96 = 198",
+          "latex": "40 + 62 + 96 = 198"
+        },
+        {
+          "explanation": "Take that away from 360°.",
+          "expression": "360 − 198 = 162",
+          "latex": "360 - 198 = 162"
+        },
+        {
+          "explanation": "So the angle is 162°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 152,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 132,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 112,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "quadrilateral",
+        "detail": "",
+        "angles": [
+          40,
+          62,
+          96
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:medium:4:neg",
+      "topicId": "angles",
+      "difficulty": "medium",
+      "prompt": "Two angles of a triangle are 48° and 99°. What is the third angle?",
+      "answer": {
+        "type": "integer",
+        "value": 33,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The angles in a triangle add up to 180°."
+        },
+        {
+          "explanation": "Add the angles you know.",
+          "expression": "48 + 99 = 147",
+          "latex": "48 + 99 = 147"
+        },
+        {
+          "explanation": "Take that away from 180°.",
+          "expression": "180 − 147 = 33",
+          "latex": "180 - 147 = 33"
+        },
+        {
+          "explanation": "So the angle is 33°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 213,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "triangle",
+        "detail": "",
+        "angles": [
+          48,
+          99
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:0",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each exterior angle of a regular decagon?",
+      "answer": {
+        "type": "integer",
+        "value": 36,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 10 = 36",
+          "latex": "360 \\div 10 = 36"
+        },
+        {
+          "explanation": "So the angle is 36°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1440,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 324,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "exterior",
+        "angles": [],
+        "sides": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:2",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a nonagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 1260,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 9 sides splits into 7 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "7 × 180 = 1,260",
+          "latex": "7 \\times 180 = 1{,}260"
+        },
+        {
+          "explanation": "So the interior angles add up to 1,260°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:3",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a hexagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 720,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 6 sides splits into 4 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "4 × 180 = 720",
+          "latex": "4 \\times 180 = 720"
+        },
+        {
+          "explanation": "So the interior angles add up to 720°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 120,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 900,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:4",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each interior angle of a regular pentagon?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 5 = 72",
+          "latex": "360 \\div 5 = 72"
+        },
+        {
+          "explanation": "Each interior angle and its exterior angle make a straight line, so they add up to 180°.",
+          "expression": "180 − 72 = 108",
+          "latex": "180 - 72 = 108"
+        },
+        {
+          "explanation": "So the angle is 108°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 540,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 288,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 128,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "interior",
+        "angles": [],
+        "sides": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:5",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "A straight line crosses two parallel lines. One of the angles is 21°. What is its co-interior angle?",
+      "answer": {
+        "type": "integer",
+        "value": 159,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Co-interior angles add up to 180°.",
+          "expression": "180 − 21 = 159",
+          "latex": "180 - 21 = 159"
+        },
+        {
+          "explanation": "So the angle is 159°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 169,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "parallel",
+        "detail": "co_interior",
+        "angles": [
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:0:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each exterior angle of a regular decagon?",
+      "answer": {
+        "type": "integer",
+        "value": 36,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 10 = 36",
+          "latex": "360 \\div 10 = 36"
+        },
+        {
+          "explanation": "So the angle is 36°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 144,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1440,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 324,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "exterior",
+        "angles": [],
+        "sides": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:2:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a nonagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 1260,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 9 sides splits into 7 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "7 × 180 = 1,260",
+          "latex": "7 \\times 180 = 1{,}260"
+        },
+        {
+          "explanation": "So the interior angles add up to 1,260°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 140,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 1620,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:3:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What do the interior angles of a hexagon add up to?",
+      "answer": {
+        "type": "integer",
+        "value": 720,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "A shape with 6 sides splits into 4 triangles, and the angles in each triangle add up to 180°.",
+          "expression": "4 × 180 = 720",
+          "latex": "4 \\times 180 = 720"
+        },
+        {
+          "explanation": "So the interior angles add up to 720°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 360,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 120,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 900,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "sum",
+        "angles": [],
+        "sides": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:4:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "What is each interior angle of a regular pentagon?",
+      "answer": {
+        "type": "integer",
+        "value": 108,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "The exterior angles of any polygon add up to 360°, and in a regular polygon they are all equal.",
+          "expression": "360 ÷ 5 = 72",
+          "latex": "360 \\div 5 = 72"
+        },
+        {
+          "explanation": "Each interior angle and its exterior angle make a straight line, so they add up to 180°.",
+          "expression": "180 − 72 = 108",
+          "latex": "180 - 72 = 108"
+        },
+        {
+          "explanation": "So the angle is 108°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 540,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 288,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 128,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "polygon",
+        "detail": "interior",
+        "angles": [],
+        "sides": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:angles:hard:5:neg",
+      "topicId": "angles",
+      "difficulty": "hard",
+      "prompt": "A straight line crosses two parallel lines. One of the angles is 21°. What is its co-interior angle?",
+      "answer": {
+        "type": "integer",
+        "value": 159,
+        "unit": "°"
+      },
+      "steps": [
+        {
+          "explanation": "Co-interior angles add up to 180°.",
+          "expression": "180 − 21 = 159",
+          "latex": "180 - 21 = 159"
+        },
+        {
+          "explanation": "So the angle is 159°."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 21,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 169,
+          "unit": "°"
+        }
+      ],
+      "metadata": {
+        "kind": "parallel",
+        "detail": "co_interior",
+        "angles": [
+          21
+        ]
+      }
     }
   ]
 }

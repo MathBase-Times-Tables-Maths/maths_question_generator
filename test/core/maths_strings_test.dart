@@ -65,6 +65,8 @@ void main() {
       'Decimals',
       'Negative numbers',
       'Ratio',
+      'Area and perimeter',
+      'Angles',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

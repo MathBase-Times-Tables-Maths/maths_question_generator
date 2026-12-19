@@ -39,32 +39,33 @@ int? parseInteger(String text) {
 
 final RegExp _decimal =
     RegExp(r'^([+-]?)(\d{1,3}(?:,\d{3})+|\d*)(?:\.(\d+))?$');
+final RegExp _nonZeroDigit = RegExp('[1-9]');
 
-/// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75` and
-/// rounds it half away from zero to [decimalPlaces] places.
+/// Parses a decimal number such as `4.5`, `-0.25`, `.5` or `1,250.75`
+/// exactly, with no rounding (D85).
 ///
 /// Returns the value scaled by 10^[decimalPlaces] (for example `4.5` with 2
-/// places gives 450), or `null` if [text] is not a number.
+/// places gives 450), or `null` if [text] is not a number or has a non-zero
+/// digit beyond [decimalPlaces] places (`4.574` with 2 places; `4.570` is
+/// fine).
 int? parseScaledDecimal(String text, int decimalPlaces) {
   final match = _decimal.firstMatch(text);
   if (match == null) return null;
   final negative = match.group(1) == '-';
   final whole = match.group(2)!.replaceAll(',', '');
-  final fraction = match.group(3) ?? '';
+  var fraction = match.group(3) ?? '';
   if (whole.isEmpty && fraction.isEmpty) return null;
-  if (whole.length + decimalPlaces > _maxDigits ||
-      fraction.length > _maxDigits) {
-    return null;
+  if (whole.length + decimalPlaces > _maxDigits) return null;
+  if (fraction.length > decimalPlaces) {
+    // More precise than the answer: only extra zeros are the same value,
+    // however many there are.
+    if (fraction.substring(decimalPlaces).contains(_nonZeroDigit)) {
+      return null;
+    }
+    fraction = fraction.substring(0, decimalPlaces);
   }
-
-  final kept = fraction.length >= decimalPlaces
-      ? fraction.substring(0, decimalPlaces)
-      : fraction.padRight(decimalPlaces, '0');
-  var scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
-  if (fraction.length > decimalPlaces &&
-      fraction.codeUnitAt(decimalPlaces) >= 0x35 /* '5' */) {
-    scaled += 1; // half away from zero: magnitude rounds up
-  }
+  final kept = fraction.padRight(decimalPlaces, '0');
+  final scaled = int.parse('${whole.isEmpty ? '0' : whole}$kept');
   return negative ? -scaled : scaled;
 }
 
@@ -72,6 +73,66 @@ int? parseScaledDecimal(String text, int decimalPlaces) {
 /// as `C`, `°` or `degrees` (D77). Longer forms come first.
 const Map<String, List<String>> _unitAliases = {
   '°c': ['°c', 'degrees c', 'degrees', '°', 'c'],
+  // Angles (D84).
+  // `º` (the ordinal sign, Option+0 on a Mac) and `˚` (a ring above) are
+  // often typed for the degree sign.
+  '°': ['degrees', 'degree', 'degs', 'deg', '°', 'º', '˚'],
+  // Lengths and areas (D82); longer spellings first.
+  'cm': [
+    'centimetres',
+    'centimeters',
+    'centimetre',
+    'centimeter',
+    'cms',
+    'cm',
+  ],
+  'm': [
+    'metres',
+    'meters',
+    'metre',
+    'meter',
+    'm',
+  ],
+  'cm²': [
+    'square centimetres',
+    'square centimeters',
+    'square centimetre',
+    'square centimeter',
+    'sq centimetres',
+    'sq centimeters',
+    'sq centimetre',
+    'sq centimeter',
+    'square cm',
+    'sq. cm',
+    'sq.cm',
+    'sq cm',
+    'sqcm',
+    'cm sq',
+    'cm ^2',
+    'cm²',
+    'cm^2',
+    'cm2',
+  ],
+  'm²': [
+    'square metres',
+    'square meters',
+    'square metre',
+    'square meter',
+    'sq metres',
+    'sq meters',
+    'sq metre',
+    'sq meter',
+    'square m',
+    'sq. m',
+    'sq.m',
+    'sq m',
+    'sqm',
+    'm sq',
+    'm ^2',
+    'm²',
+    'm^2',
+    'm2',
+  ],
 };
 
 /// Removes an optional [unit] suffix (case-insensitive) from already

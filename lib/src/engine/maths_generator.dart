@@ -10,6 +10,8 @@ import '../core/seeded_random.dart';
 import '../core/solution_step.dart';
 import '../core/topic.dart';
 import '../generators/addition_generator.dart';
+import '../generators/angles_generator.dart';
+import '../generators/area_and_perimeter_generator.dart';
 import '../generators/decimals_generator.dart';
 import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
@@ -415,4 +417,6 @@ List<QuestionGenerator> builtInGenerators() => [
       const DecimalsGenerator(),
       const NegativeNumbersGenerator(),
       RatioGenerator(),
+      AreaAndPerimeterGenerator(),
+      AnglesGenerator(),
     ];

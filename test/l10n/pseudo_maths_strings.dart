@@ -585,6 +585,185 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeRatio(difficulty));
 
   @override
+  String promptRectangle(String length, String? width, {required bool area}) =>
+      _w(super.promptRectangle(length, width, area: area));
+
+  @override
+  String promptMissingSide(String given, String width,
+          {required bool fromArea}) =>
+      _w(super.promptMissingSide(given, width, fromArea: fromArea));
+
+  @override
+  String promptTriangleArea(String base, String height) =>
+      _w(super.promptTriangleArea(base, height));
+
+  @override
+  String promptLShape(
+    String length,
+    String width,
+    String cutLength,
+    String cutWidth, {
+    required bool area,
+  }) =>
+      _w(super.promptLShape(length, width, cutLength, cutWidth, area: area));
+
+  @override
+  String promptParallelogramArea(String base, String slant, String height) =>
+      _w(super.promptParallelogramArea(base, slant, height));
+
+  @override
+  String promptTrapeziumArea(String a, String b, String height) =>
+      _w(super.promptTrapeziumArea(a, b, height));
+
+  @override
+  String stepRectangleArea() => _w(super.stepRectangleArea());
+
+  @override
+  String stepSquareArea() => _w(super.stepSquareArea());
+
+  @override
+  String stepAddFourSides() => _w(super.stepAddFourSides());
+
+  @override
+  String stepLengthFromArea() => _w(super.stepLengthFromArea());
+
+  @override
+  String stepHalfPerimeter() => _w(super.stepHalfPerimeter());
+
+  @override
+  String stepTakeAwayWidth() => _w(super.stepTakeAwayWidth());
+
+  @override
+  String stepBaseTimesHeight() => _w(super.stepBaseTimesHeight());
+
+  @override
+  String stepHalveTriangle() => _w(super.stepHalveTriangle());
+
+  @override
+  String stepWholeRectangle() => _w(super.stepWholeRectangle());
+
+  @override
+  String stepCutOutArea() => _w(super.stepCutOutArea());
+
+  @override
+  String stepTakeAwayCutOut() => _w(super.stepTakeAwayCutOut());
+
+  @override
+  String stepLShapePerimeter() => _w(super.stepLShapePerimeter());
+
+  @override
+  String stepParallelogramArea() => _w(super.stepParallelogramArea());
+
+  @override
+  String stepAddParallelSides() => _w(super.stepAddParallelSides());
+
+  @override
+  String stepTimesHeight() => _w(super.stepTimesHeight());
+
+  @override
+  String stepHalve() => _w(super.stepHalve());
+
+  @override
+  String stepAreaIs(String value) => _w(super.stepAreaIs(value));
+
+  @override
+  String stepPerimeterIs(String value) => _w(super.stepPerimeterIs(value));
+
+  @override
+  String stepLengthIs(String value) => _w(super.stepLengthIs(value));
+
+  @override
+  String describeAreaAndPerimeter(Difficulty difficulty) =>
+      _w(super.describeAreaAndPerimeter(difficulty));
+
+  @override
+  String regularPolygon(int sides) => _w(super.regularPolygon(sides));
+
+  @override
+  String polygon(int sides) => _w(super.polygon(sides));
+
+  @override
+  String promptMissingAngle(String place, List<String> known) =>
+      _w(super.promptMissingAngle(place, known));
+
+  @override
+  String promptTriangleThirdAngle(String a, String b) =>
+      _w(super.promptTriangleThirdAngle(a, b));
+
+  @override
+  String promptQuadrilateralFourthAngle(List<String> known) =>
+      _w(super.promptQuadrilateralFourthAngle(known));
+
+  @override
+  String promptIsoscelesAngle(String angle, {required bool apex}) =>
+      _w(super.promptIsoscelesAngle(angle, apex: apex));
+
+  @override
+  String promptCrossingLines(String angle, {required bool opposite}) =>
+      _w(super.promptCrossingLines(angle, opposite: opposite));
+
+  @override
+  String promptParallelLines(String angle, String relation) =>
+      _w(super.promptParallelLines(angle, relation));
+
+  @override
+  String promptPolygonAngle(String polygon, {required bool exterior}) =>
+      _w(super.promptPolygonAngle(polygon, exterior: exterior));
+
+  @override
+  String promptPolygonAngleSum(String polygon) =>
+      _w(super.promptPolygonAngleSum(polygon));
+
+  @override
+  String stepAngleFact(String place, String total) =>
+      _w(super.stepAngleFact(place, total));
+
+  @override
+  String stepAddKnownAngles() => _w(super.stepAddKnownAngles());
+
+  @override
+  String stepTakeFromTotal(String total) => _w(super.stepTakeFromTotal(total));
+
+  @override
+  String stepIsoscelesEqualAngles() => _w(super.stepIsoscelesEqualAngles());
+
+  @override
+  String stepShareBetweenTwo() => _w(super.stepShareBetweenTwo());
+
+  @override
+  String stepTwoEqualAngles() => _w(super.stepTwoEqualAngles());
+
+  @override
+  String stepVerticallyOpposite() => _w(super.stepVerticallyOpposite());
+
+  @override
+  String stepParallelRule(String relation) =>
+      _w(super.stepParallelRule(relation));
+
+  @override
+  String stepExteriorAnglesSum() => _w(super.stepExteriorAnglesSum());
+
+  @override
+  String stepInteriorFromExterior() => _w(super.stepInteriorFromExterior());
+
+  @override
+  String stepPolygonTriangles(int sides, int triangles) =>
+      _w(super.stepPolygonTriangles(sides, triangles));
+
+  @override
+  String stepAngleIs(String value) => _w(super.stepAngleIs(value));
+
+  @override
+  String stepEachAngleIs(String value) => _w(super.stepEachAngleIs(value));
+
+  @override
+  String stepAnglesAddUpTo(String value) => _w(super.stepAnglesAddUpTo(value));
+
+  @override
+  String describeAngles(Difficulty difficulty) =>
+      _w(super.describeAngles(difficulty));
+
+  @override
   ItemNoun itemNoun(String key) {
     final noun = super.itemNoun(key);
     return ItemNoun(_w(noun.singular), _w(noun.plural));

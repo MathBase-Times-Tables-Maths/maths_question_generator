@@ -74,6 +74,23 @@ void main() {
       expect(chosen, [IntegerAnswer(30), IntegerAnswer(2)]);
     });
 
+    test('a decimal that only rounds to the answer is a fair distractor (D85)',
+        () {
+      final answer = DecimalAnswer(5, 1); // 0.5
+      final chosen = selectDistractors(
+        answer: answer,
+        candidates: [
+          DecimalAnswer(50, 2), // 0.50: the same value, dropped
+          DecimalAnswer(45, 2), // 0.45: a different value, kept
+          DecimalAnswer(54, 2), // 0.54: a different value, kept
+        ],
+        count: 2,
+        allowNegatives: false,
+        rng: SeededRandom(1),
+      );
+      expect(chosen, [DecimalAnswer(45, 2), DecimalAnswer(54, 2)]);
+    });
+
     test('accepts a list of a specific answer type', () {
       // Regression: a List<IntegerAnswer> used to make followedBy throw.
       final chosen = selectDistractors(

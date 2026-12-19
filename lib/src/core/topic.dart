@@ -71,7 +71,15 @@ enum Topic implements TopicKey {
   negativeNumbers('negative_numbers'),
 
   /// Ratio: simplifying, scaling, sharing and ratios as fractions.
-  ratio('ratio');
+  ratio('ratio'),
+
+  /// The area and perimeter of rectangles, triangles, L-shapes,
+  /// parallelograms and trapeziums.
+  areaAndPerimeter('area_and_perimeter'),
+
+  /// Missing angles on lines, around points, in triangles, quadrilaterals
+  /// and polygons, and with parallel lines.
+  angles('angles');
 
   const Topic(this.id);
 
