@@ -32,7 +32,7 @@ void main() {
       MathsGenerator(config: GeneratorConfig(seed: 42, distractorCount: 3));
   final q = gen.generate(Topic.addition, Difficulty.medium);
   print(q.prompt); // What is 15 + 56?
-  print(q.choices.map((c) => c.display).join(', ')); // 41, 17, 71, 61
+  print(q.choices.map((c) => c.display).join(', ')); // 72, 74, 71, 701
   print(q.answer.matches(' 71 ')); // true
   print(q.steps[0].explanation); // Add the ones: 5 + 6 = 11. …
 }
@@ -237,7 +237,7 @@ worksheets:
 |---|---|---|
 | Topics | 15, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, and angles | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
-| Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …) | No |
+| Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …), with the answer evenly spread among the choices | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |
 | Money, time and measures answers | Yes | No |
 | Question ids, JSON, CLI worksheets | Yes | No |

@@ -156,6 +156,7 @@ final class SubtractionGenerator extends QuestionGenerator {
       if (difference < 0) signError(difference),
       if (noExchange != null) a >= b ? noExchange : -noExchange,
       a + b,
+      if (a >= b) exchangedTwice(a, b),
       digitSwap(difference),
       placeValueError(difference),
       offByOne(difference, ctx.rng),

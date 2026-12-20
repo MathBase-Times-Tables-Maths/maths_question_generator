@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart';
+
 import '../core/answer.dart';
 import '../core/difficulty.dart';
 import '../core/question.dart';
@@ -180,6 +182,8 @@ final class OrderOfOperationsGenerator extends QuestionGenerator {
       if (tokens.contains('('))
         evaluateTokens(tokens.where((t) => t != '(' && t != ')').toList()),
       if (tokens.contains('^')) evaluateTokens(tokens, powerAsTimes: true),
+      evaluateTokens(tokens, lettersInOrder: true),
+      stoppedOneStepEarly(tokens),
       signError(answer),
       digitSwap(answer),
       placeValueError(answer),
@@ -196,6 +200,36 @@ final class OrderOfOperationsGenerator extends QuestionGenerator {
         evaluateTokens(_tokens(question)) == answer.value;
   }
 
+  /// Stopped one step early (D86): the value just before the last
+  /// operation, so 6 + 33 ÷ 3 → 11 and 9 × (9 + 1) + 16 → 90. The last
+  /// operation is the rightmost + or − outside brackets or, when there is
+  /// none, the rightmost × or ÷; the value is that of its right-hand side,
+  /// or of its left-hand side when the right is a single number. Returns
+  /// `null` when both sides are single numbers or the tokens are malformed.
+  @visibleForTesting
+  static int? stoppedOneStepEarly(List<Object> tokens) {
+    int? split;
+    for (final ops in const [
+      ['+', '-'],
+      ['*', '/'],
+    ]) {
+      var depth = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        final t = tokens[i];
+        if (t == '(') depth++;
+        if (t == ')') depth--;
+        if (depth == 0 && ops.contains(t)) split = i;
+      }
+      if (split != null) break;
+    }
+    if (split == null) return null;
+    final left = tokens.sublist(0, split);
+    final right = tokens.sublist(split + 1);
+    if (right.length > 1) return evaluateTokens(right);
+    if (left.length > 1) return evaluateTokens(left);
+    return null;
+  }
+
   static List<Object> _tokens(Question question) =>
       (question.metadata['tokens']! as List<Object>);
 
@@ -205,13 +239,18 @@ final class OrderOfOperationsGenerator extends QuestionGenerator {
   ///
   /// With [leftToRight], `+ − × ÷` are worked out from left to right with
   /// no precedence (brackets and powers still come first). With
-  /// [powerAsTimes], `b ^ e` is worked out as `b × e`.
+  /// [powerAsTimes], `b ^ e` is worked out as `b × e`. With
+  /// [lettersInOrder], the letters of PEMDAS are taken strictly in order
+  /// (D86): multiplication before division and addition before subtraction,
+  /// instead of each pair from left to right, so 12 ÷ 2 × 3 → 12 ÷ 6 = 2
+  /// and 10 − 2 + 3 → 10 − 5 = 5.
   static int? evaluateTokens(
     List<Object> tokens, {
     bool leftToRight = false,
     bool powerAsTimes = false,
+    bool lettersInOrder = false,
   }) {
-    final parser = _Parser(tokens, leftToRight, powerAsTimes);
+    final parser = _Parser(tokens, leftToRight, powerAsTimes, lettersInOrder);
     try {
       final value = parser.expression();
       return parser.atEnd ? value : null;
@@ -226,11 +265,13 @@ final class _Invalid implements Exception {
 }
 
 final class _Parser {
-  _Parser(this.tokens, this.leftToRight, this.powerAsTimes);
+  _Parser(
+      this.tokens, this.leftToRight, this.powerAsTimes, this.lettersInOrder);
 
   final List<Object> tokens;
   final bool leftToRight;
   final bool powerAsTimes;
+  final bool lettersInOrder;
   int _i = 0;
 
   bool get atEnd => _i == tokens.length;
@@ -247,6 +288,15 @@ final class _Parser {
       }
       return value;
     }
+    if (lettersInOrder) {
+      // Addition before subtraction: a − b + c is a − (b + c).
+      var value = _sum();
+      while (_peek == '-') {
+        _take();
+        value -= _sum();
+      }
+      return value;
+    }
     var value = term();
     while (_peek == '+' || _peek == '-') {
       value = _apply(value, _take(), term());
@@ -254,10 +304,36 @@ final class _Parser {
     return value;
   }
 
+  int _sum() {
+    var value = term();
+    while (_peek == '+') {
+      _take();
+      value += term();
+    }
+    return value;
+  }
+
   int term() {
+    if (lettersInOrder) {
+      // Multiplication before division: a ÷ b × c is a ÷ (b × c).
+      var value = _product();
+      while (_peek == '/') {
+        value = _apply(value, _take(), _product());
+      }
+      return value;
+    }
     var value = factor();
     while (_peek == '*' || _peek == '/') {
       value = _apply(value, _take(), factor());
+    }
+    return value;
+  }
+
+  int _product() {
+    var value = factor();
+    while (_peek == '*') {
+      _take();
+      value *= factor();
     }
     return value;
   }

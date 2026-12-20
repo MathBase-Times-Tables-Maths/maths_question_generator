@@ -162,6 +162,7 @@ final class DivisionGenerator extends QuestionGenerator {
     }
     return integerCandidates([
       droppedZero(quotient),
+      remainderNotCarried(dividend, divisor),
       dividend - divisor,
       digitSwap(quotient),
       placeValueError(quotient),
