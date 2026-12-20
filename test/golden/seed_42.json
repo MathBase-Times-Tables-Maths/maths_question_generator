@@ -24240,10 +24240,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 13 = 40.840…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 13 = 40.840…",
+          "latex": "\\pi \\times 13 = 40.840\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 40.840… ≈ 40.8"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "40.840… ≈ 40.8",
+          "latex": "40.840\\ldots \\approx 40.8"
         },
         {
           "explanation": "So the circumference is 40.8 cm."
@@ -24299,10 +24303,14 @@
           "latex": "9 \\times 2 = 18"
         },
         {
-          "explanation": "Multiply by π: π × 18 = 56.548…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 18 = 56.548…",
+          "latex": "\\pi \\times 18 = 56.548\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 56.548… ≈ 56.5"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "56.548… ≈ 56.5",
+          "latex": "56.548\\ldots \\approx 56.5"
         },
         {
           "explanation": "So the circumference is 56.5 cm."
@@ -24353,10 +24361,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 14 = 43.982…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 14 = 43.982…",
+          "latex": "\\pi \\times 14 = 43.982\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 43.982… ≈ 44.0"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "43.982… ≈ 44.0",
+          "latex": "43.982\\ldots \\approx 44.0"
         },
         {
           "explanation": "So the circumference is 44.0 cm."
@@ -24407,10 +24419,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 16 = 50.265…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 16 = 50.265…",
+          "latex": "\\pi \\times 16 = 50.265\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 50.265… ≈ 50.3"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "50.265… ≈ 50.3",
+          "latex": "50.265\\ldots \\approx 50.3"
         },
         {
           "explanation": "So the circumference is 50.3 cm."
@@ -24466,10 +24482,14 @@
           "latex": "6 \\times 2 = 12"
         },
         {
-          "explanation": "Multiply by π: π × 12 = 37.699…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 12 = 37.699…",
+          "latex": "\\pi \\times 12 = 37.699\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 37.699… ≈ 37.7"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "37.699… ≈ 37.7",
+          "latex": "37.699\\ldots \\approx 37.7"
         },
         {
           "explanation": "So the circumference is 37.7 m."
@@ -24520,10 +24540,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 13 = 40.840…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 13 = 40.840…",
+          "latex": "\\pi \\times 13 = 40.840\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 40.840… ≈ 40.8"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "40.840… ≈ 40.8",
+          "latex": "40.840\\ldots \\approx 40.8"
         },
         {
           "explanation": "So the circumference is 40.8 cm."
@@ -24579,10 +24603,14 @@
           "latex": "9 \\times 2 = 18"
         },
         {
-          "explanation": "Multiply by π: π × 18 = 56.548…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 18 = 56.548…",
+          "latex": "\\pi \\times 18 = 56.548\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 56.548… ≈ 56.5"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "56.548… ≈ 56.5",
+          "latex": "56.548\\ldots \\approx 56.5"
         },
         {
           "explanation": "So the circumference is 56.5 cm."
@@ -24633,10 +24661,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 14 = 43.982…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 14 = 43.982…",
+          "latex": "\\pi \\times 14 = 43.982\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 43.982… ≈ 44.0"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "43.982… ≈ 44.0",
+          "latex": "43.982\\ldots \\approx 44.0"
         },
         {
           "explanation": "So the circumference is 44.0 cm."
@@ -24687,10 +24719,14 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π: π × 16 = 50.265…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 16 = 50.265…",
+          "latex": "\\pi \\times 16 = 50.265\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 50.265… ≈ 50.3"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "50.265… ≈ 50.3",
+          "latex": "50.265\\ldots \\approx 50.3"
         },
         {
           "explanation": "So the circumference is 50.3 cm."
@@ -24746,10 +24782,14 @@
           "latex": "6 \\times 2 = 12"
         },
         {
-          "explanation": "Multiply by π: π × 12 = 37.699…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 12 = 37.699…",
+          "latex": "\\pi \\times 12 = 37.699\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 37.699… ≈ 37.7"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "37.699… ≈ 37.7",
+          "latex": "37.699\\ldots \\approx 37.7"
         },
         {
           "explanation": "So the circumference is 37.7 m."
@@ -24788,52 +24828,58 @@
       "id": "v1:42:circles:hard:0",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 8 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a circumference of 79 m. What is its radius? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 206,
+        "scaledValue": 126,
         "decimalPlaces": 1,
         "unit": "m"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 8 ÷ 2 = 12.566…"
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "expression": "79 ÷ π = 25.146…",
+          "latex": "79 \\div \\pi = 25.146\\ldots"
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 12.566… + 8 = 20.566…"
+          "explanation": "The radius is half the diameter.",
+          "expression": "25.146… ÷ 2 = 12.573…",
+          "latex": "25.146\\ldots \\div 2 = 12.573\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 20.566… ≈ 20.6"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "12.573… ≈ 12.6",
+          "latex": "12.573\\ldots \\approx 12.6"
         },
         {
-          "explanation": "So the perimeter is 20.6 m."
+          "explanation": "So the radius is 12.6 m."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 126,
+          "scaledValue": 251,
           "decimalPlaces": 1,
           "unit": "m"
         },
         {
           "type": "decimal",
-          "scaledValue": 331,
+          "scaledValue": 125,
           "decimalPlaces": 1,
           "unit": "m"
         },
         {
           "type": "decimal",
-          "scaledValue": 205,
+          "scaledValue": 124,
           "decimalPlaces": 1,
           "unit": "m"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
-        "given": "diameter",
-        "value": 8,
+        "kind": "from_circumference",
+        "asks": "radius",
+        "given": "circumference",
+        "value": 79,
         "unit": "m"
       }
     },
@@ -24859,10 +24905,14 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π: π × 100 = 314.159…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 100 = 314.159…",
+          "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 314.159… ≈ 314.2"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "314.159… ≈ 314.2",
+          "latex": "314.159\\ldots \\approx 314.2"
         },
         {
           "explanation": "So the area is 314.2 cm²."
@@ -24901,49 +24951,66 @@
       "id": "v1:42:circles:hard:2",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A circle has a circumference of 68 cm. What is its diameter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a diameter of 24 cm. What is its area? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 216,
+        "scaledValue": 4524,
         "decimalPlaces": 1,
-        "unit": "cm"
+        "unit": "cm²"
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π: 68 ÷ π = 21.645…"
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 21.645… ≈ 21.6"
+          "explanation": "The radius is half the diameter.",
+          "expression": "24 ÷ 2 = 12",
+          "latex": "24 \\div 2 = 12"
         },
         {
-          "explanation": "So the diameter is 21.6 cm."
+          "explanation": "Square the radius.",
+          "expression": "12 × 12 = 144",
+          "latex": "12 \\times 12 = 144"
+        },
+        {
+          "explanation": "Multiply by π.",
+          "expression": "π × 144 = 452.389…",
+          "latex": "\\pi \\times 144 = 452.389\\ldots"
+        },
+        {
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "452.389… ≈ 452.4",
+          "latex": "452.389\\ldots \\approx 452.4"
+        },
+        {
+          "explanation": "So the area is 452.4 cm²."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 108,
+          "scaledValue": 18096,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         },
         {
           "type": "decimal",
-          "scaledValue": 2136,
+          "scaledValue": 754,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         },
         {
           "type": "decimal",
-          "scaledValue": 220,
+          "scaledValue": 14212,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         }
       ],
       "metadata": {
-        "kind": "from_circumference",
-        "asks": "diameter",
-        "given": "circumference",
-        "value": 68,
+        "kind": "area",
+        "asks": "area",
+        "given": "diameter",
+        "value": 24,
         "unit": "cm"
       }
     },
@@ -24952,52 +25019,66 @@
       "id": "v1:42:circles:hard:3",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 10 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a diameter of 20 m. What is its area? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 257,
+        "scaledValue": 3142,
         "decimalPlaces": 1,
-        "unit": "m"
+        "unit": "m²"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 10 ÷ 2 = 15.707…"
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 15.707… + 10 = 25.707…"
+          "explanation": "The radius is half the diameter.",
+          "expression": "20 ÷ 2 = 10",
+          "latex": "20 \\div 2 = 10"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 25.707… ≈ 25.7"
+          "explanation": "Square the radius.",
+          "expression": "10 × 10 = 100",
+          "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "So the perimeter is 25.7 m."
+          "explanation": "Multiply by π.",
+          "expression": "π × 100 = 314.159…",
+          "latex": "\\pi \\times 100 = 314.159\\ldots"
+        },
+        {
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "314.159… ≈ 314.2",
+          "latex": "314.159\\ldots \\approx 314.2"
+        },
+        {
+          "explanation": "So the area is 314.2 m²."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 157,
+          "scaledValue": 12566,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         },
         {
           "type": "decimal",
-          "scaledValue": 414,
+          "scaledValue": 628,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         },
         {
           "type": "decimal",
-          "scaledValue": 314,
+          "scaledValue": 9870,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
+        "kind": "area",
+        "asks": "area",
         "given": "diameter",
-        "value": 10,
+        "value": 20,
         "unit": "m"
       }
     },
@@ -25006,52 +25087,53 @@
       "id": "v1:42:circles:hard:4",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 18 cm. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a circumference of 74 cm. What is its diameter? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 463,
+        "scaledValue": 236,
         "decimalPlaces": 1,
         "unit": "cm"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 18 ÷ 2 = 28.274…"
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "expression": "74 ÷ π = 23.554…",
+          "latex": "74 \\div \\pi = 23.554\\ldots"
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 28.274… + 18 = 46.274…"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "23.554… ≈ 23.6",
+          "latex": "23.554\\ldots \\approx 23.6"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 46.274… ≈ 46.3"
-        },
-        {
-          "explanation": "So the perimeter is 46.3 cm."
+          "explanation": "So the diameter is 23.6 cm."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 283,
+          "scaledValue": 118,
           "decimalPlaces": 1,
           "unit": "cm"
         },
         {
           "type": "decimal",
-          "scaledValue": 745,
+          "scaledValue": 2325,
           "decimalPlaces": 1,
           "unit": "cm"
         },
         {
           "type": "decimal",
-          "scaledValue": 462,
+          "scaledValue": 235,
           "decimalPlaces": 1,
           "unit": "cm"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
-        "given": "diameter",
-        "value": 18,
+        "kind": "from_circumference",
+        "asks": "diameter",
+        "given": "circumference",
+        "value": 74,
         "unit": "cm"
       }
     },
@@ -25060,52 +25142,58 @@
       "id": "v1:42:circles:hard:0:neg",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 8 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a circumference of 79 m. What is its radius? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 206,
+        "scaledValue": 126,
         "decimalPlaces": 1,
         "unit": "m"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 8 ÷ 2 = 12.566…"
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "expression": "79 ÷ π = 25.146…",
+          "latex": "79 \\div \\pi = 25.146\\ldots"
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 12.566… + 8 = 20.566…"
+          "explanation": "The radius is half the diameter.",
+          "expression": "25.146… ÷ 2 = 12.573…",
+          "latex": "25.146\\ldots \\div 2 = 12.573\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 20.566… ≈ 20.6"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "12.573… ≈ 12.6",
+          "latex": "12.573\\ldots \\approx 12.6"
         },
         {
-          "explanation": "So the perimeter is 20.6 m."
+          "explanation": "So the radius is 12.6 m."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 126,
+          "scaledValue": 251,
           "decimalPlaces": 1,
           "unit": "m"
         },
         {
           "type": "decimal",
-          "scaledValue": 331,
+          "scaledValue": 125,
           "decimalPlaces": 1,
           "unit": "m"
         },
         {
           "type": "decimal",
-          "scaledValue": 205,
+          "scaledValue": 124,
           "decimalPlaces": 1,
           "unit": "m"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
-        "given": "diameter",
-        "value": 8,
+        "kind": "from_circumference",
+        "asks": "radius",
+        "given": "circumference",
+        "value": 79,
         "unit": "m"
       }
     },
@@ -25131,10 +25219,14 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π: π × 100 = 314.159…"
+          "explanation": "Multiply by π.",
+          "expression": "π × 100 = 314.159…",
+          "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 314.159… ≈ 314.2"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "314.159… ≈ 314.2",
+          "latex": "314.159\\ldots \\approx 314.2"
         },
         {
           "explanation": "So the area is 314.2 cm²."
@@ -25173,49 +25265,66 @@
       "id": "v1:42:circles:hard:2:neg",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A circle has a circumference of 68 cm. What is its diameter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a diameter of 24 cm. What is its area? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 216,
+        "scaledValue": 4524,
         "decimalPlaces": 1,
-        "unit": "cm"
+        "unit": "cm²"
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π: 68 ÷ π = 21.645…"
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 21.645… ≈ 21.6"
+          "explanation": "The radius is half the diameter.",
+          "expression": "24 ÷ 2 = 12",
+          "latex": "24 \\div 2 = 12"
         },
         {
-          "explanation": "So the diameter is 21.6 cm."
+          "explanation": "Square the radius.",
+          "expression": "12 × 12 = 144",
+          "latex": "12 \\times 12 = 144"
+        },
+        {
+          "explanation": "Multiply by π.",
+          "expression": "π × 144 = 452.389…",
+          "latex": "\\pi \\times 144 = 452.389\\ldots"
+        },
+        {
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "452.389… ≈ 452.4",
+          "latex": "452.389\\ldots \\approx 452.4"
+        },
+        {
+          "explanation": "So the area is 452.4 cm²."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 108,
+          "scaledValue": 18096,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         },
         {
           "type": "decimal",
-          "scaledValue": 2136,
+          "scaledValue": 754,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         },
         {
           "type": "decimal",
-          "scaledValue": 220,
+          "scaledValue": 14212,
           "decimalPlaces": 1,
-          "unit": "cm"
+          "unit": "cm²"
         }
       ],
       "metadata": {
-        "kind": "from_circumference",
-        "asks": "diameter",
-        "given": "circumference",
-        "value": 68,
+        "kind": "area",
+        "asks": "area",
+        "given": "diameter",
+        "value": 24,
         "unit": "cm"
       }
     },
@@ -25224,52 +25333,66 @@
       "id": "v1:42:circles:hard:3:neg",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 10 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a diameter of 20 m. What is its area? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 257,
+        "scaledValue": 3142,
         "decimalPlaces": 1,
-        "unit": "m"
+        "unit": "m²"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 10 ÷ 2 = 15.707…"
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 15.707… + 10 = 25.707…"
+          "explanation": "The radius is half the diameter.",
+          "expression": "20 ÷ 2 = 10",
+          "latex": "20 \\div 2 = 10"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 25.707… ≈ 25.7"
+          "explanation": "Square the radius.",
+          "expression": "10 × 10 = 100",
+          "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "So the perimeter is 25.7 m."
+          "explanation": "Multiply by π.",
+          "expression": "π × 100 = 314.159…",
+          "latex": "\\pi \\times 100 = 314.159\\ldots"
+        },
+        {
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "314.159… ≈ 314.2",
+          "latex": "314.159\\ldots \\approx 314.2"
+        },
+        {
+          "explanation": "So the area is 314.2 m²."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 157,
+          "scaledValue": 12566,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         },
         {
           "type": "decimal",
-          "scaledValue": 414,
+          "scaledValue": 628,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         },
         {
           "type": "decimal",
-          "scaledValue": 314,
+          "scaledValue": 9870,
           "decimalPlaces": 1,
-          "unit": "m"
+          "unit": "m²"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
+        "kind": "area",
+        "asks": "area",
         "given": "diameter",
-        "value": 10,
+        "value": 20,
         "unit": "m"
       }
     },
@@ -25278,52 +25401,53 @@
       "id": "v1:42:circles:hard:4:neg",
       "topicId": "circles",
       "difficulty": "hard",
-      "prompt": "A semicircle has a diameter of 18 cm. What is its perimeter? Give your answer to 1 decimal place.",
+      "prompt": "A circle has a circumference of 74 cm. What is its diameter? Give your answer to 1 decimal place.",
       "answer": {
         "type": "decimal",
-        "scaledValue": 463,
+        "scaledValue": 236,
         "decimalPlaces": 1,
         "unit": "cm"
       },
       "steps": [
         {
-          "explanation": "The curved edge is half the circumference: π × 18 ÷ 2 = 28.274…"
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "expression": "74 ÷ π = 23.554…",
+          "latex": "74 \\div \\pi = 23.554\\ldots"
         },
         {
-          "explanation": "Add the straight edge, which is the diameter: 28.274… + 18 = 46.274…"
+          "explanation": "Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.",
+          "expression": "23.554… ≈ 23.6",
+          "latex": "23.554\\ldots \\approx 23.6"
         },
         {
-          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 46.274… ≈ 46.3"
-        },
-        {
-          "explanation": "So the perimeter is 46.3 cm."
+          "explanation": "So the diameter is 23.6 cm."
         }
       ],
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 283,
+          "scaledValue": 118,
           "decimalPlaces": 1,
           "unit": "cm"
         },
         {
           "type": "decimal",
-          "scaledValue": 745,
+          "scaledValue": 2325,
           "decimalPlaces": 1,
           "unit": "cm"
         },
         {
           "type": "decimal",
-          "scaledValue": 462,
+          "scaledValue": 235,
           "decimalPlaces": 1,
           "unit": "cm"
         }
       ],
       "metadata": {
-        "kind": "semicircle",
-        "asks": "perimeter",
-        "given": "diameter",
-        "value": 18,
+        "kind": "from_circumference",
+        "asks": "diameter",
+        "given": "circumference",
+        "value": 74,
         "unit": "cm"
       }
     }
