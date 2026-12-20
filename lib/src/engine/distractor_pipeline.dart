@@ -23,12 +23,27 @@ const int maxDistractorCandidates = 10000;
 ///   distractor (compared by value with [valueKey] and [mirrorKey], so
 ///   `4/8` and `1/2` count as the same), which would let a learner pick the
 ///   middle value without working anything out.
+///
+/// For answers with an order (integers, decimals, fractions, money and
+/// durations), the place of [answer] among the sorted choices is drawn
+/// first, evenly from 0 to [count] wrong answers below it (D86), so the
+/// order of [candidates] never gives it away. Each side then takes the
+/// earliest acceptable candidates on that side and, when it has none left,
+/// nearby values. If a side cannot be filled (no smaller value is allowed,
+/// say), the candidates skipped for being on the full side are used, then
+/// the nearby values skipped for it, nearest first, then any nearby value.
+/// When [ownNearbyValues] is true, [candidates] already end with the nearby
+/// values the generator wants (its choices follow rules the engine's own
+/// nearby values do not, such as never ending in 0), so a side they cannot
+/// fill gives up its place at once and the engine's nearby values are used
+/// only if the candidates run out altogether.
 List<Answer> selectDistractors({
   required Answer answer,
   required Iterable<Answer> candidates,
   required int count,
   required bool allowNegatives,
   bool allowZero = true,
+  bool ownNearbyValues = false,
   required SeededRandom rng,
 }) {
   final chosen = <Answer>[];
@@ -37,11 +52,44 @@ List<Answer> selectDistractors({
   final chosenValues = <String>{};
   var examined = 0;
 
+  // How many more wrong answers may go below and above the answer; null
+  // when the answer type has no order, or once balancing has given up.
+  final ordered = compareToAnswer(answer, answer) != null;
+  final below = ordered ? rng.nextInt(count + 1) : 0;
+  List<int>? left = ordered ? [below, count - below] : null;
+  final skipped = <Answer>[];
+  final nearbySkipped = <Answer>[];
+  var nearbyExamined = 0;
+  var fromCandidates = true;
+
+  bool accept(Answer candidate) {
+    if (candidate.runtimeType != answer.runtimeType) return false;
+    if (!allowNegatives && isNegativeAnswer(candidate)) return false;
+    if (!allowZero && isZeroAnswer(candidate)) return false;
+    final display = candidate.display;
+    if (seen.contains(display) || answer.matches(display)) return false;
+    final mirror = mirrorKey(answer, candidate);
+    if (mirror != null && chosenValues.contains(mirror)) return false;
+    if (left != null) {
+      final side = compareToAnswer(answer, candidate)! < 0 ? 0 : 1;
+      if (left[side] == 0) {
+        (fromCandidates ? skipped : nearbySkipped).add(candidate);
+        return false;
+      }
+      left[side]--;
+    }
+    seen.add(display);
+    if (valueKey(candidate) case final key?) chosenValues.add(key);
+    chosen.add(candidate);
+    return true;
+  }
+
   // A sync* generator rather than followedBy: [candidates] may be a more
   // specific list (List<IntegerAnswer>), and followedBy would then reject
   // the general Answers from nearbyValues.
   Iterable<Answer> all() sync* {
     yield* candidates;
+    fromCandidates = false;
     yield* nearbyValues(answer, rng);
   }
 
@@ -52,21 +100,59 @@ List<Answer> selectDistractors({
         'after $maxDistractorCandidates candidates',
       );
     }
-    if (candidate.runtimeType != answer.runtimeType) continue;
-    if (!allowNegatives && isNegativeAnswer(candidate)) continue;
-    if (!allowZero && isZeroAnswer(candidate)) continue;
-    final display = candidate.display;
-    if (seen.contains(display) || answer.matches(display)) continue;
-    final mirror = mirrorKey(answer, candidate);
-    if (mirror != null && chosenValues.contains(mirror)) continue;
-    seen.add(display);
-    if (valueKey(candidate) case final key?) chosenValues.add(key);
-    chosen.add(candidate);
-    if (chosen.length == count) return chosen;
+    if (!fromCandidates && ownNearbyValues && left != null) {
+      left = null;
+      for (final s in skipped) {
+        if (accept(s) && chosen.length == count) return chosen;
+      }
+    }
+    if (accept(candidate) && chosen.length == count) return chosen;
+    // A side that nearby values have not filled after this many tries
+    // cannot be filled (for example no smaller value is allowed), so the
+    // place is given up: the skipped mistakes come first, then the skipped
+    // nearby values, nearest first, then any value.
+    if (!fromCandidates &&
+        left != null &&
+        ++nearbyExamined == maxBalancedNearbyValues) {
+      left = null;
+      for (final s in [...skipped, ...nearbySkipped]) {
+        if (accept(s) && chosen.length == count) return chosen;
+      }
+    }
   }
   // nearbyValues is infinite, so the loop only ends by returning or throwing.
   throw StateError('unreachable');
 }
+
+/// The most nearby values tried while keeping the answer's place (D86).
+const int maxBalancedNearbyValues = 40;
+
+/// Whether [candidate] is below (negative), equal to (zero) or above
+/// (positive) [answer], or `null` when the type has no order the learner
+/// would sort by (clock times wrap round, ratios and quotients with
+/// remainders have several parts) or the types differ.
+int? compareToAnswer(Answer answer, Answer candidate) =>
+    switch ((answer, candidate)) {
+      (IntegerAnswer(:final value), IntegerAnswer(value: final c)) =>
+        c.compareTo(value),
+      (
+        DecimalAnswer(:final scaledValue, :final decimalPlaces),
+        DecimalAnswer(scaledValue: final c, decimalPlaces: final cp),
+      ) =>
+        _toMillionths(c, cp)
+            .compareTo(_toMillionths(scaledValue, decimalPlaces)),
+      (
+        MoneyAnswer(:final minorUnits, :final currency),
+        MoneyAnswer(minorUnits: final c, currency: final cc),
+      )
+          when cc == currency =>
+        c.compareTo(minorUnits),
+      (DurationAnswer(:final minutes), DurationAnswer(minutes: final c)) =>
+        c.compareTo(minutes),
+      (final FractionAnswer a, final FractionAnswer c) =>
+        c.value.compareTo(a.value),
+      _ => null,
+    };
 
 /// A key for the value of [answer] that does not depend on how it is
 /// displayed: `4/8` and `1/2` share a key, as do `8.5` and `8.50`. Returns

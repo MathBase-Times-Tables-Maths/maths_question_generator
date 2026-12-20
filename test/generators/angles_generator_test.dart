@@ -286,26 +286,24 @@ void main() {
           isFalse);
     });
 
-    test('arrange spreads choices below and above the answer', () {
-      final shares = <int>{};
+    test('arrange lists mistakes first, then nearby angles on both sides', () {
       for (var seed = 0; seed < 60; seed++) {
         final order =
             AnglesGenerator.arrange([290, 20, 300], 110, SeededRandom(seed));
         expect(order.every((v) => v > 0 && v != 110), isTrue);
-        expect(order, containsAll([290, 20, 300]));
+        expect(order.first, 290, reason: 'the most instructive mistake');
+        expect(order.take(3), containsAll([290, 20, 300]));
         expect(order.toSet(), hasLength(order.length));
-        // The first choices keep the answer's last digit, unless they are
-        // mistakes, and no two of them mirror each other.
-        final head = order.take(4).toList();
-        for (final v in head) {
-          if (![290, 20, 300].contains(v)) {
-            expect(v % 10, 0, reason: '$v');
-            expect(head, isNot(contains(220 - v)), reason: '$v');
-          }
+        // Nearby angles keep the answer's last digit, and the first ones on
+        // each side never mirror each other.
+        final nearby = order.skip(3).take(6).toList();
+        for (final v in nearby) {
+          expect(v % 10, 0, reason: '$v');
+          expect(nearby, isNot(contains(220 - v)), reason: '$v');
         }
-        shares.add(order.take(3).where((v) => v < 110).length);
+        expect(nearby.any((v) => v < 110), isTrue);
+        expect(nearby.any((v) => v > 110), isTrue);
       }
-      expect(shares, {0, 1, 2, 3});
       expect(AnglesGenerator.arrange([90, -5, 10], 10, SeededRandom(1)),
           isNot(anyOf(contains(-5), contains(10))));
     });
@@ -341,7 +339,7 @@ void main() {
           reason: '$below/$total');
     });
 
-    test('choices: spread of the answer and share of mistakes (D83)', () {
+    test('choices: spread of the answer and share of mistakes (D83, D86)', () {
       final places = [0, 0, 0, 0];
       var wrong = 0, mistaken = 0;
       for (final d in Difficulty.values) {
@@ -366,9 +364,11 @@ void main() {
       }
       final total = places.reduce((a, b) => a + b);
       for (final p in places) {
-        expect(p / total, inInclusiveRange(0.04, 0.5), reason: '$places');
+        expect(p / total, inInclusiveRange(0.18, 0.32), reason: '$places');
       }
-      expect(mistaken / wrong, greaterThan(0.6), reason: '$mistaken/$wrong');
+      // About 57% measured: most angle mistakes are above the answer, so
+      // the choices below it are mostly nearby angles.
+      expect(mistaken / wrong, greaterThan(0.5), reason: '$mistaken/$wrong');
     });
 
     test('distractors: missing angles', () {

@@ -88,6 +88,15 @@ abstract base class QuestionGenerator {
   /// default is `false`.
   bool get alwaysUsesNegatives => false;
 
+  /// Whether [distractorCandidates] already ends with nearby values on both
+  /// sides of the answer, which the engine should use instead of its own
+  /// (spec D86). Set it when the choices must follow a rule the engine's
+  /// nearby values do not know, such as never ending in 0. The engine then
+  /// gives up an even place for the answer, rather than filling a side with
+  /// its own values, when the candidates cannot fill that side. The default
+  /// is `false`.
+  bool get suppliesNearbyValues => false;
+
   /// Whether a negative answer is plausible for [question] when negative
   /// numbers are in use, that is when `allowNegatives` is on or
   /// [alwaysUsesNegatives] is `true` (spec D33, D78): for the built-in

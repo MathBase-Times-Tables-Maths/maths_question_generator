@@ -27,15 +27,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
-        },
-        {
-          "type": "integer",
-          "value": 2
-        },
-        {
-          "type": "integer",
           "value": 100
+        },
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 11
         }
       ],
       "metadata": {
@@ -75,11 +75,11 @@
         },
         {
           "type": "integer",
-          "value": 101
+          "value": 10
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 9
         }
       ],
       "metadata": {
@@ -159,11 +159,11 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
+          "value": 5
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 7
         },
         {
           "type": "integer",
@@ -203,15 +203,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
+          "value": 12
         },
         {
           "type": "integer",
-          "value": 1
+          "value": 3
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 4
         }
       ],
       "metadata": {
@@ -247,15 +247,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
-        },
-        {
-          "type": "integer",
-          "value": 2
-        },
-        {
-          "type": "integer",
           "value": 100
+        },
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 11
         }
       ],
       "metadata": {
@@ -295,11 +295,11 @@
         },
         {
           "type": "integer",
-          "value": 101
+          "value": 10
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 9
         }
       ],
       "metadata": {
@@ -379,11 +379,11 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
+          "value": 5
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 7
         },
         {
           "type": "integer",
@@ -423,15 +423,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
+          "value": 12
         },
         {
           "type": "integer",
-          "value": 1
+          "value": 3
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 4
         }
       ],
       "metadata": {
@@ -472,15 +472,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 61
+          "value": 701
         },
         {
           "type": "integer",
-          "value": 41
+          "value": 72
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 74
         }
       ],
       "metadata": {
@@ -521,15 +521,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 85
-        },
-        {
-          "type": "integer",
-          "value": 3
-        },
-        {
-          "type": "integer",
           "value": 591
+        },
+        {
+          "type": "integer",
+          "value": 1905
+        },
+        {
+          "type": "integer",
+          "value": 196
         }
       ],
       "metadata": {
@@ -574,11 +574,11 @@
         },
         {
           "type": "integer",
-          "value": 80
+          "value": 211
         },
         {
           "type": "integer",
-          "value": 211
+          "value": 1102
         }
       ],
       "metadata": {
@@ -619,15 +619,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 70
-        },
-        {
-          "type": "integer",
-          "value": 22
-        },
-        {
-          "type": "integer",
           "value": 800
+        },
+        {
+          "type": "integer",
+          "value": 81
+        },
+        {
+          "type": "integer",
+          "value": 82
         }
       ],
       "metadata": {
@@ -668,15 +668,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 33
-        },
-        {
-          "type": "integer",
-          "value": 11
-        },
-        {
-          "type": "integer",
           "value": 341
+        },
+        {
+          "type": "integer",
+          "value": 1403
+        },
+        {
+          "type": "integer",
+          "value": 144
         }
       ],
       "metadata": {
@@ -717,15 +717,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 61
+          "value": 701
         },
         {
           "type": "integer",
-          "value": 41
+          "value": 72
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 74
         }
       ],
       "metadata": {
@@ -766,15 +766,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 85
-        },
-        {
-          "type": "integer",
-          "value": 3
-        },
-        {
-          "type": "integer",
           "value": 591
+        },
+        {
+          "type": "integer",
+          "value": 1905
+        },
+        {
+          "type": "integer",
+          "value": 196
         }
       ],
       "metadata": {
@@ -819,11 +819,11 @@
         },
         {
           "type": "integer",
-          "value": 80
+          "value": 211
         },
         {
           "type": "integer",
-          "value": 211
+          "value": 1102
         }
       ],
       "metadata": {
@@ -864,15 +864,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 70
-        },
-        {
-          "type": "integer",
-          "value": 22
-        },
-        {
-          "type": "integer",
           "value": 800
+        },
+        {
+          "type": "integer",
+          "value": 81
+        },
+        {
+          "type": "integer",
+          "value": 82
         }
       ],
       "metadata": {
@@ -913,15 +913,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 33
-        },
-        {
-          "type": "integer",
-          "value": 11
-        },
-        {
-          "type": "integer",
           "value": 341
+        },
+        {
+          "type": "integer",
+          "value": 1403
+        },
+        {
+          "type": "integer",
+          "value": 144
         }
       ],
       "metadata": {
@@ -1098,7 +1098,7 @@
         },
         {
           "type": "integer",
-          "value": 4235
+          "value": 53204
         }
       ],
       "metadata": {
@@ -1216,7 +1216,7 @@
         },
         {
           "type": "integer",
-          "value": 67411
+          "value": 11475
         }
       ],
       "metadata": {
@@ -1393,7 +1393,7 @@
         },
         {
           "type": "integer",
-          "value": 4235
+          "value": 53204
         }
       ],
       "metadata": {
@@ -1511,7 +1511,7 @@
         },
         {
           "type": "integer",
-          "value": 67411
+          "value": 11475
         }
       ],
       "metadata": {
@@ -1599,7 +1599,7 @@
         },
         {
           "type": "integer",
-          "value": 1
+          "value": 14
         }
       ],
       "metadata": {
@@ -1643,7 +1643,7 @@
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 4
         }
       ],
       "metadata": {
@@ -1687,7 +1687,7 @@
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 12
         }
       ],
       "metadata": {
@@ -1727,11 +1727,11 @@
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 1
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 0
         }
       ],
       "metadata": {
@@ -1819,7 +1819,7 @@
         },
         {
           "type": "integer",
-          "value": 1
+          "value": 14
         }
       ],
       "metadata": {
@@ -1863,7 +1863,7 @@
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 4
         }
       ],
       "metadata": {
@@ -1907,7 +1907,7 @@
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 12
         }
       ],
       "metadata": {
@@ -1947,11 +1947,11 @@
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 1
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 0
         }
       ],
       "metadata": {
@@ -1997,15 +1997,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 75
-        },
-        {
-          "type": "integer",
-          "value": 121
+          "value": 55
         },
         {
           "type": "integer",
           "value": 56
+        },
+        {
+          "type": "integer",
+          "value": 64
         }
       ],
       "metadata": {
@@ -2059,7 +2059,7 @@
         },
         {
           "type": "integer",
-          "value": 74
+          "value": 37
         }
       ],
       "metadata": {
@@ -2109,11 +2109,11 @@
         },
         {
           "type": "integer",
-          "value": 103
+          "value": 57
         },
         {
           "type": "integer",
-          "value": 76
+          "value": 65
         }
       ],
       "metadata": {
@@ -2167,7 +2167,7 @@
         },
         {
           "type": "integer",
-          "value": 93
+          "value": 29
         }
       ],
       "metadata": {
@@ -2213,15 +2213,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 22
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 84
+          "value": 17
         },
         {
           "type": "integer",
-          "value": 81
+          "value": 15
         }
       ],
       "metadata": {
@@ -2267,15 +2267,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 75
-        },
-        {
-          "type": "integer",
-          "value": 121
+          "value": 55
         },
         {
           "type": "integer",
           "value": 56
+        },
+        {
+          "type": "integer",
+          "value": 64
         }
       ],
       "metadata": {
@@ -2329,7 +2329,7 @@
         },
         {
           "type": "integer",
-          "value": 74
+          "value": 37
         }
       ],
       "metadata": {
@@ -2379,11 +2379,11 @@
         },
         {
           "type": "integer",
-          "value": 103
+          "value": 57
         },
         {
           "type": "integer",
-          "value": 76
+          "value": 65
         }
       ],
       "metadata": {
@@ -2486,15 +2486,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 22
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 84
+          "value": 17
         },
         {
           "type": "integer",
-          "value": 81
+          "value": 15
         }
       ],
       "metadata": {
@@ -2623,7 +2623,7 @@
         },
         {
           "type": "integer",
-          "value": 9837
+          "value": 7379
         }
       ],
       "metadata": {
@@ -2683,11 +2683,11 @@
         },
         {
           "type": "integer",
-          "value": 8000
+          "value": 1794
         },
         {
           "type": "integer",
-          "value": 4081
+          "value": 1801
         }
       ],
       "metadata": {
@@ -2751,7 +2751,7 @@
         },
         {
           "type": "integer",
-          "value": 7242
+          "value": 2417
         }
       ],
       "metadata": {
@@ -2814,7 +2814,7 @@
         },
         {
           "type": "integer",
-          "value": 4349
+          "value": 3843
         },
         {
           "type": "integer",
@@ -2947,7 +2947,7 @@
         },
         {
           "type": "integer",
-          "value": 9837
+          "value": 7379
         }
       ],
       "metadata": {
@@ -3007,11 +3007,11 @@
         },
         {
           "type": "integer",
-          "value": 8000
+          "value": 1794
         },
         {
           "type": "integer",
-          "value": 4081
+          "value": 1801
         }
       ],
       "metadata": {
@@ -3075,7 +3075,7 @@
         },
         {
           "type": "integer",
-          "value": 7242
+          "value": 2417
         }
       ],
       "metadata": {
@@ -3145,7 +3145,7 @@
         },
         {
           "type": "integer",
-          "value": 4349
+          "value": -38503
         }
       ],
       "metadata": {
@@ -3181,15 +3181,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 56
-        },
-        {
-          "type": "integer",
           "value": 72
         },
         {
           "type": "integer",
-          "value": 16
+          "value": 603
+        },
+        {
+          "type": "integer",
+          "value": 70
         }
       ],
       "metadata": {
@@ -3233,7 +3233,7 @@
         },
         {
           "type": "integer",
-          "value": 94
+          "value": 48
         }
       ],
       "metadata": {
@@ -3269,15 +3269,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 24
-        },
-        {
-          "type": "integer",
           "value": 36
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 207
         }
       ],
       "metadata": {
@@ -3317,11 +3317,11 @@
         },
         {
           "type": "integer",
-          "value": 50
+          "value": 14
         },
         {
           "type": "integer",
-          "value": 14
+          "value": 40
         }
       ],
       "metadata": {
@@ -3365,7 +3365,7 @@
         },
         {
           "type": "integer",
-          "value": 7
+          "value": 21
         }
       ],
       "metadata": {
@@ -3401,15 +3401,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 56
-        },
-        {
-          "type": "integer",
           "value": 72
         },
         {
           "type": "integer",
-          "value": 16
+          "value": 603
+        },
+        {
+          "type": "integer",
+          "value": 70
         }
       ],
       "metadata": {
@@ -3453,7 +3453,7 @@
         },
         {
           "type": "integer",
-          "value": 94
+          "value": 48
         }
       ],
       "metadata": {
@@ -3489,15 +3489,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 24
-        },
-        {
-          "type": "integer",
           "value": 36
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 72
+        },
+        {
+          "type": "integer",
+          "value": 207
         }
       ],
       "metadata": {
@@ -3537,11 +3537,11 @@
         },
         {
           "type": "integer",
-          "value": 50
+          "value": 14
         },
         {
           "type": "integer",
-          "value": 14
+          "value": 40
         }
       ],
       "metadata": {
@@ -3585,7 +3585,7 @@
         },
         {
           "type": "integer",
-          "value": 7
+          "value": 21
         }
       ],
       "metadata": {
@@ -3640,11 +3640,11 @@
         },
         {
           "type": "integer",
-          "value": 414
+          "value": 74
         },
         {
           "type": "integer",
-          "value": 74
+          "value": 276
         }
       ],
       "metadata": {
@@ -3813,15 +3813,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 64
-        },
-        {
-          "type": "integer",
           "value": 99
         },
         {
           "type": "integer",
-          "value": 35
+          "value": 606
+        },
+        {
+          "type": "integer",
+          "value": 68
         }
       ],
       "metadata": {
@@ -3935,11 +3935,11 @@
         },
         {
           "type": "integer",
-          "value": 414
+          "value": 74
         },
         {
           "type": "integer",
-          "value": 74
+          "value": 276
         }
       ],
       "metadata": {
@@ -4108,15 +4108,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 64
-        },
-        {
-          "type": "integer",
           "value": 99
         },
         {
           "type": "integer",
-          "value": 35
+          "value": 606
+        },
+        {
+          "type": "integer",
+          "value": 68
         }
       ],
       "metadata": {
@@ -4279,11 +4279,11 @@
         },
         {
           "type": "integer",
-          "value": 15696
+          "value": 677
         },
         {
           "type": "integer",
-          "value": 677
+          "value": 14388
         }
       ],
       "metadata": {
@@ -4391,7 +4391,7 @@
         },
         {
           "type": "integer",
-          "value": 78
+          "value": 5231
         }
       ],
       "metadata": {
@@ -4441,11 +4441,11 @@
         },
         {
           "type": "integer",
-          "value": 23184
+          "value": 593
         },
         {
           "type": "integer",
-          "value": 593
+          "value": 22080
         }
       ],
       "metadata": {
@@ -4501,11 +4501,11 @@
         },
         {
           "type": "integer",
-          "value": -3794
+          "value": -4080
         },
         {
           "type": "integer",
-          "value": -4080
+          "value": -8083
         }
       ],
       "metadata": {
@@ -4555,11 +4555,11 @@
         },
         {
           "type": "integer",
-          "value": 15696
+          "value": 677
         },
         {
           "type": "integer",
-          "value": 677
+          "value": 14388
         }
       ],
       "metadata": {
@@ -4667,7 +4667,7 @@
         },
         {
           "type": "integer",
-          "value": 78
+          "value": 5231
         }
       ],
       "metadata": {
@@ -4719,15 +4719,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 22632
-        },
-        {
-          "type": "integer",
-          "value": -22591
-        },
-        {
-          "type": "integer",
           "value": -23184
+        },
+        {
+          "type": "integer",
+          "value": -23622
+        },
+        {
+          "type": "integer",
+          "value": -226302
         }
       ],
       "metadata": {
@@ -4771,7 +4771,7 @@
         },
         {
           "type": "integer",
-          "value": 9
+          "value": 13
         }
       ],
       "metadata": {
@@ -4847,15 +4847,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
           "value": 20
         },
         {
           "type": "integer",
           "value": 7
-        },
-        {
-          "type": "integer",
-          "value": 4
         }
       ],
       "metadata": {
@@ -4893,11 +4893,11 @@
         },
         {
           "type": "integer",
-          "value": 2
+          "value": 5
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 6
         }
       ],
       "metadata": {
@@ -4931,15 +4931,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 72
-        },
-        {
-          "type": "integer",
           "value": 8
         },
         {
           "type": "integer",
           "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 6
         }
       ],
       "metadata": {
@@ -4981,7 +4981,7 @@
         },
         {
           "type": "integer",
-          "value": 9
+          "value": 13
         }
       ],
       "metadata": {
@@ -5057,15 +5057,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
           "value": 20
         },
         {
           "type": "integer",
           "value": 7
-        },
-        {
-          "type": "integer",
-          "value": 4
         }
       ],
       "metadata": {
@@ -5103,11 +5103,11 @@
         },
         {
           "type": "integer",
-          "value": 2
+          "value": 5
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 6
         }
       ],
       "metadata": {
@@ -5141,15 +5141,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 72
-        },
-        {
-          "type": "integer",
           "value": 8
         },
         {
           "type": "integer",
           "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 6
         }
       ],
       "metadata": {
@@ -5245,15 +5245,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 100
+        },
+        {
+          "type": "integer",
           "value": 936
         },
         {
           "type": "integer",
-          "value": 811
-        },
-        {
-          "type": "integer",
-          "value": 1108
+          "value": 117
         }
       ],
       "metadata": {
@@ -5299,11 +5299,11 @@
         },
         {
           "type": "integer",
-          "value": 78
+          "value": 807
         },
         {
           "type": "integer",
-          "value": 807
+          "value": 88
         }
       ],
       "metadata": {
@@ -5347,11 +5347,11 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 680
+          "value": 121
         },
         {
           "type": "integer",
-          "value": 1701
+          "value": 680
         },
         {
           "type": "integer",
@@ -5405,7 +5405,7 @@
         },
         {
           "type": "integer",
-          "value": 509
+          "value": 58
         }
       ],
       "metadata": {
@@ -5501,15 +5501,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 100
+        },
+        {
+          "type": "integer",
           "value": 936
         },
         {
           "type": "integer",
-          "value": 811
-        },
-        {
-          "type": "integer",
-          "value": 1108
+          "value": 117
         }
       ],
       "metadata": {
@@ -5555,11 +5555,11 @@
         },
         {
           "type": "integer",
-          "value": 78
+          "value": 807
         },
         {
           "type": "integer",
-          "value": 807
+          "value": 88
         }
       ],
       "metadata": {
@@ -5603,11 +5603,11 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 680
+          "value": 121
         },
         {
           "type": "integer",
-          "value": 1701
+          "value": 680
         },
         {
           "type": "integer",
@@ -5661,7 +5661,7 @@
         },
         {
           "type": "integer",
-          "value": 509
+          "value": 58
         }
       ],
       "metadata": {
@@ -6283,15 +6283,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 3
-        },
-        {
-          "type": "integer",
           "value": 8
         },
         {
           "type": "integer",
-          "value": 6
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 7
         }
       ],
       "metadata": {
@@ -6328,15 +6328,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 5
-        },
-        {
-          "type": "integer",
           "value": 12
         },
         {
           "type": "integer",
-          "value": 7
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 11
         }
       ],
       "metadata": {
@@ -6377,11 +6377,11 @@
         },
         {
           "type": "integer",
-          "value": 18
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 8
+          "value": 12
         }
       ],
       "metadata": {
@@ -6422,11 +6422,11 @@
         },
         {
           "type": "integer",
-          "value": 55
+          "value": 15
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 45
         }
       ],
       "metadata": {
@@ -6467,11 +6467,11 @@
         },
         {
           "type": "integer",
-          "value": 99
+          "value": 19
         },
         {
           "type": "integer",
-          "value": 19
+          "value": 81
         }
       ],
       "metadata": {
@@ -6508,15 +6508,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 3
-        },
-        {
-          "type": "integer",
           "value": 8
         },
         {
           "type": "integer",
-          "value": 6
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 7
         }
       ],
       "metadata": {
@@ -6553,15 +6553,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 5
-        },
-        {
-          "type": "integer",
           "value": 12
         },
         {
           "type": "integer",
-          "value": 7
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 11
         }
       ],
       "metadata": {
@@ -6602,11 +6602,11 @@
         },
         {
           "type": "integer",
-          "value": 18
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 8
+          "value": 12
         }
       ],
       "metadata": {
@@ -6647,11 +6647,11 @@
         },
         {
           "type": "integer",
-          "value": 55
+          "value": 15
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 45
         }
       ],
       "metadata": {
@@ -6692,11 +6692,11 @@
         },
         {
           "type": "integer",
-          "value": 99
+          "value": 19
         },
         {
           "type": "integer",
-          "value": 19
+          "value": 81
         }
       ],
       "metadata": {
@@ -6782,11 +6782,11 @@
         },
         {
           "type": "integer",
-          "value": 36
+          "value": 12
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 18
         }
       ],
       "metadata": {
@@ -6823,15 +6823,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 18
-        },
-        {
-          "type": "integer",
           "value": 30
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 21
         }
       ],
       "metadata": {
@@ -7007,11 +7007,11 @@
         },
         {
           "type": "integer",
-          "value": 36
+          "value": 12
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 18
         }
       ],
       "metadata": {
@@ -7048,15 +7048,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 18
-        },
-        {
-          "type": "integer",
           "value": 30
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 22
+        },
+        {
+          "type": "integer",
+          "value": 21
         }
       ],
       "metadata": {
@@ -7226,15 +7226,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 84
-        },
-        {
-          "type": "integer",
           "value": 104
         },
         {
           "type": "integer",
-          "value": 20
+          "value": 108
+        },
+        {
+          "type": "integer",
+          "value": 97
         }
       ],
       "metadata": {
@@ -7322,7 +7322,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 22
         }
       ],
       "metadata": {
@@ -7367,7 +7367,7 @@
         },
         {
           "type": "integer",
-          "value": 14
+          "value": 84
         }
       ],
       "metadata": {
@@ -7447,15 +7447,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 84
-        },
-        {
-          "type": "integer",
           "value": 104
         },
         {
           "type": "integer",
-          "value": 20
+          "value": 108
+        },
+        {
+          "type": "integer",
+          "value": 97
         }
       ],
       "metadata": {
@@ -7543,7 +7543,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 22
         }
       ],
       "metadata": {
@@ -7588,7 +7588,7 @@
         },
         {
           "type": "integer",
-          "value": 14
+          "value": 84
         }
       ],
       "metadata": {
@@ -7636,14 +7636,14 @@
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 1,
+          "numerator": 1,
+          "denominator": 8,
           "requireSimplest": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 8,
+          "numerator": 2,
+          "denominator": 1,
           "requireSimplest": true
         }
       ],
@@ -7694,13 +7694,13 @@
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 1
+          "numerator": 1,
+          "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 9
+          "numerator": 3,
+          "denominator": 1
         }
       ],
       "metadata": {
@@ -7782,12 +7782,12 @@
         },
         {
           "type": "fraction",
-          "numerator": 7,
-          "denominator": 3
+          "numerator": 2,
+          "denominator": 7
         },
         {
           "type": "fraction",
-          "numerator": 2,
+          "numerator": 1,
           "denominator": 7
         }
       ],
@@ -7897,14 +7897,14 @@
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 1,
+          "numerator": 1,
+          "denominator": 8,
           "requireSimplest": true
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 8,
+          "numerator": 2,
+          "denominator": 1,
           "requireSimplest": true
         }
       ],
@@ -7955,13 +7955,13 @@
         },
         {
           "type": "fraction",
-          "numerator": 3,
-          "denominator": 1
+          "numerator": 1,
+          "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 9
+          "numerator": 3,
+          "denominator": 1
         }
       ],
       "metadata": {
@@ -8043,12 +8043,12 @@
         },
         {
           "type": "fraction",
-          "numerator": 7,
-          "denominator": 3
+          "numerator": 2,
+          "denominator": 7
         },
         {
           "type": "fraction",
-          "numerator": 2,
+          "numerator": 1,
           "denominator": 7
         }
       ],
@@ -8158,8 +8158,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 4,
-          "denominator": 9
+          "numerator": 1,
+          "denominator": 3
         }
       ],
       "metadata": {
@@ -8213,7 +8213,7 @@
         },
         {
           "type": "fraction",
-          "numerator": 4,
+          "numerator": 8,
           "denominator": 11
         }
       ],
@@ -8323,8 +8323,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 4
+          "numerator": 3,
+          "denominator": 8
         }
       ],
       "metadata": {
@@ -8378,8 +8378,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 9
+          "numerator": 1,
+          "denominator": 3
         }
       ],
       "metadata": {
@@ -8428,12 +8428,12 @@
         },
         {
           "type": "fraction",
-          "numerator": -9,
-          "denominator": 2
+          "numerator": 2,
+          "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": 2,
+          "numerator": -1,
           "denominator": 9
         }
       ],
@@ -8534,16 +8534,16 @@
         {
           "type": "fraction",
           "numerator": 1,
-          "denominator": 1
+          "denominator": 3
         },
         {
           "type": "fraction",
-          "numerator": 9,
-          "denominator": 5
+          "numerator": 4,
+          "denominator": 9
         },
         {
           "type": "fraction",
-          "numerator": 7,
+          "numerator": 2,
           "denominator": 9
         }
       ],
@@ -8599,7 +8599,7 @@
         {
           "type": "fraction",
           "numerator": 1,
-          "denominator": 2
+          "denominator": 4
         }
       ],
       "metadata": {
@@ -8653,8 +8653,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 2,
-          "denominator": 9
+          "numerator": 1,
+          "denominator": 3
         }
       ],
       "metadata": {
@@ -8712,12 +8712,6 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 12,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
           "numerator": 11,
           "denominator": 12,
           "preferMixed": true
@@ -8726,6 +8720,12 @@
           "type": "fraction",
           "numerator": 12,
           "denominator": 5,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2,
           "preferMixed": true
         }
       ],
@@ -8784,19 +8784,19 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 7,
-          "denominator": 3,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
           "numerator": 1,
           "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 83,
+          "numerator": 3,
+          "denominator": 5,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 41,
           "denominator": 70,
           "preferMixed": true
         }
@@ -8935,8 +8935,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 21,
+          "numerator": 2,
+          "denominator": 63,
           "preferMixed": true
         }
       ],
@@ -9054,12 +9054,6 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 12,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
           "numerator": 11,
           "denominator": 12,
           "preferMixed": true
@@ -9068,6 +9062,12 @@
           "type": "fraction",
           "numerator": 12,
           "denominator": 5,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2,
           "preferMixed": true
         }
       ],
@@ -9126,19 +9126,19 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 7,
-          "denominator": 3,
-          "preferMixed": true
-        },
-        {
-          "type": "fraction",
           "numerator": 1,
           "denominator": 10,
           "preferMixed": true
         },
         {
           "type": "fraction",
-          "numerator": 83,
+          "numerator": 3,
+          "denominator": 5,
+          "preferMixed": true
+        },
+        {
+          "type": "fraction",
+          "numerator": 41,
           "denominator": 70,
           "preferMixed": true
         }
@@ -9277,8 +9277,8 @@
         },
         {
           "type": "fraction",
-          "numerator": 1,
-          "denominator": 21,
+          "numerator": 2,
+          "denominator": 63,
           "preferMixed": true
         }
       ],
@@ -9378,15 +9378,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 50
-        },
-        {
-          "type": "integer",
           "value": 430
         },
         {
           "type": "integer",
           "value": 1900
+        },
+        {
+          "type": "integer",
+          "value": 191
         }
       ],
       "metadata": {
@@ -9418,15 +9418,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 50
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 130
+          "value": 30
         },
         {
           "type": "integer",
-          "value": 400
+          "value": 39
         }
       ],
       "metadata": {
@@ -9502,11 +9502,11 @@
         },
         {
           "type": "integer",
-          "value": 210
+          "value": 2
         },
         {
           "type": "integer",
-          "value": 200
+          "value": 19
         }
       ],
       "metadata": {
@@ -9578,15 +9578,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 50
-        },
-        {
-          "type": "integer",
           "value": 430
         },
         {
           "type": "integer",
           "value": 1900
+        },
+        {
+          "type": "integer",
+          "value": 191
         }
       ],
       "metadata": {
@@ -9618,15 +9618,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 50
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 130
+          "value": 30
         },
         {
           "type": "integer",
-          "value": 400
+          "value": 39
         }
       ],
       "metadata": {
@@ -9702,11 +9702,11 @@
         },
         {
           "type": "integer",
-          "value": 210
+          "value": 2
         },
         {
           "type": "integer",
-          "value": 200
+          "value": 19
         }
       ],
       "metadata": {
@@ -9791,7 +9791,7 @@
         },
         {
           "type": "integer",
-          "value": 1408
+          "value": 40
         }
       ],
       "metadata": {
@@ -9876,7 +9876,7 @@
         },
         {
           "type": "integer",
-          "value": 7003
+          "value": 95
         }
       ],
       "metadata": {
@@ -9908,15 +9908,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 65
-        },
-        {
-          "type": "integer",
           "value": 605
         },
         {
           "type": "integer",
           "value": 3501
+        },
+        {
+          "type": "integer",
+          "value": 353
         }
       ],
       "metadata": {
@@ -9957,11 +9957,11 @@
         },
         {
           "type": "integer",
-          "value": 363
+          "value": 30
         },
         {
           "type": "integer",
-          "value": 1809
+          "value": 3
         }
       ],
       "metadata": {
@@ -10006,7 +10006,7 @@
         },
         {
           "type": "integer",
-          "value": 1408
+          "value": 40
         }
       ],
       "metadata": {
@@ -10091,7 +10091,7 @@
         },
         {
           "type": "integer",
-          "value": 7003
+          "value": 95
         }
       ],
       "metadata": {
@@ -10123,15 +10123,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 65
-        },
-        {
-          "type": "integer",
           "value": 605
         },
         {
           "type": "integer",
           "value": 3501
+        },
+        {
+          "type": "integer",
+          "value": 353
         }
       ],
       "metadata": {
@@ -10172,11 +10172,11 @@
         },
         {
           "type": "integer",
-          "value": 363
+          "value": 30
         },
         {
           "type": "integer",
-          "value": 1809
+          "value": 3
         }
       ],
       "metadata": {
@@ -10219,12 +10219,12 @@
         },
         {
           "type": "integer",
-          "value": 96,
+          "value": 59,
           "unit": "%"
         },
         {
           "type": "integer",
-          "value": 70,
+          "value": 68,
           "unit": "%"
         }
       ],
@@ -10361,12 +10361,12 @@
         },
         {
           "type": "integer",
-          "value": 78,
+          "value": 88,
           "unit": "%"
         },
         {
           "type": "integer",
-          "value": 86,
+          "value": 97,
           "unit": "%"
         }
       ],
@@ -10402,11 +10402,11 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 1850000
+          "minorUnits": 185
         },
         {
           "type": "money",
-          "minorUnits": 185
+          "minorUnits": 18490
         },
         {
           "type": "money",
@@ -10455,12 +10455,12 @@
         },
         {
           "type": "integer",
-          "value": 96,
+          "value": 59,
           "unit": "%"
         },
         {
           "type": "integer",
-          "value": 70,
+          "value": 68,
           "unit": "%"
         }
       ],
@@ -10597,12 +10597,12 @@
         },
         {
           "type": "integer",
-          "value": 78,
+          "value": 88,
           "unit": "%"
         },
         {
           "type": "integer",
-          "value": 86,
+          "value": 97,
           "unit": "%"
         }
       ],
@@ -10638,11 +10638,11 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 1850000
+          "minorUnits": 185
         },
         {
           "type": "money",
-          "minorUnits": 185
+          "minorUnits": 18490
         },
         {
           "type": "money",
@@ -10696,7 +10696,7 @@
         },
         {
           "type": "integer",
-          "value": 6
+          "value": 2
         }
       ],
       "metadata": {
@@ -10740,15 +10740,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
           "value": 21
         },
         {
           "type": "integer",
-          "value": 102
-        },
-        {
-          "type": "integer",
-          "value": 11
+          "value": 9
         }
       ],
       "metadata": {
@@ -10792,15 +10792,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 71
-        },
-        {
-          "type": "integer",
-          "value": 107
+          "value": 8
         },
         {
           "type": "integer",
           "value": 16
+        },
+        {
+          "type": "integer",
+          "value": 14
         }
       ],
       "metadata": {
@@ -10848,7 +10848,7 @@
         },
         {
           "type": "integer",
-          "value": 28
+          "value": 72
         },
         {
           "type": "integer",
@@ -10896,15 +10896,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 130
+          "value": 40
         },
         {
           "type": "integer",
-          "value": 94
+          "value": 47
         },
         {
           "type": "integer",
-          "value": 409
+          "value": 46
         }
       ],
       "metadata": {
@@ -10956,7 +10956,7 @@
         },
         {
           "type": "integer",
-          "value": 6
+          "value": 2
         }
       ],
       "metadata": {
@@ -11000,15 +11000,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
           "value": 21
         },
         {
           "type": "integer",
-          "value": 102
-        },
-        {
-          "type": "integer",
-          "value": 11
+          "value": 9
         }
       ],
       "metadata": {
@@ -11052,15 +11052,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 0
-        },
-        {
-          "type": "integer",
-          "value": 15
-        },
-        {
-          "type": "integer",
           "value": -51
+        },
+        {
+          "type": "integer",
+          "value": -105
+        },
+        {
+          "type": "integer",
+          "value": -16
         }
       ],
       "metadata": {
@@ -11109,11 +11109,11 @@
         },
         {
           "type": "integer",
-          "value": 82
+          "value": 84
         },
         {
           "type": "integer",
-          "value": -28
+          "value": -802
         }
       ],
       "metadata": {
@@ -11158,15 +11158,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 4
+          "value": -6
         },
         {
           "type": "integer",
-          "value": -3
+          "value": -7
         },
         {
           "type": "integer",
-          "value": -2
+          "value": -14
         }
       ],
       "metadata": {
@@ -11220,11 +11220,11 @@
         },
         {
           "type": "integer",
-          "value": 16
+          "value": 3
         },
         {
           "type": "integer",
-          "value": 9
+          "value": 8
         }
       ],
       "metadata": {
@@ -11277,15 +11277,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 110
+        },
+        {
+          "type": "integer",
           "value": 501
         },
         {
           "type": "integer",
           "value": 1005
-        },
-        {
-          "type": "integer",
-          "value": 106
         }
       ],
       "metadata": {
@@ -11346,7 +11346,7 @@
         },
         {
           "type": "integer",
-          "value": 25
+          "value": 24
         }
       ],
       "metadata": {
@@ -11399,15 +11399,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 41
-        },
-        {
-          "type": "integer",
-          "value": 104
+          "value": 9
         },
         {
           "type": "integer",
           "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 4
         }
       ],
       "metadata": {
@@ -11525,11 +11525,11 @@
         },
         {
           "type": "integer",
-          "value": 112
+          "value": -211
         },
         {
           "type": "integer",
-          "value": -211
+          "value": -1102
         }
       ],
       "metadata": {
@@ -11583,15 +11583,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 10
-        },
-        {
-          "type": "integer",
           "value": 76
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 201
+        },
+        {
+          "type": "integer",
+          "value": 22
         }
       ],
       "metadata": {
@@ -11648,7 +11648,7 @@
         },
         {
           "type": "integer",
-          "value": -195
+          "value": 90
         },
         {
           "type": "integer",
@@ -11706,15 +11706,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -80
-        },
-        {
-          "type": "integer",
-          "value": 176
-        },
-        {
-          "type": "integer",
           "value": -671
+        },
+        {
+          "type": "integer",
+          "value": -1706
+        },
+        {
+          "type": "integer",
+          "value": -177
         }
       ],
       "metadata": {
@@ -11768,15 +11768,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 36
+          "value": 401
         },
         {
           "type": "integer",
-          "value": 26
+          "value": 42
         },
         {
           "type": "integer",
-          "value": -41
+          "value": 44
         }
       ],
       "metadata": {
@@ -11848,7 +11848,7 @@
         },
         {
           "type": "integer",
-          "value": 127
+          "value": 103
         }
       ],
       "metadata": {
@@ -11922,15 +11922,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 321
-        },
-        {
-          "type": "integer",
-          "value": 1203
+          "value": 112
         },
         {
           "type": "integer",
           "value": 122
+        },
+        {
+          "type": "integer",
+          "value": 120
         }
       ],
       "metadata": {
@@ -12009,7 +12009,7 @@
         },
         {
           "type": "integer",
-          "value": 1600
+          "value": 80
         }
       ],
       "metadata": {
@@ -12078,15 +12078,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 4
+          "value": 1
         },
         {
           "type": "integer",
-          "value": 6
+          "value": 0
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 2
         }
       ],
       "metadata": {
@@ -12160,15 +12160,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 87
-        },
-        {
-          "type": "integer",
-          "value": 78
-        },
-        {
-          "type": "integer",
           "value": 321
+        },
+        {
+          "type": "integer",
+          "value": 1203
+        },
+        {
+          "type": "integer",
+          "value": 124
         }
       ],
       "metadata": {
@@ -12244,15 +12244,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 731
+          "value": 128
         },
         {
           "type": "integer",
-          "value": 1307
+          "value": 134
         },
         {
           "type": "integer",
-          "value": 138
+          "value": 136
         }
       ],
       "metadata": {
@@ -12327,11 +12327,11 @@
         },
         {
           "type": "integer",
-          "value": -588
+          "value": -42
         },
         {
           "type": "integer",
-          "value": 885
+          "value": -588
         }
       ],
       "metadata": {
@@ -12410,7 +12410,7 @@
         },
         {
           "type": "integer",
-          "value": -6
+          "value": -9
         },
         {
           "type": "integer",
@@ -12486,15 +12486,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 1344
+          "value": -4401
         },
         {
           "type": "integer",
-          "value": -171
+          "value": -443
         },
         {
           "type": "integer",
-          "value": 84
+          "value": -451
         }
       ],
       "metadata": {
@@ -12564,15 +12564,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
           "value": 100
         },
         {
           "type": "integer",
           "value": 11
-        },
-        {
-          "type": "integer",
-          "value": 12
         }
       ],
       "metadata": {
@@ -12632,7 +12632,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 8,
           "variable": "x"
         }
       ],
@@ -12772,17 +12772,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
           "value": 12,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 3,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 5,
+          "value": 4,
           "variable": "x"
         }
       ],
@@ -12832,7 +12832,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 3,
           "variable": "x"
         }
       ],
@@ -13022,17 +13022,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 14,
+          "value": 3,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 5,
+          "value": 2,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 7,
+          "value": 1,
           "variable": "x"
         }
       ],
@@ -13082,7 +13082,7 @@
         },
         {
           "type": "integer",
-          "value": -1,
+          "value": -3,
           "variable": "x"
         }
       ],
@@ -13182,17 +13182,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 50,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 500,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
           "value": 4,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 3,
           "variable": "x"
         }
       ],
@@ -13237,17 +13237,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
           "value": 9,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 27,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 4,
           "variable": "x"
         }
       ],
@@ -13352,12 +13352,12 @@
         },
         {
           "type": "integer",
-          "value": 432,
+          "value": 11,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 21,
+          "value": 9,
           "variable": "x"
         }
       ],
@@ -13407,12 +13407,12 @@
         },
         {
           "type": "integer",
-          "value": -162,
+          "value": 2,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 2,
+          "value": 1,
           "variable": "x"
         }
       ],
@@ -13457,17 +13457,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 70,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
           "value": -9,
           "variable": "x"
         },
         {
           "type": "integer",
           "value": -700,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -8,
           "variable": "x"
         }
       ],
@@ -13512,17 +13512,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 6,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
           "value": -18,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 2,
+          "value": -4,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -3,
           "variable": "x"
         }
       ],
@@ -13917,17 +13917,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 2,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
           "value": 6,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 26,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 12,
           "variable": "x"
         }
       ],
@@ -13977,17 +13977,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -14,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
           "value": 36,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": -28,
+          "value": -1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": 7,
           "variable": "x"
         }
       ],
@@ -14042,12 +14042,12 @@
         },
         {
           "type": "integer",
-          "value": -144,
+          "value": 4,
           "variable": "x"
         },
         {
           "type": "integer",
-          "value": 4,
+          "value": -3,
           "variable": "x"
         }
       ],
@@ -14092,17 +14092,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -59,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
           "value": 5,
           "variable": "x"
         },
         {
           "type": "integer",
           "value": -4,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
+          "value": -2,
           "variable": "x"
         }
       ],
@@ -14212,17 +14212,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "type": "integer",
           "value": 6,
           "variable": "x"
         },
         {
           "type": "integer",
           "value": 18,
-          "variable": "x"
-        },
-        {
-          "type": "integer",
-          "value": 1,
           "variable": "x"
         }
       ],
@@ -14258,15 +14258,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 18
+          "value": 9
         },
         {
           "type": "integer",
-          "value": 21
+          "value": 11
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 2
         }
       ],
       "metadata": {
@@ -14300,15 +14300,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 15
-        },
-        {
-          "type": "integer",
-          "value": 11
-        },
-        {
-          "type": "integer",
           "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 6
         }
       ],
       "metadata": {
@@ -14346,11 +14346,11 @@
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 17
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 24
         }
       ],
       "metadata": {
@@ -14388,11 +14388,11 @@
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 15
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 6
         }
       ],
       "metadata": {
@@ -14426,15 +14426,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
           "value": 11
-        },
-        {
-          "type": "integer",
-          "value": 4
-        },
-        {
-          "type": "integer",
-          "value": 6
         }
       ],
       "metadata": {
@@ -14468,15 +14468,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 18
+          "value": 9
         },
         {
           "type": "integer",
-          "value": 21
+          "value": 11
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 2
         }
       ],
       "metadata": {
@@ -14510,15 +14510,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 15
-        },
-        {
-          "type": "integer",
-          "value": 11
-        },
-        {
-          "type": "integer",
           "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 6
         }
       ],
       "metadata": {
@@ -14556,11 +14556,11 @@
         },
         {
           "type": "integer",
-          "value": 13
+          "value": 17
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 24
         }
       ],
       "metadata": {
@@ -14598,11 +14598,11 @@
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 15
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 6
         }
       ],
       "metadata": {
@@ -14636,15 +14636,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
           "value": 11
-        },
-        {
-          "type": "integer",
-          "value": 4
-        },
-        {
-          "type": "integer",
-          "value": 6
         }
       ],
       "metadata": {
@@ -14779,15 +14779,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 89
+          "value": 6
         },
         {
           "type": "integer",
-          "value": 169
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 99
+          "value": 7
         }
       ],
       "metadata": {
@@ -14835,7 +14835,7 @@
         },
         {
           "type": "integer",
-          "value": 19
+          "value": 55
         }
       ],
       "metadata": {
@@ -14883,7 +14883,7 @@
         },
         {
           "type": "integer",
-          "value": 49
+          "value": 95
         }
       ],
       "metadata": {
@@ -15019,15 +15019,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 89
+          "value": 6
         },
         {
           "type": "integer",
-          "value": 169
+          "value": 8
         },
         {
           "type": "integer",
-          "value": 99
+          "value": 7
         }
       ],
       "metadata": {
@@ -15075,7 +15075,7 @@
         },
         {
           "type": "integer",
-          "value": 19
+          "value": 55
         }
       ],
       "metadata": {
@@ -15123,7 +15123,7 @@
         },
         {
           "type": "integer",
-          "value": 49
+          "value": 95
         }
       ],
       "metadata": {
@@ -15158,15 +15158,15 @@
       "distractors": [
         {
           "type": "duration",
-          "minutes": 65
-        },
-        {
-          "type": "duration",
           "minutes": 265
         },
         {
           "type": "duration",
           "minutes": 210
+        },
+        {
+          "type": "duration",
+          "minutes": 206
         }
       ],
       "metadata": {
@@ -15210,15 +15210,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 1625
+          "minorUnits": 172500
         },
         {
           "type": "money",
-          "minorUnits": 1525
+          "minorUnits": 1825
         },
         {
           "type": "money",
-          "minorUnits": 345
+          "minorUnits": 1775
         }
       ],
       "metadata": {
@@ -15369,15 +15369,15 @@
       "distractors": [
         {
           "type": "duration",
-          "minutes": 325
-        },
-        {
-          "type": "duration",
           "minutes": 15
         },
         {
           "type": "duration",
-          "minutes": 345
+          "minutes": 280
+        },
+        {
+          "type": "duration",
+          "minutes": 284
         }
       ],
       "metadata": {
@@ -15411,15 +15411,15 @@
       "distractors": [
         {
           "type": "duration",
-          "minutes": 65
-        },
-        {
-          "type": "duration",
           "minutes": 265
         },
         {
           "type": "duration",
           "minutes": 210
+        },
+        {
+          "type": "duration",
+          "minutes": 206
         }
       ],
       "metadata": {
@@ -15463,15 +15463,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 1625
+          "minorUnits": 172500
         },
         {
           "type": "money",
-          "minorUnits": 1525
+          "minorUnits": 1825
         },
         {
           "type": "money",
-          "minorUnits": 345
+          "minorUnits": 1775
         }
       ],
       "metadata": {
@@ -15622,15 +15622,15 @@
       "distractors": [
         {
           "type": "duration",
-          "minutes": 325
-        },
-        {
-          "type": "duration",
           "minutes": 15
         },
         {
           "type": "duration",
-          "minutes": 345
+          "minutes": 280
+        },
+        {
+          "type": "duration",
+          "minutes": 284
         }
       ],
       "metadata": {
@@ -15754,13 +15754,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 66,
-          "decimalPlaces": 1
+          "scaledValue": 38,
+          "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 38,
-          "decimalPlaces": 2
+          "scaledValue": 37,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -15812,18 +15812,18 @@
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 41,
+          "scaledValue": 153,
           "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 33,
+          "scaledValue": 154,
           "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 151,
-          "decimalPlaces": 2
+          "scaledValue": 155,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -15953,8 +15953,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 125,
-          "decimalPlaces": 2
+          "scaledValue": 126,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16084,13 +16084,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 66,
-          "decimalPlaces": 1
+          "scaledValue": 38,
+          "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 38,
-          "decimalPlaces": 2
+          "scaledValue": 37,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16142,18 +16142,18 @@
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 41,
+          "scaledValue": 153,
           "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 33,
+          "scaledValue": 154,
           "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 151,
-          "decimalPlaces": 2
+          "scaledValue": 155,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16283,8 +16283,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 125,
-          "decimalPlaces": 2
+          "scaledValue": 126,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16359,8 +16359,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 4842,
-          "decimalPlaces": 2
+          "scaledValue": 12498,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16478,17 +16478,17 @@
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 9684,
+          "scaledValue": 11043,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 11044,
           "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 43,
-          "decimalPlaces": 2
-        },
-        {
-          "type": "decimal",
-          "scaledValue": 8023,
+          "scaledValue": 11045,
           "decimalPlaces": 2
         }
       ],
@@ -16532,17 +16532,17 @@
         {
           "type": "decimal",
           "scaledValue": 7287,
-          "decimalPlaces": 5
-        },
-        {
-          "type": "decimal",
-          "scaledValue": 7287,
           "decimalPlaces": 3
         },
         {
           "type": "decimal",
           "scaledValue": 7287,
-          "decimalPlaces": 6
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16693,8 +16693,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 4842,
-          "decimalPlaces": 2
+          "scaledValue": 12498,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -16812,17 +16812,17 @@
       "distractors": [
         {
           "type": "decimal",
-          "scaledValue": 9684,
+          "scaledValue": 11043,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 11044,
           "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 43,
-          "decimalPlaces": 2
-        },
-        {
-          "type": "decimal",
-          "scaledValue": 8023,
+          "scaledValue": 11045,
           "decimalPlaces": 2
         }
       ],
@@ -16866,17 +16866,17 @@
         {
           "type": "decimal",
           "scaledValue": 7287,
-          "decimalPlaces": 5
-        },
-        {
-          "type": "decimal",
-          "scaledValue": 7287,
           "decimalPlaces": 3
         },
         {
           "type": "decimal",
           "scaledValue": 7287,
-          "decimalPlaces": 6
+          "decimalPlaces": 2
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 7287,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -17027,13 +17027,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 2348,
-          "decimalPlaces": 3
+          "scaledValue": 2349,
+          "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 987,
-          "decimalPlaces": 2
+          "scaledValue": 235,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -17103,8 +17103,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 331,
-          "decimalPlaces": 3
+          "scaledValue": 333,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -17174,13 +17174,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 423,
-          "decimalPlaces": 3
+          "scaledValue": 56,
+          "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 56,
-          "decimalPlaces": 1
+          "scaledValue": 425,
+          "decimalPlaces": 2
         }
       ],
       "metadata": {
@@ -17329,8 +17329,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 1794,
-          "decimalPlaces": 2
+          "scaledValue": 997,
+          "decimalPlaces": 4
         }
       ],
       "metadata": {
@@ -17405,13 +17405,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 2348,
-          "decimalPlaces": 3
+          "scaledValue": 2349,
+          "decimalPlaces": 2
         },
         {
           "type": "decimal",
-          "scaledValue": 987,
-          "decimalPlaces": 2
+          "scaledValue": 235,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -17481,8 +17481,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 331,
-          "decimalPlaces": 3
+          "scaledValue": 333,
+          "decimalPlaces": 1
         }
       ],
       "metadata": {
@@ -17552,13 +17552,13 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 423,
-          "decimalPlaces": 3
+          "scaledValue": 56,
+          "decimalPlaces": 1
         },
         {
           "type": "decimal",
-          "scaledValue": 56,
-          "decimalPlaces": 1
+          "scaledValue": 425,
+          "decimalPlaces": 2
         }
       ],
       "metadata": {
@@ -17707,8 +17707,8 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 1794,
-          "decimalPlaces": 2
+          "scaledValue": 997,
+          "decimalPlaces": 4
         }
       ],
       "metadata": {
@@ -17753,11 +17753,11 @@
         },
         {
           "type": "integer",
-          "value": 5
+          "value": -5
         },
         {
           "type": "integer",
-          "value": -5
+          "value": -4
         }
       ],
       "metadata": {
@@ -17844,12 +17844,12 @@
         },
         {
           "type": "integer",
-          "value": 10,
+          "value": -9,
           "unit": "°C"
         },
         {
           "type": "integer",
-          "value": -9,
+          "value": -10,
           "unit": "°C"
         }
       ],
@@ -17896,7 +17896,7 @@
         },
         {
           "type": "integer",
-          "value": 3,
+          "value": -8,
           "unit": "°C"
         }
       ],
@@ -17938,12 +17938,12 @@
         },
         {
           "type": "integer",
-          "value": -12,
+          "value": 12,
           "unit": "°C"
         },
         {
           "type": "integer",
-          "value": 5,
+          "value": 9,
           "unit": "°C"
         }
       ],
@@ -17984,11 +17984,11 @@
         },
         {
           "type": "integer",
-          "value": 5
+          "value": -5
         },
         {
           "type": "integer",
-          "value": -5
+          "value": -4
         }
       ],
       "metadata": {
@@ -18075,12 +18075,12 @@
         },
         {
           "type": "integer",
-          "value": 10,
+          "value": -9,
           "unit": "°C"
         },
         {
           "type": "integer",
-          "value": -9,
+          "value": -10,
           "unit": "°C"
         }
       ],
@@ -18127,7 +18127,7 @@
         },
         {
           "type": "integer",
-          "value": 3,
+          "value": -8,
           "unit": "°C"
         }
       ],
@@ -18169,12 +18169,12 @@
         },
         {
           "type": "integer",
-          "value": -12,
+          "value": 12,
           "unit": "°C"
         },
         {
           "type": "integer",
-          "value": 5,
+          "value": 9,
           "unit": "°C"
         }
       ],
@@ -18218,15 +18218,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -18
+          "value": 21
         },
         {
           "type": "integer",
-          "value": -10
+          "value": 28
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 19
         }
       ],
       "metadata": {
@@ -18267,11 +18267,11 @@
         },
         {
           "type": "integer",
-          "value": -13
+          "value": 13
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 21
         }
       ],
       "metadata": {
@@ -18312,11 +18312,11 @@
         },
         {
           "type": "integer",
-          "value": 2
+          "value": -37
         },
         {
           "type": "integer",
-          "value": -37
+          "value": -38
         }
       ],
       "metadata": {
@@ -18366,7 +18366,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 12
         }
       ],
       "metadata": {
@@ -18453,15 +18453,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -18
+          "value": 21
         },
         {
           "type": "integer",
-          "value": -10
+          "value": 28
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 19
         }
       ],
       "metadata": {
@@ -18502,11 +18502,11 @@
         },
         {
           "type": "integer",
-          "value": -13
+          "value": 13
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 21
         }
       ],
       "metadata": {
@@ -18547,11 +18547,11 @@
         },
         {
           "type": "integer",
-          "value": 2
+          "value": -37
         },
         {
           "type": "integer",
-          "value": -37
+          "value": -38
         }
       ],
       "metadata": {
@@ -18601,7 +18601,7 @@
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 12
         }
       ],
       "metadata": {
@@ -18690,11 +18690,11 @@
         },
         {
           "type": "integer",
-          "value": -11
+          "value": 11
         },
         {
           "type": "integer",
-          "value": 11
+          "value": 110
         }
       ],
       "metadata": {
@@ -18878,15 +18878,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 10
+          "value": -12
         },
         {
           "type": "integer",
-          "value": 3
+          "value": -11
         },
         {
           "type": "integer",
-          "value": -8
+          "value": -13
         }
       ],
       "metadata": {
@@ -18930,11 +18930,11 @@
         },
         {
           "type": "integer",
-          "value": -11
+          "value": 11
         },
         {
           "type": "integer",
-          "value": 11
+          "value": 110
         }
       ],
       "metadata": {
@@ -19118,15 +19118,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 10
+          "value": -12
         },
         {
           "type": "integer",
-          "value": 3
+          "value": -11
         },
         {
           "type": "integer",
-          "value": -8
+          "value": -13
         }
       ],
       "metadata": {
@@ -19230,7 +19230,7 @@
         },
         {
           "type": "integer",
-          "value": 39
+          "value": 40
         }
       ],
       "metadata": {
@@ -19501,7 +19501,7 @@
         },
         {
           "type": "integer",
-          "value": 39
+          "value": 40
         }
       ],
       "metadata": {
@@ -19766,15 +19766,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 8400
+          "minorUnits": 1100
         },
         {
           "type": "money",
-          "minorUnits": 4800
+          "minorUnits": 700
         },
         {
           "type": "money",
-          "minorUnits": 1400
+          "minorUnits": 1000
         }
       ],
       "metadata": {
@@ -19882,15 +19882,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 15200
-        },
-        {
-          "type": "money",
-          "minorUnits": 14250
-        },
-        {
-          "type": "money",
           "minorUnits": 1900
+        },
+        {
+          "type": "money",
+          "minorUnits": 12800
+        },
+        {
+          "type": "money",
+          "minorUnits": 13200
         }
       ],
       "metadata": {
@@ -19944,11 +19944,11 @@
         },
         {
           "type": "money",
-          "minorUnits": 28000
+          "minorUnits": 4300
         },
         {
           "type": "money",
-          "minorUnits": 4300
+          "minorUnits": 700
         }
       ],
       "metadata": {
@@ -20053,15 +20053,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 8400
+          "minorUnits": 1100
         },
         {
           "type": "money",
-          "minorUnits": 4800
+          "minorUnits": 700
         },
         {
           "type": "money",
-          "minorUnits": 1400
+          "minorUnits": 1000
         }
       ],
       "metadata": {
@@ -20169,15 +20169,15 @@
       "distractors": [
         {
           "type": "money",
-          "minorUnits": 15200
-        },
-        {
-          "type": "money",
-          "minorUnits": 14250
-        },
-        {
-          "type": "money",
           "minorUnits": 1900
+        },
+        {
+          "type": "money",
+          "minorUnits": 12800
+        },
+        {
+          "type": "money",
+          "minorUnits": 13200
         }
       ],
       "metadata": {
@@ -20231,11 +20231,11 @@
         },
         {
           "type": "money",
-          "minorUnits": 28000
+          "minorUnits": 4300
         },
         {
           "type": "money",
-          "minorUnits": 4300
+          "minorUnits": 700
         }
       ],
       "metadata": {
@@ -20347,7 +20347,7 @@
         },
         {
           "type": "fraction",
-          "numerator": 10,
+          "numerator": 6,
           "denominator": 11
         }
       ],
@@ -20398,11 +20398,11 @@
         },
         {
           "type": "money",
-          "minorUnits": 4200
+          "minorUnits": 1300
         },
         {
           "type": "money",
-          "minorUnits": 1500
+          "minorUnits": 900
         }
       ],
       "metadata": {
@@ -20443,17 +20443,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 5,
-          "denominator": 6
-        },
-        {
-          "type": "fraction",
-          "numerator": 6,
+          "numerator": 4,
           "denominator": 11
         },
         {
           "type": "fraction",
-          "numerator": 7,
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
           "denominator": 11
         }
       ],
@@ -20609,7 +20609,7 @@
         },
         {
           "type": "fraction",
-          "numerator": 10,
+          "numerator": 6,
           "denominator": 11
         }
       ],
@@ -20660,11 +20660,11 @@
         },
         {
           "type": "money",
-          "minorUnits": 4200
+          "minorUnits": 1300
         },
         {
           "type": "money",
-          "minorUnits": 1500
+          "minorUnits": 900
         }
       ],
       "metadata": {
@@ -20705,17 +20705,17 @@
       "distractors": [
         {
           "type": "fraction",
-          "numerator": 5,
-          "denominator": 6
-        },
-        {
-          "type": "fraction",
-          "numerator": 6,
+          "numerator": 4,
           "denominator": 11
         },
         {
           "type": "fraction",
-          "numerator": 7,
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "type": "fraction",
+          "numerator": 2,
           "denominator": 11
         }
       ],
@@ -20801,17 +20801,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 44,
-          "unit": "cm"
-        },
-        {
-          "type": "integer",
           "value": 26,
           "unit": "cm"
         },
         {
           "type": "integer",
           "value": 15,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 16,
           "unit": "cm"
         }
       ],
@@ -20854,12 +20854,12 @@
         },
         {
           "type": "integer",
-          "value": 25,
+          "value": 9,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 40,
+          "value": 16,
           "unit": "cm²"
         }
       ],
@@ -21041,17 +21041,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 44,
-          "unit": "cm"
-        },
-        {
-          "type": "integer",
           "value": 26,
           "unit": "cm"
         },
         {
           "type": "integer",
           "value": 15,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 16,
           "unit": "cm"
         }
       ],
@@ -21094,12 +21094,12 @@
         },
         {
           "type": "integer",
-          "value": 25,
+          "value": 9,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 40,
+          "value": 16,
           "unit": "cm²"
         }
       ],
@@ -21286,17 +21286,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 64,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 16,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 20,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 22,
           "unit": "cm²"
         }
       ],
@@ -21392,7 +21392,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 21,
           "unit": "cm"
         }
       ],
@@ -21483,17 +21483,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 26,
-          "unit": "cm"
-        },
-        {
-          "type": "integer",
           "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 7,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 13,
           "unit": "cm"
         }
       ],
@@ -21536,17 +21536,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 64,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 16,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 20,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 22,
           "unit": "cm²"
         }
       ],
@@ -21642,7 +21642,7 @@
         },
         {
           "type": "integer",
-          "value": 9,
+          "value": 21,
           "unit": "cm"
         }
       ],
@@ -21733,17 +21733,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 26,
-          "unit": "cm"
-        },
-        {
-          "type": "integer",
           "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 56,
+          "value": 7,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 13,
           "unit": "cm"
         }
       ],
@@ -21781,17 +21781,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 126,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 49,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 63,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "cm²"
         }
       ],
@@ -21830,17 +21830,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 90,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 21,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 24,
           "unit": "cm²"
         }
       ],
@@ -21884,12 +21884,12 @@
         },
         {
           "type": "integer",
-          "value": 24,
+          "value": 180,
           "unit": "m²"
         },
         {
           "type": "integer",
-          "value": 48,
+          "value": 111,
           "unit": "m²"
         }
       ],
@@ -21933,12 +21933,12 @@
         },
         {
           "type": "integer",
-          "value": 34,
+          "value": 60,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 60,
+          "value": 52,
           "unit": "cm²"
         }
       ],
@@ -21982,12 +21982,12 @@
         },
         {
           "type": "integer",
-          "value": 32,
+          "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 44,
+          "value": 27,
           "unit": "cm"
         }
       ],
@@ -22027,17 +22027,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 126,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 49,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 63,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "cm²"
         }
       ],
@@ -22076,17 +22076,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 90,
-          "unit": "cm²"
-        },
-        {
-          "type": "integer",
           "value": 21,
           "unit": "cm²"
         },
         {
           "type": "integer",
           "value": 42,
+          "unit": "cm²"
+        },
+        {
+          "type": "integer",
+          "value": 24,
           "unit": "cm²"
         }
       ],
@@ -22130,12 +22130,12 @@
         },
         {
           "type": "integer",
-          "value": 24,
+          "value": 180,
           "unit": "m²"
         },
         {
           "type": "integer",
-          "value": 48,
+          "value": 111,
           "unit": "m²"
         }
       ],
@@ -22179,12 +22179,12 @@
         },
         {
           "type": "integer",
-          "value": 34,
+          "value": 60,
           "unit": "cm²"
         },
         {
           "type": "integer",
-          "value": 60,
+          "value": 52,
           "unit": "cm²"
         }
       ],
@@ -22228,12 +22228,12 @@
         },
         {
           "type": "integer",
-          "value": 32,
+          "value": 12,
           "unit": "cm"
         },
         {
           "type": "integer",
-          "value": 44,
+          "value": 27,
           "unit": "cm"
         }
       ],
@@ -22328,17 +22328,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 5,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 100,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 280,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 20,
           "unit": "°"
         }
       ],
@@ -22392,7 +22392,7 @@
         },
         {
           "type": "integer",
-          "value": 320,
+          "value": 180,
           "unit": "°"
         }
       ],
@@ -22438,17 +22438,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 310,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 325,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 90,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 50,
           "unit": "°"
         }
       ],
@@ -22499,12 +22499,12 @@
         },
         {
           "type": "integer",
-          "value": 145,
+          "value": 235,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 235,
+          "value": 300,
           "unit": "°"
         }
       ],
@@ -22597,17 +22597,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 5,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 100,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 280,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 20,
           "unit": "°"
         }
       ],
@@ -22661,7 +22661,7 @@
         },
         {
           "type": "integer",
-          "value": 320,
+          "value": 180,
           "unit": "°"
         }
       ],
@@ -22707,17 +22707,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 310,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 325,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 90,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 70,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 50,
           "unit": "°"
         }
       ],
@@ -22768,12 +22768,12 @@
         },
         {
           "type": "integer",
-          "value": 145,
+          "value": 235,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 235,
+          "value": 300,
           "unit": "°"
         }
       ],
@@ -22816,17 +22816,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 76,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 28,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 8,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 76,
           "unit": "°"
         }
       ],
@@ -22867,17 +22867,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 126,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 54,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 43,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "°"
         }
       ],
@@ -22911,17 +22911,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 47,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 227,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 153,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 173,
+          "value": 94,
           "unit": "°"
         }
       ],
@@ -22965,17 +22965,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 258,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 152,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 132,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 112,
           "unit": "°"
         }
       ],
@@ -23021,17 +23021,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 23,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 213,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 3,
+          "value": 81,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "°"
         }
       ],
@@ -23073,17 +23073,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 76,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 28,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 8,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 76,
           "unit": "°"
         }
       ],
@@ -23124,17 +23124,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 126,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 54,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 43,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "°"
         }
       ],
@@ -23168,17 +23168,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 47,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 227,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 153,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 173,
+          "value": 94,
           "unit": "°"
         }
       ],
@@ -23222,17 +23222,17 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 258,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
           "value": 152,
           "unit": "°"
         },
         {
           "type": "integer",
           "value": 132,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
-          "value": 112,
           "unit": "°"
         }
       ],
@@ -23278,17 +23278,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 23,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 213,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 3,
+          "value": 81,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 23,
           "unit": "°"
         }
       ],
@@ -23380,7 +23380,7 @@
         },
         {
           "type": "integer",
-          "value": 1620,
+          "value": 900,
           "unit": "°"
         }
       ],
@@ -23425,7 +23425,7 @@
         },
         {
           "type": "integer",
-          "value": 900,
+          "value": 540,
           "unit": "°"
         }
       ],
@@ -23510,17 +23510,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 339,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 21,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 169,
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 139,
           "unit": "°"
         }
       ],
@@ -23611,7 +23611,7 @@
         },
         {
           "type": "integer",
-          "value": 1620,
+          "value": 900,
           "unit": "°"
         }
       ],
@@ -23656,7 +23656,7 @@
         },
         {
           "type": "integer",
-          "value": 900,
+          "value": 540,
           "unit": "°"
         }
       ],
@@ -23741,17 +23741,17 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 339,
-          "unit": "°"
-        },
-        {
-          "type": "integer",
           "value": 21,
           "unit": "°"
         },
         {
           "type": "integer",
-          "value": 169,
+          "value": 339,
+          "unit": "°"
+        },
+        {
+          "type": "integer",
+          "value": 139,
           "unit": "°"
         }
       ],

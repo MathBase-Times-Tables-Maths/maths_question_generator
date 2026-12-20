@@ -235,7 +235,46 @@ void main() {
     test('10 − 12 ÷ 3 + 3: an inexact left-to-right division is skipped', () {
       // Left to right: (10 − 12) ÷ 3 is not whole.
       final values = distractors(_make([10, '-', 12, '/', 3, '+', 3], 9));
-      expect(values.first, -9, reason: 'sign error comes first');
+      // Addition before subtraction (D86): 10 − (4 + 3) = 3; stopped one
+      // step early: 10 − 4 = 6; then the sign error. Left to right would be
+      // (10 − 12) ÷ 3, which is not whole.
+      expect(values.take(3), [3, 6, -9]);
+    });
+  });
+
+  group('D86 mistakes', () {
+    test('BIDMAS letters taken strictly in order', () {
+      expect(
+        OrderOfOperationsGenerator.evaluateTokens(
+          [12, '/', 2, '*', 3],
+          lettersInOrder: true,
+        ),
+        2,
+      );
+      expect(
+        OrderOfOperationsGenerator.evaluateTokens(
+          [10, '-', 2, '+', 3],
+          lettersInOrder: true,
+        ),
+        5,
+      );
+      expect(
+        OrderOfOperationsGenerator.evaluateTokens(
+          [2, '+', 3, '*', 4],
+          lettersInOrder: true,
+        ),
+        14,
+      );
+    });
+
+    test('stopped one step early', () {
+      final f = OrderOfOperationsGenerator.stoppedOneStepEarly;
+      expect(f([6, '+', 33, '/', 3]), 11);
+      expect(f([9, '*', '(', 9, '+', 1, ')', '+', 16]), 90);
+      expect(f([20, '-', 3, '*', 4, '+', 2]), 8);
+      expect(f(['(', 2, '+', 3, ')', '*', 4]), 5);
+      expect(f([2, '+', 3]), isNull);
+      expect(f([2, '^', 3]), isNull);
     });
   });
 }

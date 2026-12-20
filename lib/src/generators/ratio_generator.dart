@@ -390,6 +390,10 @@ final class RatioGenerator extends QuestionGenerator {
 
   static int _int(Question q, String key) => q.metadata[key]! as int;
 
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   /// Mistake-based distractors (spec §9, D79), best first.
   ///
   /// - Simplifying: the ratio the wrong way round (2:3 → 3:2), only partly

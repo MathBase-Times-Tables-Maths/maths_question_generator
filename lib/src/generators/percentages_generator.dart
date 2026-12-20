@@ -236,6 +236,9 @@ final class PercentagesGenerator extends QuestionGenerator {
         return integerCandidates([
           p,
           n + p,
+          // Stopped at 10% or 1% of the amount (D86).
+          if (p != 10 && n % 10 == 0) n ~/ 10,
+          if (p != 1 && n % 100 == 0) n ~/ 100,
           placeValueError(result),
           digitSwap(result),
           offByOne(result, ctx.rng),

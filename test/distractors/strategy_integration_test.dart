@@ -53,21 +53,31 @@ Set<String> _strategyDisplays(Question q, bool allowNegatives) {
 }
 
 void main() {
-  test('47 + 38: the first distractor is the forgotten carry, 75', () {
-    final q = MathsGenerator(
-      config: GeneratorConfig(seed: 1, distractorCount: 3),
-      registry: GeneratorRegistry([
-        AdditionGenerator(
-          options: ArithmeticOptions(
-            medium: OperandRanges(OperandRange(47, 47), OperandRange(38, 38)),
+  test('47 + 38: a choice below 85 is first the forgotten carry, 75', () {
+    // D86 puts a seeded number of choices below the answer; the first of
+    // them is always the most instructive mistake on that side.
+    var below = 0;
+    for (var seed = 1; seed <= 40; seed++) {
+      final q = MathsGenerator(
+        config: GeneratorConfig(seed: seed, distractorCount: 3),
+        registry: GeneratorRegistry([
+          AdditionGenerator(
+            options: ArithmeticOptions(
+              medium: OperandRanges(OperandRange(47, 47), OperandRange(38, 38)),
+            ),
           ),
-        ),
-      ]),
-    ).generate(Topic.addition, Difficulty.medium);
-    expect(q.prompt, 'What is 47 + 38?');
-    // Forgot to carry, then subtracted instead, then the digits swapped.
-    expect(q.distractors,
-        [IntegerAnswer(75), IntegerAnswer(9), IntegerAnswer(58)]);
+        ]),
+      ).generate(Topic.addition, Difficulty.medium);
+      expect(q.prompt, 'What is 47 + 38?');
+      final values = [
+        for (final d in q.distractors) (d as IntegerAnswer).value
+      ];
+      if (values.any((v) => v < 85)) {
+        below++;
+        expect(values, contains(75), reason: 'seed $seed: $values');
+      }
+    }
+    expect(below, greaterThan(20));
   });
 
   test('hard division offers remainder errors first', () {
@@ -102,20 +112,33 @@ void main() {
   });
 
   // The share of medium and hard questions whose three distractors all come
-  // from mistake strategies: 90% for arithmetic (spec §9) and the tested
-  // minimums of D34 and D39, a little below the levels measured over 2,000
-  // questions (fractions 48% and 82%, percentages 99% and 70%, order of
-  // operations 74% and 64%, linear equations 97% and 73%, word problems
-  // medium 88%; hard word problems reach 96% with D56).
+  // from mistake strategies, a little below the levels measured over 300
+  // questions after D86 spread the answer's place evenly (the side of the
+  // answer short of mistakes takes nearby values): addition 62% and 71%,
+  // subtraction 48% and 68%, division 49% (hard: remainders), times tables
+  // 79% and 68%, fractions 27% and 36%, percentages 82% and 22%, order of
+  // operations 47% and 44%, linear equations 31% and 32%, word problems 44%
+  // and 41%, negative numbers 43% and 54%. 90% for the rest (100% measured).
   const minimumPercent = {
-    (Topic.fractions, Difficulty.medium): 40,
-    (Topic.fractions, Difficulty.hard): 75,
-    (Topic.percentages, Difficulty.medium): 95,
-    (Topic.percentages, Difficulty.hard): 60,
-    (Topic.orderOfOperations, Difficulty.medium): 68,
-    (Topic.orderOfOperations, Difficulty.hard): 58,
-    (Topic.linearEquations, Difficulty.hard): 66,
-    (Topic.wordProblems, Difficulty.medium): 84,
+    (Topic.addition, Difficulty.medium): 55,
+    (Topic.addition, Difficulty.hard): 64,
+    (Topic.subtraction, Difficulty.medium): 41,
+    (Topic.subtraction, Difficulty.hard): 61,
+    (Topic.division, Difficulty.medium): 42,
+    (Topic.timesTables, Difficulty.medium): 72,
+    (Topic.timesTables, Difficulty.hard): 61,
+    (Topic.fractions, Difficulty.medium): 20,
+    (Topic.fractions, Difficulty.hard): 29,
+    (Topic.percentages, Difficulty.medium): 75,
+    (Topic.percentages, Difficulty.hard): 15,
+    (Topic.orderOfOperations, Difficulty.medium): 40,
+    (Topic.orderOfOperations, Difficulty.hard): 37,
+    (Topic.linearEquations, Difficulty.medium): 24,
+    (Topic.linearEquations, Difficulty.hard): 25,
+    (Topic.wordProblems, Difficulty.medium): 37,
+    (Topic.wordProblems, Difficulty.hard): 34,
+    (Topic.negativeNumbers, Difficulty.medium): 36,
+    (Topic.negativeNumbers, Difficulty.hard): 47,
   };
 
   group('medium and hard distractors come from mistake strategies', () {

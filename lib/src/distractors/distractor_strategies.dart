@@ -56,6 +56,29 @@ int? forgotToBorrow(int a, int b) {
   ]);
 }
 
+/// Exchanged twice: in column subtraction of [a] − [b], a ten taken from
+/// the tens column one time too many when exchanging, so 52 − 17 → 25
+/// (D86). Returns `null` unless a ≥ b ≥ 0, an exchange is needed and the
+/// answer is at least 10.
+int? exchangedTwice(int a, int b) {
+  if (b < 0 || a < b || borrowCount(a, b) == 0 || a - b < 10) return null;
+  return a - b - 10;
+}
+
+/// Did not carry the remainder: short division of [dividend] by
+/// [divisor] that drops the remainder at each digit instead of carrying
+/// it to the next, so 96 ÷ 4 → 21 (9 ÷ 4 = 2, then 6 ÷ 4 = 1) instead of
+/// 24 (D86). Returns `null` when that gives the right answer or 0, or the
+/// inputs are not positive.
+int? remainderNotCarried(int dividend, int divisor) {
+  if (dividend <= 0 || divisor <= 1) return null;
+  var wrong = 0;
+  for (final d in digitsOf(dividend).reversed) {
+    wrong = wrong * 10 + d ~/ divisor;
+  }
+  return wrong == 0 || wrong == dividend ~/ divisor ? null : wrong;
+}
+
 /// Digit swap: the digits of [n] reversed, keeping its sign, so 85 → 58.
 /// Returns `null` for single digits, numbers ending in 0 and palindromes.
 int? digitSwap(int n) {

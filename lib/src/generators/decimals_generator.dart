@@ -364,6 +364,10 @@ final class DecimalsGenerator extends QuestionGenerator {
     return (m['kind']! as String, (sa, da), (sb, db));
   }
 
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   /// Mistake-based distractors (spec §9, D76), best first.
   ///
   /// - Adding or subtracting: digits lined up on the right instead of on
