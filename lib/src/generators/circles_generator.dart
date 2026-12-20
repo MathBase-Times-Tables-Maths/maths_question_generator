@@ -62,11 +62,10 @@ final class CirclesGenerator extends QuestionGenerator {
     return switch (ctx.difficulty) {
       Difficulty.easy => _radiusDiameter(ctx, unit),
       Difficulty.medium => _circumference(ctx, unit),
-      Difficulty.hard => switch (ctx.rng.nextInt(4)) {
+      Difficulty.hard => switch (ctx.rng.nextInt(3)) {
           0 => _area(ctx, unit),
           1 => _fromCircumference(ctx, unit),
-          2 => _semicircle(ctx, unit, area: true),
-          _ => _semicircle(ctx, unit, area: false),
+          _ => _semicircle(ctx, unit, area: ctx.rng.nextBool()),
         },
     };
   }
@@ -112,8 +111,10 @@ final class CirclesGenerator extends QuestionGenerator {
 
   /// [value] cut off after 3 decimal places and followed by "…", for the
   /// worked steps.
-  static String _long(MathsStrings s, BigInt value) => s.unroundedValue(
-        s.formatDecimal((value ~/ BigInt.from(10).pow(12)).toInt(), 3),
+  static DecimalTerm _long(BigInt value) => DecimalTerm(
+        (value ~/ BigInt.from(10).pow(12)).toInt(),
+        3,
+        continues: true,
       );
 
   static String _squared(String unit) => '$unit²';
@@ -137,9 +138,12 @@ final class CirclesGenerator extends QuestionGenerator {
   ) {
     final s = w.strings;
     final tenths = roundTenths(value);
-    final rounded = s.formatDecimal(tenths, 1);
-    w.add(s.stepRoundToOneDecimalPlace(_long(s, value), rounded));
-    final shown = s.withUnit(rounded, _answerUnit(unit, asks));
+    w.add(
+      s.stepRoundToOneDecimalPlace(),
+      Expr([_long(value), Op.approx, DecimalTerm(tenths, 1)]),
+    );
+    final shown =
+        s.withUnit(s.formatDecimal(tenths, 1), _answerUnit(unit, asks));
     w.add(switch (asks) {
       'area' => s.stepAreaIs(shown),
       'perimeter' => s.stepPerimeterIs(shown),
@@ -236,7 +240,7 @@ final class CirclesGenerator extends QuestionGenerator {
     w.add(s.stepCircumferenceFormula());
     final d = _diameter(w, value, givenRadius: givenRadius);
     final c = exact(d, 1);
-    w.add(s.stepTimesPi(s.formatInteger(d), _long(s, c)));
+    w.add(s.stepTimesPi(), Expr([Op.pi, Op.times, d]).equals(_long(c)));
     _roundAndClose(w, c, unit, 'circumference');
     return _build(
       ctx,
@@ -272,7 +276,7 @@ final class CirclesGenerator extends QuestionGenerator {
     }
     w.add(s.stepSquareRadius(), Expr([r, Op.times, r]).equals(r * r));
     final a = exact(r * r, 1);
-    w.add(s.stepTimesPi(s.formatInteger(r * r), _long(s, a)));
+    w.add(s.stepTimesPi(), Expr([Op.pi, Op.times, r * r]).equals(_long(a)));
     _roundAndClose(w, a, unit, 'area');
     return _build(
       ctx,
@@ -299,12 +303,16 @@ final class CirclesGenerator extends QuestionGenerator {
     final w = StepWriter(ctx);
     final d = exact(c, 1, piPower: -1);
     w.add(
-      s.stepDiameterFromCircumference(s.formatInteger(c), _long(s, d)),
+      s.stepDiameterFromCircumference(),
+      Expr([c, Op.divide, Op.pi]).equals(_long(d)),
     );
     var result = d;
     if (askRadius) {
       result = exact(c, 2, piPower: -1);
-      w.add(s.stepHalveUnrounded(_long(s, d), _long(s, result)));
+      w.add(
+        s.stepRadiusFromDiameter(),
+        Expr([_long(d), Op.divide, 2]).equals(_long(result)),
+      );
     }
     final asks = askRadius ? 'radius' : 'diameter';
     _roundAndClose(w, result, unit, asks);
@@ -336,19 +344,25 @@ final class CirclesGenerator extends QuestionGenerator {
       w.add(s.stepRadiusFromDiameter(), Expr([d, Op.divide, 2]).equals(r));
       w.add(s.stepSquareRadius(), Expr([r, Op.times, r]).equals(r * r));
       final whole = exact(r * r, 1);
-      w.add(s.stepTimesPi(s.formatInteger(r * r), _long(s, whole)));
+      w.add(
+        s.stepTimesPi(),
+        Expr([Op.pi, Op.times, r * r]).equals(_long(whole)),
+      );
       value = exact(r * r, 2);
-      w.add(s.stepSemicircleHalf(_long(s, whole), _long(s, value)));
+      w.add(
+        s.stepSemicircleHalf(),
+        Expr([_long(whole), Op.divide, 2]).equals(_long(value)),
+      );
     } else {
       final curved = exact(d, 2);
-      w.add(s.stepCurvedEdge(s.formatInteger(d), _long(s, curved)));
+      w.add(
+        s.stepCurvedEdge(),
+        Expr([Op.pi, Op.times, d, Op.divide, 2]).equals(_long(curved)),
+      );
       value = exact(d, 2) + BigInt.from(d) * _e15;
       w.add(
-        s.stepAddStraightEdge(
-          _long(s, curved),
-          s.formatInteger(d),
-          _long(s, value),
-        ),
+        s.stepAddStraightEdge(),
+        Expr([_long(curved), Op.plus, d]).equals(_long(value)),
       );
     }
     final asks = area ? 'area' : 'perimeter';

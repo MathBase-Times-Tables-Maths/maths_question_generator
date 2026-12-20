@@ -716,32 +716,23 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   String stepSquareRadius() => _w(super.stepSquareRadius());
 
   @override
-  String stepTimesPi(String value, String result) =>
-      _w(super.stepTimesPi(value, result));
+  String stepTimesPi() => _w(super.stepTimesPi());
 
   @override
-  String stepDiameterFromCircumference(String circumference, String result) =>
-      _w(super.stepDiameterFromCircumference(circumference, result));
+  String stepDiameterFromCircumference() =>
+      _w(super.stepDiameterFromCircumference());
 
   @override
-  String stepHalveUnrounded(String diameter, String radius) =>
-      _w(super.stepHalveUnrounded(diameter, radius));
+  String stepSemicircleHalf() => _w(super.stepSemicircleHalf());
 
   @override
-  String stepSemicircleHalf(String whole, String half) =>
-      _w(super.stepSemicircleHalf(whole, half));
+  String stepCurvedEdge() => _w(super.stepCurvedEdge());
 
   @override
-  String stepCurvedEdge(String diameter, String result) =>
-      _w(super.stepCurvedEdge(diameter, result));
+  String stepAddStraightEdge() => _w(super.stepAddStraightEdge());
 
   @override
-  String stepAddStraightEdge(String curved, String diameter, String result) =>
-      _w(super.stepAddStraightEdge(curved, diameter, result));
-
-  @override
-  String stepRoundToOneDecimalPlace(String value, String rounded) =>
-      _w(super.stepRoundToOneDecimalPlace(value, rounded));
+  String stepRoundToOneDecimalPlace() => _w(super.stepRoundToOneDecimalPlace());
 
   @override
   String stepCircumferenceIs(String value) =>

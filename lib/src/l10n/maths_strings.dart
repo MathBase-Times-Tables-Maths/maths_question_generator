@@ -705,27 +705,25 @@ sealed class MathsStrings {
   /// Square the radius.
   String stepSquareRadius();
 
-  /// Multiply [value] by π on a calculator: [result].
-  String stepTimesPi(String value, String result);
+  /// Multiply by π on a calculator.
+  String stepTimesPi();
 
-  /// The diameter is the [circumference] ÷ π, which is [result].
-  String stepDiameterFromCircumference(String circumference, String result);
+  /// The circumference is π × the diameter, so the diameter is the
+  /// circumference ÷ π.
+  String stepDiameterFromCircumference();
 
-  /// The radius is half the [diameter]: [radius].
-  String stepHalveUnrounded(String diameter, String radius);
+  /// A semicircle is half a circle, so halve the circle's area.
+  String stepSemicircleHalf();
 
-  /// A semicircle is half a circle: half of [whole] is [half].
-  String stepSemicircleHalf(String whole, String half);
+  /// The curved edge of a semicircle is half the circumference: π × the
+  /// diameter ÷ 2.
+  String stepCurvedEdge();
 
-  /// The curved edge of a semicircle with this [diameter] is half the
-  /// circumference: [result].
-  String stepCurvedEdge(String diameter, String result);
+  /// Add the straight edge, which is the diameter.
+  String stepAddStraightEdge();
 
-  /// Add the straight edge, the [diameter], to the [curved] edge: [result].
-  String stepAddStraightEdge(String curved, String diameter, String result);
-
-  /// Round [value] to 1 decimal place, giving [rounded].
-  String stepRoundToOneDecimalPlace(String value, String rounded);
+  /// Round to 1 decimal place.
+  String stepRoundToOneDecimalPlace();
 
   /// The closing step: the circumference is [value].
   String stepCircumferenceIs(String value);
@@ -2057,32 +2055,27 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepSquareRadius() => 'Square the radius.';
 
   @override
-  String stepTimesPi(String value, String result) =>
-      'Multiply by π: π × $value = $result';
+  String stepTimesPi() => 'Multiply by π.';
 
   @override
-  String stepDiameterFromCircumference(String circumference, String result) =>
-      'The circumference is π × the diameter, so the diameter is the circumference ÷ π: $circumference ÷ π = $result';
+  String stepDiameterFromCircumference() =>
+      'The circumference is π × the diameter, so the diameter is the circumference ÷ π.';
 
   @override
-  String stepHalveUnrounded(String diameter, String radius) =>
-      'The radius is half the diameter: $diameter ÷ 2 = $radius';
+  String stepSemicircleHalf() =>
+      'A semicircle is half a circle, so halve the area of the whole circle.';
 
   @override
-  String stepSemicircleHalf(String whole, String half) =>
-      'A semicircle is half a circle: $whole ÷ 2 = $half';
+  String stepCurvedEdge() =>
+      'The curved edge is half the circumference: π × the diameter ÷ 2.';
 
   @override
-  String stepCurvedEdge(String diameter, String result) =>
-      'The curved edge is half the circumference: π × $diameter ÷ 2 = $result';
+  String stepAddStraightEdge() =>
+      'Add the straight edge, which is the diameter.';
 
   @override
-  String stepAddStraightEdge(String curved, String diameter, String result) =>
-      'Add the straight edge, which is the diameter: $curved + $diameter = $result';
-
-  @override
-  String stepRoundToOneDecimalPlace(String value, String rounded) =>
-      'Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): $value ≈ $rounded';
+  String stepRoundToOneDecimalPlace() =>
+      'Round to 1 decimal place: look at the second decimal place, and round up if it is 5 or more.';
 
   @override
   String stepCircumferenceIs(String value) => 'So the circumference is $value.';
