@@ -705,18 +705,19 @@ sealed class MathsStrings {
   /// Square the radius.
   String stepSquareRadius();
 
-  /// Multiply by π on a calculator.
+  /// Multiply by π, giving its value (3.14159…) so a learner who forgot it
+  /// sees it.
   String stepTimesPi();
 
   /// The circumference is π × the diameter, so the diameter is the
-  /// circumference ÷ π.
+  /// circumference ÷ π, giving π's value as [stepTimesPi] does.
   String stepDiameterFromCircumference();
 
   /// A semicircle is half a circle, so halve the circle's area.
   String stepSemicircleHalf();
 
   /// The curved edge of a semicircle is half the circumference: π × the
-  /// diameter ÷ 2.
+  /// diameter ÷ 2, giving π's value as [stepTimesPi] does.
   String stepCurvedEdge();
 
   /// Add the straight edge, which is the diameter.
@@ -2055,11 +2056,12 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepSquareRadius() => 'Square the radius.';
 
   @override
-  String stepTimesPi() => 'Multiply by π.';
+  String stepTimesPi() =>
+      'Multiply by π, which is 3.14159… (use the π button on a calculator).';
 
   @override
   String stepDiameterFromCircumference() =>
-      'The circumference is π × the diameter, so the diameter is the circumference ÷ π.';
+      'The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).';
 
   @override
   String stepSemicircleHalf() =>
@@ -2067,7 +2069,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String stepCurvedEdge() =>
-      'The curved edge is half the circumference: π × the diameter ÷ 2.';
+      'The curved edge is half the circumference: π × the diameter ÷ 2 (π = 3.14159…).';
 
   @override
   String stepAddStraightEdge() =>

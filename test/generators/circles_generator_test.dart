@@ -242,6 +242,18 @@ void main() {
       expect(q.answer.matches('66.0 cm'), isTrue);
     });
 
+    test('every question that uses π gives its value in a step', () {
+      for (final d in [Difficulty.medium, Difficulty.hard]) {
+        for (final q in sample(Topic.circles, d, count: 300)) {
+          expect(
+            q.steps.where((s) => s.explanation.contains('3.14159…')),
+            hasLength(1),
+            reason: q.prompt,
+          );
+        }
+      }
+    });
+
     test('worked steps for a circumference from the radius', () {
       final q = sample(Topic.circles, Difficulty.medium, count: 300).firstWhere(
         (q) => q.metadata['given'] == 'radius' && q.metadata['value'] == 3,
@@ -252,7 +264,8 @@ void main() {
       ], [
         'The circumference is π × the diameter.',
         'The diameter is twice the radius.',
-        'Multiply by π.',
+        'Multiply by π, which is 3.14159… (use the π button on a '
+            'calculator).',
         'Round to 1 decimal place: look at the second decimal place, and '
             'round up if it is 5 or more.',
         'So the circumference is 18.8 $unit.',
@@ -283,7 +296,7 @@ void main() {
         for (final s in q.steps) s.explanation
       ], [
         'The circumference is π × the diameter, so the diameter is the '
-            'circumference ÷ π.',
+            'circumference ÷ π (π = 3.14159…).',
         'The radius is half the diameter.',
         'Round to 1 decimal place: look at the second decimal place, and '
             'round up if it is 5 or more.',
