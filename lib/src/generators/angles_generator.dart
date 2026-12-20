@@ -483,16 +483,16 @@ final class AnglesGenerator extends QuestionGenerator {
     }
   }
 
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   /// The [mistakes] for [question], ordered by [arrange]. Nearby angles
   /// are 10° steps (180° for interior angle sums, which are always
   /// multiples of 180°), below the largest the answer could be: 90° for a
   /// part of a right angle or a base angle of an isosceles triangle, 180°
   /// for other angles at a line, in a triangle or of a polygon, 360°
   /// around a point or in a quadrilateral.
-  /// Its candidates end with its own nearby values (D86).
-  @override
-  bool get suppliesNearbyValues => true;
-
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final detail = question.metadata['detail']! as String;
