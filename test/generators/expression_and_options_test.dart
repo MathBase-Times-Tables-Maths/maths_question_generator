@@ -129,6 +129,20 @@ void main() {
       expect(e.plain(en), '1,234.65 × (−0.5) = 7');
       expect(e.latex(en), '1{,}234.65 \\times (-0.5) = 7');
       expect(() => DecimalTerm(5, -2), throwsArgumentError);
+      final pi = Expr([
+        Op.pi,
+        Op.times,
+        8,
+        Op.equals,
+        DecimalTerm(25132, 3, continues: true),
+        Op.approx,
+        DecimalTerm(251, 1),
+      ]);
+      expect(pi.plain(const EnglishMathsStrings()), 'π × 8 = 25.132… ≈ 25.1');
+      expect(
+        pi.latex(const EnglishMathsStrings()),
+        r'\pi \times 8 = 25.132\ldots \approx 25.1',
+      );
     });
   });
 

@@ -197,15 +197,15 @@ void main() {
 
     test('known answers', () {
       String answer(String kind, String asks, String given, int value) {
-        final q = sample(
-          Topic.circles,
-          kind == 'radius_diameter'
-              ? Difficulty.easy
-              : kind == 'circumference'
-                  ? Difficulty.medium
-                  : Difficulty.hard,
-          count: 300,
-        ).firstWhere(
+        final d = kind == 'radius_diameter'
+            ? Difficulty.easy
+            : kind == 'circumference'
+                ? Difficulty.medium
+                : Difficulty.hard;
+        final q = [
+          for (var seed = 1; seed <= 40; seed++)
+            ...sample(Topic.circles, d, count: 100, seed: seed),
+        ].firstWhere(
           (q) =>
               _kind(q) == kind &&
               _asks(q) == asks &&
@@ -252,12 +252,20 @@ void main() {
       ], [
         'The circumference is π × the diameter.',
         'The diameter is twice the radius.',
-        'Multiply by π: π × 6 = 18.849…',
-        'Round to 1 decimal place by looking at the second decimal place '
-            '(5 or more rounds up): 18.849… ≈ 18.8',
+        'Multiply by π.',
+        'Round to 1 decimal place: look at the second decimal place, and '
+            'round up if it is 5 or more.',
         'So the circumference is 18.8 $unit.',
       ]);
-      expect(q.steps[1].expression, '3 × 2 = 6');
+      expect([
+        for (final s in q.steps) s.expression
+      ], [
+        null,
+        '3 × 2 = 6',
+        'π × 6 = 18.849…',
+        '18.849… ≈ 18.8',
+        null,
+      ]);
     });
 
     test('worked steps for a radius from the circumference', () {
@@ -275,11 +283,16 @@ void main() {
         for (final s in q.steps) s.explanation
       ], [
         'The circumference is π × the diameter, so the diameter is the '
-            'circumference ÷ π: 50 ÷ π = 15.915…',
-        'The radius is half the diameter: 15.915… ÷ 2 = 7.957…',
-        'Round to 1 decimal place by looking at the second decimal place '
-            '(5 or more rounds up): 7.957… ≈ 8.0',
+            'circumference ÷ π.',
+        'The radius is half the diameter.',
+        'Round to 1 decimal place: look at the second decimal place, and '
+            'round up if it is 5 or more.',
         'So the radius is 8.0 $unit.',
+      ]);
+      expect([for (final s in q.steps) s.expression].take(3), [
+        '50 ÷ π = 15.915…',
+        '15.915… ÷ 2 = 7.957…',
+        '7.957… ≈ 8.0',
       ]);
     });
 
@@ -290,11 +303,39 @@ void main() {
             _asks(q) == 'perimeter' &&
             q.metadata['value'] == 10,
       );
-      expect([for (final s in q.steps) s.explanation].take(2), [
-        'The curved edge is half the circumference: π × 10 ÷ 2 = 15.707…',
-        'Add the straight edge, which is the diameter: 15.707… + 10 = '
-            '25.707…',
+      expect([for (final s in q.steps) s.expression].take(2), [
+        'π × 10 ÷ 2 = 15.707…',
+        '15.707… + 10 = 25.707…',
       ]);
+    });
+
+    test('steps with π have LaTeX', () {
+      final q = sample(Topic.circles, Difficulty.medium, count: 300).firstWhere(
+        (q) => q.metadata['given'] == 'diameter' && q.metadata['value'] == 10,
+      );
+      final withLatex = MathsGenerator(
+        config: GeneratorConfig(seed: 2026, includeLatex: true),
+      ).fromId(q.id);
+      expect([
+        for (final s in withLatex.steps) s.latex
+      ], [
+        null,
+        r'\pi \times 10 = 31.415\ldots',
+        r'31.415\ldots \approx 31.4',
+        null,
+      ]);
+    });
+
+    test(
+        'hard questions are about a third each of area, from the '
+        'circumference and semicircles', () {
+      final kinds = <String, int>{};
+      for (final q in sample(Topic.circles, Difficulty.hard, count: 600)) {
+        kinds[_kind(q)] = (kinds[_kind(q)] ?? 0) + 1;
+      }
+      for (final kind in ['area', 'from_circumference', 'semicircle']) {
+        expect(kinds[kind], inInclusiveRange(150, 250), reason: kind);
+      }
     });
 
     test('prompts', () {
