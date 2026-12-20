@@ -296,7 +296,7 @@ void main() {
         for (final s in q.steps) s.explanation
       ], [
         'The circumference is π × the diameter, so the diameter is the '
-            'circumference ÷ π (π = 3.14159…).',
+            'circumference ÷ π (π is 3.14159…).',
         'The radius is half the diameter.',
         'Round to 1 decimal place: look at the second decimal place, and '
             'round up if it is 5 or more.',

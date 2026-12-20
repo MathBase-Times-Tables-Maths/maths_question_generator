@@ -2061,7 +2061,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String stepDiameterFromCircumference() =>
-      'The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).';
+      'The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).';
 
   @override
   String stepSemicircleHalf() =>
@@ -2069,7 +2069,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String stepCurvedEdge() =>
-      'The curved edge is half the circumference: π × the diameter ÷ 2 (π = 3.14159…).';
+      'The curved edge is half the circumference: π × the diameter ÷ 2 (π is 3.14159…).';
 
   @override
   String stepAddStraightEdge() =>

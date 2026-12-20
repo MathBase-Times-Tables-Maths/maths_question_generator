@@ -24837,7 +24837,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "79 ÷ π = 25.146…",
           "latex": "79 \\div \\pi = 25.146\\ldots"
         },
@@ -25096,7 +25096,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "74 ÷ π = 23.554…",
           "latex": "74 \\div \\pi = 23.554\\ldots"
         },
@@ -25151,7 +25151,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "79 ÷ π = 25.146…",
           "latex": "79 \\div \\pi = 25.146\\ldots"
         },
@@ -25410,7 +25410,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π = 3.14159…).",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "74 ÷ π = 23.554…",
           "latex": "74 \\div \\pi = 23.554\\ldots"
         },

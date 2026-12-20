@@ -12,7 +12,7 @@ choices are the same as in 0.7.0.
 
 - Circles: the worked steps now give π's value, so a learner who has
   forgotten it sees it: "Multiply by π, which is 3.14159… (use the π button
-  on a calculator).", and "(π = 3.14159…)" in the steps for a diameter
+  on a calculator).", and "(π is 3.14159…)" in the steps for a diameter
   from the circumference and for a semicircle's curved edge. Every circles
   question that uses π shows it once.
 
