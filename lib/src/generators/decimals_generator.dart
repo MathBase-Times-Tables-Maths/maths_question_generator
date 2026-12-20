@@ -380,6 +380,10 @@ final class DecimalsGenerator extends QuestionGenerator {
   /// Then off by one in the last decimal place, and last nearby values in
   /// the last decimal place that do not end in 0, which the engine would
   /// otherwise fill in. A sign error comes first for a negative answer.
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final (kind, (sa, da), (sb, db)) = _read(question);

@@ -353,6 +353,7 @@ final class MathsGenerator {
               (config.allowNegatives || generator.alwaysUsesNegatives) &&
                   generator.negativeAnswersPossible(question),
           allowZero: generator.zeroAnswersPossible(question),
+          ownNearbyValues: generator.suppliesNearbyValues,
           rng: distractorCtx.rng,
         ),
       );

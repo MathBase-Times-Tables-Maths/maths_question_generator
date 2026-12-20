@@ -196,4 +196,25 @@ void main() {
       expect(short, {10, null}, reason: 'never 0 minutes');
     });
   });
+
+  group('D86 whole-number mistakes', () {
+    test('exchangedTwice takes one ten too many', () {
+      expect(exchangedTwice(52, 17), 25);
+      expect(exchangedTwice(503, 128), 365);
+      expect(exchangedTwice(58, 17), isNull, reason: 'no exchange');
+      expect(exchangedTwice(12, 5), isNull, reason: 'answer below 10');
+      expect(exchangedTwice(17, 52), isNull);
+    });
+
+    test('remainderNotCarried drops each remainder', () {
+      expect(remainderNotCarried(96, 4), 21);
+      expect(remainderNotCarried(75, 5), 11, reason: '7 ÷ 5 = 1, 5 ÷ 5 = 1');
+      expect(remainderNotCarried(256, 8), isNull, reason: 'gives 0');
+      expect(remainderNotCarried(84, 4), isNull, reason: 'nothing carried');
+      expect(remainderNotCarried(36, 4), 1);
+      expect(remainderNotCarried(3, 4), isNull, reason: 'gives 0');
+      expect(remainderNotCarried(0, 4), isNull);
+      expect(remainderNotCarried(9, 1), isNull);
+    });
+  });
 }

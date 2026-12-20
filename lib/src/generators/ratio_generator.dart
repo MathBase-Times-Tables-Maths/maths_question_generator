@@ -408,6 +408,10 @@ final class RatioGenerator extends QuestionGenerator {
   ///   whole; every choice is between 0 and 1.
   ///
   /// Money questions then add nearby whole-pound amounts.
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final parts = _parts(question);

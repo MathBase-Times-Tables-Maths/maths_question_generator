@@ -5,6 +5,30 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+The correct answer no longer gives itself away by its place among the
+choices. Breaking: the wrong choices change for every topic and seed; the
+questions, correct answers and worked steps are the same as in 0.5.0.
+
+- Each question now picks at random how many wrong answers go below the
+  answer and how many above (D86), so when the choices are sorted the
+  answer is equally likely to be in any place. Before, each topic listed
+  its mistakes in a fixed order, and in multiplication the answer was the
+  third-smallest of four choices almost every time. When a topic has no
+  real mistake on one side, that side gets nearby values instead.
+- New `QuestionGenerator.suppliesNearbyValues` (default `false`). A
+  generator whose candidates end with its own nearby values sets it, and
+  the engine then never adds its generic ±1 values. Decimals, ratio and
+  angles set it.
+- New mistakes, so more wrong answers stay real mistakes on both sides:
+  - subtraction: exchanged twice (63 − 27 → 26);
+  - division: remainder not carried (75 ÷ 5 → 11);
+  - percentages of an amount: stopped at 10% or 1% (30% of 60 → 6);
+  - order of operations: multiplication before division and addition
+    before subtraction (12 ÷ 2 × 3 → 2), and stopped one step early (the
+    value before the last operation).
+
 ## 0.5.0
 
 Two new topics, area and perimeter and angles, and exact matching for

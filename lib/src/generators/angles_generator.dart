@@ -489,6 +489,10 @@ final class AnglesGenerator extends QuestionGenerator {
   /// part of a right angle or a base angle of an isosceles triangle, 180°
   /// for other angles at a line, in a triangle or of a polygon, 360°
   /// around a point or in a quadrilateral.
+  /// Its candidates end with its own nearby values (D86).
+  @override
+  bool get suppliesNearbyValues => true;
+
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final detail = question.metadata['detail']! as String;
@@ -512,22 +516,18 @@ final class AnglesGenerator extends QuestionGenerator {
     ];
   }
 
-  /// Orders [mistakes] (the most instructive first) and nearby angles so
-  /// that the answer's place among the sorted choices is spread evenly
-  /// (D83). Angle mistakes mostly land above the answer (360° for 180°),
-  /// so on their own they would make the answer the smallest choice.
+  /// Orders [mistakes] (the most instructive first, the rest in a seeded
+  /// order) and nearby angles for the pipeline, which spreads the answer's
+  /// place among the sorted choices by taking the earliest values on each
+  /// side (D86). Angle mistakes mostly land above the answer (360° for
+  /// 180°), so the side below usually needs nearby angles.
   ///
-  /// A seeded share of the choices, 0, 1/3, 2/3 or all of them, goes below
-  /// the answer, whatever the number of choices (weighted towards fewer): the slots follow a
-  /// repeating pattern of three from a seeded starting point, each slot
-  /// taking the next mistake on its
-  /// side, or a nearby angle when that side has no mistakes left. Nearby
-  /// angles are a multiple of [step] away (so they keep the answer's last
-  /// digit), odd multiples on one side and even ones on the other (so no
-  /// two are mirror images around the answer), positive and below [limit]
-  /// when given. Everything left over follows, then every step and half
-  /// step either side, so the pipeline always has enough. Values that are not positive, or equal to [answer], are left
-  /// out.
+  /// Nearby angles are a multiple of [step] away (so they keep the answer's
+  /// last digit), odd multiples on one side and even ones on the other (so
+  /// no two are mirror images around the answer), positive and below
+  /// [limit] when given, alternating below and above. Every step and half
+  /// step either side follows, so the pipeline always has enough. Values
+  /// that are not positive, or equal to [answer], are left out.
   @visibleForTesting
   static List<int> arrange(
     List<int> mistakes,
@@ -536,58 +536,21 @@ final class AnglesGenerator extends QuestionGenerator {
     int step = 10,
     int? limit,
   }) {
+    bool fits(int v) => v > 0 && v != answer && (limit == null || v < limit);
     final usable = [
       for (final v in mistakes)
         if (v > 0 && v != answer) v,
     ];
-    final first = usable.isEmpty ? null : usable.first;
     final rest = usable.skip(1).toList();
     rng.shuffle(rest);
-    final ordered = [if (first != null) first, ...rest];
     final oddBelow = rng.nextBool();
-    final below = [
-      ...ordered.where((v) => v < answer),
-      for (var k = 1; k <= 11; k++)
-        if (k.isOdd == oddBelow && answer - step * k > 0) answer - step * k,
-    ];
-    final above = [
-      ...ordered.where((v) => v > answer),
+    final nearby = <int>[
       for (var k = 1; k <= 12; k++)
-        if (k.isOdd != oddBelow && (limit == null || answer + step * k < limit))
-          answer + step * k,
-    ];
-    // Thirds of the choices below the answer: 0 (25% of the time), 1/3
-    // (30%), 2/3 (25%) or all (20%). Slightly weighted towards fewer,
-    // because most mistakes land above the answer and every choice below
-    // it beyond the mistakes there has to be a nearby angle, while keeping
-    // the first choice below the answer close to half the time.
-    final draw = rng.nextInt(20);
-    final share = draw < 5
-        ? 0
-        : draw < 11
-            ? 1
-            : draw < 16
-                ? 2
-                : 3;
-    // A seeded phase, so that the first choice (all an app showing one
-    // wrong answer uses) is below the answer share / 3 of the time, not
-    // only when every choice is.
-    final phase = rng.nextInt(3);
-    final result = <int>[];
-    var b = 0, a = 0;
-    for (var slot = 0; slot < 12; slot++) {
-      final t = slot + phase;
-      final wantBelow = (t + 1) * share ~/ 3 > t * share ~/ 3;
-      if (b < below.length && (wantBelow || a >= above.length)) {
-        result.add(below[b++]);
-      } else if (a < above.length) {
-        result.add(above[a++]);
-      }
-    }
+        if (k.isOdd == oddBelow) answer - step * k else answer + step * k,
+    ].where(fits).toList();
     // A last resort for many choices in a narrow range (a part of a right
     // angle): every step, then every half step, either side. The pipeline
     // drops any that mirror an earlier choice.
-    bool fits(int v) => v > 0 && (limit == null || v < limit);
     final fallback = [
       for (final size in [step, step ~/ 2])
         for (var k = 1; k <= 18; k++) ...[
@@ -596,11 +559,11 @@ final class AnglesGenerator extends QuestionGenerator {
         ],
     ];
     return {
-      ...result,
-      ...below.skip(b),
-      ...above.skip(a),
+      ...usable.take(1),
+      ...rest,
+      ...nearby,
       ...fallback,
-    }.where((v) => v != answer).toList();
+    }.toList();
   }
 
   @override
