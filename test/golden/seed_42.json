@@ -24240,7 +24240,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 13 = 40.840…",
           "latex": "\\pi \\times 13 = 40.840\\ldots"
         },
@@ -24303,7 +24303,7 @@
           "latex": "9 \\times 2 = 18"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 18 = 56.548…",
           "latex": "\\pi \\times 18 = 56.548\\ldots"
         },
@@ -24361,7 +24361,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 14 = 43.982…",
           "latex": "\\pi \\times 14 = 43.982\\ldots"
         },
@@ -24419,7 +24419,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 16 = 50.265…",
           "latex": "\\pi \\times 16 = 50.265\\ldots"
         },
@@ -24482,7 +24482,7 @@
           "latex": "6 \\times 2 = 12"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 12 = 37.699…",
           "latex": "\\pi \\times 12 = 37.699\\ldots"
         },
@@ -24540,7 +24540,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 13 = 40.840…",
           "latex": "\\pi \\times 13 = 40.840\\ldots"
         },
@@ -24603,7 +24603,7 @@
           "latex": "9 \\times 2 = 18"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 18 = 56.548…",
           "latex": "\\pi \\times 18 = 56.548\\ldots"
         },
@@ -24661,7 +24661,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 14 = 43.982…",
           "latex": "\\pi \\times 14 = 43.982\\ldots"
         },
@@ -24719,7 +24719,7 @@
           "explanation": "The circumference is π × the diameter."
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 16 = 50.265…",
           "latex": "\\pi \\times 16 = 50.265\\ldots"
         },
@@ -24782,7 +24782,7 @@
           "latex": "6 \\times 2 = 12"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 12 = 37.699…",
           "latex": "\\pi \\times 12 = 37.699\\ldots"
         },
@@ -24837,7 +24837,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "79 ÷ π = 25.146…",
           "latex": "79 \\div \\pi = 25.146\\ldots"
         },
@@ -24905,7 +24905,7 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 100 = 314.159…",
           "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
@@ -24973,7 +24973,7 @@
           "latex": "12 \\times 12 = 144"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 144 = 452.389…",
           "latex": "\\pi \\times 144 = 452.389\\ldots"
         },
@@ -25041,7 +25041,7 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 100 = 314.159…",
           "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
@@ -25096,7 +25096,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "74 ÷ π = 23.554…",
           "latex": "74 \\div \\pi = 23.554\\ldots"
         },
@@ -25151,7 +25151,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "79 ÷ π = 25.146…",
           "latex": "79 \\div \\pi = 25.146\\ldots"
         },
@@ -25219,7 +25219,7 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 100 = 314.159…",
           "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
@@ -25287,7 +25287,7 @@
           "latex": "12 \\times 12 = 144"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 144 = 452.389…",
           "latex": "\\pi \\times 144 = 452.389\\ldots"
         },
@@ -25355,7 +25355,7 @@
           "latex": "10 \\times 10 = 100"
         },
         {
-          "explanation": "Multiply by π.",
+          "explanation": "Multiply by π, which is 3.14159… (use the π button on a calculator).",
           "expression": "π × 100 = 314.159…",
           "latex": "\\pi \\times 100 = 314.159\\ldots"
         },
@@ -25410,7 +25410,7 @@
       },
       "steps": [
         {
-          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π.",
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).",
           "expression": "74 ÷ π = 23.554…",
           "latex": "74 \\div \\pi = 23.554\\ldots"
         },

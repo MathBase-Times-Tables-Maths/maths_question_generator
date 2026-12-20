@@ -5,6 +5,17 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+Breaking (the worked steps for a seed change): the questions, answers and
+choices are the same as in 0.7.0.
+
+- Circles: the worked steps now give π's value, so a learner who has
+  forgotten it sees it: "Multiply by π, which is 3.14159… (use the π button
+  on a calculator).", and "(π is 3.14159…)" in the steps for a diameter
+  from the circumference and for a semicircle's curved edge. Every circles
+  question that uses π shows it once.
+
 ## 0.7.0
 
 A new topic, circles. Breaking for exhaustive `switch`es over `Topic` (one
