@@ -677,6 +677,78 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeAreaAndPerimeter(difficulty));
 
   @override
+  String promptRadiusOrDiameter(String given, {required bool givenRadius}) =>
+      _w(super.promptRadiusOrDiameter(given, givenRadius: givenRadius));
+
+  @override
+  String promptCircumference(String given, {required bool givenRadius}) =>
+      _w(super.promptCircumference(given, givenRadius: givenRadius));
+
+  @override
+  String promptCircleArea(String given, {required bool givenRadius}) =>
+      _w(super.promptCircleArea(given, givenRadius: givenRadius));
+
+  @override
+  String promptFromCircumference(String circumference,
+          {required bool askRadius}) =>
+      _w(super.promptFromCircumference(circumference, askRadius: askRadius));
+
+  @override
+  String promptSemicircle(String diameter, {required bool area}) =>
+      _w(super.promptSemicircle(diameter, area: area));
+
+  @override
+  String unroundedValue(String digits) => _w(super.unroundedValue(digits));
+
+  @override
+  String stepDiameterFromRadius() => _w(super.stepDiameterFromRadius());
+
+  @override
+  String stepRadiusFromDiameter() => _w(super.stepRadiusFromDiameter());
+
+  @override
+  String stepCircumferenceFormula() => _w(super.stepCircumferenceFormula());
+
+  @override
+  String stepCircleAreaFormula() => _w(super.stepCircleAreaFormula());
+
+  @override
+  String stepSquareRadius() => _w(super.stepSquareRadius());
+
+  @override
+  String stepTimesPi() => _w(super.stepTimesPi());
+
+  @override
+  String stepDiameterFromCircumference() =>
+      _w(super.stepDiameterFromCircumference());
+
+  @override
+  String stepSemicircleHalf() => _w(super.stepSemicircleHalf());
+
+  @override
+  String stepCurvedEdge() => _w(super.stepCurvedEdge());
+
+  @override
+  String stepAddStraightEdge() => _w(super.stepAddStraightEdge());
+
+  @override
+  String stepRoundToOneDecimalPlace() => _w(super.stepRoundToOneDecimalPlace());
+
+  @override
+  String stepCircumferenceIs(String value) =>
+      _w(super.stepCircumferenceIs(value));
+
+  @override
+  String stepDiameterIs(String value) => _w(super.stepDiameterIs(value));
+
+  @override
+  String stepRadiusIs(String value) => _w(super.stepRadiusIs(value));
+
+  @override
+  String describeCircles(Difficulty difficulty) =>
+      _w(super.describeCircles(difficulty));
+
+  @override
   String regularPolygon(int sides) => _w(super.regularPolygon(sides));
 
   @override

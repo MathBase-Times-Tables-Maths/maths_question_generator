@@ -5,6 +5,27 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.7.0
+
+A new topic, circles. Breaking for exhaustive `switch`es over `Topic` (one
+new value); the questions for every existing topic and seed are the same
+as in 0.6.0.
+
+- New topic: **circles** (`Topic.circles`, `CirclesGenerator`, D87).
+  Easy: the diameter from the radius or the radius from the diameter.
+  Medium: the circumference from the radius or diameter. Hard: the area
+  of a circle, the radius or diameter from the circumference, and the
+  area or perimeter of a semicircle. Medium and hard answers use the
+  calculator's π, rounded to 1 decimal place (`78.5 cm²`), and typed
+  answers must match to 1 decimal place. π and rounding use integers
+  only, so answers are the same on every platform. Wrong answers come
+  from real mistakes such as mixing up the radius and diameter, using
+  the wrong formula, cutting off instead of rounding and forgetting the
+  straight edge of a semicircle.
+- `MathsStrings` gains `describeCircles`, five circle prompts,
+  `unroundedValue` and the circle steps (`stepTimesPi`,
+  `stepRoundToOneDecimalPlace` and others).
+
 ## 0.6.0
 
 The correct answer no longer gives itself away by its place among the

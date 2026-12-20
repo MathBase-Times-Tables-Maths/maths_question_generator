@@ -27,7 +27,13 @@ enum Op {
   open('(', '('),
 
   /// A closing bracket.
-  close(')', ')');
+  close(')', ')'),
+
+  /// π.
+  pi('π', r'\pi'),
+
+  /// Approximately equals, after rounding.
+  approx('≈', r'\approx');
 
   const Op(this.plain, this.latex);
 
@@ -120,10 +126,11 @@ final class PowerTerm {
 /// 10^[decimalPlaces] so no `double` is involved (for example an amount of
 /// money in pounds, `4.35`).
 final class DecimalTerm {
-  /// Creates the decimal [scaledValue] / 10^[decimalPlaces].
+  /// Creates the decimal [scaledValue] / 10^[decimalPlaces], followed by
+  /// "…" when it [continues] (a value cut off, such as π × 8 = 25.132…).
   ///
   /// Throws an [ArgumentError] if [decimalPlaces] is negative.
-  DecimalTerm(this.scaledValue, this.decimalPlaces) {
+  DecimalTerm(this.scaledValue, this.decimalPlaces, {this.continues = false}) {
     if (decimalPlaces < 0) {
       throw ArgumentError.value(decimalPlaces, 'decimalPlaces', 'must be >= 0');
     }
@@ -134,6 +141,9 @@ final class DecimalTerm {
 
   /// The number of digits after the decimal point.
   final int decimalPlaces;
+
+  /// Whether more digits follow, shown as "…".
+  final bool continues;
 }
 
 /// An amount of money inside an [Expr], in [minorUnits] of [currency]:
@@ -238,7 +248,10 @@ final class Expr {
           f.denominator,
           mixed: f.mixed,
         ),
-        decimal: (x) => strings.formatDecimal(x.scaledValue, x.decimalPlaces),
+        decimal: (x) {
+          final text = strings.formatDecimal(x.scaledValue, x.decimalPlaces);
+          return x.continues ? strings.unroundedValue(text) : text;
+        },
         term: (t) => strings.formatTerm(t.coefficient, t.variable),
         power: (p) => strings.formatPower(
           p.base < 0
@@ -260,7 +273,8 @@ final class Expr {
         qr: (q, r) => '${_latexNumber(q)} '
             '\\text{ ${strings.remainderWord} } ${_latexNumber(r)}',
         fraction: (f) => f._latex(),
-        decimal: _latexDecimal,
+        decimal: (x) =>
+            x.continues ? '${_latexDecimal(x)}\\ldots' : _latexDecimal(x),
         term: (t) => switch (t.coefficient) {
           1 => t.variable,
           -1 => '-${t.variable}',

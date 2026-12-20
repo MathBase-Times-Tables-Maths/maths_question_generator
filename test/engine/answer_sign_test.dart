@@ -70,6 +70,7 @@ void main() {
                 Topic.ratio,
                 Topic.areaAndPerimeter,
                 Topic.angles,
+                Topic.circles,
               ].contains(g.topic),
             );
           }
