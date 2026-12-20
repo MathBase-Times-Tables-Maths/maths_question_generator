@@ -23762,6 +23762,1570 @@
           21
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:0",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 17 m. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 34,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "17 × 2 = 34",
+          "latex": "17 \\times 2 = 34"
+        },
+        {
+          "explanation": "So the diameter is 34 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 37,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 36,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 17,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:1",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a diameter of 38 m. What is its radius?",
+      "answer": {
+        "type": "integer",
+        "value": 19,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The radius is half the diameter.",
+          "expression": "38 ÷ 2 = 19",
+          "latex": "38 \\div 2 = 19"
+        },
+        {
+          "explanation": "So the radius is 19 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 17,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "radius",
+        "given": "diameter",
+        "value": 38,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:2",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 4 cm. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 8,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "4 × 2 = 8",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "explanation": "So the diameter is 8 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 4,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:3",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 20 cm. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "20 × 2 = 40",
+          "latex": "20 \\times 2 = 40"
+        },
+        {
+          "explanation": "So the diameter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 39,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 20,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:4",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a diameter of 8 m. What is its radius?",
+      "answer": {
+        "type": "integer",
+        "value": 4,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The radius is half the diameter.",
+          "expression": "8 ÷ 2 = 4",
+          "latex": "8 \\div 2 = 4"
+        },
+        {
+          "explanation": "So the radius is 4 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "radius",
+        "given": "diameter",
+        "value": 8,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:0:neg",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 17 m. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 34,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "17 × 2 = 34",
+          "latex": "17 \\times 2 = 34"
+        },
+        {
+          "explanation": "So the diameter is 34 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 37,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 35,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 36,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 17,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:1:neg",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a diameter of 38 m. What is its radius?",
+      "answer": {
+        "type": "integer",
+        "value": 19,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The radius is half the diameter.",
+          "expression": "38 ÷ 2 = 19",
+          "latex": "38 \\div 2 = 19"
+        },
+        {
+          "explanation": "So the radius is 19 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 76,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 17,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 18,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "radius",
+        "given": "diameter",
+        "value": 38,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:2:neg",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 4 cm. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 8,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "4 × 2 = 8",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "explanation": "So the diameter is 8 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 4,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:3:neg",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a radius of 20 cm. What is its diameter?",
+      "answer": {
+        "type": "integer",
+        "value": 40,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "20 × 2 = 40",
+          "latex": "20 \\times 2 = 40"
+        },
+        {
+          "explanation": "So the diameter is 40 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 10,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 20,
+          "unit": "cm"
+        },
+        {
+          "type": "integer",
+          "value": 39,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "diameter",
+        "given": "radius",
+        "value": 20,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:easy:4:neg",
+      "topicId": "circles",
+      "difficulty": "easy",
+      "prompt": "A circle has a diameter of 8 m. What is its radius?",
+      "answer": {
+        "type": "integer",
+        "value": 4,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The radius is half the diameter.",
+          "expression": "8 ÷ 2 = 4",
+          "latex": "8 \\div 2 = 4"
+        },
+        {
+          "explanation": "So the radius is 4 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "unit": "m"
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "radius_diameter",
+        "asks": "radius",
+        "given": "diameter",
+        "value": 8,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:0",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 13 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 408,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 13 = 40.840…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 40.840… ≈ 40.8"
+        },
+        {
+          "explanation": "So the circumference is 40.8 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 390,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 406,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 398,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 13,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:1",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a radius of 9 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 565,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "9 × 2 = 18",
+          "latex": "9 \\times 2 = 18"
+        },
+        {
+          "explanation": "Multiply by π: π × 18 = 56.548…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 56.548… ≈ 56.5"
+        },
+        {
+          "explanation": "So the circumference is 56.5 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 283,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2545,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 570,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "radius",
+        "value": 9,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:2",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 14 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 440,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 14 = 43.982…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 43.982… ≈ 44.0"
+        },
+        {
+          "explanation": "So the circumference is 44.0 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 880,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1539,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 450,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 14,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:3",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 16 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 503,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 16 = 50.265…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 50.265… ≈ 50.3"
+        },
+        {
+          "explanation": "So the circumference is 50.3 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 502,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 500,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 480,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 16,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:4",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a radius of 6 m. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 377,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "6 × 2 = 12",
+          "latex": "6 \\times 2 = 12"
+        },
+        {
+          "explanation": "Multiply by π: π × 12 = 37.699…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 37.699… ≈ 37.7"
+        },
+        {
+          "explanation": "So the circumference is 37.7 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 188,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1131,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 376,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "radius",
+        "value": 6,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:0:neg",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 13 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 408,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 13 = 40.840…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 40.840… ≈ 40.8"
+        },
+        {
+          "explanation": "So the circumference is 40.8 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 390,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 406,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 398,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 13,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:1:neg",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a radius of 9 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 565,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "9 × 2 = 18",
+          "latex": "9 \\times 2 = 18"
+        },
+        {
+          "explanation": "Multiply by π: π × 18 = 56.548…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 56.548… ≈ 56.5"
+        },
+        {
+          "explanation": "So the circumference is 56.5 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 283,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2545,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 570,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "radius",
+        "value": 9,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:2:neg",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 14 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 440,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 14 = 43.982…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 43.982… ≈ 44.0"
+        },
+        {
+          "explanation": "So the circumference is 44.0 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 880,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1539,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 450,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 14,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:3:neg",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a diameter of 16 cm. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 503,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "Multiply by π: π × 16 = 50.265…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 50.265… ≈ 50.3"
+        },
+        {
+          "explanation": "So the circumference is 50.3 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 502,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 500,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 480,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "diameter",
+        "value": 16,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:medium:4:neg",
+      "topicId": "circles",
+      "difficulty": "medium",
+      "prompt": "A circle has a radius of 6 m. What is its circumference? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 377,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter."
+        },
+        {
+          "explanation": "The diameter is twice the radius.",
+          "expression": "6 × 2 = 12",
+          "latex": "6 \\times 2 = 12"
+        },
+        {
+          "explanation": "Multiply by π: π × 12 = 37.699…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 37.699… ≈ 37.7"
+        },
+        {
+          "explanation": "So the circumference is 37.7 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 188,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 1131,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 376,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "circumference",
+        "asks": "circumference",
+        "given": "radius",
+        "value": 6,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:0",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 8 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 206,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 8 ÷ 2 = 12.566…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 12.566… + 8 = 20.566…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 20.566… ≈ 20.6"
+        },
+        {
+          "explanation": "So the perimeter is 20.6 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 126,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 331,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 205,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 8,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:1",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A circle has a radius of 10 cm. What is its area? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 3142,
+        "decimalPlaces": 1,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
+        },
+        {
+          "explanation": "Square the radius.",
+          "expression": "10 × 10 = 100",
+          "latex": "10 \\times 10 = 100"
+        },
+        {
+          "explanation": "Multiply by π: π × 100 = 314.159…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 314.159… ≈ 314.2"
+        },
+        {
+          "explanation": "So the area is 314.2 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 785,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 628,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 9870,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "area",
+        "asks": "area",
+        "given": "radius",
+        "value": 10,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:2",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A circle has a circumference of 68 cm. What is its diameter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 216,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π: 68 ÷ π = 21.645…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 21.645… ≈ 21.6"
+        },
+        {
+          "explanation": "So the diameter is 21.6 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 108,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2136,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 220,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "from_circumference",
+        "asks": "diameter",
+        "given": "circumference",
+        "value": 68,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:3",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 10 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 257,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 10 ÷ 2 = 15.707…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 15.707… + 10 = 25.707…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 25.707… ≈ 25.7"
+        },
+        {
+          "explanation": "So the perimeter is 25.7 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 157,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 414,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 314,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 10,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:4",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 18 cm. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 463,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 18 ÷ 2 = 28.274…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 28.274… + 18 = 46.274…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 46.274… ≈ 46.3"
+        },
+        {
+          "explanation": "So the perimeter is 46.3 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 283,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 745,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 462,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 18,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:0:neg",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 8 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 206,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 8 ÷ 2 = 12.566…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 12.566… + 8 = 20.566…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 20.566… ≈ 20.6"
+        },
+        {
+          "explanation": "So the perimeter is 20.6 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 126,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 331,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 205,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 8,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:1:neg",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A circle has a radius of 10 cm. What is its area? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 3142,
+        "decimalPlaces": 1,
+        "unit": "cm²"
+      },
+      "steps": [
+        {
+          "explanation": "The area of a circle is π × the radius × the radius (πr²)."
+        },
+        {
+          "explanation": "Square the radius.",
+          "expression": "10 × 10 = 100",
+          "latex": "10 \\times 10 = 100"
+        },
+        {
+          "explanation": "Multiply by π: π × 100 = 314.159…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 314.159… ≈ 314.2"
+        },
+        {
+          "explanation": "So the area is 314.2 cm²."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 785,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 628,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 9870,
+          "decimalPlaces": 1,
+          "unit": "cm²"
+        }
+      ],
+      "metadata": {
+        "kind": "area",
+        "asks": "area",
+        "given": "radius",
+        "value": 10,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:2:neg",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A circle has a circumference of 68 cm. What is its diameter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 216,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The circumference is π × the diameter, so the diameter is the circumference ÷ π: 68 ÷ π = 21.645…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 21.645… ≈ 21.6"
+        },
+        {
+          "explanation": "So the diameter is 21.6 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 108,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 2136,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 220,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "from_circumference",
+        "asks": "diameter",
+        "given": "circumference",
+        "value": 68,
+        "unit": "cm"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:3:neg",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 10 m. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 257,
+        "decimalPlaces": 1,
+        "unit": "m"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 10 ÷ 2 = 15.707…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 15.707… + 10 = 25.707…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 25.707… ≈ 25.7"
+        },
+        {
+          "explanation": "So the perimeter is 25.7 m."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 157,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 414,
+          "decimalPlaces": 1,
+          "unit": "m"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 314,
+          "decimalPlaces": 1,
+          "unit": "m"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 10,
+        "unit": "m"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:circles:hard:4:neg",
+      "topicId": "circles",
+      "difficulty": "hard",
+      "prompt": "A semicircle has a diameter of 18 cm. What is its perimeter? Give your answer to 1 decimal place.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 463,
+        "decimalPlaces": 1,
+        "unit": "cm"
+      },
+      "steps": [
+        {
+          "explanation": "The curved edge is half the circumference: π × 18 ÷ 2 = 28.274…"
+        },
+        {
+          "explanation": "Add the straight edge, which is the diameter: 28.274… + 18 = 46.274…"
+        },
+        {
+          "explanation": "Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): 46.274… ≈ 46.3"
+        },
+        {
+          "explanation": "So the perimeter is 46.3 cm."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 283,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 745,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 462,
+          "decimalPlaces": 1,
+          "unit": "cm"
+        }
+      ],
+      "metadata": {
+        "kind": "semicircle",
+        "asks": "perimeter",
+        "given": "diameter",
+        "value": 18,
+        "unit": "cm"
+      }
     }
   ]
 }

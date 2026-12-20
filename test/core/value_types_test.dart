@@ -137,6 +137,7 @@ void main() {
         Topic.ratio: 'ratio',
         Topic.areaAndPerimeter: 'area_and_perimeter',
         Topic.angles: 'angles',
+        Topic.circles: 'circles',
       });
     });
 

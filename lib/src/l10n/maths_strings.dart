@@ -666,6 +666,79 @@ sealed class MathsStrings {
   /// Describes the area and perimeter questions at [difficulty].
   String describeAreaAndPerimeter(Difficulty difficulty);
 
+  /// Asks for the diameter of a circle with a radius of [given] or, when
+  /// [givenRadius] is false, the radius of one with a diameter of [given].
+  String promptRadiusOrDiameter(String given, {required bool givenRadius});
+
+  /// Asks for the circumference, to 1 decimal place, of a circle with a
+  /// radius (or, when [givenRadius] is false, a diameter) of [given].
+  String promptCircumference(String given, {required bool givenRadius});
+
+  /// Asks for the area, to 1 decimal place, of a circle with a radius (or,
+  /// when [givenRadius] is false, a diameter) of [given].
+  String promptCircleArea(String given, {required bool givenRadius});
+
+  /// Asks for the diameter (or, when [askRadius] is true, the radius), to 1
+  /// decimal place, of a circle with this [circumference].
+  String promptFromCircumference(String circumference,
+      {required bool askRadius});
+
+  /// Asks for the area (or, when [area] is false, the perimeter), to 1
+  /// decimal place, of a semicircle with this [diameter].
+  String promptSemicircle(String diameter, {required bool area});
+
+  /// A value that goes on after [digits], for example "31.415…".
+  String unroundedValue(String digits);
+
+  /// The diameter is twice the radius.
+  String stepDiameterFromRadius();
+
+  /// The radius is half the diameter.
+  String stepRadiusFromDiameter();
+
+  /// The circumference is π × the diameter.
+  String stepCircumferenceFormula();
+
+  /// The area of a circle is π × the radius².
+  String stepCircleAreaFormula();
+
+  /// Square the radius.
+  String stepSquareRadius();
+
+  /// Multiply [value] by π on a calculator: [result].
+  String stepTimesPi(String value, String result);
+
+  /// The diameter is the [circumference] ÷ π, which is [result].
+  String stepDiameterFromCircumference(String circumference, String result);
+
+  /// The radius is half the [diameter]: [radius].
+  String stepHalveUnrounded(String diameter, String radius);
+
+  /// A semicircle is half a circle: half of [whole] is [half].
+  String stepSemicircleHalf(String whole, String half);
+
+  /// The curved edge of a semicircle with this [diameter] is half the
+  /// circumference: [result].
+  String stepCurvedEdge(String diameter, String result);
+
+  /// Add the straight edge, the [diameter], to the [curved] edge: [result].
+  String stepAddStraightEdge(String curved, String diameter, String result);
+
+  /// Round [value] to 1 decimal place, giving [rounded].
+  String stepRoundToOneDecimalPlace(String value, String rounded);
+
+  /// The closing step: the circumference is [value].
+  String stepCircumferenceIs(String value);
+
+  /// The closing step: the diameter is [value].
+  String stepDiameterIs(String value);
+
+  /// The closing step: the radius is [value].
+  String stepRadiusIs(String value);
+
+  /// Describes the circle questions at [difficulty].
+  String describeCircles(Difficulty difficulty);
+
   /// Names a regular polygon with [sides] sides, with its article, for
   /// example "a regular hexagon", "an equilateral triangle" or "a square".
   String regularPolygon(int sides);
@@ -1944,6 +2017,93 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepAreaIs(String value) => 'So the area is $value.';
 
   @override
+  String promptRadiusOrDiameter(String given, {required bool givenRadius}) =>
+      'A circle has a ${givenRadius ? 'radius' : 'diameter'} of $given. What is its ${givenRadius ? 'diameter' : 'radius'}?';
+
+  @override
+  String promptCircumference(String given, {required bool givenRadius}) =>
+      'A circle has a ${givenRadius ? 'radius' : 'diameter'} of $given. What is its circumference? Give your answer to 1 decimal place.';
+
+  @override
+  String promptCircleArea(String given, {required bool givenRadius}) =>
+      'A circle has a ${givenRadius ? 'radius' : 'diameter'} of $given. What is its area? Give your answer to 1 decimal place.';
+
+  @override
+  String promptFromCircumference(String circumference,
+          {required bool askRadius}) =>
+      'A circle has a circumference of $circumference. What is its ${askRadius ? 'radius' : 'diameter'}? Give your answer to 1 decimal place.';
+
+  @override
+  String promptSemicircle(String diameter, {required bool area}) =>
+      'A semicircle has a diameter of $diameter. What is its ${area ? 'area' : 'perimeter'}? Give your answer to 1 decimal place.';
+
+  @override
+  String unroundedValue(String digits) => '$digits…';
+
+  @override
+  String stepDiameterFromRadius() => 'The diameter is twice the radius.';
+
+  @override
+  String stepRadiusFromDiameter() => 'The radius is half the diameter.';
+
+  @override
+  String stepCircumferenceFormula() => 'The circumference is π × the diameter.';
+
+  @override
+  String stepCircleAreaFormula() =>
+      'The area of a circle is π × the radius × the radius (πr²).';
+
+  @override
+  String stepSquareRadius() => 'Square the radius.';
+
+  @override
+  String stepTimesPi(String value, String result) =>
+      'Multiply by π: π × $value = $result';
+
+  @override
+  String stepDiameterFromCircumference(String circumference, String result) =>
+      'The circumference is π × the diameter, so the diameter is the circumference ÷ π: $circumference ÷ π = $result';
+
+  @override
+  String stepHalveUnrounded(String diameter, String radius) =>
+      'The radius is half the diameter: $diameter ÷ 2 = $radius';
+
+  @override
+  String stepSemicircleHalf(String whole, String half) =>
+      'A semicircle is half a circle: $whole ÷ 2 = $half';
+
+  @override
+  String stepCurvedEdge(String diameter, String result) =>
+      'The curved edge is half the circumference: π × $diameter ÷ 2 = $result';
+
+  @override
+  String stepAddStraightEdge(String curved, String diameter, String result) =>
+      'Add the straight edge, which is the diameter: $curved + $diameter = $result';
+
+  @override
+  String stepRoundToOneDecimalPlace(String value, String rounded) =>
+      'Round to 1 decimal place by looking at the second decimal place (5 or more rounds up): $value ≈ $rounded';
+
+  @override
+  String stepCircumferenceIs(String value) => 'So the circumference is $value.';
+
+  @override
+  String stepDiameterIs(String value) => 'So the diameter is $value.';
+
+  @override
+  String stepRadiusIs(String value) => 'So the radius is $value.';
+
+  @override
+  String describeCircles(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'The diameter from the radius, or the radius from the diameter.',
+        Difficulty.medium =>
+          'The circumference from the radius or diameter, to 1 decimal place.',
+        Difficulty.hard => 'The area of a circle, the radius or diameter from '
+            'the circumference, and the area or perimeter of a semicircle.',
+      };
+
+  @override
   String stepPerimeterIs(String value) => 'So the perimeter is $value.';
 
   @override
@@ -2454,6 +2614,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'ratio' => 'Ratio',
         'area_and_perimeter' => 'Area and perimeter',
         'angles' => 'Angles',
+        'circles' => 'Circles',
         _ => topicId,
       };
 
