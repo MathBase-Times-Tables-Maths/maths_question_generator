@@ -79,7 +79,11 @@ enum Topic implements TopicKey {
 
   /// Missing angles on lines, around points, in triangles, quadrilaterals
   /// and polygons, and with parallel lines.
-  angles('angles');
+  angles('angles'),
+
+  /// The radius, diameter, circumference and area of circles and
+  /// semicircles.
+  circles('circles');
 
   const Topic(this.id);
 

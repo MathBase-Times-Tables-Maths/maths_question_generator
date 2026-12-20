@@ -12,6 +12,7 @@ import '../core/topic.dart';
 import '../generators/addition_generator.dart';
 import '../generators/angles_generator.dart';
 import '../generators/area_and_perimeter_generator.dart';
+import '../generators/circles_generator.dart';
 import '../generators/decimals_generator.dart';
 import '../generators/division_generator.dart';
 import '../generators/fractions_generator.dart';
@@ -420,4 +421,5 @@ List<QuestionGenerator> builtInGenerators() => [
       RatioGenerator(),
       AreaAndPerimeterGenerator(),
       AnglesGenerator(),
+      CirclesGenerator(),
     ];
