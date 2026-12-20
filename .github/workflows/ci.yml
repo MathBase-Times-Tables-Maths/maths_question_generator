@@ -31,8 +31,11 @@ jobs:
             args: -p chrome
           - name: Chrome, dart2wasm
             args: -p chrome -c dart2wasm
-          - name: Firefox, dart2js
-            args: -p firefox
+          # Firefox is the slowest, so it is split into two halves.
+          - name: Firefox, dart2js, 1 of 2
+            args: -p firefox --total-shards 2 --shard-index 0
+          - name: Firefox, dart2js, 2 of 2
+            args: -p firefox --total-shards 2 --shard-index 1
     steps:
       - uses: actions/checkout@v4
 
