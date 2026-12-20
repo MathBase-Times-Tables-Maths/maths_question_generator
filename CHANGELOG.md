@@ -5,7 +5,7 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.6.0
 
 The correct answer no longer gives itself away by its place among the
 choices. Breaking: the wrong choices change for every topic and seed; the
