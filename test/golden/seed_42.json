@@ -25450,6 +25450,1530 @@
         "value": 74,
         "unit": "cm"
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:0",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the range of these numbers: 15, 17, 19, 5, 12, 9, 14.",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "The range is the largest number take away the smallest number.",
+          "expression": "19 − 5 = 14",
+          "latex": "19 - 5 = 14"
+        },
+        {
+          "explanation": "So the range is 14."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 19
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "range",
+        "numbers": [
+          15,
+          17,
+          19,
+          5,
+          12,
+          9,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:1",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the range of these numbers: 9, 13, 7, 9, 12, 14.",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "The range is the largest number take away the smallest number.",
+          "expression": "14 − 7 = 7",
+          "latex": "14 - 7 = 7"
+        },
+        {
+          "explanation": "So the range is 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "range",
+        "numbers": [
+          9,
+          13,
+          7,
+          9,
+          12,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:2",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the median of these numbers: 9, 11, 19, 16, 12.",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 9, 11, 12, 16, 19."
+        },
+        {
+          "explanation": "The median is the middle number, 12."
+        },
+        {
+          "explanation": "So the median is 12."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 19
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          9,
+          11,
+          19,
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:3",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the mode of these numbers: 14, 14, 10, 14, 2, 17.",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "The mode is the number that appears most often."
+        },
+        {
+          "explanation": "14 appears 3 times, more than any other number."
+        },
+        {
+          "explanation": "So the mode is 14."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "kind": "mode",
+        "numbers": [
+          14,
+          14,
+          10,
+          14,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:4",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the median of these numbers: 5, 18, 12, 5, 1.",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 1, 5, 5, 12, 18."
+        },
+        {
+          "explanation": "The median is the middle number, 5."
+        },
+        {
+          "explanation": "So the median is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          5,
+          18,
+          12,
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:0:neg",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the range of these numbers: 15, 17, 19, 5, 12, 9, 14.",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "The range is the largest number take away the smallest number.",
+          "expression": "19 − 5 = 14",
+          "latex": "19 - 5 = 14"
+        },
+        {
+          "explanation": "So the range is 14."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 19
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "range",
+        "numbers": [
+          15,
+          17,
+          19,
+          5,
+          12,
+          9,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:1:neg",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the range of these numbers: 9, 13, 7, 9, 12, 14.",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "The range is the largest number take away the smallest number.",
+          "expression": "14 − 7 = 7",
+          "latex": "14 - 7 = 7"
+        },
+        {
+          "explanation": "So the range is 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "range",
+        "numbers": [
+          9,
+          13,
+          7,
+          9,
+          12,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:2:neg",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the median of these numbers: 9, 11, 19, 16, 12.",
+      "answer": {
+        "type": "integer",
+        "value": 12
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 9, 11, 12, 16, 19."
+        },
+        {
+          "explanation": "The median is the middle number, 12."
+        },
+        {
+          "explanation": "So the median is 12."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 19
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          9,
+          11,
+          19,
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:3:neg",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the mode of these numbers: 14, 14, 10, 14, 2, 17.",
+      "answer": {
+        "type": "integer",
+        "value": 14
+      },
+      "steps": [
+        {
+          "explanation": "The mode is the number that appears most often."
+        },
+        {
+          "explanation": "14 appears 3 times, more than any other number."
+        },
+        {
+          "explanation": "So the mode is 14."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "kind": "mode",
+        "numbers": [
+          14,
+          14,
+          10,
+          14,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:easy:4:neg",
+      "topicId": "statistics",
+      "difficulty": "easy",
+      "prompt": "Find the median of these numbers: 5, 18, 12, 5, 1.",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 1, 5, 5, 12, 18."
+        },
+        {
+          "explanation": "The median is the middle number, 5."
+        },
+        {
+          "explanation": "So the median is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          5,
+          18,
+          12,
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:0",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the median of these numbers: 21, 26, 6, 30.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 235,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 6, 21, 26, 30."
+        },
+        {
+          "explanation": "There are two middle numbers, 21 and 26, so find the number halfway between them.",
+          "expression": "(21 + 26) ÷ 2 = 23.5",
+          "latex": "(21 + 26) \\div 2 = 23.5"
+        },
+        {
+          "explanation": "So the median is 23.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 210,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 208,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 205,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          21,
+          26,
+          6,
+          30
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:1",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 17, 17, 2, 26, 28.",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "17 + 17 + 2 + 26 + 28 = 90",
+          "latex": "17 + 17 + 2 + 26 + 28 = 90"
+        },
+        {
+          "explanation": "There are 5 numbers, so divide the total by 5.",
+          "expression": "90 ÷ 5 = 18",
+          "latex": "90 \\div 5 = 18"
+        },
+        {
+          "explanation": "So the mean is 18."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          17,
+          17,
+          2,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:2",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 21, 27, 6, 6.",
+      "answer": {
+        "type": "integer",
+        "value": 15
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "21 + 27 + 6 + 6 = 60",
+          "latex": "21 + 27 + 6 + 6 = 60"
+        },
+        {
+          "explanation": "There are 4 numbers, so divide the total by 4.",
+          "expression": "60 ÷ 4 = 15",
+          "latex": "60 \\div 4 = 15"
+        },
+        {
+          "explanation": "So the mean is 15."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 60
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          21,
+          27,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:3",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 28, 7, 5, 19, 21.",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "28 + 7 + 5 + 19 + 21 = 80",
+          "latex": "28 + 7 + 5 + 19 + 21 = 80"
+        },
+        {
+          "explanation": "There are 5 numbers, so divide the total by 5.",
+          "expression": "80 ÷ 5 = 16",
+          "latex": "80 \\div 5 = 16"
+        },
+        {
+          "explanation": "So the mean is 16."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          28,
+          7,
+          5,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:4",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the median of these numbers: 26, 7, 4, 16.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 115,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 4, 7, 16, 26."
+        },
+        {
+          "explanation": "There are two middle numbers, 7 and 16, so find the number halfway between them.",
+          "expression": "(7 + 16) ÷ 2 = 11.5",
+          "latex": "(7 + 16) \\div 2 = 11.5"
+        },
+        {
+          "explanation": "So the median is 11.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 160,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 133,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 135,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          26,
+          7,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:0:neg",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the median of these numbers: 21, 26, 6, 30.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 235,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 6, 21, 26, 30."
+        },
+        {
+          "explanation": "There are two middle numbers, 21 and 26, so find the number halfway between them.",
+          "expression": "(21 + 26) ÷ 2 = 23.5",
+          "latex": "(21 + 26) \\div 2 = 23.5"
+        },
+        {
+          "explanation": "So the median is 23.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 210,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 208,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 205,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          21,
+          26,
+          6,
+          30
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:1:neg",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 17, 17, 2, 26, 28.",
+      "answer": {
+        "type": "integer",
+        "value": 18
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "17 + 17 + 2 + 26 + 28 = 90",
+          "latex": "17 + 17 + 2 + 26 + 28 = 90"
+        },
+        {
+          "explanation": "There are 5 numbers, so divide the total by 5.",
+          "expression": "90 ÷ 5 = 18",
+          "latex": "90 \\div 5 = 18"
+        },
+        {
+          "explanation": "So the mean is 18."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 17
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          17,
+          17,
+          2,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:2:neg",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 21, 27, 6, 6.",
+      "answer": {
+        "type": "integer",
+        "value": 15
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "21 + 27 + 6 + 6 = 60",
+          "latex": "21 + 27 + 6 + 6 = 60"
+        },
+        {
+          "explanation": "There are 4 numbers, so divide the total by 4.",
+          "expression": "60 ÷ 4 = 15",
+          "latex": "60 \\div 4 = 15"
+        },
+        {
+          "explanation": "So the mean is 15."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 60
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          21,
+          27,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:3:neg",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the mean of these numbers: 28, 7, 5, 19, 21.",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "Add the numbers.",
+          "expression": "28 + 7 + 5 + 19 + 21 = 80",
+          "latex": "28 + 7 + 5 + 19 + 21 = 80"
+        },
+        {
+          "explanation": "There are 5 numbers, so divide the total by 5.",
+          "expression": "80 ÷ 5 = 16",
+          "latex": "80 \\div 5 = 16"
+        },
+        {
+          "explanation": "So the mean is 16."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 15
+        },
+        {
+          "type": "integer",
+          "value": 14
+        }
+      ],
+      "metadata": {
+        "kind": "mean",
+        "numbers": [
+          28,
+          7,
+          5,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:medium:4:neg",
+      "topicId": "statistics",
+      "difficulty": "medium",
+      "prompt": "Find the median of these numbers: 26, 7, 4, 16.",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 115,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "Put the numbers in order: 4, 7, 16, 26."
+        },
+        {
+          "explanation": "There are two middle numbers, 7 and 16, so find the number halfway between them.",
+          "expression": "(7 + 16) ÷ 2 = 11.5",
+          "latex": "(7 + 16) \\div 2 = 11.5"
+        },
+        {
+          "explanation": "So the median is 11.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 160,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 133,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 135,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "median",
+        "numbers": [
+          26,
+          7,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:0",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 5 numbers is 11. A sixth number, 2, is added to the list. What is the new mean?",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 95,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 5, so the total of the 5 numbers is the mean × 5.",
+          "expression": "11 × 5 = 55",
+          "latex": "11 \\times 5 = 55"
+        },
+        {
+          "explanation": "Add the new number to the total.",
+          "expression": "55 + 2 = 57",
+          "latex": "55 + 2 = 57"
+        },
+        {
+          "explanation": "There are now 6 numbers, so divide the new total by 6.",
+          "expression": "57 ÷ 6 = 9.5",
+          "latex": "57 \\div 6 = 9.5"
+        },
+        {
+          "explanation": "So the new mean is 9.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 110,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 65,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 75,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "new_mean",
+        "count": 5,
+        "total": 55,
+        "added": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:1",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 4 numbers is 12. Three of them are 3, 15 and 14. What is the fourth number?",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 4, so the total of the 4 numbers is the mean × 4.",
+          "expression": "12 × 4 = 48",
+          "latex": "12 \\times 4 = 48"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "3 + 15 + 14 = 32",
+          "latex": "3 + 15 + 14 = 32"
+        },
+        {
+          "explanation": "Take that away from 48.",
+          "expression": "48 − 32 = 16",
+          "latex": "48 - 32 = 16"
+        },
+        {
+          "explanation": "So the missing number is 16."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 32
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          3,
+          15,
+          14
+        ],
+        "count": 4,
+        "total": 48
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:2",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 4 numbers is 15.5. Three of them are 16, 19 and 19. What is the fourth number?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 4, so the total of the 4 numbers is the mean × 4.",
+          "expression": "15.5 × 4 = 62",
+          "latex": "15.5 \\times 4 = 62"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "16 + 19 + 19 = 54",
+          "latex": "16 + 19 + 19 = 54"
+        },
+        {
+          "explanation": "Take that away from 62.",
+          "expression": "62 − 54 = 8",
+          "latex": "62 - 54 = 8"
+        },
+        {
+          "explanation": "So the missing number is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 16
+        },
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          16,
+          19,
+          19
+        ],
+        "count": 4,
+        "total": 62
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:3",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "In a quiz, 1 pupil scored 1, 2 pupils scored 7 and 3 pupils scored 9. What was the mean score?",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Multiply each score by how many pupils got it, then add to find the total score.",
+          "expression": "1 × 1 + 2 × 7 + 3 × 9 = 42",
+          "latex": "1 \\times 1 + 2 \\times 7 + 3 \\times 9 = 42"
+        },
+        {
+          "explanation": "Add to find how many pupils there are.",
+          "expression": "1 + 2 + 3 = 6",
+          "latex": "1 + 2 + 3 = 6"
+        },
+        {
+          "explanation": "Divide the total score by the number of pupils.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So the mean score is 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "frequency_mean",
+        "values": [
+          1,
+          7,
+          9
+        ],
+        "frequencies": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:4",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 5 numbers is 14. Four of them are 17, 16, 16 and 4. What is the fifth number?",
+      "answer": {
+        "type": "integer",
+        "value": 17
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 5, so the total of the 5 numbers is the mean × 5.",
+          "expression": "14 × 5 = 70",
+          "latex": "14 \\times 5 = 70"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "17 + 16 + 16 + 4 = 53",
+          "latex": "17 + 16 + 16 + 4 = 53"
+        },
+        {
+          "explanation": "Take that away from 70.",
+          "expression": "70 − 53 = 17",
+          "latex": "70 - 53 = 17"
+        },
+        {
+          "explanation": "So the missing number is 17."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          17,
+          16,
+          16,
+          4
+        ],
+        "count": 5,
+        "total": 70
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:0:neg",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 5 numbers is 11. A sixth number, 2, is added to the list. What is the new mean?",
+      "answer": {
+        "type": "decimal",
+        "scaledValue": 95,
+        "decimalPlaces": 1
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 5, so the total of the 5 numbers is the mean × 5.",
+          "expression": "11 × 5 = 55",
+          "latex": "11 \\times 5 = 55"
+        },
+        {
+          "explanation": "Add the new number to the total.",
+          "expression": "55 + 2 = 57",
+          "latex": "55 + 2 = 57"
+        },
+        {
+          "explanation": "There are now 6 numbers, so divide the new total by 6.",
+          "expression": "57 ÷ 6 = 9.5",
+          "latex": "57 \\div 6 = 9.5"
+        },
+        {
+          "explanation": "So the new mean is 9.5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "decimal",
+          "scaledValue": 110,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 65,
+          "decimalPlaces": 1
+        },
+        {
+          "type": "decimal",
+          "scaledValue": 75,
+          "decimalPlaces": 1
+        }
+      ],
+      "metadata": {
+        "kind": "new_mean",
+        "count": 5,
+        "total": 55,
+        "added": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:1:neg",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 4 numbers is 12. Three of them are 3, 15 and 14. What is the fourth number?",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 4, so the total of the 4 numbers is the mean × 4.",
+          "expression": "12 × 4 = 48",
+          "latex": "12 \\times 4 = 48"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "3 + 15 + 14 = 32",
+          "latex": "3 + 15 + 14 = 32"
+        },
+        {
+          "explanation": "Take that away from 48.",
+          "expression": "48 − 32 = 16",
+          "latex": "48 - 32 = 16"
+        },
+        {
+          "explanation": "So the missing number is 16."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 11
+        },
+        {
+          "type": "integer",
+          "value": 32
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          3,
+          15,
+          14
+        ],
+        "count": 4,
+        "total": 48
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:2:neg",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 4 numbers is 15.5. Three of them are 16, 19 and 19. What is the fourth number?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 4, so the total of the 4 numbers is the mean × 4.",
+          "expression": "15.5 × 4 = 62",
+          "latex": "15.5 \\times 4 = 62"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "16 + 19 + 19 = 54",
+          "latex": "16 + 19 + 19 = 54"
+        },
+        {
+          "explanation": "Take that away from 62.",
+          "expression": "62 − 54 = 8",
+          "latex": "62 - 54 = 8"
+        },
+        {
+          "explanation": "So the missing number is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 16
+        },
+        {
+          "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          16,
+          19,
+          19
+        ],
+        "count": 4,
+        "total": 62
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:3:neg",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "In a quiz, 1 pupil scored 1, 2 pupils scored 7 and 3 pupils scored 9. What was the mean score?",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Multiply each score by how many pupils got it, then add to find the total score.",
+          "expression": "1 × 1 + 2 × 7 + 3 × 9 = 42",
+          "latex": "1 \\times 1 + 2 \\times 7 + 3 \\times 9 = 42"
+        },
+        {
+          "explanation": "Add to find how many pupils there are.",
+          "expression": "1 + 2 + 3 = 6",
+          "latex": "1 + 2 + 3 = 6"
+        },
+        {
+          "explanation": "Divide the total score by the number of pupils.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So the mean score is 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "frequency_mean",
+        "values": [
+          1,
+          7,
+          9
+        ],
+        "frequencies": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:statistics:hard:4:neg",
+      "topicId": "statistics",
+      "difficulty": "hard",
+      "prompt": "The mean of 5 numbers is 14. Four of them are 17, 16, 16 and 4. What is the fifth number?",
+      "answer": {
+        "type": "integer",
+        "value": 17
+      },
+      "steps": [
+        {
+          "explanation": "The mean is the total ÷ 5, so the total of the 5 numbers is the mean × 5.",
+          "expression": "14 × 5 = 70",
+          "latex": "14 \\times 5 = 70"
+        },
+        {
+          "explanation": "Add the numbers you know.",
+          "expression": "17 + 16 + 16 + 4 = 53",
+          "latex": "17 + 16 + 16 + 4 = 53"
+        },
+        {
+          "explanation": "Take that away from 70.",
+          "expression": "70 − 53 = 17",
+          "latex": "70 - 53 = 17"
+        },
+        {
+          "explanation": "So the missing number is 17."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 13
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "missing_number",
+        "numbers": [
+          17,
+          16,
+          16,
+          4
+        ],
+        "count": 5,
+        "total": 70
+      }
     }
   ]
 }

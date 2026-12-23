@@ -71,6 +71,7 @@ void main() {
                 Topic.areaAndPerimeter,
                 Topic.angles,
                 Topic.circles,
+                Topic.statistics,
               ].contains(g.topic),
             );
           }

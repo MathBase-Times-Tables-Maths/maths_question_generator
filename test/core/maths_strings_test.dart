@@ -68,6 +68,7 @@ void main() {
       'Area and perimeter',
       'Angles',
       'Circles',
+      'Statistics',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

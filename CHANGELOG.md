@@ -7,9 +7,22 @@ questions generated for a given seed is breaking and bumps the minor version.
 
 ## Unreleased
 
-Breaking (the worked steps for a seed change): the questions, answers and
-choices are the same as in 0.7.0.
+A new topic, statistics, and π's value in the circles steps. Breaking for
+exhaustive `switch`es over `Topic` (one new value) and because the worked
+steps of circles questions change; the questions, answers and choices for
+every existing topic and seed are the same as in 0.7.0.
 
+- New topic: **statistics** (`Topic.statistics`, `StatisticsGenerator`,
+  D88). Easy: the mode or range of 5 to 7 numbers, or the median of 5.
+  Medium: the mean of 4 to 6 numbers, or the median of an even count.
+  Hard: a missing number from the mean, the new mean when a number is
+  added, and the mean from frequencies. Answers are whole or end in .5, so
+  nothing is rounded. Wrong answers come from real mistakes such as mixing
+  up the averages, not putting the numbers in order and ignoring the
+  frequencies.
+- `MathsStrings` gains `describeStatistics`, four statistics prompts
+  (`promptAverage`, `promptMissingFromMean`, `promptNewMean`,
+  `promptFrequencyMean`) and the statistics steps.
 - Circles: the worked steps now give π's value, so a learner who has
   forgotten it sees it: "Multiply by π, which is 3.14159… (use the π button
   on a calculator).", and "(π is 3.14159…)" in the steps for a diameter
