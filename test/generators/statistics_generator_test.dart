@@ -338,16 +338,18 @@ void main() {
     test('an answer ending in .5 is never the only choice that is not whole',
         () {
       for (final d in [Difficulty.medium, Difficulty.hard]) {
-        for (final q in sample(
-          Topic.statistics,
-          d,
-          distractorCount: 3,
-        ).where((q) => q.answer is DecimalAnswer)) {
-          expect(
-            q.distractors.where((x) => !x.display.endsWith('.0')).length,
-            greaterThanOrEqualTo(2),
-            reason: q.id,
-          );
+        for (var count = 1; count <= 3; count++) {
+          for (final q in sample(
+            Topic.statistics,
+            d,
+            distractorCount: count,
+          ).where((q) => q.answer is DecimalAnswer)) {
+            expect(
+              q.distractors.where((x) => !x.display.endsWith('.0')).length,
+              greaterThanOrEqualTo(count == 1 ? 1 : count - 1),
+              reason: '$count: ${q.id}',
+            );
+          }
         }
       }
     });

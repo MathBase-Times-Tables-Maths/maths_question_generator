@@ -560,14 +560,14 @@ final class StatisticsGenerator extends QuestionGenerator {
 
   /// The [mistakes] to 1 decimal place, then values ending in .5, for an
   /// answer of [tenths] that ends in .5. Only the first whole mistake is
-  /// kept (as `8.0`): with more, the answer could be the only choice that
-  /// is not whole.
+  /// kept (as `8.0`), and none when there is a single wrong choice:
+  /// otherwise the answer could be the only choice that is not whole.
   static List<Answer> _decimalCandidates(
     int tenths,
     List<(int, int)> mistakes,
     QuestionContext ctx,
   ) {
-    var whole = false;
+    var whole = ctx.config.distractorCount == 1;
     final result = <Answer>[];
     for (final (num, den) in mistakes) {
       final v = (20 * num + den) ~/ (2 * den);
