@@ -5,7 +5,7 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.8.0
 
 A new topic, statistics, and π's value in the circles steps. Breaking for
 exhaustive `switch`es over `Topic` (one new value) and because the worked
