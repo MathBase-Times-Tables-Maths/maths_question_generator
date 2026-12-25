@@ -83,7 +83,10 @@ enum Topic implements TopicKey {
 
   /// The radius, diameter, circumference and area of circles and
   /// semicircles.
-  circles('circles');
+  circles('circles'),
+
+  /// The mean, median, mode and range of a list of numbers.
+  statistics('statistics');
 
   const Topic(this.id);
 

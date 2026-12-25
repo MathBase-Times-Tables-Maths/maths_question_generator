@@ -749,6 +749,85 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeCircles(difficulty));
 
   @override
+  String promptAverage(String kind, List<String> numbers) =>
+      _w(super.promptAverage(kind, numbers));
+
+  @override
+  String promptMissingFromMean(int count, String mean, List<String> known) =>
+      _w(super.promptMissingFromMean(count, mean, known));
+
+  @override
+  String promptNewMean(int count, String mean, String added) =>
+      _w(super.promptNewMean(count, mean, added));
+
+  @override
+  String promptFrequencyMean(List<(int pupils, int score)> results) =>
+      _w(super.promptFrequencyMean(results));
+
+  @override
+  String stepModeMeaning() => _w(super.stepModeMeaning());
+
+  @override
+  String stepAppears(String number, int times) =>
+      _w(super.stepAppears(number, times));
+
+  @override
+  String stepRangeMeaning() => _w(super.stepRangeMeaning());
+
+  @override
+  String stepPutInOrder(List<String> numbers) =>
+      _w(super.stepPutInOrder(numbers));
+
+  @override
+  String stepMiddleNumber(String number) => _w(super.stepMiddleNumber(number));
+
+  @override
+  String stepTwoMiddleNumbers(String a, String b) =>
+      _w(super.stepTwoMiddleNumbers(a, b));
+
+  @override
+  String stepAddTheNumbers() => _w(super.stepAddTheNumbers());
+
+  @override
+  String stepDivideByHowMany(int count) => _w(super.stepDivideByHowMany(count));
+
+  @override
+  String stepAverageIs(String kind, String value) =>
+      _w(super.stepAverageIs(kind, value));
+
+  @override
+  String stepTotalFromMean(int count) => _w(super.stepTotalFromMean(count));
+
+  @override
+  String stepAddKnownNumbers() => _w(super.stepAddKnownNumbers());
+
+  @override
+  String stepAddNewNumber() => _w(super.stepAddNewNumber());
+
+  @override
+  String stepDivideByNewCount(int count) =>
+      _w(super.stepDivideByNewCount(count));
+
+  @override
+  String stepNewMeanIs(String value) => _w(super.stepNewMeanIs(value));
+
+  @override
+  String stepMultiplyScores() => _w(super.stepMultiplyScores());
+
+  @override
+  String stepAddPupils() => _w(super.stepAddPupils());
+
+  @override
+  String stepDivideByPupils() => _w(super.stepDivideByPupils());
+
+  @override
+  String stepMeanScoreIs(String value) => _w(super.stepMeanScoreIs(value));
+
+  @override
+  String describeStatistics(Difficulty difficulty) =>
+      _w(super.describeStatistics(difficulty));
+
+  @override
   String regularPolygon(int sides) => _w(super.regularPolygon(sides));
 
   @override
