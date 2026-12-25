@@ -28,6 +28,10 @@ every existing topic and seed are the same as in 0.7.0.
   on a calculator).", and "(π is 3.14159…)" in the steps for a diameter
   from the circumference and for a semicircle's curved edge. Every circles
   question that uses π shows it once.
+- Typed whole-number answers may end in zeros after the point: `16.0` is
+  accepted for 16 (D89). `16.5` is still wrong.
+- Typed whole-number and decimal answers may start with what was asked for,
+  such as `mean = 16` or `area = 28 cm²` (D89), as `x = 16` already could.
 
 ## 0.7.0
 

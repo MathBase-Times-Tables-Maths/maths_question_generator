@@ -25,7 +25,8 @@ final RegExp _spaceInt = RegExp(r'^[+-]?\d{1,3}( \d{3})+$');
 
 /// Parses a whole number such as `42`, `+42`, `-5`, `1,250` or `1 250`.
 ///
-/// Returns `null` for anything else, including decimals such as `42.0`.
+/// Returns `null` for anything else, including decimals such as `42.0` (see
+/// [stripZeroDecimals]).
 int? parseInteger(String text) {
   if (!_plainInt.hasMatch(text) &&
       !_commaInt.hasMatch(text) &&
@@ -155,8 +156,34 @@ String? stripUnit(String text, String? unit) {
   return rest;
 }
 
-final RegExp _equationPrefix = RegExp(r'^[a-z] ?= ?');
+// No lookbehind: Safari before 16.4 does not support it.
+final RegExp _zeroDecimals = RegExp(r'^(.*\d)\.0+$');
 
-/// Removes an equation prefix such as `x = ` or `y=` from normalised [text].
+/// Removes decimal places that are all zeros from [text], so that `16.0`
+/// is read as the whole number `16` (D89). `16.5` is left as it is.
+String stripZeroDecimals(String text) =>
+    _zeroDecimals.firstMatch(text)?.group(1) ?? text;
+
+/// The names of what the built-in questions ask for, which a learner may
+/// write before `=` (D89).
+const List<String> _quantityNames = [
+  'mean',
+  'median',
+  'mode',
+  'range',
+  'area',
+  'perimeter',
+  'length',
+  'radius',
+  'diameter',
+  'circumference',
+  'angle',
+];
+
+final RegExp _equationPrefix =
+    RegExp('^(?:[a-z]|${_quantityNames.join('|')}) ?= ?');
+
+/// Removes an equation prefix such as `x = `, `y=` or `mean = ` from
+/// normalised [text].
 String stripEquationPrefix(String text) =>
     text.replaceFirst(_equationPrefix, '');
