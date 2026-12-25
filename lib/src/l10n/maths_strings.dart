@@ -2255,7 +2255,7 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String describeStatistics(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy =>
-          'The mode or range of 5 to 7 numbers, or the median of 5.',
+          'The mode or range of up to 7 numbers, or the median of 5.',
         Difficulty.medium =>
           'The mean of 4 to 6 numbers, or the median of an even count.',
         Difficulty.hard => 'A missing number from the mean, the new mean when '

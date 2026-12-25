@@ -80,7 +80,7 @@ Generated from each generator's `describe()`:
 | `area_and_perimeter` | The area or perimeter of a rectangle or square with sides up to 12. | A missing side from the area or perimeter, and the area of a triangle. | The area or perimeter of an L-shape, and the area of a parallelogram or trapezium. |
 | `angles` | The missing angle on a straight line, around a point or in a right angle. | Angles in triangles (including isosceles) and quadrilaterals, and where two lines cross. | Angles with parallel lines, the angles of regular polygons and the sum of interior angles. |
 | `circles` | The diameter from the radius, or the radius from the diameter. | The circumference from the radius or diameter, to 1 decimal place. | The area of a circle, the radius or diameter from the circumference, and the area or perimeter of a semicircle. |
-| `statistics` | The mode or range of 5 to 7 numbers, or the median of 5. | The mean of 4 to 6 numbers, or the median of an even count. | A missing number from the mean, the new mean when a number is added, and the mean from frequencies. |
+| `statistics` | The mode or range of up to 7 numbers, or the median of 5. | The mean of 4 to 6 numbers, or the median of an even count. | A missing number from the mean, the new mean when a number is added, and the mean from frequencies. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction

@@ -11,11 +11,13 @@ import 'expression.dart';
 ///
 /// | Difficulty | Questions |
 /// |---|---|
-/// | Easy | The mode or range of 5–7 numbers up to 20, or the median of 5 |
+/// | Easy | The mode of 6 or 7 numbers up to 20, the range of 5–7, or the median of 5 |
 /// | Medium | The mean of 4–6 numbers (always whole), or the median of 4 or 6 |
 /// | Hard | A missing number from the mean, the new mean after a number is added, or the mean from frequencies |
 ///
-/// Numbers are always positive. Answers are [IntegerAnswer]s, or
+/// Numbers are always positive. The averages of a list that were
+/// not asked for never equal the answer, so mixing them up is always wrong.
+/// Answers are [IntegerAnswer]s, or
 /// [DecimalAnswer]s with 1 decimal place when they end in .5 (medians of an
 /// even count, and hard means); nothing is ever rounded. The metadata keeps
 /// `kind` and the data: `numbers` in the order written (`mode`, `range`,
@@ -117,6 +119,25 @@ final class StatisticsGenerator extends QuestionGenerator {
         : numbers[half - 1] + numbers[half];
   }
 
+  /// Whether the averages other than [kind], and for a range the first and
+  /// last of [numbers] subtracted, all differ from the answer, so that a
+  /// learner who mixes them up is never marked right by luck.
+  static bool _onlyRightMethod(String kind, List<int> numbers) {
+    // Everything is multiplied by twice the count, to stay in integers.
+    final scale = 2 * numbers.length;
+    final mode = _modeOf(numbers);
+    final values = {
+      'mean': 2 * _sum(numbers),
+      'median': _twiceMiddle(_sorted(numbers)) * numbers.length,
+      'range': _rangeOf(numbers) * scale,
+      if (mode != null) 'mode': mode * scale,
+    };
+    final answer = values[kind];
+    return values.entries.every((e) => e.key == kind || e.value != answer) &&
+        (kind != 'range' ||
+            (numbers.last - numbers.first).abs() != _rangeOf(numbers));
+  }
+
   /// Whether [total] ÷ [count] is whole or ends in .5.
   static bool _endsInHalfOrWhole(int total, int count) =>
       2 * total % count == 0;
@@ -160,23 +181,33 @@ final class StatisticsGenerator extends QuestionGenerator {
     );
   }
 
-  /// The mode of 5–7 numbers: it appears 2 or 3 times, the others once.
+  /// The mode of 6 or 7 numbers: it appears twice, the others once. It is
+  /// never the smallest or largest number, so the choices can always
+  /// include other numbers from the list on both sides. (A number that
+  /// appears 3 times, or the mode of 5 numbers, would then always be the
+  /// median too.)
   Question _mode(QuestionContext ctx) {
     final rng = ctx.rng;
-    final count = rng.nextIntInRange(5, 7);
-    final times = rng.nextIntInRange(2, 3);
+    final count = rng.nextIntInRange(6, 7);
     final pool = [for (var i = 1; i <= 20; i++) i];
-    rng.shuffle(pool);
-    final mode = pool.first;
-    final numbers = [
-      for (var i = 0; i < times; i++) mode,
-      ...pool.skip(1).take(count - times),
-    ];
-    rng.shuffle(numbers);
+    final (mode, numbers) = ctx.retry(
+      () {
+        rng.shuffle(pool);
+        final mode = pool.first;
+        final numbers = [mode, ...pool.take(count - 1)];
+        final sorted = _sorted(numbers);
+        if (mode == sorted.first || mode == sorted.last || mode == 2) {
+          return null;
+        }
+        rng.shuffle(numbers);
+        return _onlyRightMethod('mode', numbers) ? (mode, numbers) : null;
+      },
+      what: 'a mode',
+    );
     final s = ctx.strings;
     final w = StepWriter(ctx)
       ..add(s.stepModeMeaning())
-      ..add(s.stepAppears(s.formatInteger(mode), times));
+      ..add(s.stepAppears(s.formatInteger(mode), 2));
     return _listQuestion(ctx, w, 'mode', numbers, 2 * mode);
   }
 
@@ -186,7 +217,7 @@ final class StatisticsGenerator extends QuestionGenerator {
     final numbers = ctx.retry(
       () {
         final n = _draw(ctx, count, 20);
-        return _rangeOf(n) >= 2 ? n : null;
+        return _rangeOf(n) >= 2 && _onlyRightMethod('range', n) ? n : null;
       },
       what: 'a range',
     );
@@ -208,7 +239,10 @@ final class StatisticsGenerator extends QuestionGenerator {
       () {
         final n = _draw(ctx, count, max);
         final sorted = _sorted(n);
-        if (_twiceMiddle(n) == _twiceMiddle(sorted)) return null;
+        if (_twiceMiddle(n) == _twiceMiddle(sorted) ||
+            !_onlyRightMethod('median', n)) {
+          return null;
+        }
         final half = count ~/ 2;
         return count.isEven && sorted[half - 1] == sorted[half] ? null : n;
       },
@@ -238,7 +272,7 @@ final class StatisticsGenerator extends QuestionGenerator {
     final numbers = ctx.retry(
       () {
         final n = _draw(ctx, count, 30);
-        return _sum(n) % count == 0 && _rangeOf(n) > 0 ? n : null;
+        return _sum(n) % count == 0 && _onlyRightMethod('mean', n) ? n : null;
       },
       what: 'a whole mean',
     );
@@ -300,7 +334,8 @@ final class StatisticsGenerator extends QuestionGenerator {
     );
   }
 
-  /// The mean of 3–6 numbers after one more is added, which changes it.
+  /// The mean of 3–6 numbers after one more is added, which changes it by
+  /// more than 1, so that a wrong choice fits between the old mean and it.
   Question _newMean(QuestionContext ctx) {
     final rng = ctx.rng;
     final (count, total, added) = ctx.retry(
@@ -309,7 +344,7 @@ final class StatisticsGenerator extends QuestionGenerator {
         final total = count * rng.nextIntInRange(3, 20);
         final added = rng.nextIntInRange(1, 30);
         return _endsInHalfOrWhole(total + added, count + 1) &&
-                added * count != total
+                (added * count - total).abs() > count * (count + 1)
             ? (count, total, added)
             : null;
       },
@@ -414,8 +449,9 @@ final class StatisticsGenerator extends QuestionGenerator {
 
   /// Mistake-based distractors (spec §9, D88), then nearby values.
   ///
-  /// - Mode: how many times it appears; then the median, mean, range and
-  ///   largest number.
+  /// - Mode: how many times it appears, after or before the nearest listed
+  ///   number above and below; then the median, mean, range and largest
+  ///   number.
   /// - Range: the largest number; then the first and last numbers written
   ///   subtracted, the median, mean and mode.
   /// - Median: the middle of the numbers as written, not in order (for an
@@ -425,8 +461,9 @@ final class StatisticsGenerator extends QuestionGenerator {
   ///   the median, mode and range.
   /// - Missing number: the mean; then the total of all the numbers, the
   ///   total of the known ones, and the mean of the known ones.
-  /// - New mean: the old mean; then divided by the old count, halfway
-  ///   between the old mean and the new number, and the total not divided.
+  /// - New mean: the old mean, halfway between it and the new number, and
+  ///   a value one closer to the old mean than the answer; then divided by
+  ///   the old count, and the total not divided.
   /// - Frequencies: the mean of the scores alone; then divided by one too
   ///   many, one too few or by 3, the total not divided, and the score most
   ///   pupils got.
@@ -455,12 +492,22 @@ final class StatisticsGenerator extends QuestionGenerator {
         final count = m['count']! as int;
         final total = m['total']! as int;
         final added = m['added']! as int;
-        first.add((total, count));
-        rest.addAll([
-          (total + added, count),
-          (total + added * count, 2 * count),
-          (total + added, 1),
+        // Then values between the old mean and the new number, where the
+        // new mean must be: halfway, and one closer to the old mean.
+        final old = total ~/ count;
+        final towardsNew = added > old ? 1 : -1;
+        final twice = 2 * (total + added) ~/ (count + 1);
+        first.addAll([
+          (old, 1),
+          (old + added, 2),
+          (twice - 2 * towardsNew, 2),
+          // In case halfway is dropped: as a second whole value, or because
+          // the answer is in the middle of it and the old mean.
+          if (twice.isOdd && (old + added).isEven ||
+              3 * old + added == 2 * twice)
+            (twice + 2 * towardsNew, 2),
         ]);
+        rest.addAll([(total + added, count), (total + added, 1)]);
       case 'frequency_mean':
         final values = _ints(m, 'values');
         final frequencies = _ints(m, 'frequencies');
@@ -489,7 +536,15 @@ final class StatisticsGenerator extends QuestionGenerator {
         final mode = _modeOf(numbers);
         switch (m['kind']) {
           case 'mode':
-            first.add((numbers.where((n) => n == mode).length, 1));
+            // The nearest listed number either side comes early, so the
+            // answer is not the only choice that is in the list.
+            final above = sorted.where((n) => n > mode!);
+            final below = sorted.where((n) => n < mode!);
+            first.addAll([
+              if (above.isNotEmpty) (above.first, 1),
+              (numbers.where((n) => n == mode).length, 1),
+              if (below.isNotEmpty) (below.last, 1),
+            ]);
             rest.addAll([median, mean, range, (sorted.last, 1)]);
             listed = numbers;
           case 'range':

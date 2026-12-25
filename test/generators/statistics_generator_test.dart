@@ -87,10 +87,10 @@ void main() {
         switch (kind) {
           case 'mode':
             final n = _list(q, 'numbers');
-            expect(n.length, inInclusiveRange(5, 7));
+            expect(n.length, inInclusiveRange(6, 7));
             int times(int v) => n.where((x) => x == v).length;
             final mode = twice ~/ 2;
-            expect(times(mode), inInclusiveRange(2, 3), reason: q.id);
+            expect(times(mode), 2, reason: q.id);
             for (final v in n.where((v) => v != mode)) {
               expect(times(v), 1, reason: 'one mode only: ${q.prompt}');
             }
@@ -131,6 +131,11 @@ void main() {
             expect(total % count, 0, reason: 'the old mean is whole');
             expect(twice * (count + 1), 2 * (total + added), reason: q.id);
             expect(twice * count, isNot(2 * total), reason: 'it changes');
+            expect(
+              (twice * count - 2 * total).abs(),
+              greaterThan(2 * count),
+              reason: 'by more than 1',
+            );
           case 'frequency_mean':
             final values = _list(q, 'values');
             final frequencies = _list(q, 'frequencies');
@@ -236,17 +241,18 @@ void main() {
     });
 
     test('distractors: easy kinds', () {
-      // Mode 3: it appears twice; median 4, mean 5, range and largest 7, 9.
+      // Mode 3, between 4 and 2 (also how many times it appears); then
+      // median 4, mean 5, range 7 and largest 9.
       final mode = candidates(
         {
           'kind': 'mode',
           'numbers': [3, 9, 4, 3, 6, 2, 8],
         },
         IntegerAnswer(3),
-        5,
+        7,
       );
-      expect(mode.first, '2');
-      expect(mode.skip(1).toSet(), {'4', '5', '7', '9'});
+      expect(mode.take(3), ['4', '2', '2']);
+      expect(mode.skip(3).toSet(), {'4', '5', '7', '9'});
 
       // Range 8: the largest number first; last − first as written is 1.
       final range = candidates(
@@ -315,10 +321,10 @@ void main() {
       final added = candidates(
         {'kind': 'new_mean', 'count': 4, 'total': 24, 'added': 16},
         IntegerAnswer(8),
-        4,
+        5,
       );
-      expect(added.first, '6');
-      expect(added.skip(1).toSet(), {'10', '11', '40'});
+      expect(added.take(3), ['6', '11', '7']);
+      expect(added.skip(3).toSet(), {'10', '40'});
 
       final frequencies = candidates(
         {
@@ -351,6 +357,84 @@ void main() {
             );
           }
         }
+      }
+    });
+
+    test('mixing up the averages never gives the right answer', () {
+      for (final d in [Difficulty.easy, Difficulty.medium]) {
+        for (final q in sample(Topic.statistics, d)) {
+          final written = _list(q, 'numbers');
+          final n = [...written]..sort();
+          final half = n.length ~/ 2;
+          final repeated = {
+            for (final v in n) v: n.where((x) => x == v).length,
+          };
+          final most = repeated.values.reduce((a, b) => a > b ? a : b);
+          final modes = [
+            for (final e in repeated.entries)
+              if (e.value == most) e.key,
+          ];
+          // Each average × 2 × how many numbers there are.
+          final averages = {
+            'mean': 2 * _sum(n),
+            'median': n.length *
+                (n.length.isOdd ? 2 * n[half] : n[half - 1] + n[half]),
+            'range': 2 * n.length * (n.last - n.first),
+            if (modes.length == 1) 'mode': 2 * n.length * modes.single,
+          };
+          final answer = _twice(q) * n.length;
+          expect(averages.remove(_kind(q)), answer, reason: q.prompt);
+          expect(averages.values, isNot(contains(answer)), reason: q.prompt);
+          if (_kind(q) == 'range') {
+            expect(
+              2 * (written.last - written.first).abs(),
+              isNot(_twice(q)),
+              reason: q.prompt,
+            );
+          }
+        }
+      }
+    });
+
+    test('the mode is never the only choice that is in the list', () {
+      for (final count in [3, 4, 5, 6]) {
+        for (final q in sample(
+          Topic.statistics,
+          Difficulty.easy,
+          distractorCount: count,
+        ).where((q) => _kind(q) == 'mode')) {
+          expect(
+            q.distractors.where(
+              (x) => _list(q, 'numbers').contains((x as IntegerAnswer).value),
+            ),
+            isNotEmpty,
+            reason: '${q.prompt} ${q.distractors}',
+          );
+        }
+      }
+    });
+
+    test('a wrong new mean is between the old mean and the new number', () {
+      for (final q in sample(
+        Topic.statistics,
+        Difficulty.hard,
+        distractorCount: 3,
+      ).where((q) => _kind(q) == 'new_mean')) {
+        final old =
+            (q.metadata['total']! as int) ~/ (q.metadata['count']! as int);
+        final added = q.metadata['added']! as int;
+        expect(
+          q.distractors.any((x) {
+            final tenths = switch (x) {
+              IntegerAnswer(:final value) => 10 * value,
+              DecimalAnswer(:final scaledValue) => scaledValue,
+              _ => fail(q.id),
+            };
+            return (tenths - 10 * old) * (tenths - 10 * added) < 0;
+          }),
+          isTrue,
+          reason: '${q.prompt} ${[for (final x in q.distractors) x.display]}',
+        );
       }
     });
 

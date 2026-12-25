@@ -25456,19 +25456,19 @@
       "id": "v1:42:statistics:easy:0",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the range of these numbers: 15, 17, 19, 5, 12, 9, 14.",
+      "prompt": "Find the range of these numbers: 9, 3, 14, 2, 8, 3, 19.",
       "answer": {
         "type": "integer",
-        "value": 14
+        "value": 17
       },
       "steps": [
         {
           "explanation": "The range is the largest number take away the smallest number.",
-          "expression": "19 − 5 = 14",
-          "latex": "19 - 5 = 14"
+          "expression": "19 − 2 = 17",
+          "latex": "19 - 2 = 17"
         },
         {
-          "explanation": "So the range is 14."
+          "explanation": "So the range is 17."
         }
       ],
       "distractors": [
@@ -25478,23 +25478,23 @@
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 20
         },
         {
           "type": "integer",
-          "value": 16
+          "value": 18
         }
       ],
       "metadata": {
         "kind": "range",
         "numbers": [
-          15,
-          17,
-          19,
-          5,
-          12,
           9,
-          14
+          3,
+          14,
+          2,
+          8,
+          3,
+          19
         ]
       }
     },
@@ -25595,45 +25595,45 @@
       "id": "v1:42:statistics:easy:3",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the mode of these numbers: 14, 14, 10, 14, 2, 17.",
+      "prompt": "Find the mode of these numbers: 18, 8, 5, 17, 10, 8.",
       "answer": {
         "type": "integer",
-        "value": 14
+        "value": 8
       },
       "steps": [
         {
           "explanation": "The mode is the number that appears most often."
         },
         {
-          "explanation": "14 appears 3 times, more than any other number."
+          "explanation": "8 appears 2 times, more than any other number."
         },
         {
-          "explanation": "So the mode is 14."
+          "explanation": "So the mode is 8."
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 3
+          "value": 10
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 2
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 18
         }
       ],
       "metadata": {
         "kind": "mode",
         "numbers": [
-          14,
-          14,
+          18,
+          8,
+          5,
+          17,
           10,
-          14,
-          2,
-          17
+          8
         ]
       }
     },
@@ -25642,44 +25642,44 @@
       "id": "v1:42:statistics:easy:4",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the median of these numbers: 5, 18, 12, 5, 1.",
+      "prompt": "Find the median of these numbers: 12, 7, 5, 6, 2.",
       "answer": {
         "type": "integer",
-        "value": 5
+        "value": 6
       },
       "steps": [
         {
-          "explanation": "Put the numbers in order: 1, 5, 5, 12, 18."
+          "explanation": "Put the numbers in order: 2, 5, 6, 7, 12."
         },
         {
-          "explanation": "The median is the middle number, 5."
+          "explanation": "The median is the middle number, 6."
         },
         {
-          "explanation": "So the median is 5."
+          "explanation": "So the median is 6."
         }
       ],
       "distractors": [
         {
           "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
           "value": 12
-        },
-        {
-          "type": "integer",
-          "value": 17
-        },
-        {
-          "type": "integer",
-          "value": 8
         }
       ],
       "metadata": {
         "kind": "median",
         "numbers": [
-          5,
-          18,
           12,
+          7,
           5,
-          1
+          6,
+          2
         ]
       }
     },
@@ -25688,19 +25688,19 @@
       "id": "v1:42:statistics:easy:0:neg",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the range of these numbers: 15, 17, 19, 5, 12, 9, 14.",
+      "prompt": "Find the range of these numbers: 9, 3, 14, 2, 8, 3, 19.",
       "answer": {
         "type": "integer",
-        "value": 14
+        "value": 17
       },
       "steps": [
         {
           "explanation": "The range is the largest number take away the smallest number.",
-          "expression": "19 − 5 = 14",
-          "latex": "19 - 5 = 14"
+          "expression": "19 − 2 = 17",
+          "latex": "19 - 2 = 17"
         },
         {
-          "explanation": "So the range is 14."
+          "explanation": "So the range is 17."
         }
       ],
       "distractors": [
@@ -25710,23 +25710,23 @@
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 20
         },
         {
           "type": "integer",
-          "value": 16
+          "value": 18
         }
       ],
       "metadata": {
         "kind": "range",
         "numbers": [
-          15,
-          17,
-          19,
-          5,
-          12,
           9,
-          14
+          3,
+          14,
+          2,
+          8,
+          3,
+          19
         ]
       }
     },
@@ -25827,45 +25827,45 @@
       "id": "v1:42:statistics:easy:3:neg",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the mode of these numbers: 14, 14, 10, 14, 2, 17.",
+      "prompt": "Find the mode of these numbers: 18, 8, 5, 17, 10, 8.",
       "answer": {
         "type": "integer",
-        "value": 14
+        "value": 8
       },
       "steps": [
         {
           "explanation": "The mode is the number that appears most often."
         },
         {
-          "explanation": "14 appears 3 times, more than any other number."
+          "explanation": "8 appears 2 times, more than any other number."
         },
         {
-          "explanation": "So the mode is 14."
+          "explanation": "So the mode is 8."
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 3
+          "value": 10
         },
         {
           "type": "integer",
-          "value": 17
+          "value": 2
         },
         {
           "type": "integer",
-          "value": 15
+          "value": 18
         }
       ],
       "metadata": {
         "kind": "mode",
         "numbers": [
-          14,
-          14,
+          18,
+          8,
+          5,
+          17,
           10,
-          14,
-          2,
-          17
+          8
         ]
       }
     },
@@ -25874,44 +25874,44 @@
       "id": "v1:42:statistics:easy:4:neg",
       "topicId": "statistics",
       "difficulty": "easy",
-      "prompt": "Find the median of these numbers: 5, 18, 12, 5, 1.",
+      "prompt": "Find the median of these numbers: 12, 7, 5, 6, 2.",
       "answer": {
         "type": "integer",
-        "value": 5
+        "value": 6
       },
       "steps": [
         {
-          "explanation": "Put the numbers in order: 1, 5, 5, 12, 18."
+          "explanation": "Put the numbers in order: 2, 5, 6, 7, 12."
         },
         {
-          "explanation": "The median is the middle number, 5."
+          "explanation": "The median is the middle number, 6."
         },
         {
-          "explanation": "So the median is 5."
+          "explanation": "So the median is 6."
         }
       ],
       "distractors": [
         {
           "type": "integer",
+          "value": 5
+        },
+        {
+          "type": "integer",
+          "value": 10
+        },
+        {
+          "type": "integer",
           "value": 12
-        },
-        {
-          "type": "integer",
-          "value": 17
-        },
-        {
-          "type": "integer",
-          "value": 8
         }
       ],
       "metadata": {
         "kind": "median",
         "numbers": [
-          5,
-          18,
           12,
+          7,
           5,
-          1
+          6,
+          2
         ]
       }
     },
@@ -26461,7 +26461,7 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 75,
+          "scaledValue": 105,
           "decimalPlaces": 1
         }
       ],
@@ -26740,7 +26740,7 @@
         },
         {
           "type": "decimal",
-          "scaledValue": 75,
+          "scaledValue": 105,
           "decimalPlaces": 1
         }
       ],
