@@ -380,7 +380,10 @@ void main() {
             'median': n.length *
                 (n.length.isOdd ? 2 * n[half] : n[half - 1] + n[half]),
             'range': 2 * n.length * (n.last - n.first),
-            if (modes.length == 1) 'mode': 2 * n.length * modes.single,
+            // Any of several that tie could be taken for the mode.
+            if (most > 1)
+              for (final (i, mode) in modes.indexed)
+                i == 0 ? 'mode' : 'mode $i': 2 * n.length * mode,
           };
           final answer = _twice(q) * n.length;
           expect(averages.remove(_kind(q)), answer, reason: q.prompt);

@@ -93,16 +93,21 @@ final class StatisticsGenerator extends QuestionGenerator {
 
   /// The one number that appears most often, or `null` if there is a tie.
   static int? _modeOf(List<int> numbers) {
+    final modes = _modesOf(numbers);
+    return modes.length == 1 ? modes.single : null;
+  }
+
+  /// Every number that appears most often.
+  static List<int> _modesOf(List<int> numbers) {
     final counts = <int, int>{};
     for (final n in numbers) {
       counts[n] = (counts[n] ?? 0) + 1;
     }
     final most = counts.values.reduce((a, b) => a > b ? a : b);
-    final modes = [
+    return [
       for (final MapEntry(:key, :value) in counts.entries)
         if (value == most) key,
     ];
-    return modes.length == 1 ? modes.single : null;
   }
 
   static int _rangeOf(List<int> numbers) {
@@ -125,12 +130,16 @@ final class StatisticsGenerator extends QuestionGenerator {
   static bool _onlyRightMethod(String kind, List<int> numbers) {
     // Everything is multiplied by twice the count, to stay in integers.
     final scale = 2 * numbers.length;
-    final mode = _modeOf(numbers);
+    final modes = _modesOf(numbers);
     final values = {
       'mean': 2 * _sum(numbers),
       'median': _twiceMiddle(_sorted(numbers)) * numbers.length,
       'range': _rangeOf(numbers) * scale,
-      if (mode != null) 'mode': mode * scale,
+      // When no number repeats, there is no mode to mix up. When several
+      // tie, any of them could be taken for it.
+      if (modes.length < numbers.length)
+        for (final (i, mode) in modes.indexed)
+          i == 0 ? 'mode' : 'mode $i': mode * scale,
     };
     final answer = values[kind];
     return values.entries.every((e) => e.key == kind || e.value != answer) &&
