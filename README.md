@@ -126,7 +126,9 @@ leave it out or write it as `cm2`, `cm^2`, `sq cm` or `square cm`.
 Angles are in degrees (`35°`); `35`, `35 degrees` and `35 deg` are
 accepted too. Circle answers use the calculator's π and are rounded to
 1 decimal place (`78.5 cm²`); typed answers must match to 1 decimal
-place, so `78.54` is marked wrong.
+place, so `78.54` is marked wrong. Whole-number answers accept zeros after
+the point (`16.0` for 16), and whole-number and decimal answers accept the
+name of what was asked for (`mean = 16`).
 
 ## Determinism
 
