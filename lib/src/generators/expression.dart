@@ -105,13 +105,30 @@ final class VarTerm {
   final String variable;
 }
 
+/// The square or cube root of a whole number inside an [Expr], such as
+/// `√81` or `∛64`.
+final class RootTerm {
+  /// Creates the [degree]th root (2 or 3) of [number].
+  RootTerm(this.number, this.degree) {
+    if (degree != 2 && degree != 3) {
+      throw ArgumentError.value(degree, 'degree', 'must be 2 or 3');
+    }
+  }
+
+  /// The number under the root sign.
+  final int number;
+
+  /// 2 for a square root, 3 for a cube root.
+  final int degree;
+}
+
 /// A whole number to a power inside an [Expr], such as `3²`. A negative
 /// base is written in brackets: `(−2)²`.
 final class PowerTerm {
-  /// Creates [base] to the power [exponent] (at least 2).
+  /// Creates [base] to the power [exponent] (at least 0).
   PowerTerm(this.base, this.exponent) {
-    if (exponent < 2) {
-      throw ArgumentError.value(exponent, 'exponent', 'must be at least 2');
+    if (exponent < 0) {
+      throw ArgumentError.value(exponent, 'exponent', 'must be at least 0');
     }
   }
 
@@ -208,7 +225,7 @@ final class ClockTimeTerm {
 /// plain text through [MathsStrings] or as LaTeX.
 ///
 /// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
-/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [MoneyTerm]s, [DurationTerm]s
+/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [RootTerm]s, [MoneyTerm]s, [DurationTerm]s
 /// and [ClockTimeTerm]s. A negative number that
 /// follows an operator other than `=` or `(` is put in brackets. Brackets
 /// ([Op.open], [Op.close]) are written without spaces inside them.
@@ -223,6 +240,7 @@ final class Expr {
           t is! DecimalTerm &&
           t is! VarTerm &&
           t is! PowerTerm &&
+          t is! RootTerm &&
           t is! MoneyTerm &&
           t is! RatioTerm &&
           t is! DurationTerm &&
@@ -259,6 +277,8 @@ final class Expr {
               : strings.formatInteger(p.base),
           p.exponent,
         ),
+        root: (r) =>
+            strings.formatRoot(strings.formatInteger(r.number), r.degree),
         money: (m) => strings.formatMoney(m.minorUnits, m.currency),
         ratio: (r) => strings.formatRatio(r.parts),
         duration: (d) => strings.formatDuration(d.minutes),
@@ -283,6 +303,8 @@ final class Expr {
         power: (p) => p.base < 0
             ? '(${_latexNumber(p.base)})^{${p.exponent}}'
             : '${_latexNumber(p.base)}^{${p.exponent}}',
+        root: (r) => '\\sqrt${r.degree == 3 ? '[3]' : ''}'
+            '{${_latexNumber(r.number)}}',
         money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
         ratio: (r) => r.parts.map(_latexNumber).join(':'),
         duration: (d) => '\\text{${strings.formatDuration(d.minutes)}}',
@@ -298,6 +320,7 @@ final class Expr {
     required String Function(DecimalTerm) decimal,
     required String Function(VarTerm) term,
     required String Function(PowerTerm) power,
+    required String Function(RootTerm) root,
     required String Function(MoneyTerm) money,
     required String Function(RatioTerm) ratio,
     required String Function(DurationTerm) duration,
@@ -314,6 +337,7 @@ final class Expr {
         final DecimalTerm x => decimal(x),
         final VarTerm v => term(v),
         final PowerTerm p => power(p),
+        final RootTerm r => root(r),
         final MoneyTerm m => money(m),
         final RatioTerm r => ratio(r),
         final DurationTerm d => duration(d),

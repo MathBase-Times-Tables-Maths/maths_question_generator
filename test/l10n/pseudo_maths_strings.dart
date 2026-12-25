@@ -828,6 +828,48 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeStatistics(difficulty));
 
   @override
+  String promptIndexLaw(String expression, String base) =>
+      _w(super.promptIndexLaw(expression, base));
+
+  @override
+  String promptMissingPower(String base, String number) =>
+      _w(super.promptMissingPower(base, number));
+
+  @override
+  String stepPowerMeans(String base, int exponent) =>
+      _w(super.stepPowerMeans(base, exponent));
+
+  @override
+  String stepPowerOfZero() => _w(super.stepPowerOfZero());
+
+  @override
+  String stepPowerOfOne() => _w(super.stepPowerOfOne());
+
+  @override
+  String stepRootMeans(String number, int degree) =>
+      _w(super.stepRootMeans(number, degree));
+
+  @override
+  String stepPowersAndRootsFirst() => _w(super.stepPowersAndRootsFirst());
+
+  @override
+  String stepThenMultiply() => _w(super.stepThenMultiply());
+
+  @override
+  String stepIndexLaw(String law) => _w(super.stepIndexLaw(law));
+
+  @override
+  String stepMultiplyUntil(String base, String number) =>
+      _w(super.stepMultiplyUntil(base, number));
+
+  @override
+  String stepPowerIs(String power) => _w(super.stepPowerIs(power));
+
+  @override
+  String describePowersAndRoots(Difficulty difficulty) =>
+      _w(super.describePowersAndRoots(difficulty));
+
+  @override
   String regularPolygon(int sides) => _w(super.regularPolygon(sides));
 
   @override

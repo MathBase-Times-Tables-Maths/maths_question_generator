@@ -547,6 +547,7 @@ void main() {
         'angles',
         'circles',
         'statistics',
+        'powers_and_roots',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);
