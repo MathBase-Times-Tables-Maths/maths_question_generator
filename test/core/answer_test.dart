@@ -45,6 +45,32 @@ void main() {
       expect(IntegerAnswer(-4, unit: '°C').display, '−4°C');
     });
 
+    test('as a power (D91)', () {
+      final a = IntegerAnswer(7, powerBase: 2);
+      expect(a.display, '7');
+      expectMatching(
+        a,
+        accept: [
+          '7',
+          '2^7',
+          '2 ^ 7',
+          '2**7',
+          '2⁷',
+          '= 2⁷',
+          '2 to the power 7',
+          '2 to the power of 7',
+        ],
+        reject: ['3^7', '2^8', '2⁸', '27', '2 7', '7^2', '^7', '128', '2^'],
+      );
+      expect(IntegerAnswer(12, powerBase: 10).matches('10¹²'), isTrue);
+      expect(IntegerAnswer(7).matches('2^7'), isFalse);
+      expect(a.toJson(), containsPair('powerBase', 2));
+      expect(Answer.fromJson(a.toJson()), a);
+      expect(a, isNot(IntegerAnswer(7)));
+      expect(IntegerAnswer(7).toJson().containsKey('powerBase'), isFalse);
+      expect(() => IntegerAnswer(7, powerBase: 1), throwsArgumentError);
+    });
+
     test('with a variable (D36)', () {
       final a = IntegerAnswer(-5, variable: 'x');
       expect(a.display, 'x = −5');

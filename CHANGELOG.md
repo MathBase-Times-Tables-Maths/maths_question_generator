@@ -5,6 +5,27 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+A new topic, powers and roots. Breaking for exhaustive `switch`es over
+`Topic` (one new value); the questions for every existing topic and seed
+are the same as in 0.8.0.
+
+- New topic: **powers and roots** (`Topic.powersAndRoots`,
+  `PowersAndRootsGenerator`, D90). Easy: squares, cubes and square roots.
+  Medium: higher powers, cube roots, and adding or subtracting powers and
+  roots. Hard: the index laws, missing powers, order of operations with
+  powers and roots, and powers of 0 and 1. Wrong answers come from real
+  mistakes such as 7² = 14, halving for a square root and multiplying the
+  powers in 2³ × 2⁴.
+- `IntegerAnswer` gains `powerBase`: when a question asks for a power, the
+  whole power (`2^7`, `2⁷`, `2 to the power of 7`) is accepted as well as
+  `7` (D91).
+- `QuestionGenerator` gains `alwaysOffersFirstCandidate`, for a mistake that
+  must always be among the choices, such as 0 for 5⁰.
+- `MathsStrings` gains `formatRoot`, `describePowersAndRoots`,
+  `promptIndexLaw`, `promptMissingPower` and the powers and roots steps.
+
 ## 0.8.0
 
 A new topic, statistics, and π's value in the circles steps. Breaking for

@@ -26974,6 +26974,1436 @@
         "count": 5,
         "total": 70
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:0",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 6²?",
+      "latex": "6^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 36
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 6s to multiply together.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        },
+        {
+          "explanation": "So 6² = 36.",
+          "expression": "6² = 36",
+          "latex": "6^{2} = 36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 216
+        },
+        {
+          "type": "integer",
+          "value": 49
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 6,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:1",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 4²?",
+      "latex": "4^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 4s to multiply together.",
+          "expression": "4 × 4 = 16",
+          "latex": "4 \\times 4 = 16"
+        },
+        {
+          "explanation": "So 4² = 16.",
+          "expression": "4² = 16",
+          "latex": "4^{2} = 16"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 4,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:2",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 3²?",
+      "latex": "3^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 3s to multiply together.",
+          "expression": "3 × 3 = 9",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "explanation": "So 3² = 9.",
+          "expression": "3² = 9",
+          "latex": "3^{2} = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 27
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 3,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:3",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 2³?",
+      "latex": "2^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The power, 3, says how many 2s to multiply together.",
+          "expression": "2 × 2 × 2 = 8",
+          "latex": "2 \\times 2 \\times 2 = 8"
+        },
+        {
+          "explanation": "So 2³ = 8.",
+          "expression": "2³ = 8",
+          "latex": "2^{3} = 8"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 2,
+        "exponent": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:4",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is √4?",
+      "latex": "\\sqrt{4}",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "The square root of 4 is the number that gives 4 when multiplied by itself.",
+          "expression": "2 × 2 = 4",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "explanation": "So √4 = 2.",
+          "expression": "√4 = 2",
+          "latex": "\\sqrt{4} = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "square_root",
+        "number": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:0:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 6²?",
+      "latex": "6^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 36
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 6s to multiply together.",
+          "expression": "6 × 6 = 36",
+          "latex": "6 \\times 6 = 36"
+        },
+        {
+          "explanation": "So 6² = 36.",
+          "expression": "6² = 36",
+          "latex": "6^{2} = 36"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 216
+        },
+        {
+          "type": "integer",
+          "value": 49
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 6,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:1:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 4²?",
+      "latex": "4^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 4s to multiply together.",
+          "expression": "4 × 4 = 16",
+          "latex": "4 \\times 4 = 16"
+        },
+        {
+          "explanation": "So 4² = 16.",
+          "expression": "4² = 16",
+          "latex": "4^{2} = 16"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 25
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 4,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:2:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 3²?",
+      "latex": "3^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "The power, 2, says how many 3s to multiply together.",
+          "expression": "3 × 3 = 9",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "explanation": "So 3² = 9.",
+          "expression": "3² = 9",
+          "latex": "3^{2} = 9"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 27
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 3,
+        "exponent": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:3:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is 2³?",
+      "latex": "2^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The power, 3, says how many 2s to multiply together.",
+          "expression": "2 × 2 × 2 = 8",
+          "latex": "2 \\times 2 \\times 2 = 8"
+        },
+        {
+          "explanation": "So 2³ = 8.",
+          "expression": "2³ = 8",
+          "latex": "2^{3} = 8"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 2,
+        "exponent": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:easy:4:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "easy",
+      "prompt": "What is √4?",
+      "latex": "\\sqrt{4}",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "The square root of 4 is the number that gives 4 when multiplied by itself.",
+          "expression": "2 × 2 = 4",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "explanation": "So √4 = 2.",
+          "expression": "√4 = 2",
+          "latex": "\\sqrt{4} = 2"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "square_root",
+        "number": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:0",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 8⁴?",
+      "latex": "8^{4}",
+      "answer": {
+        "type": "integer",
+        "value": 4096
+      },
+      "steps": [
+        {
+          "explanation": "The power, 4, says how many 8s to multiply together.",
+          "expression": "8 × 8 × 8 × 8 = 4,096",
+          "latex": "8 \\times 8 \\times 8 \\times 8 = 4{,}096"
+        },
+        {
+          "explanation": "So 8⁴ = 4,096.",
+          "expression": "8⁴ = 4,096",
+          "latex": "8^{4} = 4{,}096"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 32
+        },
+        {
+          "type": "integer",
+          "value": 2401
+        },
+        {
+          "type": "integer",
+          "value": 512
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 8,
+        "exponent": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:1",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 6² + 4²?",
+      "latex": "6^{2} + 4^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 52
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "6² + 4² = 36 + 16",
+          "latex": "6^{2} + 4^{2} = 36 + 16"
+        },
+        {
+          "explanation": "So 6² + 4² = 52.",
+          "expression": "6² + 4² = 52",
+          "latex": "6^{2} + 4^{2} = 52"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 28
+        },
+        {
+          "type": "integer",
+          "value": 44
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "+",
+        "terms": [
+          [
+            "power",
+            6,
+            2
+          ],
+          [
+            "power",
+            4,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:2",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 7³?",
+      "latex": "7^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 343
+      },
+      "steps": [
+        {
+          "explanation": "The power, 3, says how many 7s to multiply together.",
+          "expression": "7 × 7 × 7 = 343",
+          "latex": "7 \\times 7 \\times 7 = 343"
+        },
+        {
+          "explanation": "So 7³ = 343.",
+          "expression": "7³ = 343",
+          "latex": "7^{3} = 343"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 216
+        },
+        {
+          "type": "integer",
+          "value": 336
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 7,
+        "exponent": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:3",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 7² − √64?",
+      "latex": "7^{2} - \\sqrt{64}",
+      "answer": {
+        "type": "integer",
+        "value": 41
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "7² − √64 = 49 − 8",
+          "latex": "7^{2} - \\sqrt{64} = 49 - 8"
+        },
+        {
+          "explanation": "So 7² − √64 = 41.",
+          "expression": "7² − √64 = 41",
+          "latex": "7^{2} - \\sqrt{64} = 41"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 57
+        },
+        {
+          "type": "integer",
+          "value": 44
+        },
+        {
+          "type": "integer",
+          "value": 43
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "-",
+        "terms": [
+          [
+            "power",
+            7,
+            2
+          ],
+          [
+            "square_root",
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:4",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is √36 + 3³?",
+      "latex": "\\sqrt{36} + 3^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 33
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "√36 + 3³ = 6 + 27",
+          "latex": "\\sqrt{36} + 3^{3} = 6 + 27"
+        },
+        {
+          "explanation": "So √36 + 3³ = 33.",
+          "expression": "√36 + 3³ = 33",
+          "latex": "\\sqrt{36} + 3^{3} = 33"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 45
+        },
+        {
+          "type": "integer",
+          "value": 34
+        },
+        {
+          "type": "integer",
+          "value": 35
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "+",
+        "terms": [
+          [
+            "square_root",
+            36
+          ],
+          [
+            "power",
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:0:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 8⁴?",
+      "latex": "8^{4}",
+      "answer": {
+        "type": "integer",
+        "value": 4096
+      },
+      "steps": [
+        {
+          "explanation": "The power, 4, says how many 8s to multiply together.",
+          "expression": "8 × 8 × 8 × 8 = 4,096",
+          "latex": "8 \\times 8 \\times 8 \\times 8 = 4{,}096"
+        },
+        {
+          "explanation": "So 8⁴ = 4,096.",
+          "expression": "8⁴ = 4,096",
+          "latex": "8^{4} = 4{,}096"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 32
+        },
+        {
+          "type": "integer",
+          "value": 2401
+        },
+        {
+          "type": "integer",
+          "value": 512
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 8,
+        "exponent": 4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:1:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 6² + 4²?",
+      "latex": "6^{2} + 4^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 52
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "6² + 4² = 36 + 16",
+          "latex": "6^{2} + 4^{2} = 36 + 16"
+        },
+        {
+          "explanation": "So 6² + 4² = 52.",
+          "expression": "6² + 4² = 52",
+          "latex": "6^{2} + 4^{2} = 52"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 20
+        },
+        {
+          "type": "integer",
+          "value": 28
+        },
+        {
+          "type": "integer",
+          "value": 44
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "+",
+        "terms": [
+          [
+            "power",
+            6,
+            2
+          ],
+          [
+            "power",
+            4,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:2:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 7³?",
+      "latex": "7^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 343
+      },
+      "steps": [
+        {
+          "explanation": "The power, 3, says how many 7s to multiply together.",
+          "expression": "7 × 7 × 7 = 343",
+          "latex": "7 \\times 7 \\times 7 = 343"
+        },
+        {
+          "explanation": "So 7³ = 343.",
+          "expression": "7³ = 343",
+          "latex": "7^{3} = 343"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 216
+        },
+        {
+          "type": "integer",
+          "value": 336
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 7,
+        "exponent": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:3:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is 7² − √64?",
+      "latex": "7^{2} - \\sqrt{64}",
+      "answer": {
+        "type": "integer",
+        "value": 41
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "7² − √64 = 49 − 8",
+          "latex": "7^{2} - \\sqrt{64} = 49 - 8"
+        },
+        {
+          "explanation": "So 7² − √64 = 41.",
+          "expression": "7² − √64 = 41",
+          "latex": "7^{2} - \\sqrt{64} = 41"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 57
+        },
+        {
+          "type": "integer",
+          "value": 44
+        },
+        {
+          "type": "integer",
+          "value": 43
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "-",
+        "terms": [
+          [
+            "power",
+            7,
+            2
+          ],
+          [
+            "square_root",
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:medium:4:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "medium",
+      "prompt": "What is √36 + 3³?",
+      "latex": "\\sqrt{36} + 3^{3}",
+      "answer": {
+        "type": "integer",
+        "value": 33
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "√36 + 3³ = 6 + 27",
+          "latex": "\\sqrt{36} + 3^{3} = 6 + 27"
+        },
+        {
+          "explanation": "So √36 + 3³ = 33.",
+          "expression": "√36 + 3³ = 33",
+          "latex": "\\sqrt{36} + 3^{3} = 33"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 45
+        },
+        {
+          "type": "integer",
+          "value": 34
+        },
+        {
+          "type": "integer",
+          "value": 35
+        }
+      ],
+      "metadata": {
+        "kind": "sum",
+        "operator": "+",
+        "terms": [
+          [
+            "square_root",
+            36
+          ],
+          [
+            "power",
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:0",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "What is 3 + √36 × 5²?",
+      "latex": "3 + \\sqrt{36} \\times 5^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 153
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "3 + √36 × 5² = 3 + 6 × 25",
+          "latex": "3 + \\sqrt{36} \\times 5^{2} = 3 + 6 \\times 25"
+        },
+        {
+          "explanation": "Then multiply, before adding or subtracting.",
+          "expression": "3 + 6 × 25 = 3 + 150",
+          "latex": "3 + 6 \\times 25 = 3 + 150"
+        },
+        {
+          "explanation": "So 3 + √36 × 5² = 153.",
+          "expression": "3 + √36 × 5² = 153",
+          "latex": "3 + \\sqrt{36} \\times 5^{2} = 153"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 225
+        },
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 143
+        }
+      ],
+      "metadata": {
+        "kind": "order_of_operations",
+        "form": "add_product",
+        "operator": "+",
+        "numbers": [
+          3,
+          5,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:1",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "What is 7⁰?",
+      "latex": "7^{0}",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "When the power goes down by 1, divide by 7.",
+          "expression": "7¹ = 7² ÷ 7 = 49 ÷ 7 = 7",
+          "latex": "7^{1} = 7^{2} \\div 7 = 49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Divide by 7 again to get to the power 0.",
+          "expression": "7⁰ = 7 ÷ 7 = 1",
+          "latex": "7^{0} = 7 \\div 7 = 1"
+        },
+        {
+          "explanation": "Any number to the power 0 is 1 (except 0 itself)."
+        },
+        {
+          "explanation": "So 7⁰ = 1.",
+          "expression": "7⁰ = 1",
+          "latex": "7^{0} = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 7,
+        "exponent": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:2",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "8¹⁰ ÷ 8⁴ = 8 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "powerBase": 8
+      },
+      "steps": [
+        {
+          "explanation": "In 8¹⁰, the number 8 is used 10 times. Dividing by 8⁴ cancels 4 of them."
+        },
+        {
+          "explanation": "To divide powers of the same number, subtract the powers.",
+          "expression": "10 − 4 = 6",
+          "latex": "10 - 4 = 6"
+        },
+        {
+          "explanation": "So the power is 6.",
+          "expression": "8¹⁰ ÷ 8⁴ = 8⁶",
+          "latex": "8^{10} \\div 8^{4} = 8^{6}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14,
+          "powerBase": 8
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "powerBase": 8
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "powerBase": 8
+        }
+      ],
+      "metadata": {
+        "kind": "index_law",
+        "base": 8,
+        "law": "divide",
+        "exponents": [
+          10,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:3",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "10 to what power is 100,000?",
+      "answer": {
+        "type": "integer",
+        "value": 5,
+        "powerBase": 10
+      },
+      "steps": [
+        {
+          "explanation": "Keep multiplying by 10 until you reach 100,000, and count how many 10s you used.",
+          "expression": "10 × 10 × 10 × 10 × 10 = 100,000",
+          "latex": "10 \\times 10 \\times 10 \\times 10 \\times 10 = 100{,}000"
+        },
+        {
+          "explanation": "So the power is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4,
+          "powerBase": 10
+        },
+        {
+          "type": "integer",
+          "value": 10,
+          "powerBase": 10
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "powerBase": 10
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "base": 10,
+        "number": 100000
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:4",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "6⁹ ÷ 6³ = 6 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "powerBase": 6
+      },
+      "steps": [
+        {
+          "explanation": "In 6⁹, the number 6 is used 9 times. Dividing by 6³ cancels 3 of them."
+        },
+        {
+          "explanation": "To divide powers of the same number, subtract the powers.",
+          "expression": "9 − 3 = 6",
+          "latex": "9 - 3 = 6"
+        },
+        {
+          "explanation": "So the power is 6.",
+          "expression": "6⁹ ÷ 6³ = 6⁶",
+          "latex": "6^{9} \\div 6^{3} = 6^{6}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3,
+          "powerBase": 6
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "powerBase": 6
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "powerBase": 6
+        }
+      ],
+      "metadata": {
+        "kind": "index_law",
+        "base": 6,
+        "law": "divide",
+        "exponents": [
+          9,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:0:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "What is 3 + √36 × 5²?",
+      "latex": "3 + \\sqrt{36} \\times 5^{2}",
+      "answer": {
+        "type": "integer",
+        "value": 153
+      },
+      "steps": [
+        {
+          "explanation": "Work out the powers and roots first.",
+          "expression": "3 + √36 × 5² = 3 + 6 × 25",
+          "latex": "3 + \\sqrt{36} \\times 5^{2} = 3 + 6 \\times 25"
+        },
+        {
+          "explanation": "Then multiply, before adding or subtracting.",
+          "expression": "3 + 6 × 25 = 3 + 150",
+          "latex": "3 + 6 \\times 25 = 3 + 150"
+        },
+        {
+          "explanation": "So 3 + √36 × 5² = 153.",
+          "expression": "3 + √36 × 5² = 153",
+          "latex": "3 + \\sqrt{36} \\times 5^{2} = 153"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 225
+        },
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 143
+        }
+      ],
+      "metadata": {
+        "kind": "order_of_operations",
+        "form": "add_product",
+        "operator": "+",
+        "numbers": [
+          3,
+          5,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:1:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "What is 7⁰?",
+      "latex": "7^{0}",
+      "answer": {
+        "type": "integer",
+        "value": 1
+      },
+      "steps": [
+        {
+          "explanation": "When the power goes down by 1, divide by 7.",
+          "expression": "7¹ = 7² ÷ 7 = 49 ÷ 7 = 7",
+          "latex": "7^{1} = 7^{2} \\div 7 = 49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Divide by 7 again to get to the power 0.",
+          "expression": "7⁰ = 7 ÷ 7 = 1",
+          "latex": "7^{0} = 7 \\div 7 = 1"
+        },
+        {
+          "explanation": "Any number to the power 0 is 1 (except 0 itself)."
+        },
+        {
+          "explanation": "So 7⁰ = 1.",
+          "expression": "7⁰ = 1",
+          "latex": "7^{0} = 1"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 0
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 4
+        }
+      ],
+      "metadata": {
+        "kind": "power",
+        "base": 7,
+        "exponent": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:2:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "8¹⁰ ÷ 8⁴ = 8 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "powerBase": 8
+      },
+      "steps": [
+        {
+          "explanation": "In 8¹⁰, the number 8 is used 10 times. Dividing by 8⁴ cancels 4 of them."
+        },
+        {
+          "explanation": "To divide powers of the same number, subtract the powers.",
+          "expression": "10 − 4 = 6",
+          "latex": "10 - 4 = 6"
+        },
+        {
+          "explanation": "So the power is 6.",
+          "expression": "8¹⁰ ÷ 8⁴ = 8⁶",
+          "latex": "8^{10} \\div 8^{4} = 8^{6}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14,
+          "powerBase": 8
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "powerBase": 8
+        },
+        {
+          "type": "integer",
+          "value": 3,
+          "powerBase": 8
+        }
+      ],
+      "metadata": {
+        "kind": "index_law",
+        "base": 8,
+        "law": "divide",
+        "exponents": [
+          10,
+          4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:3:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "10 to what power is 100,000?",
+      "answer": {
+        "type": "integer",
+        "value": 5,
+        "powerBase": 10
+      },
+      "steps": [
+        {
+          "explanation": "Keep multiplying by 10 until you reach 100,000, and count how many 10s you used.",
+          "expression": "10 × 10 × 10 × 10 × 10 = 100,000",
+          "latex": "10 \\times 10 \\times 10 \\times 10 \\times 10 = 100{,}000"
+        },
+        {
+          "explanation": "So the power is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4,
+          "powerBase": 10
+        },
+        {
+          "type": "integer",
+          "value": 10,
+          "powerBase": 10
+        },
+        {
+          "type": "integer",
+          "value": 2,
+          "powerBase": 10
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "base": 10,
+        "number": 100000
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:powers_and_roots:hard:4:neg",
+      "topicId": "powers_and_roots",
+      "difficulty": "hard",
+      "prompt": "6⁹ ÷ 6³ = 6 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 6,
+        "powerBase": 6
+      },
+      "steps": [
+        {
+          "explanation": "In 6⁹, the number 6 is used 9 times. Dividing by 6³ cancels 3 of them."
+        },
+        {
+          "explanation": "To divide powers of the same number, subtract the powers.",
+          "expression": "9 − 3 = 6",
+          "latex": "9 - 3 = 6"
+        },
+        {
+          "explanation": "So the power is 6.",
+          "expression": "6⁹ ÷ 6³ = 6⁶",
+          "latex": "6^{9} \\div 6^{3} = 6^{6}"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3,
+          "powerBase": 6
+        },
+        {
+          "type": "integer",
+          "value": 7,
+          "powerBase": 6
+        },
+        {
+          "type": "integer",
+          "value": 12,
+          "powerBase": 6
+        }
+      ],
+      "metadata": {
+        "kind": "index_law",
+        "base": 6,
+        "law": "divide",
+        "exponents": [
+          9,
+          3
+        ]
+      }
     }
   ]
 }

@@ -61,18 +61,21 @@ void main() {
             expect(
               g.zeroAnswersPossible(q),
               !const [
-                Topic.fractions,
-                Topic.percentages,
-                Topic.linearEquations,
-                Topic.wordProblems,
-                Topic.decimals,
-                Topic.negativeNumbers,
-                Topic.ratio,
-                Topic.areaAndPerimeter,
-                Topic.angles,
-                Topic.circles,
-                Topic.statistics,
-              ].contains(g.topic),
+                    Topic.fractions,
+                    Topic.percentages,
+                    Topic.linearEquations,
+                    Topic.wordProblems,
+                    Topic.decimals,
+                    Topic.negativeNumbers,
+                    Topic.ratio,
+                    Topic.areaAndPerimeter,
+                    Topic.angles,
+                    Topic.circles,
+                    Topic.statistics,
+                  ].contains(g.topic) &&
+                  // Only 5⁰ may offer 0.
+                  (g.topic != Topic.powersAndRoots ||
+                      q.metadata['exponent'] == 0),
             );
           }
         }

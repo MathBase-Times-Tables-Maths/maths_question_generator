@@ -37,6 +37,10 @@ const int maxDistractorCandidates = 10000;
 /// nearby values do not, such as never ending in 0), so a side they cannot
 /// fill gives up its place at once and the engine's nearby values are used
 /// only if the candidates run out altogether.
+///
+/// When [keepFirst] is true, the first candidate is always chosen (unless a
+/// rule above drops it): the answer's place is drawn only from those that
+/// leave room for it.
 List<Answer> selectDistractors({
   required Answer answer,
   required Iterable<Answer> candidates,
@@ -44,6 +48,7 @@ List<Answer> selectDistractors({
   required bool allowNegatives,
   bool allowZero = true,
   bool ownNearbyValues = false,
+  bool keepFirst = false,
   required SeededRandom rng,
 }) {
   final chosen = <Answer>[];
@@ -55,7 +60,14 @@ List<Answer> selectDistractors({
   // How many more wrong answers may go below and above the answer; null
   // when the answer type has no order, or once balancing has given up.
   final ordered = compareToAnswer(answer, answer) != null;
-  final below = ordered ? rng.nextInt(count + 1) : 0;
+  final firstSide = keepFirst && ordered && candidates.isNotEmpty
+      ? compareToAnswer(answer, candidates.first)
+      : null;
+  final below = !ordered
+      ? 0
+      : firstSide == null
+          ? rng.nextInt(count + 1)
+          : rng.nextInt(count) + (firstSide < 0 ? 1 : 0);
   List<int>? left = ordered ? [below, count - below] : null;
   final skipped = <Answer>[];
   final nearbySkipped = <Answer>[];
@@ -262,9 +274,16 @@ bool isNegativeAnswer(Answer answer) => switch (answer) {
 /// ±15 minutes), then steadily larger offsets.
 Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
   final (List<int> small, Answer? Function(int offset) make) = switch (answer) {
-    IntegerAnswer(:final value, :final unit, :final variable) => (
+    IntegerAnswer(
+      :final value,
+      :final unit,
+      :final variable,
+      :final powerBase,
+    ) =>
+      (
         const [1, 2, 3, 10],
-        (int d) => IntegerAnswer(value + d, unit: unit, variable: variable),
+        (int d) => IntegerAnswer(value + d,
+            unit: unit, variable: variable, powerBase: powerBase),
       ),
     DecimalAnswer(:final scaledValue, :final decimalPlaces, :final unit) => (
         const [1, 2, 10],

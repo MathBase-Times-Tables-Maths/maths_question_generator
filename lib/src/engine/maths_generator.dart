@@ -21,6 +21,7 @@ import '../generators/multiplication_generator.dart';
 import '../generators/negative_numbers_generator.dart';
 import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
+import '../generators/powers_and_roots_generator.dart';
 import '../generators/ratio_generator.dart';
 import '../generators/statistics_generator.dart';
 import '../generators/subtraction_generator.dart';
@@ -356,6 +357,7 @@ final class MathsGenerator {
                   generator.negativeAnswersPossible(question),
           allowZero: generator.zeroAnswersPossible(question),
           ownNearbyValues: generator.suppliesNearbyValues,
+          keepFirst: generator.alwaysOffersFirstCandidate(question),
           rng: distractorCtx.rng,
         ),
       );
@@ -424,4 +426,5 @@ List<QuestionGenerator> builtInGenerators() => [
       AnglesGenerator(),
       CirclesGenerator(),
       StatisticsGenerator(),
+      PowersAndRootsGenerator(),
     ];
