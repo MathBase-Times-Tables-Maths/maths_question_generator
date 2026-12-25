@@ -97,6 +97,12 @@ abstract base class QuestionGenerator {
   /// is `false`.
   bool get suppliesNearbyValues => false;
 
+  /// Whether the first of the [distractorCandidates] of [question] must be
+  /// among the choices, even though the answer's place is then less even
+  /// (spec D86, D90). Use it only for a mistake too common to leave out,
+  /// such as 0 for `5⁰`. The default is `false`.
+  bool alwaysOffersFirstCandidate(Question question) => false;
+
   /// Whether a negative answer is plausible for [question] when negative
   /// numbers are in use, that is when `allowNegatives` is on or
   /// [alwaysUsesNegatives] is `true` (spec D33, D78): for the built-in

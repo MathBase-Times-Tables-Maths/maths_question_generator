@@ -38,6 +38,10 @@ void main() {
       expect(() => VarTerm(0), throwsArgumentError);
       expect(() => PowerTerm(2, -1), throwsArgumentError);
       expect(Expr([PowerTerm(5, 0)]).latex(strings), '5^{0}');
+      final nested = Expr([PowerTerm(2, 3, outer: 4)]);
+      expect(nested.plain(strings), '(2³)⁴');
+      expect(nested.latex(strings), '(2^{3})^{4}');
+      expect(() => PowerTerm(2, 3, outer: -1), throwsArgumentError);
       expect(strings.formatTerm(-7, 'x'), '−7x');
       expect(strings.formatPower('10', 10), '10¹⁰');
     });

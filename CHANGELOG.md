@@ -18,6 +18,11 @@ are the same as in 0.8.0.
   powers and roots, and powers of 0 and 1. Wrong answers come from real
   mistakes such as 7² = 14, halving for a square root and multiplying the
   powers in 2³ × 2⁴.
+- `IntegerAnswer` gains `powerBase`: when a question asks for a power, the
+  whole power (`2^7`, `2⁷`, `2 to the power of 7`) is accepted as well as
+  `7` (D91).
+- `QuestionGenerator` gains `alwaysOffersFirstCandidate`, for a mistake that
+  must always be among the choices, such as 0 for 5⁰.
 - `MathsStrings` gains `formatRoot`, `describePowersAndRoots`,
   `promptIndexLaw`, `promptMissingPower` and the powers and roots steps.
 

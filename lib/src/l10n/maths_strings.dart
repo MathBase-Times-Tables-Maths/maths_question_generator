@@ -822,6 +822,17 @@ sealed class MathsStrings {
   /// The [exponent] says how many of the [base] to multiply together.
   String stepPowerMeans(String base, int exponent);
 
+  /// When the power goes down by 1, the value is divided by [base].
+  String stepPowerDown(String base);
+
+  /// Dividing by [base] once more, to get to the power 0.
+  String stepPowerDownAgain(String base);
+
+  /// Why an index [law] works (`multiply`, `divide` or `power`), counting
+  /// how many of the [base] are multiplied: [first] to begin with, and
+  /// [second] more, cancelled, or lots of them.
+  String stepIndexLawReason(String law, String base, int first, int second);
+
   /// Any number except 0 to the power 0 is 1.
   String stepPowerOfZero();
 
@@ -2322,6 +2333,28 @@ base class EnglishMathsStrings extends MathsStrings {
   @override
   String stepPowerMeans(String base, int exponent) =>
       'The power, $exponent, says how many ${base}s to multiply together.';
+
+  @override
+  String stepPowerDown(String base) =>
+      'When the power goes down by 1, divide by $base.';
+
+  @override
+  String stepPowerDownAgain(String base) =>
+      'Divide by $base again to get to the power 0.';
+
+  @override
+  String stepIndexLawReason(String law, String base, int first, int second) {
+    final start = 'In ${formatPower(base, first)}, the number $base is used '
+        '$first times';
+    return switch (law) {
+      'multiply' => '$start. In ${formatPower(base, second)}, it is used '
+          '$second more times.',
+      'divide' => '$start. Dividing by ${formatPower(base, second)} cancels '
+          '$second of them.',
+      _ => '$start. The power $second outside the brackets repeats that '
+          '$second times.',
+    };
+  }
 
   @override
   String stepPowerOfZero() =>

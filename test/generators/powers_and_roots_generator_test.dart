@@ -67,7 +67,13 @@ void main() {
       topicId: real.topicId,
       difficulty: real.difficulty,
       prompt: real.prompt,
-      answer: IntegerAnswer(answer),
+      answer: IntegerAnswer(
+        answer,
+        powerBase:
+            const ['index_law', 'missing_power'].contains(metadata['kind'])
+                ? metadata['base']! as int
+                : null,
+      ),
       steps: real.steps,
       metadata: metadata,
     );
@@ -271,6 +277,36 @@ void main() {
       expect(zeros, greaterThan(0));
     });
 
+    test('a power of 0 always offers 0', () {
+      for (final count in [1, 3, 6]) {
+        for (final q in sample(
+          Topic.powersAndRoots,
+          Difficulty.hard,
+          distractorCount: count,
+        )) {
+          if (q.metadata['exponent'] != 0) continue;
+          expect(q.distractors.map((x) => x.display), contains('0'),
+              reason: q.prompt);
+        }
+      }
+    });
+
+    test('a question asking for a power accepts the whole power', () {
+      var asked = 0;
+      for (final q in sample(Topic.powersAndRoots, Difficulty.hard)) {
+        final base = q.metadata['base'];
+        final a = q.answer;
+        if (inWords(q)) {
+          asked++;
+          expect(a.matches('$base^${a.display}'), isTrue, reason: q.prompt);
+          expect(a.matches('11^${a.display}'), isFalse, reason: q.prompt);
+        } else {
+          expect((a as IntegerAnswer).powerBase, isNull);
+        }
+      }
+      expect(asked, greaterThan(0));
+    });
+
     test('the answer is spread among the sorted choices', () {
       // Easy and medium; at hard, 5⁰ = 1 can only have 0 below it.
       for (final d in [Difficulty.easy, Difficulty.medium]) {
@@ -320,10 +356,33 @@ void main() {
 
       final zero =
           find(Difficulty.hard, 'power', (q) => q.metadata['exponent'] == 0);
-      expect(
-        zero.steps.first.explanation,
+      final b = _int(zero, 'base');
+      expect(texts(zero), [
+        'When the power goes down by 1, divide by $b.',
+        'Divide by $b again to get to the power 0.',
         'Any number to the power 0 is 1 (except 0 itself).',
-      );
+        'So $b⁰ = 1.',
+      ]);
+      expect(zero.steps[0].expression, '$b¹ = $b² ÷ $b = ${b * b} ÷ $b = $b');
+      expect(zero.steps[1].expression, '$b⁰ = $b ÷ $b = 1');
+
+      const s = EnglishMathsStrings();
+      expect(s.stepIndexLawReason('multiply', '2', 3, 4),
+          'In 2³, the number 2 is used 3 times. In 2⁴, it is used 4 more times.');
+      for (final law in ['multiply', 'divide', 'power']) {
+        final q =
+            find(Difficulty.hard, 'index_law', (q) => q.metadata['law'] == law);
+        final [m as int, n as int] = q.metadata['exponents']! as List;
+        final base = '${q.metadata['base']}';
+        final asked = q.prompt.split(' = ').first;
+        expect(texts(q), [
+          s.stepIndexLawReason(law, base, m, n),
+          s.stepIndexLaw(law),
+          'So the power is ${intAnswer(q)}.',
+        ]);
+        expect(q.steps.last.expression,
+            '$asked = ${s.formatPower(base, intAnswer(q))}');
+      }
     });
 
     test('prompts in words', () {

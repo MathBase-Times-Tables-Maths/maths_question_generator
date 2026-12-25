@@ -187,3 +187,23 @@ final RegExp _equationPrefix =
 /// normalised [text].
 String stripEquationPrefix(String text) =>
     text.replaceFirst(_equationPrefix, '');
+
+const String _superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+final RegExp _typedPower = RegExp(
+  '^(?:= ?)?([0-9, ]*[0-9]) ?'
+  '(?:(?:\\^|\\*\\*|to the power(?: of)?) ?([0-9]+)|([$_superscripts]+))\$',
+);
+
+/// Parses a power typed as `2^7`, `2**7`, `2⁷` or `2 to the power of 7` in
+/// normalised [text] into its base and exponent, or returns `null` (D91).
+(int, int)? parsePower(String text) {
+  final match = _typedPower.firstMatch(text);
+  if (match == null) return null;
+  final base = parseInteger(match[1]!);
+  final exponent = parseInteger(
+    match[2] ??
+        [for (final c in match[3]!.split('')) _superscripts.indexOf(c)].join(),
+  );
+  return base == null || exponent == null ? null : (base, exponent);
+}

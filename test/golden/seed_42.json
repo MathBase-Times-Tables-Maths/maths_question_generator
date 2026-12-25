@@ -27962,6 +27962,16 @@
       },
       "steps": [
         {
+          "explanation": "When the power goes down by 1, divide by 7.",
+          "expression": "7¹ = 7² ÷ 7 = 49 ÷ 7 = 7",
+          "latex": "7^{1} = 7^{2} \\div 7 = 49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Divide by 7 again to get to the power 0.",
+          "expression": "7⁰ = 7 ÷ 7 = 1",
+          "latex": "7^{0} = 7 \\div 7 = 1"
+        },
+        {
           "explanation": "Any number to the power 0 is 1 (except 0 itself)."
         },
         {
@@ -27998,30 +28008,39 @@
       "prompt": "8¹⁰ ÷ 8⁴ = 8 to the power of what?",
       "answer": {
         "type": "integer",
-        "value": 6
+        "value": 6,
+        "powerBase": 8
       },
       "steps": [
+        {
+          "explanation": "In 8¹⁰, the number 8 is used 10 times. Dividing by 8⁴ cancels 4 of them."
+        },
         {
           "explanation": "To divide powers of the same number, subtract the powers.",
           "expression": "10 − 4 = 6",
           "latex": "10 - 4 = 6"
         },
         {
-          "explanation": "So the power is 6."
+          "explanation": "So the power is 6.",
+          "expression": "8¹⁰ ÷ 8⁴ = 8⁶",
+          "latex": "8^{10} \\div 8^{4} = 8^{6}"
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 5
+          "value": 14,
+          "powerBase": 8
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 5,
+          "powerBase": 8
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 3,
+          "powerBase": 8
         }
       ],
       "metadata": {
@@ -28042,7 +28061,8 @@
       "prompt": "10 to what power is 100,000?",
       "answer": {
         "type": "integer",
-        "value": 5
+        "value": 5,
+        "powerBase": 10
       },
       "steps": [
         {
@@ -28057,15 +28077,18 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 4
+          "value": 4,
+          "powerBase": 10
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 10,
+          "powerBase": 10
         },
         {
           "type": "integer",
-          "value": 2
+          "value": 2,
+          "powerBase": 10
         }
       ],
       "metadata": {
@@ -28082,30 +28105,39 @@
       "prompt": "6⁹ ÷ 6³ = 6 to the power of what?",
       "answer": {
         "type": "integer",
-        "value": 6
+        "value": 6,
+        "powerBase": 6
       },
       "steps": [
+        {
+          "explanation": "In 6⁹, the number 6 is used 9 times. Dividing by 6³ cancels 3 of them."
+        },
         {
           "explanation": "To divide powers of the same number, subtract the powers.",
           "expression": "9 − 3 = 6",
           "latex": "9 - 3 = 6"
         },
         {
-          "explanation": "So the power is 6."
+          "explanation": "So the power is 6.",
+          "expression": "6⁹ ÷ 6³ = 6⁶",
+          "latex": "6^{9} \\div 6^{3} = 6^{6}"
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 3
+          "value": 3,
+          "powerBase": 6
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 7,
+          "powerBase": 6
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 12,
+          "powerBase": 6
         }
       ],
       "metadata": {
@@ -28185,6 +28217,16 @@
       },
       "steps": [
         {
+          "explanation": "When the power goes down by 1, divide by 7.",
+          "expression": "7¹ = 7² ÷ 7 = 49 ÷ 7 = 7",
+          "latex": "7^{1} = 7^{2} \\div 7 = 49 \\div 7 = 7"
+        },
+        {
+          "explanation": "Divide by 7 again to get to the power 0.",
+          "expression": "7⁰ = 7 ÷ 7 = 1",
+          "latex": "7^{0} = 7 \\div 7 = 1"
+        },
+        {
           "explanation": "Any number to the power 0 is 1 (except 0 itself)."
         },
         {
@@ -28221,30 +28263,39 @@
       "prompt": "8¹⁰ ÷ 8⁴ = 8 to the power of what?",
       "answer": {
         "type": "integer",
-        "value": 6
+        "value": 6,
+        "powerBase": 8
       },
       "steps": [
+        {
+          "explanation": "In 8¹⁰, the number 8 is used 10 times. Dividing by 8⁴ cancels 4 of them."
+        },
         {
           "explanation": "To divide powers of the same number, subtract the powers.",
           "expression": "10 − 4 = 6",
           "latex": "10 - 4 = 6"
         },
         {
-          "explanation": "So the power is 6."
+          "explanation": "So the power is 6.",
+          "expression": "8¹⁰ ÷ 8⁴ = 8⁶",
+          "latex": "8^{10} \\div 8^{4} = 8^{6}"
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 5
+          "value": 14,
+          "powerBase": 8
         },
         {
           "type": "integer",
-          "value": 3
+          "value": 5,
+          "powerBase": 8
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 3,
+          "powerBase": 8
         }
       ],
       "metadata": {
@@ -28265,7 +28316,8 @@
       "prompt": "10 to what power is 100,000?",
       "answer": {
         "type": "integer",
-        "value": 5
+        "value": 5,
+        "powerBase": 10
       },
       "steps": [
         {
@@ -28280,15 +28332,18 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 4
+          "value": 4,
+          "powerBase": 10
         },
         {
           "type": "integer",
-          "value": 10
+          "value": 10,
+          "powerBase": 10
         },
         {
           "type": "integer",
-          "value": 2
+          "value": 2,
+          "powerBase": 10
         }
       ],
       "metadata": {
@@ -28305,30 +28360,39 @@
       "prompt": "6⁹ ÷ 6³ = 6 to the power of what?",
       "answer": {
         "type": "integer",
-        "value": 6
+        "value": 6,
+        "powerBase": 6
       },
       "steps": [
+        {
+          "explanation": "In 6⁹, the number 6 is used 9 times. Dividing by 6³ cancels 3 of them."
+        },
         {
           "explanation": "To divide powers of the same number, subtract the powers.",
           "expression": "9 − 3 = 6",
           "latex": "9 - 3 = 6"
         },
         {
-          "explanation": "So the power is 6."
+          "explanation": "So the power is 6.",
+          "expression": "6⁹ ÷ 6³ = 6⁶",
+          "latex": "6^{9} \\div 6^{3} = 6^{6}"
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 3
+          "value": 3,
+          "powerBase": 6
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 7,
+          "powerBase": 6
         },
         {
           "type": "integer",
-          "value": 4
+          "value": 12,
+          "powerBase": 6
         }
       ],
       "metadata": {

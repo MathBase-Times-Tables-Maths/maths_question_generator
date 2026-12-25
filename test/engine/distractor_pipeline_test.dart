@@ -387,6 +387,23 @@ void main() {
       );
     });
 
+    test('keepFirst always keeps the first candidate', () {
+      for (final (first, count) in [(0, 1), (0, 3), (9, 1), (9, 3)]) {
+        for (var seed = 0; seed < 50; seed++) {
+          final chosen = selectDistractors(
+            answer: IntegerAnswer(1),
+            candidates: [IntegerAnswer(first), IntegerAnswer(5)],
+            count: count,
+            allowNegatives: false,
+            keepFirst: true,
+            rng: SeededRandom(seed),
+          );
+          expect(chosen, hasLength(count));
+          expect(chosen, contains(IntegerAnswer(first)));
+        }
+      }
+    });
+
     test('answers with no order keep the candidates\' order', () {
       final chosen = selectDistractors(
         answer: RatioAnswer([2, 3]),

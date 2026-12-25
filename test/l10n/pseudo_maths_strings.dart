@@ -840,6 +840,16 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepPowerMeans(base, exponent));
 
   @override
+  String stepPowerDown(String base) => _w(super.stepPowerDown(base));
+
+  @override
+  String stepPowerDownAgain(String base) => _w(super.stepPowerDownAgain(base));
+
+  @override
+  String stepIndexLawReason(String law, String base, int first, int second) =>
+      _w(super.stepIndexLawReason(law, base, first, second));
+
+  @override
   String stepPowerOfZero() => _w(super.stepPowerOfZero());
 
   @override

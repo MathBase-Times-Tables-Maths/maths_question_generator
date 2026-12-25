@@ -38,6 +38,12 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
       question.metadata['kind'] == 'power' &&
       question.metadata['exponent'] == 0;
 
+  /// 0 is by far the most common wrong answer to `5⁰`, so it is always
+  /// offered there.
+  @override
+  bool alwaysOffersFirstCandidate(Question question) =>
+      zeroAnswersPossible(question);
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());
@@ -131,12 +137,13 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
     required Map<String, Object> metadata,
     Expr? expression,
     String? prompt,
+    int? powerBase,
   }) =>
       ctx.question(
         prompt:
             prompt ?? ctx.strings.promptCalculate(expression!.plain(w.strings)),
         latex: ctx.includeLatex ? expression?.latex(w.strings) : null,
-        answer: IntegerAnswer(answer),
+        answer: IntegerAnswer(answer, powerBase: powerBase),
         steps: w.steps,
         metadata: metadata,
       );
@@ -146,10 +153,34 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
     final value = _pow(base, exponent);
     final expression = Expr([PowerTerm(base, exponent)]);
     final w = StepWriter(ctx);
-    if (exponent == 0) {
-      w.add(s.stepPowerOfZero());
-    } else if (exponent == 1) {
-      w.add(s.stepPowerOfOne());
+    if (exponent < 2) {
+      // The pattern: each power is the one above it ÷ the base.
+      final shown = s.formatInteger(base);
+      w.add(
+        s.stepPowerDown(shown),
+        Expr([
+          PowerTerm(base, 1),
+          Op.equals,
+          PowerTerm(base, 2),
+          Op.divide,
+          base,
+          Op.equals,
+          base * base,
+          Op.divide,
+          base,
+        ]).equals(base),
+      );
+      if (exponent == 0) {
+        w
+          ..add(
+            s.stepPowerDownAgain(shown),
+            Expr([PowerTerm(base, 0), Op.equals, base, Op.divide, base])
+                .equals(1),
+          )
+          ..add(s.stepPowerOfZero());
+      } else {
+        w.add(s.stepPowerOfOne());
+      }
     } else {
       w.add(
         s.stepPowerMeans(s.formatInteger(base), exponent),
@@ -271,8 +302,17 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
     );
     final answer = _lawAnswer(law, m, n);
     final shown = s.formatInteger(base);
-    final first = s.formatPower(shown, m);
+    final expression = Expr(
+      law == 'power'
+          ? [PowerTerm(base, m, outer: n)]
+          : [
+              PowerTerm(base, m),
+              law == 'multiply' ? Op.times : Op.divide,
+              PowerTerm(base, n),
+            ],
+    );
     final w = StepWriter(ctx)
+      ..add(s.stepIndexLawReason(law, shown, m, n))
       ..add(
         s.stepIndexLaw(law),
         Expr([
@@ -285,21 +325,16 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
           n,
         ]).equals(answer),
       )
-      ..add(s.stepPowerIs(s.formatInteger(answer)));
+      ..add(
+        s.stepPowerIs(s.formatInteger(answer)),
+        Expr([...expression.tokens, Op.equals, PowerTerm(base, answer)]),
+      );
     return _question(
       ctx,
       w,
-      prompt: s.promptIndexLaw(
-        law == 'power'
-            ? s.formatPower('($first)', n)
-            : Expr([
-                PowerTerm(base, m),
-                law == 'multiply' ? Op.times : Op.divide,
-                PowerTerm(base, n),
-              ]).plain(s),
-        shown,
-      ),
+      prompt: s.promptIndexLaw(expression.plain(s), shown),
       answer: answer,
+      powerBase: base,
       metadata: {
         'kind': 'index_law',
         'base': base,
@@ -318,7 +353,7 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
   /// The powers combined with the wrong operation.
   static List<int> _lawMistakes(String law, int m, int n) => switch (law) {
         'multiply' => [m * n, (m - n).abs()],
-        'divide' => [if (m % n == 0) m ~/ n, m + n, m * n],
+        'divide' => [if (m % n == 0) m ~/ n, m + n],
         _ => [m + n, _pow(m, n), (m - n).abs()],
       };
 
@@ -338,6 +373,7 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
       prompt:
           s.promptMissingPower(s.formatInteger(base), s.formatInteger(number)),
       answer: exponent,
+      powerBase: base,
       metadata: {'kind': 'missing_power', 'base': base, 'number': number},
     );
   }
@@ -427,7 +463,8 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final m = question.metadata;
-    final answer = (question.answer as IntegerAnswer).value;
+    final IntegerAnswer(value: answer, :powerBase) =
+        question.answer as IntegerAnswer;
     final first = <int>[];
     final rest = <int>[];
     switch (m['kind']) {
@@ -491,7 +528,8 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
     return [
       for (final v in [...first, ...rest])
         // Values far too large to be believed are left out.
-        if (v >= 0 && v < _maxValue && v <= 12 * answer + 40) IntegerAnswer(v),
+        if (v >= 0 && v < _maxValue && v <= 12 * answer + 40)
+          IntegerAnswer(v, powerBase: powerBase),
     ];
   }
 
@@ -528,7 +566,14 @@ final class PowersAndRootsGenerator extends QuestionGenerator {
     }
     return expected != null &&
         expected > 0 &&
-        question.answer == IntegerAnswer(expected);
+        question.answer ==
+            IntegerAnswer(
+              expected,
+              powerBase:
+                  const ['index_law', 'missing_power'].contains(m['kind'])
+                      ? m['base']! as int
+                      : null,
+            );
   }
 }
 

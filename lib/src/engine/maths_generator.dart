@@ -357,6 +357,7 @@ final class MathsGenerator {
                   generator.negativeAnswersPossible(question),
           allowZero: generator.zeroAnswersPossible(question),
           ownNearbyValues: generator.suppliesNearbyValues,
+          keepFirst: generator.alwaysOffersFirstCandidate(question),
           rng: distractorCtx.rng,
         ),
       );

@@ -125,10 +125,14 @@ final class RootTerm {
 /// A whole number to a power inside an [Expr], such as `3²`. A negative
 /// base is written in brackets: `(−2)²`.
 final class PowerTerm {
-  /// Creates [base] to the power [exponent] (at least 0).
-  PowerTerm(this.base, this.exponent) {
+  /// Creates [base] to the power [exponent] (at least 0), all to the power
+  /// [outer] when given, such as `(2³)⁴`.
+  PowerTerm(this.base, this.exponent, {this.outer}) {
     if (exponent < 0) {
       throw ArgumentError.value(exponent, 'exponent', 'must be at least 0');
+    }
+    if (outer case final o? when o < 0) {
+      throw ArgumentError.value(o, 'outer', 'must be at least 0');
     }
   }
 
@@ -137,6 +141,9 @@ final class PowerTerm {
 
   /// The exponent.
   final int exponent;
+
+  /// The power the whole term is raised to, or `null`.
+  final int? outer;
 }
 
 /// A decimal number inside an [Expr], stored as [scaledValue] /
@@ -271,12 +278,15 @@ final class Expr {
           return x.continues ? strings.unroundedValue(text) : text;
         },
         term: (t) => strings.formatTerm(t.coefficient, t.variable),
-        power: (p) => strings.formatPower(
-          p.base < 0
-              ? '(${strings.formatInteger(p.base)})'
-              : strings.formatInteger(p.base),
-          p.exponent,
-        ),
+        power: (p) => _outer(
+            p,
+            strings.formatPower(
+              p.base < 0
+                  ? '(${strings.formatInteger(p.base)})'
+                  : strings.formatInteger(p.base),
+              p.exponent,
+            ),
+            strings.formatPower),
         root: (r) =>
             strings.formatRoot(strings.formatInteger(r.number), r.degree),
         money: (m) => strings.formatMoney(m.minorUnits, m.currency),
@@ -300,9 +310,12 @@ final class Expr {
           -1 => '-${t.variable}',
           _ => '${_latexNumber(t.coefficient)}${t.variable}',
         },
-        power: (p) => p.base < 0
-            ? '(${_latexNumber(p.base)})^{${p.exponent}}'
-            : '${_latexNumber(p.base)}^{${p.exponent}}',
+        power: (p) => _outer(
+            p,
+            p.base < 0
+                ? '(${_latexNumber(p.base)})^{${p.exponent}}'
+                : '${_latexNumber(p.base)}^{${p.exponent}}',
+            (base, e) => '$base^{$e}'),
         root: (r) => '\\sqrt${r.degree == 3 ? '[3]' : ''}'
             '{${_latexNumber(r.number)}}',
         money: (m) => _latexDecimal(DecimalTerm(m.minorUnits, 2)),
@@ -311,6 +324,17 @@ final class Expr {
         clock: (c) =>
             '\\text{${strings.formatClockTime(c.minutesSinceMidnight)}}',
       );
+
+  /// [shown], the term without [PowerTerm.outer], raised to it if given.
+  static String _outer(
+    PowerTerm term,
+    String shown,
+    String Function(String base, int exponent) format,
+  ) =>
+      switch (term.outer) {
+        null => shown,
+        final outer => format('($shown)', outer),
+      };
 
   String _render({
     required String Function(int) number,
