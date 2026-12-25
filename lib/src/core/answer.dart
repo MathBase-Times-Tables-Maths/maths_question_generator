@@ -130,7 +130,7 @@ final class IntegerAnswer extends Answer {
   bool matches(String userInput) {
     final text =
         stripUnit(stripEquationPrefix(normaliseInput(userInput)), unit);
-    return text != null && parseInteger(text) == value;
+    return text != null && parseInteger(stripZeroDecimals(text)) == value;
   }
 
   @override

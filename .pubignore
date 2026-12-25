@@ -18,6 +18,3 @@ tool/
 CLAUDE.md
 MATHS_QUESTION_GENERATOR_SPEC.md
 test/golden/
-
-# Local copies of the package that are not part of the repository
-/mqg-release/

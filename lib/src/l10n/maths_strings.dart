@@ -705,18 +705,19 @@ sealed class MathsStrings {
   /// Square the radius.
   String stepSquareRadius();
 
-  /// Multiply by π on a calculator.
+  /// Multiply by π, giving its value (3.14159…) so a learner who forgot it
+  /// sees it.
   String stepTimesPi();
 
   /// The circumference is π × the diameter, so the diameter is the
-  /// circumference ÷ π.
+  /// circumference ÷ π, giving π's value as [stepTimesPi] does.
   String stepDiameterFromCircumference();
 
   /// A semicircle is half a circle, so halve the circle's area.
   String stepSemicircleHalf();
 
   /// The curved edge of a semicircle is half the circumference: π × the
-  /// diameter ÷ 2.
+  /// diameter ÷ 2, giving π's value as [stepTimesPi] does.
   String stepCurvedEdge();
 
   /// Add the straight edge, which is the diameter.
@@ -736,6 +737,77 @@ sealed class MathsStrings {
 
   /// Describes the circle questions at [difficulty].
   String describeCircles(Difficulty difficulty);
+
+  /// Asks for the [kind] of [numbers]: `mean`, `median`, `mode` or `range`.
+  String promptAverage(String kind, List<String> numbers);
+
+  /// Asks for the last of [count] numbers with this [mean], given the others,
+  /// [known].
+  String promptMissingFromMean(int count, String mean, List<String> known);
+
+  /// Asks for the new mean when [added] joins a list of [count] numbers with
+  /// this [mean].
+  String promptNewMean(int count, String mean, String added);
+
+  /// Asks for the mean score in a quiz, given how many pupils got each score.
+  String promptFrequencyMean(List<(int pupils, int score)> results);
+
+  /// The mode is the number that appears most often.
+  String stepModeMeaning();
+
+  /// [number] appears [times] times (2 or more), more than any other.
+  String stepAppears(String number, int times);
+
+  /// The range is the largest number take away the smallest.
+  String stepRangeMeaning();
+
+  /// Put the numbers in order; [numbers] are already sorted.
+  String stepPutInOrder(List<String> numbers);
+
+  /// The median is the middle [number].
+  String stepMiddleNumber(String number);
+
+  /// There are two middle numbers, [a] and [b]: find halfway between them.
+  String stepTwoMiddleNumbers(String a, String b);
+
+  /// Add the numbers.
+  String stepAddTheNumbers();
+
+  /// Divide the total by how many numbers there are, [count].
+  String stepDivideByHowMany(int count);
+
+  /// The closing step: the [kind] (as in [promptAverage]) is [value].
+  String stepAverageIs(String kind, String value);
+
+  /// The total of [count] numbers is their mean × [count].
+  String stepTotalFromMean(int count);
+
+  /// Add the numbers you know.
+  String stepAddKnownNumbers();
+
+  /// Add the new number to the total.
+  String stepAddNewNumber();
+
+  /// There are now [count] numbers, so divide the new total by [count].
+  String stepDivideByNewCount(int count);
+
+  /// The closing step: the new mean is [value].
+  String stepNewMeanIs(String value);
+
+  /// Multiply each score by how many pupils got it, then add.
+  String stepMultiplyScores();
+
+  /// Add to find how many pupils there are.
+  String stepAddPupils();
+
+  /// Divide the total score by the number of pupils.
+  String stepDivideByPupils();
+
+  /// The closing step: the mean score is [value].
+  String stepMeanScoreIs(String value);
+
+  /// Describes the statistics questions at [difficulty].
+  String describeStatistics(Difficulty difficulty);
 
   /// Names a regular polygon with [sides] sides, with its article, for
   /// example "a regular hexagon", "an equilateral triangle" or "a square".
@@ -2055,11 +2127,12 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepSquareRadius() => 'Square the radius.';
 
   @override
-  String stepTimesPi() => 'Multiply by π.';
+  String stepTimesPi() =>
+      'Multiply by π, which is 3.14159… (use the π button on a calculator).';
 
   @override
   String stepDiameterFromCircumference() =>
-      'The circumference is π × the diameter, so the diameter is the circumference ÷ π.';
+      'The circumference is π × the diameter, so the diameter is the circumference ÷ π (π is 3.14159…).';
 
   @override
   String stepSemicircleHalf() =>
@@ -2067,7 +2140,7 @@ base class EnglishMathsStrings extends MathsStrings {
 
   @override
   String stepCurvedEdge() =>
-      'The curved edge is half the circumference: π × the diameter ÷ 2.';
+      'The curved edge is half the circumference: π × the diameter ÷ 2 (π is 3.14159…).';
 
   @override
   String stepAddStraightEdge() =>
@@ -2095,6 +2168,103 @@ base class EnglishMathsStrings extends MathsStrings {
         Difficulty.hard => 'The area of a circle, the radius or diameter from '
             'the circumference, and the area or perimeter of a semicircle.',
       };
+
+  @override
+  String promptAverage(String kind, List<String> numbers) =>
+      'Find the $kind of these numbers: ${numbers.join(', ')}.';
+
+  @override
+  String promptMissingFromMean(int count, String mean, List<String> known) =>
+      'The mean of $count numbers is $mean. ${_countWord(count - 1)} of them are ${formatList(known)}. What is the ${_ordinalWord(count)} number?';
+
+  @override
+  String promptNewMean(int count, String mean, String added) =>
+      'The mean of $count numbers is $mean. A ${_ordinalWord(count + 1)} number, $added, is added to the list. What is the new mean?';
+
+  @override
+  String promptFrequencyMean(List<(int pupils, int score)> results) =>
+      'In a quiz, ${formatList([
+            for (final (pupils, score) in results)
+              '${formatInteger(pupils)} ${pupils == 1 ? 'pupil' : 'pupils'} scored ${formatInteger(score)}'
+          ])}. What was the mean score?';
+
+  @override
+  String stepModeMeaning() => 'The mode is the number that appears most often.';
+
+  @override
+  String stepAppears(String number, int times) =>
+      '$number appears $times times, more than any other number.';
+
+  @override
+  String stepRangeMeaning() =>
+      'The range is the largest number take away the smallest number.';
+
+  @override
+  String stepPutInOrder(List<String> numbers) =>
+      'Put the numbers in order: ${numbers.join(', ')}.';
+
+  @override
+  String stepMiddleNumber(String number) =>
+      'The median is the middle number, $number.';
+
+  @override
+  String stepTwoMiddleNumbers(String a, String b) =>
+      'There are two middle numbers, $a and $b, so find the number halfway between them.';
+
+  @override
+  String stepAddTheNumbers() => 'Add the numbers.';
+
+  @override
+  String stepDivideByHowMany(int count) =>
+      'There are $count numbers, so divide the total by $count.';
+
+  @override
+  String stepAverageIs(String kind, String value) => 'So the $kind is $value.';
+
+  @override
+  String stepTotalFromMean(int count) =>
+      'The mean is the total ÷ $count, so the total of the $count numbers is the mean × $count.';
+
+  @override
+  String stepAddKnownNumbers() => 'Add the numbers you know.';
+
+  @override
+  String stepAddNewNumber() => 'Add the new number to the total.';
+
+  @override
+  String stepDivideByNewCount(int count) =>
+      'There are now $count numbers, so divide the new total by $count.';
+
+  @override
+  String stepNewMeanIs(String value) => 'So the new mean is $value.';
+
+  @override
+  String stepMultiplyScores() =>
+      'Multiply each score by how many pupils got it, then add to find the total score.';
+
+  @override
+  String stepAddPupils() => 'Add to find how many pupils there are.';
+
+  @override
+  String stepDivideByPupils() =>
+      'Divide the total score by the number of pupils.';
+
+  @override
+  String stepMeanScoreIs(String value) => 'So the mean score is $value.';
+
+  @override
+  String describeStatistics(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy =>
+          'The mode or range of up to 7 numbers, or the median of 5.',
+        Difficulty.medium =>
+          'The mean of 4 to 6 numbers, or the median of an even count.',
+        Difficulty.hard => 'A missing number from the mean, the new mean when '
+            'a number is added, and the mean from frequencies.',
+      };
+
+  /// [n] from 4 to 7 as an ordinal in words.
+  static String _ordinalWord(int n) =>
+      const {4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh'}[n] ?? '${n}th';
 
   @override
   String stepPerimeterIs(String value) => 'So the perimeter is $value.';
@@ -2152,7 +2322,7 @@ base class EnglishMathsStrings extends MathsStrings {
   }
 
   static String _countWord(int n) =>
-      const {2: 'Two', 3: 'Three', 4: 'Four'}[n] ?? '$n';
+      const {2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five'}[n] ?? '$n';
 
   @override
   String promptTriangleThirdAngle(String a, String b) =>
@@ -2608,6 +2778,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'area_and_perimeter' => 'Area and perimeter',
         'angles' => 'Angles',
         'circles' => 'Circles',
+        'statistics' => 'Statistics',
         _ => topicId,
       };
 

@@ -5,6 +5,34 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.8.0
+
+A new topic, statistics, and π's value in the circles steps. Breaking for
+exhaustive `switch`es over `Topic` (one new value) and because the worked
+steps of circles questions change; the questions, answers and choices for
+every existing topic and seed are the same as in 0.7.0.
+
+- New topic: **statistics** (`Topic.statistics`, `StatisticsGenerator`,
+  D88). Easy: the mode or range of up to 7 numbers, or the median of 5.
+  Medium: the mean of 4 to 6 numbers, or the median of an even count.
+  Hard: a missing number from the mean, the new mean when a number is
+  added, and the mean from frequencies. Answers are whole or end in .5, so
+  nothing is rounded. Wrong answers come from real mistakes such as mixing
+  up the averages, not putting the numbers in order and ignoring the
+  frequencies.
+- `MathsStrings` gains `describeStatistics`, four statistics prompts
+  (`promptAverage`, `promptMissingFromMean`, `promptNewMean`,
+  `promptFrequencyMean`) and the statistics steps.
+- Circles: the worked steps now give π's value, so a learner who has
+  forgotten it sees it: "Multiply by π, which is 3.14159… (use the π button
+  on a calculator).", and "(π is 3.14159…)" in the steps for a diameter
+  from the circumference and for a semicircle's curved edge. Every circles
+  question that uses π shows it once.
+- Typed whole-number answers may end in zeros after the point: `16.0` is
+  accepted for 16 (D89). `16.5` is still wrong.
+- Typed whole-number and decimal answers may start with what was asked for,
+  such as `mean = 16` or `area = 28 cm²` (D89), as `x = 16` already could.
+
 ## 0.7.0
 
 A new topic, circles. Breaking for exhaustive `switch`es over `Topic` (one

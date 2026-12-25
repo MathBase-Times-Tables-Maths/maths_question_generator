@@ -59,6 +59,7 @@ export 'src/generators/order_of_operations_generator.dart'
     show OrderOfOperationsGenerator;
 export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/ratio_generator.dart' show RatioGenerator;
+export 'src/generators/statistics_generator.dart' show StatisticsGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;
 export 'src/generators/word_problem_data.dart'

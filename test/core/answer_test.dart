@@ -66,11 +66,27 @@ void main() {
       expectMatching(
         IntegerAnswer(42),
         accept: ['42', ' 42 ', '+42', 'x = 42', 'x=42', 'Y = 42', '042'],
-        reject: ['42.0', '4 2', '43', '', 'forty-two', '42g', 'xy = 42', '42%'],
+        reject: ['4 2', '43', '', 'forty-two', '42g', 'xy = 42', '42%'],
+      );
+      // Decimal places that are all zeros are the same value (D89).
+      expectMatching(
+        IntegerAnswer(42),
+        accept: ['42.0', '42.00', '42.${'0' * 30}', 'x = 42.0'],
+        reject: ['42.5', '42.01', '42.', '.42', '.0', '4.2', '42.0.0', '420'],
+      );
+      expectMatching(
+        IntegerAnswer(0),
+        accept: ['0', '0.0'],
+        reject: ['.0', '.', ''],
+      );
+      expectMatching(
+        IntegerAnswer(28, unit: 'cm²'),
+        accept: ['28.0', '28.0 cm²', '28.00cm2', 'area = 28 sq cm'],
+        reject: ['28.5 cm²', '28.0 cm', 'area = 28 cm'],
       );
       expectMatching(
         IntegerAnswer(1250),
-        accept: ['1250', '1,250', '1 250', '1\u00a0250'],
+        accept: ['1250', '1,250', '1 250', '1\u00a0250', '1,250.0'],
         reject: ['1,25', '12,50', '1.250', '125,0'],
       );
       expectMatching(
@@ -87,6 +103,32 @@ void main() {
         IntegerAnswer(15, unit: '%'),
         accept: ['15', '15%', '15 %'],
         reject: ['15p', '0.15'],
+      );
+    });
+
+    test('the name of what was asked for may come before =', () {
+      for (final name in [
+        'mean',
+        'median',
+        'mode',
+        'range',
+        'area',
+        'perimeter',
+        'length',
+        'radius',
+        'diameter',
+        'circumference',
+        'angle',
+      ]) {
+        expect(IntegerAnswer(16).matches('$name = 16'), isTrue, reason: name);
+        expect(DecimalAnswer(165, 1).matches('$name=16.5'), isTrue,
+            reason: name);
+        expect(IntegerAnswer(16).matches('$name = 17'), isFalse, reason: name);
+      }
+      expectMatching(
+        IntegerAnswer(16),
+        accept: ['Mean = 16', ' MEAN  =  16.0 '],
+        reject: ['mean 16', 'mean', 'mean =', 'average = 16', 'xmean = 16'],
       );
     });
 

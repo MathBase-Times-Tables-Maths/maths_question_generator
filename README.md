@@ -54,7 +54,7 @@ final json = q.toJson(); // and Question.fromJson(json)
 All topics are built in: arithmetic (addition, subtraction, multiplication,
 division and times tables), fractions, percentages, order of operations,
 linear equations, word problems, decimals, negative numbers, ratio, area
-and perimeter, angles and circles. See
+and perimeter, angles, circles and statistics. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -80,6 +80,7 @@ Generated from each generator's `describe()`:
 | `area_and_perimeter` | The area or perimeter of a rectangle or square with sides up to 12. | A missing side from the area or perimeter, and the area of a triangle. | The area or perimeter of an L-shape, and the area of a parallelogram or trapezium. |
 | `angles` | The missing angle on a straight line, around a point or in a right angle. | Angles in triangles (including isosceles) and quadrilaterals, and where two lines cross. | Angles with parallel lines, the angles of regular polygons and the sum of interior angles. |
 | `circles` | The diameter from the radius, or the radius from the diameter. | The circumference from the radius or diameter, to 1 decimal place. | The area of a circle, the radius or diameter from the circumference, and the area or perimeter of a semicircle. |
+| `statistics` | The mode or range of up to 7 numbers, or the median of 5. | The mean of 4 to 6 numbers, or the median of an even count. | A missing number from the mean, the new mean when a number is added, and the mean from frequencies. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
@@ -125,7 +126,9 @@ leave it out or write it as `cm2`, `cm^2`, `sq cm` or `square cm`.
 Angles are in degrees (`35°`); `35`, `35 degrees` and `35 deg` are
 accepted too. Circle answers use the calculator's π and are rounded to
 1 decimal place (`78.5 cm²`); typed answers must match to 1 decimal
-place, so `78.54` is marked wrong.
+place, so `78.54` is marked wrong. Whole-number answers accept zeros after
+the point (`16.0` for 16), and whole-number and decimal answers accept the
+name of what was asked for (`mean = 16`).
 
 ## Determinism
 
@@ -238,7 +241,7 @@ worksheets:
 
 | | `maths_question_generator` | `random_math_quiz` |
 |---|---|---|
-| Topics | 16, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, angles and circles | +, −, ×, ÷ on integers, fractions and decimals |
+| Topics | 17, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, angles, circles and statistics | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
 | Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …), with the answer evenly spread among the choices | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |
@@ -253,7 +256,7 @@ Ideas for future versions (spec §17):
 - `maths_question_widgets`: Flutter question cards, multiple-choice widgets
   and step-by-step reveal.
 - Adaptive difficulty from a learner's answer history.
-- More topics: simple statistics and BIDMAS with indices.
+- More topics: BIDMAS with indices.
 - Translations (Hindi, Telugu, Spanish and more) through `MathsStrings`,
   including answer checking that understands each locale's numbers.
 - `QuantityAnswer` with unit conversion.
