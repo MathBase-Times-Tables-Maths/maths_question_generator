@@ -36,9 +36,21 @@ void main() {
           '3x + (-x) - y = (2^{3} + (-4)^{12}) \\times (-12x)');
       expect(Expr([Op.open, -2, Op.close]).plain(strings), '(−2)');
       expect(() => VarTerm(0), throwsArgumentError);
-      expect(() => PowerTerm(2, 1), throwsArgumentError);
+      expect(() => PowerTerm(2, -1), throwsArgumentError);
+      expect(Expr([PowerTerm(5, 0)]).latex(strings), '5^{0}');
+      final nested = Expr([PowerTerm(2, 3, outer: 4)]);
+      expect(nested.plain(strings), '(2³)⁴');
+      expect(nested.latex(strings), '(2^{3})^{4}');
+      expect(() => PowerTerm(2, 3, outer: -1), throwsArgumentError);
       expect(strings.formatTerm(-7, 'x'), '−7x');
       expect(strings.formatPower('10', 10), '10¹⁰');
+    });
+
+    test('square and cube roots', () {
+      final e = Expr([RootTerm(1024, 2), Op.plus, RootTerm(64, 3)]);
+      expect(e.plain(strings), '√1,024 + ∛64');
+      expect(e.latex(strings), r'\sqrt{1{,}024} + \sqrt[3]{64}');
+      expect(() => RootTerm(16, 4), throwsArgumentError);
     });
 
     test('money and lengths of time', () {

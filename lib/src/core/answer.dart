@@ -28,6 +28,8 @@ sealed class Answer {
             _int(json, 'value'),
             unit: _optionalString(json, 'unit'),
             variable: _optionalString(json, 'variable'),
+            powerBase:
+                json['powerBase'] == null ? null : _int(json, 'powerBase'),
           ),
         DecimalAnswer.jsonType => DecimalAnswer(
             _int(json, 'scaledValue'),
@@ -86,9 +88,15 @@ final class IntegerAnswer extends Answer {
   ///
   /// [unit] must not be empty when given. [variable], when given, is the
   /// single lowercase letter the answer is the value of, so the answer is
-  /// shown as `x = 5` (spec D36); `x = 5` and `5` both match.
-  IntegerAnswer(this.value, {this.unit, this.variable}) {
+  /// shown as `x = 5` (spec D36); `x = 5` and `5` both match. [powerBase],
+  /// when given, says the answer is a power of that number (at least 2), so
+  /// for 7 and 2 the whole power matches too: `2^7`, `2⁷` or
+  /// `2 to the power of 7` (spec D91).
+  IntegerAnswer(this.value, {this.unit, this.variable, this.powerBase}) {
     _checkUnit(unit);
+    if (powerBase case final b? when b < 2) {
+      throw ArgumentError.value(b, 'powerBase', 'must be at least 2');
+    }
     if (variable case final v? when !_variablePattern.hasMatch(v)) {
       throw ArgumentError.value(v, 'variable', 'must be one lowercase letter');
     }
@@ -109,6 +117,11 @@ final class IntegerAnswer extends Answer {
   /// plain number.
   final String? variable;
 
+  /// The number this answer is the power of, when the question asks for a
+  /// power (`2³ × 2⁴ = 2 to the power of what?`); otherwise `null`. It does
+  /// not change how the answer is shown.
+  final int? powerBase;
+
   @override
   String displayWith(MathsStrings strings) {
     final number = strings.formatInteger(value);
@@ -124,12 +137,18 @@ final class IntegerAnswer extends Answer {
         'value': value,
         if (unit != null) 'unit': unit,
         if (variable != null) 'variable': variable,
+        if (powerBase != null) 'powerBase': powerBase,
       };
 
   @override
   bool matches(String userInput) {
-    final text =
-        stripUnit(stripEquationPrefix(normaliseInput(userInput)), unit);
+    final typed = normaliseInput(userInput);
+    if (powerBase case final base?) {
+      if (parsePower(typed) case (final b, final e)?) {
+        return b == base && e == value;
+      }
+    }
+    final text = stripUnit(stripEquationPrefix(typed), unit);
     return text != null && parseInteger(stripZeroDecimals(text)) == value;
   }
 
@@ -138,10 +157,11 @@ final class IntegerAnswer extends Answer {
       other is IntegerAnswer &&
       other.value == value &&
       other.unit == unit &&
-      other.variable == variable;
+      other.variable == variable &&
+      other.powerBase == powerBase;
 
   @override
-  int get hashCode => Object.hash(jsonType, value, unit, variable);
+  int get hashCode => Object.hash(jsonType, value, unit, variable, powerBase);
 }
 
 /// A decimal answer stored exactly as [scaledValue] / 10^[decimalPlaces].
