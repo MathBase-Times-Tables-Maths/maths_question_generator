@@ -86,7 +86,10 @@ enum Topic implements TopicKey {
   circles('circles'),
 
   /// The mean, median, mode and range of a list of numbers.
-  statistics('statistics');
+  statistics('statistics'),
+
+  /// Powers, square and cube roots, and the index laws.
+  powersAndRoots('powers_and_roots');
 
   const Topic(this.id);
 

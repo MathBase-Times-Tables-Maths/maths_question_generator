@@ -139,6 +139,7 @@ void main() {
         Topic.angles: 'angles',
         Topic.circles: 'circles',
         Topic.statistics: 'statistics',
+        Topic.powersAndRoots: 'powers_and_roots',
       });
     });
 

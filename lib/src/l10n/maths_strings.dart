@@ -809,6 +809,58 @@ sealed class MathsStrings {
   /// Describes the statistics questions at [difficulty].
   String describeStatistics(Difficulty difficulty);
 
+  /// The square root ([degree] 2) or cube root (3) of an already formatted
+  /// [number], for example `√81` or `∛64`.
+  String formatRoot(String number, int degree);
+
+  /// Asks which power of [base] the [expression], such as `2³ × 2⁴`, equals.
+  String promptIndexLaw(String expression, String base);
+
+  /// Asks for the power of [base] that gives [number].
+  String promptMissingPower(String base, String number);
+
+  /// The [exponent] says how many of the [base] to multiply together.
+  String stepPowerMeans(String base, int exponent);
+
+  /// When the power goes down by 1, the value is divided by [base].
+  String stepPowerDown(String base);
+
+  /// Dividing by [base] once more, to get to the power 0.
+  String stepPowerDownAgain(String base);
+
+  /// Why an index [law] works (`multiply`, `divide` or `power`), counting
+  /// how many of the [base] are multiplied: [first] to begin with, and
+  /// [second] more, cancelled, or lots of them.
+  String stepIndexLawReason(String law, String base, int first, int second);
+
+  /// Any number except 0 to the power 0 is 1.
+  String stepPowerOfZero();
+
+  /// Any number to the power 1 is itself.
+  String stepPowerOfOne();
+
+  /// What the square root ([degree] 2) or cube root (3) of [number] means.
+  String stepRootMeans(String number, int degree);
+
+  /// Work out the powers and roots first.
+  String stepPowersAndRootsFirst();
+
+  /// Then multiply, before adding or subtracting.
+  String stepThenMultiply();
+
+  /// The rule for a [law]: `multiply` (add the powers), `divide` (subtract
+  /// them) or `power` (a power of a power: multiply them).
+  String stepIndexLaw(String law);
+
+  /// Multiply by [base] until reaching [number], counting how many are used.
+  String stepMultiplyUntil(String base, String number);
+
+  /// The closing step: the missing [power].
+  String stepPowerIs(String power);
+
+  /// Describes the powers and roots questions at [difficulty].
+  String describePowersAndRoots(Difficulty difficulty);
+
   /// Names a regular polygon with [sides] sides, with its article, for
   /// example "a regular hexagon", "an equilateral triangle" or "a square".
   String regularPolygon(int sides);
@@ -2267,6 +2319,86 @@ base class EnglishMathsStrings extends MathsStrings {
       const {4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh'}[n] ?? '${n}th';
 
   @override
+  String formatRoot(String number, int degree) =>
+      '${degree == 3 ? '∛' : '√'}$number';
+
+  @override
+  String promptIndexLaw(String expression, String base) =>
+      '$expression = $base to the power of what?';
+
+  @override
+  String promptMissingPower(String base, String number) =>
+      '$base to what power is $number?';
+
+  @override
+  String stepPowerMeans(String base, int exponent) =>
+      'The power, $exponent, says how many ${base}s to multiply together.';
+
+  @override
+  String stepPowerDown(String base) =>
+      'When the power goes down by 1, divide by $base.';
+
+  @override
+  String stepPowerDownAgain(String base) =>
+      'Divide by $base again to get to the power 0.';
+
+  @override
+  String stepIndexLawReason(String law, String base, int first, int second) {
+    final start = 'In ${formatPower(base, first)}, the number $base is used '
+        '$first times';
+    return switch (law) {
+      'multiply' => '$start. In ${formatPower(base, second)}, it is used '
+          '$second more times.',
+      'divide' => '$start. Dividing by ${formatPower(base, second)} cancels '
+          '$second of them.',
+      _ => '$start. The power $second outside the brackets repeats that '
+          '$second times.',
+    };
+  }
+
+  @override
+  String stepPowerOfZero() =>
+      'Any number to the power 0 is 1 (except 0 itself).';
+
+  @override
+  String stepPowerOfOne() => 'Any number to the power 1 is the number itself.';
+
+  @override
+  String stepRootMeans(String number, int degree) => degree == 3
+      ? 'The cube root of $number is the number that gives $number when you multiply three of it together.'
+      : 'The square root of $number is the number that gives $number when multiplied by itself.';
+
+  @override
+  String stepPowersAndRootsFirst() => 'Work out the powers and roots first.';
+
+  @override
+  String stepThenMultiply() => 'Then multiply, before adding or subtracting.';
+
+  @override
+  String stepIndexLaw(String law) => switch (law) {
+        'multiply' => 'To multiply powers of the same number, add the powers.',
+        'divide' => 'To divide powers of the same number, subtract the powers.',
+        _ => 'For a power of a power, multiply the powers.',
+      };
+
+  @override
+  String stepMultiplyUntil(String base, String number) =>
+      'Keep multiplying by $base until you reach $number, and count how many ${base}s you used.';
+
+  @override
+  String stepPowerIs(String power) => 'So the power is $power.';
+
+  @override
+  String describePowersAndRoots(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Squares up to 12², cubes up to 5³ and square '
+            'roots up to √144.',
+        Difficulty.medium => 'Higher powers (2⁵), cube roots (∛64), and '
+            'adding or subtracting powers and roots (3² + √16).',
+        Difficulty.hard => 'The index laws (2³ × 2⁴), missing powers, powers '
+            'of 0 and 1, and order of operations with powers and roots.',
+      };
+
+  @override
   String stepPerimeterIs(String value) => 'So the perimeter is $value.';
 
   @override
@@ -2779,6 +2911,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'angles' => 'Angles',
         'circles' => 'Circles',
         'statistics' => 'Statistics',
+        'powers_and_roots' => 'Powers and roots',
         _ => topicId,
       };
 

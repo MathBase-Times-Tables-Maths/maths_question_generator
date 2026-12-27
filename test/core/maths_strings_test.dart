@@ -69,6 +69,7 @@ void main() {
       'Angles',
       'Circles',
       'Statistics',
+      'Powers and roots',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');
