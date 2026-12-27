@@ -573,9 +573,14 @@ final class FactorsAndPrimesGenerator extends QuestionGenerator {
     }
     ctx.rng.shuffle(rest);
     return [
-      for (final v in [...first, ...rest])
-        // Values far too large to be believed are left out.
-        if (v > 0 && v != answer && v <= 12 * answer + 40)
+      for (final v in [
+        // The main mistakes are always kept: the LCM is often far larger
+        // than the HCF.
+        ...first,
+        // Of the others, values too large to be believed are left out.
+        ...rest.where((v) => v <= 12 * answer + 40),
+      ])
+        if (v > 0 && v != answer)
           IntegerAnswer(v, powerBase: powerBase, unit: unit),
     ];
   }

@@ -255,6 +255,32 @@ void main() {
       expect(power.skip(1).toSet(), {'4', '2', '5'});
     });
 
+    test('mixing up HCF and LCM is always the first mistake offered', () {
+      var hcfs = 0;
+      var chosen = 0;
+      for (final d in Difficulty.values) {
+        for (final q in sample(Topic.factorsAndPrimes, d, distractorCount: 3)) {
+          if (!q.prompt.contains('highest common factor')) continue;
+          hcfs++;
+          final m = RegExp(r'^A = (.+) and B = (.+?)\. ').firstMatch(q.prompt);
+          final numbers = m == null
+              ? _numbers(q)
+              : ([_product(m[1]!), _product(m[2]!)]..sort());
+          final lcm = IntegerAnswer(_lcm(numbers));
+          expect(candidatesOf(q).first, lcm.display, reason: q.prompt);
+          // It is offered whenever a choice is larger than the answer.
+          final larger = q.distractors
+              .where((x) => compareToAnswer(q.answer, x)! > 0)
+              .toList();
+          if (larger.isNotEmpty) {
+            chosen++;
+            expect(larger, contains(lcm), reason: q.prompt);
+          }
+        }
+      }
+      expect(chosen, greaterThan(hcfs * 6 ~/ 10));
+    });
+
     test('a mistake never gives the right answer', () {
       for (final d in Difficulty.values) {
         for (final q in sample(Topic.factorsAndPrimes, d)) {
