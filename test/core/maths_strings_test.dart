@@ -70,6 +70,7 @@ void main() {
       'Circles',
       'Statistics',
       'Powers and roots',
+      'Factors and primes',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

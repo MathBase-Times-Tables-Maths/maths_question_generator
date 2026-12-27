@@ -72,6 +72,7 @@ void main() {
                     Topic.angles,
                     Topic.circles,
                     Topic.statistics,
+                    Topic.factorsAndPrimes,
                   ].contains(g.topic) &&
                   // Only 5⁰ may offer 0.
                   (g.topic != Topic.powersAndRoots ||

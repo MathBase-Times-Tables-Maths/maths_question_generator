@@ -140,6 +140,7 @@ void main() {
         Topic.circles: 'circles',
         Topic.statistics: 'statistics',
         Topic.powersAndRoots: 'powers_and_roots',
+        Topic.factorsAndPrimes: 'factors_and_primes',
       });
     });
 

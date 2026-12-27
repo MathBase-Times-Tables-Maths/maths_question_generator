@@ -28404,6 +28404,1424 @@
           3
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:0",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 10 and 25?",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 10 are 1, 2, 5 and 10."
+        },
+        {
+          "explanation": "The factors of 25 are 1, 5 and 25."
+        },
+        {
+          "explanation": "The factors in every list are 1 and 5."
+        },
+        {
+          "explanation": "So the highest common factor is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          10,
+          25
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:1",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the lowest common multiple of 7 and 8?",
+      "answer": {
+        "type": "integer",
+        "value": 56
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 8s: 8, 16, 24, 32, 40, 48, 56."
+        },
+        {
+          "explanation": "56 is the first of these that is also a multiple of 7."
+        },
+        {
+          "explanation": "So the lowest common multiple is 56."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 112
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:2",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 8 and 18?",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 8 are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "The factors of 18 are 1, 2, 3, 6, 9 and 18."
+        },
+        {
+          "explanation": "The factors in every list are 1 and 2."
+        },
+        {
+          "explanation": "So the highest common factor is 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:3",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 8 and 12?",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 8 are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "The factors of 12 are 1, 2, 3, 4, 6 and 12."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2 and 4."
+        },
+        {
+          "explanation": "So the highest common factor is 4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          8,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:4",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the smallest prime number greater than 34?",
+      "answer": {
+        "type": "integer",
+        "value": 37
+      },
+      "steps": [
+        {
+          "explanation": "35 is not prime, because it can be divided by 5.",
+          "expression": "35 ÷ 5 = 7",
+          "latex": "35 \\div 5 = 7"
+        },
+        {
+          "explanation": "36 is not prime, because it can be divided by 2.",
+          "expression": "36 ÷ 2 = 18",
+          "latex": "36 \\div 2 = 18"
+        },
+        {
+          "explanation": "37 is prime: its only factors are 1 and 37."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35
+        },
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 45
+        }
+      ],
+      "metadata": {
+        "kind": "next_prime",
+        "number": 34
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:0:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 10 and 25?",
+      "answer": {
+        "type": "integer",
+        "value": 5
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 10 are 1, 2, 5 and 10."
+        },
+        {
+          "explanation": "The factors of 25 are 1, 5 and 25."
+        },
+        {
+          "explanation": "The factors in every list are 1 and 5."
+        },
+        {
+          "explanation": "So the highest common factor is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 50
+        },
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 10
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          10,
+          25
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:1:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the lowest common multiple of 7 and 8?",
+      "answer": {
+        "type": "integer",
+        "value": 56
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 8s: 8, 16, 24, 32, 40, 48, 56."
+        },
+        {
+          "explanation": "56 is the first of these that is also a multiple of 7."
+        },
+        {
+          "explanation": "So the lowest common multiple is 56."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 63
+        },
+        {
+          "type": "integer",
+          "value": 64
+        },
+        {
+          "type": "integer",
+          "value": 112
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:2:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 8 and 18?",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 8 are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "The factors of 18 are 1, 2, 3, 6, 9 and 18."
+        },
+        {
+          "explanation": "The factors in every list are 1 and 2."
+        },
+        {
+          "explanation": "So the highest common factor is 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 8
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:3:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the highest common factor of 8 and 12?",
+      "answer": {
+        "type": "integer",
+        "value": 4
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 8 are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "The factors of 12 are 1, 2, 3, 4, 6 and 12."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2 and 4."
+        },
+        {
+          "explanation": "So the highest common factor is 4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 6
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          8,
+          12
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:easy:4:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "easy",
+      "prompt": "What is the smallest prime number greater than 34?",
+      "answer": {
+        "type": "integer",
+        "value": 37
+      },
+      "steps": [
+        {
+          "explanation": "35 is not prime, because it can be divided by 5.",
+          "expression": "35 ÷ 5 = 7",
+          "latex": "35 \\div 5 = 7"
+        },
+        {
+          "explanation": "36 is not prime, because it can be divided by 2.",
+          "expression": "36 ÷ 2 = 18",
+          "latex": "36 \\div 2 = 18"
+        },
+        {
+          "explanation": "37 is prime: its only factors are 1 and 37."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 35
+        },
+        {
+          "type": "integer",
+          "value": 41
+        },
+        {
+          "type": "integer",
+          "value": 45
+        }
+      ],
+      "metadata": {
+        "kind": "next_prime",
+        "number": 34
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:0",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the lowest common multiple of 6 and 16?",
+      "answer": {
+        "type": "integer",
+        "value": 48
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 16s: 16, 32, 48."
+        },
+        {
+          "explanation": "48 is the first of these that is also a multiple of 6."
+        },
+        {
+          "explanation": "So the lowest common multiple is 48."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 96
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 42
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:1",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the highest common factor of 32 and 56?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 32 are 1, 2, 4, 8, 16 and 32."
+        },
+        {
+          "explanation": "The factors of 56 are 1, 2, 4, 7, 8, 14, 28 and 56."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "So the highest common factor is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          32,
+          56
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:2",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "How many factors does 99 have?",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Find the pairs that multiply to make 99: 1 × 99, 3 × 33 and 9 × 11."
+        },
+        {
+          "explanation": "Count the numbers in the pairs: 99 has 6 factors.",
+          "expression": "3 × 2 = 6",
+          "latex": "3 \\times 2 = 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "factor_count",
+        "number": 99
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:3",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the highest common factor of 24 and 54?",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."
+        },
+        {
+          "explanation": "The factors of 54 are 1, 2, 3, 6, 9, 18, 27 and 54."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 3 and 6."
+        },
+        {
+          "explanation": "So the highest common factor is 6."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          24,
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:4",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the lowest common multiple of 6 and 14?",
+      "answer": {
+        "type": "integer",
+        "value": 42
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 14s: 14, 28, 42."
+        },
+        {
+          "explanation": "42 is the first of these that is also a multiple of 6."
+        },
+        {
+          "explanation": "So the lowest common multiple is 42."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 28
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:0:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the lowest common multiple of 6 and 16?",
+      "answer": {
+        "type": "integer",
+        "value": 48
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 16s: 16, 32, 48."
+        },
+        {
+          "explanation": "48 is the first of these that is also a multiple of 6."
+        },
+        {
+          "explanation": "So the lowest common multiple is 48."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 96
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 42
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:1:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the highest common factor of 32 and 56?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 32 are 1, 2, 4, 8, 16 and 32."
+        },
+        {
+          "explanation": "The factors of 56 are 1, 2, 4, 7, 8, 14, 28 and 56."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "So the highest common factor is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          32,
+          56
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:2:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "How many factors does 99 have?",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "Find the pairs that multiply to make 99: 1 × 99, 3 × 33 and 9 × 11."
+        },
+        {
+          "explanation": "Count the numbers in the pairs: 99 has 6 factors.",
+          "expression": "3 × 2 = 6",
+          "latex": "3 \\times 2 = 6"
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "factor_count",
+        "number": 99
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:3:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the highest common factor of 24 and 54?",
+      "answer": {
+        "type": "integer",
+        "value": 6
+      },
+      "steps": [
+        {
+          "explanation": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."
+        },
+        {
+          "explanation": "The factors of 54 are 1, 2, 3, 6, 9, 18, 27 and 54."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 3 and 6."
+        },
+        {
+          "explanation": "So the highest common factor is 6."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3
+        },
+        {
+          "type": "integer",
+          "value": 18
+        },
+        {
+          "type": "integer",
+          "value": 1
+        }
+      ],
+      "metadata": {
+        "kind": "hcf",
+        "numbers": [
+          24,
+          54
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:medium:4:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "medium",
+      "prompt": "What is the lowest common multiple of 6 and 14?",
+      "answer": {
+        "type": "integer",
+        "value": 42
+      },
+      "steps": [
+        {
+          "explanation": "Count up in 14s: 14, 28, 42."
+        },
+        {
+          "explanation": "42 is the first of these that is also a multiple of 6."
+        },
+        {
+          "explanation": "So the lowest common multiple is 42."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 84
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 28
+        }
+      ],
+      "metadata": {
+        "kind": "lcm",
+        "numbers": [
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:0",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "A = 2³ × 3 × 7 and B = 2 × 3². What is the lowest common multiple of A and B?",
+      "answer": {
+        "type": "integer",
+        "value": 504
+      },
+      "steps": [
+        {
+          "explanation": "For the lowest common multiple, use every prime, each with its higher power.",
+          "expression": "2³ × 3² × 7 = 504",
+          "latex": "2^{3} \\times 3^{2} \\times 7 = 504"
+        },
+        {
+          "explanation": "So the lowest common multiple is 504."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3024
+        },
+        {
+          "type": "integer",
+          "value": 505
+        },
+        {
+          "type": "integer",
+          "value": 506
+        }
+      ],
+      "metadata": {
+        "kind": "prime_factors",
+        "find": "lcm",
+        "primes": [
+          2,
+          3,
+          7
+        ],
+        "a": [
+          3,
+          1,
+          1
+        ],
+        "b": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:1",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "24 apples and 32 oranges are shared into identical bags, with nothing left over. What is the greatest possible number of bags?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The number of bags must be a factor of 24 and of 32, so find the highest common factor."
+        },
+        {
+          "explanation": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."
+        },
+        {
+          "explanation": "The factors of 32 are 1, 2, 4, 8, 16 and 32."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "So the highest common factor is 8."
+        },
+        {
+          "explanation": "So the greatest possible number of bags is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 96
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "story",
+        "story": "bags",
+        "numbers": [
+          24,
+          32
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:2",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "500 = 2² × 5 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 3,
+        "powerBase": 5
+      },
+      "steps": [
+        {
+          "explanation": "Divide 500 by 2².",
+          "expression": "500 ÷ 4 = 125",
+          "latex": "500 \\div 4 = 125"
+        },
+        {
+          "explanation": "Keep multiplying by 5 until you reach 125, and count how many 5s you used.",
+          "expression": "5 × 5 × 5 = 125",
+          "latex": "5 \\times 5 \\times 5 = 125"
+        },
+        {
+          "explanation": "So the power is 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2,
+          "powerBase": 5
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "powerBase": 5
+        },
+        {
+          "type": "integer",
+          "value": 25,
+          "powerBase": 5
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "number": 500,
+        "base": 5,
+        "other": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:3",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "800 = 5² × 2 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 5,
+        "powerBase": 2
+      },
+      "steps": [
+        {
+          "explanation": "Divide 800 by 5².",
+          "expression": "800 ÷ 25 = 32",
+          "latex": "800 \\div 25 = 32"
+        },
+        {
+          "explanation": "Keep multiplying by 2 until you reach 32, and count how many 2s you used.",
+          "expression": "2 × 2 × 2 × 2 × 2 = 32",
+          "latex": "2 \\times 2 \\times 2 \\times 2 \\times 2 = 32"
+        },
+        {
+          "explanation": "So the power is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 32,
+          "powerBase": 2
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "powerBase": 2
+        },
+        {
+          "type": "integer",
+          "value": 16,
+          "powerBase": 2
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "number": 800,
+        "base": 2,
+        "other": [
+          5,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:4",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "Bus A leaves every 8 minutes and bus B leaves every 28 minutes. They leave together now. After how many minutes will they next leave together?",
+      "answer": {
+        "type": "integer",
+        "value": 56,
+        "unit": "min"
+      },
+      "steps": [
+        {
+          "explanation": "They leave together after a number of minutes that is a multiple of 8 and of 28, so find the lowest common multiple."
+        },
+        {
+          "explanation": "Count up in 28s: 28, 56."
+        },
+        {
+          "explanation": "56 is the first of these that is also a multiple of 8."
+        },
+        {
+          "explanation": "So the lowest common multiple is 56."
+        },
+        {
+          "explanation": "So they next leave together after 56 min."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 224,
+          "unit": "min"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "unit": "min"
+        },
+        {
+          "type": "integer",
+          "value": 84,
+          "unit": "min"
+        }
+      ],
+      "metadata": {
+        "kind": "story",
+        "story": "buses",
+        "numbers": [
+          8,
+          28
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:0:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "A = 2³ × 3 × 7 and B = 2 × 3². What is the lowest common multiple of A and B?",
+      "answer": {
+        "type": "integer",
+        "value": 504
+      },
+      "steps": [
+        {
+          "explanation": "For the lowest common multiple, use every prime, each with its higher power.",
+          "expression": "2³ × 3² × 7 = 504",
+          "latex": "2^{3} \\times 3^{2} \\times 7 = 504"
+        },
+        {
+          "explanation": "So the lowest common multiple is 504."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 3024
+        },
+        {
+          "type": "integer",
+          "value": 505
+        },
+        {
+          "type": "integer",
+          "value": 506
+        }
+      ],
+      "metadata": {
+        "kind": "prime_factors",
+        "find": "lcm",
+        "primes": [
+          2,
+          3,
+          7
+        ],
+        "a": [
+          3,
+          1,
+          1
+        ],
+        "b": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:1:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "24 apples and 32 oranges are shared into identical bags, with nothing left over. What is the greatest possible number of bags?",
+      "answer": {
+        "type": "integer",
+        "value": 8
+      },
+      "steps": [
+        {
+          "explanation": "The number of bags must be a factor of 24 and of 32, so find the highest common factor."
+        },
+        {
+          "explanation": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."
+        },
+        {
+          "explanation": "The factors of 32 are 1, 2, 4, 8, 16 and 32."
+        },
+        {
+          "explanation": "The factors in every list are 1, 2, 4 and 8."
+        },
+        {
+          "explanation": "So the highest common factor is 8."
+        },
+        {
+          "explanation": "So the greatest possible number of bags is 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 96
+        },
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 16
+        }
+      ],
+      "metadata": {
+        "kind": "story",
+        "story": "bags",
+        "numbers": [
+          24,
+          32
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:2:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "500 = 2² × 5 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 3,
+        "powerBase": 5
+      },
+      "steps": [
+        {
+          "explanation": "Divide 500 by 2².",
+          "expression": "500 ÷ 4 = 125",
+          "latex": "500 \\div 4 = 125"
+        },
+        {
+          "explanation": "Keep multiplying by 5 until you reach 125, and count how many 5s you used.",
+          "expression": "5 × 5 × 5 = 125",
+          "latex": "5 \\times 5 \\times 5 = 125"
+        },
+        {
+          "explanation": "So the power is 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2,
+          "powerBase": 5
+        },
+        {
+          "type": "integer",
+          "value": 5,
+          "powerBase": 5
+        },
+        {
+          "type": "integer",
+          "value": 25,
+          "powerBase": 5
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "number": 500,
+        "base": 5,
+        "other": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:3:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "800 = 5² × 2 to the power of what?",
+      "answer": {
+        "type": "integer",
+        "value": 5,
+        "powerBase": 2
+      },
+      "steps": [
+        {
+          "explanation": "Divide 800 by 5².",
+          "expression": "800 ÷ 25 = 32",
+          "latex": "800 \\div 25 = 32"
+        },
+        {
+          "explanation": "Keep multiplying by 2 until you reach 32, and count how many 2s you used.",
+          "expression": "2 × 2 × 2 × 2 × 2 = 32",
+          "latex": "2 \\times 2 \\times 2 \\times 2 \\times 2 = 32"
+        },
+        {
+          "explanation": "So the power is 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 32,
+          "powerBase": 2
+        },
+        {
+          "type": "integer",
+          "value": 6,
+          "powerBase": 2
+        },
+        {
+          "type": "integer",
+          "value": 16,
+          "powerBase": 2
+        }
+      ],
+      "metadata": {
+        "kind": "missing_power",
+        "number": 800,
+        "base": 2,
+        "other": [
+          5,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factors_and_primes:hard:4:neg",
+      "topicId": "factors_and_primes",
+      "difficulty": "hard",
+      "prompt": "Bus A leaves every 8 minutes and bus B leaves every 28 minutes. They leave together now. After how many minutes will they next leave together?",
+      "answer": {
+        "type": "integer",
+        "value": 56,
+        "unit": "min"
+      },
+      "steps": [
+        {
+          "explanation": "They leave together after a number of minutes that is a multiple of 8 and of 28, so find the lowest common multiple."
+        },
+        {
+          "explanation": "Count up in 28s: 28, 56."
+        },
+        {
+          "explanation": "56 is the first of these that is also a multiple of 8."
+        },
+        {
+          "explanation": "So the lowest common multiple is 56."
+        },
+        {
+          "explanation": "So they next leave together after 56 min."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 224,
+          "unit": "min"
+        },
+        {
+          "type": "integer",
+          "value": 4,
+          "unit": "min"
+        },
+        {
+          "type": "integer",
+          "value": 84,
+          "unit": "min"
+        }
+      ],
+      "metadata": {
+        "kind": "story",
+        "story": "buses",
+        "numbers": [
+          8,
+          28
+        ]
+      }
     }
   ]
 }

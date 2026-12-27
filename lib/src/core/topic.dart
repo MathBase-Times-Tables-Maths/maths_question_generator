@@ -89,7 +89,10 @@ enum Topic implements TopicKey {
   statistics('statistics'),
 
   /// Powers, square and cube roots, and the index laws.
-  powersAndRoots('powers_and_roots');
+  powersAndRoots('powers_and_roots'),
+
+  /// Factors, multiples and prime numbers.
+  factorsAndPrimes('factors_and_primes');
 
   const Topic(this.id);
 

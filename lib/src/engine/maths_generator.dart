@@ -15,6 +15,7 @@ import '../generators/area_and_perimeter_generator.dart';
 import '../generators/circles_generator.dart';
 import '../generators/decimals_generator.dart';
 import '../generators/division_generator.dart';
+import '../generators/factors_and_primes_generator.dart';
 import '../generators/fractions_generator.dart';
 import '../generators/linear_equations_generator.dart';
 import '../generators/multiplication_generator.dart';
@@ -427,4 +428,5 @@ List<QuestionGenerator> builtInGenerators() => [
       CirclesGenerator(),
       StatisticsGenerator(),
       PowersAndRootsGenerator(),
+      FactorsAndPrimesGenerator(),
     ];
