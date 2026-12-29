@@ -29851,15 +29851,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 23
+          "value": 10
         },
         {
           "type": "integer",
-          "value": 7
+          "value": 11
         },
         {
           "type": "integer",
-          "value": 2
+          "value": 12
         }
       ],
       "metadata": {
@@ -29896,15 +29896,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 52
-        },
-        {
-          "type": "integer",
           "value": 33
         },
         {
           "type": "integer",
           "value": 34
+        },
+        {
+          "type": "integer",
+          "value": 35
         }
       ],
       "metadata": {
@@ -30042,7 +30042,7 @@
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 4
         }
       ],
       "metadata": {
@@ -30084,11 +30084,11 @@
         },
         {
           "type": "integer",
-          "value": 8
+          "value": 48
         },
         {
           "type": "integer",
-          "value": 46
+          "value": 49
         }
       ],
       "metadata": {
@@ -30125,15 +30125,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -17
+          "value": -9
         },
         {
           "type": "integer",
-          "value": -11
+          "value": 7
         },
         {
           "type": "integer",
-          "value": -20
+          "value": -8
         }
       ],
       "metadata": {
@@ -30174,11 +30174,11 @@
         },
         {
           "type": "integer",
-          "value": 12
+          "value": 5
         },
         {
           "type": "integer",
-          "value": 5
+          "value": 4
         }
       ],
       "metadata": {
@@ -30215,15 +30215,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": -5
-        },
-        {
-          "type": "integer",
           "value": -32
         },
         {
           "type": "integer",
-          "value": 9
+          "value": -24
+        },
+        {
+          "type": "integer",
+          "value": -25
         }
       ],
       "metadata": {
@@ -30264,11 +30264,11 @@
         },
         {
           "type": "integer",
-          "value": -22
+          "value": -23
         },
         {
           "type": "integer",
-          "value": -23
+          "value": -25
         }
       ],
       "metadata": {
@@ -30398,7 +30398,7 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 114
+          "value": 87
         },
         {
           "type": "integer",
@@ -30406,7 +30406,7 @@
         },
         {
           "type": "integer",
-          "value": 85
+          "value": 84
         }
       ],
       "metadata": {
@@ -30421,44 +30421,44 @@
       "id": "v1:42:sequences:medium:3",
       "topicId": "sequences",
       "difficulty": "medium",
-      "prompt": "What is the next number in this sequence? 13, 39, 117, 351, …",
+      "prompt": "What is the next number in this sequence? 432, 216, 108, 54, …",
       "answer": {
         "type": "integer",
-        "value": 1053
+        "value": 27
       },
       "steps": [
         {
-          "explanation": "Each number is 3 times the one before.",
-          "expression": "39 ÷ 13 = 3",
-          "latex": "39 \\div 13 = 3"
+          "explanation": "Each number is the one before divided by 2.",
+          "expression": "432 ÷ 216 = 2",
+          "latex": "432 \\div 216 = 2"
         },
         {
-          "explanation": "Multiply 351, the number before, by 3.",
-          "expression": "351 × 3 = 1,053",
-          "latex": "351 \\times 3 = 1{,}053"
+          "explanation": "Divide 54, the number before, by 2.",
+          "expression": "54 ÷ 2 = 27",
+          "latex": "54 \\div 2 = 27"
         },
         {
-          "explanation": "So the number is 1,053."
+          "explanation": "So the number is 27."
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 585
+          "value": 52
         },
         {
           "type": "integer",
-          "value": 1404
+          "value": 28
         },
         {
           "type": "integer",
-          "value": 3159
+          "value": 18
         }
       ],
       "metadata": {
-        "kind": "next_multiply",
-        "first": 13,
-        "ratio": 3
+        "kind": "next_divide",
+        "first": 432,
+        "ratio": 2
       }
     },
     {
@@ -30466,43 +30466,43 @@
       "id": "v1:42:sequences:medium:4",
       "topicId": "sequences",
       "difficulty": "medium",
-      "prompt": "What is the next number in this sequence? 9, 27, 81, 243, …",
+      "prompt": "What is the next number in this sequence? 162, 54, 18, 6, …",
       "answer": {
         "type": "integer",
-        "value": 729
+        "value": 2
       },
       "steps": [
         {
-          "explanation": "Each number is 3 times the one before.",
-          "expression": "27 ÷ 9 = 3",
-          "latex": "27 \\div 9 = 3"
+          "explanation": "Each number is the one before divided by 3.",
+          "expression": "162 ÷ 54 = 3",
+          "latex": "162 \\div 54 = 3"
         },
         {
-          "explanation": "Multiply 243, the number before, by 3.",
-          "expression": "243 × 3 = 729",
-          "latex": "243 \\times 3 = 729"
+          "explanation": "Divide 6, the number before, by 3.",
+          "expression": "6 ÷ 3 = 2",
+          "latex": "6 \\div 3 = 2"
         },
         {
-          "explanation": "So the number is 729."
+          "explanation": "So the number is 2."
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 2187
+          "value": 1
         },
         {
           "type": "integer",
-          "value": 972
+          "value": 4
         },
         {
           "type": "integer",
-          "value": 730
+          "value": 5
         }
       ],
       "metadata": {
-        "kind": "next_multiply",
-        "first": 9,
+        "kind": "next_divide",
+        "first": 162,
         "ratio": 3
       }
     },
@@ -30534,15 +30534,15 @@
       "distractors": [
         {
           "type": "integer",
+          "value": 107
+        },
+        {
+          "type": "integer",
           "value": 14
         },
         {
           "type": "integer",
           "value": 92
-        },
-        {
-          "type": "integer",
-          "value": 91
         }
       ],
       "metadata": {
@@ -30556,44 +30556,44 @@
       "id": "v1:42:sequences:medium:1:neg",
       "topicId": "sequences",
       "difficulty": "medium",
-      "prompt": "What is the next number in this sequence? 20, 60, 180, 540, …",
+      "prompt": "What is the next number in this sequence? 14, 56, 224, 896, …",
       "answer": {
         "type": "integer",
-        "value": 1620
+        "value": 3584
       },
       "steps": [
         {
-          "explanation": "Each number is 3 times the one before.",
-          "expression": "60 ÷ 20 = 3",
-          "latex": "60 \\div 20 = 3"
+          "explanation": "Each number is 4 times the one before.",
+          "expression": "56 ÷ 14 = 4",
+          "latex": "56 \\div 14 = 4"
         },
         {
-          "explanation": "Multiply 540, the number before, by 3.",
-          "expression": "540 × 3 = 1,620",
-          "latex": "540 \\times 3 = 1{,}620"
+          "explanation": "Multiply 896, the number before, by 4.",
+          "expression": "896 × 4 = 3,584",
+          "latex": "896 \\times 4 = 3{,}584"
         },
         {
-          "explanation": "So the number is 1,620."
+          "explanation": "So the number is 3,584."
         }
       ],
       "distractors": [
         {
           "type": "integer",
-          "value": 2160
+          "value": 4480
         },
         {
           "type": "integer",
-          "value": 4860
+          "value": 14336
         },
         {
           "type": "integer",
-          "value": 1630
+          "value": 3585
         }
       ],
       "metadata": {
         "kind": "next_multiply",
-        "first": 20,
-        "ratio": 3
+        "first": 14,
+        "ratio": 4
       }
     },
     {
@@ -30678,7 +30678,7 @@
         },
         {
           "type": "integer",
-          "value": 27
+          "value": 28
         }
       ],
       "metadata": {
@@ -30747,9 +30747,12 @@
       },
       "steps": [
         {
-          "explanation": "The numbers go up by 7 each time, so the rule has 7n in it.",
+          "explanation": "Each number is 7 more than the one before.",
           "expression": "11 − 4 = 7",
           "latex": "11 - 4 = 7"
+        },
+        {
+          "explanation": "The step is the same each time, so the rule has 7n in it."
         },
         {
           "explanation": "When n = 1, 7n is 7. The first number is 4, so find the difference: this is the number to add.",
@@ -30867,11 +30870,11 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 1132
+          "value": 19
         },
         {
           "type": "integer",
-          "value": 19
+          "value": 128
         },
         {
           "type": "integer",
@@ -30898,14 +30901,17 @@
       },
       "steps": [
         {
-          "explanation": "The numbers go down by 5 each time, so the rule has −5n in it.",
-          "expression": "16 − 21 = −5",
-          "latex": "16 - 21 = -5"
+          "explanation": "Each number is 5 less than the one before.",
+          "expression": "21 − 16 = 5",
+          "latex": "21 - 16 = 5"
         },
         {
-          "explanation": "When n = 1, −5n is −5. The first number is 21, so find the difference: this is the number to add.",
-          "expression": "21 − (−5) = 26",
-          "latex": "21 - (-5) = 26"
+          "explanation": "The step is the same each time and goes down, so the rule takes away 5n."
+        },
+        {
+          "explanation": "The number before 21 would be 5 more. The rule starts from that number.",
+          "expression": "21 + 5 = 26",
+          "latex": "21 + 5 = 26"
         },
         {
           "explanation": "So the nth term is 26 − 5n."
@@ -30947,9 +30953,12 @@
       },
       "steps": [
         {
-          "explanation": "The numbers go up by 5 each time, so the rule has 5n in it.",
+          "explanation": "Each number is 5 more than the one before.",
           "expression": "8 − 3 = 5",
           "latex": "8 - 3 = 5"
+        },
+        {
+          "explanation": "The step is the same each time, so the rule has 5n in it."
         },
         {
           "explanation": "When n = 1, 5n is 5. The first number is 3, so find the difference: this is the number to add.",
@@ -31016,15 +31025,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 161
+          "value": 56
         },
         {
           "type": "integer",
-          "value": 34
+          "value": 70
         },
         {
           "type": "integer",
-          "value": 25
+          "value": 36
         }
       ],
       "metadata": {
@@ -31067,15 +31076,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 372
+          "value": 24
+        },
+        {
+          "type": "integer",
+          "value": 88
         },
         {
           "type": "integer",
           "value": 21
-        },
-        {
-          "type": "integer",
-          "value": 12
         }
       ],
       "metadata": {
@@ -31098,9 +31107,12 @@
       },
       "steps": [
         {
-          "explanation": "The numbers go up by 6 each time, so the rule has 6n in it.",
+          "explanation": "Each number is 6 more than the one before.",
           "expression": "−3 − (−9) = 6",
           "latex": "-3 - (-9) = 6"
+        },
+        {
+          "explanation": "The step is the same each time, so the rule has 6n in it."
         },
         {
           "explanation": "When n = 1, 6n is 6. The first number is −9, so find the difference: this is the number to add.",
@@ -31167,15 +31179,15 @@
       "distractors": [
         {
           "type": "integer",
-          "value": 947
-        },
-        {
-          "type": "integer",
-          "value": 175
-        },
-        {
-          "type": "integer",
           "value": 34
+        },
+        {
+          "type": "integer",
+          "value": 33
+        },
+        {
+          "type": "integer",
+          "value": 32
         }
       ],
       "metadata": {

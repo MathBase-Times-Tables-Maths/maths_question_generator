@@ -216,11 +216,13 @@ final RegExp _typedPower = RegExp(
 }
 
 final RegExp _ordinal = RegExp(r'^(?:the )?(\d+) ?(st|nd|rd|th)(?: term)?$');
+final RegExp _termNumber = RegExp(r'^(?:term|position) ?(\d+)$');
 
-/// Parses a position typed as `20th`, `the 20th` or `20th term` in
-/// normalised [text], or returns `null` (D96). The ending must be the right
+/// Parses a position typed as `20th`, `the 20th`, `20th term`, `term 20` or
+/// `position 20` in normalised [text], or returns `null` (D96). The ending must be the right
 /// one: `22th` is not accepted.
 int? parseOrdinal(String text) {
+  if (_termNumber.firstMatch(text) case final m?) return parseInteger(m[1]!);
   final match = _ordinal.firstMatch(text);
   if (match == null) return null;
   final number = parseInteger(match[1]!);
@@ -247,7 +249,9 @@ const String _number = r'\d(?:[\d, ]*\d)?';
 /// such as `3n + 2`, `2+3n`, `3 × n + 2`, `n` or `23 - 3n`, in normalised
 /// [text] into its coefficient and constant, or returns `null` (D95).
 ///
-/// Anything not simplified (`3(n + 1) - 1`, `n + 2n`) is `null`.
+/// Brackets round the whole rule or round a negative part (`53 + (-7n)`) and
+/// a full stop at the end are allowed. Anything not simplified
+/// (`3(n + 1) - 1`, `n + 2n`) is `null`.
 (int coefficient, int constant)? parseLinearExpression(
   String text,
   String variable,
@@ -256,7 +260,14 @@ const String _number = r'\d(?:[\d, ]*\d)?';
   final times = '[×*·⋅${variable == 'x' ? '' : 'x'}]';
   final term = '(?:($_number) ?$times? ?)?$variable'
       '|$variable ?$times ?($_number)';
-  final body = text.replaceFirst(_rulePrefix, '');
+  final body = text
+      .replaceFirst(_rulePrefix, '')
+      .replaceFirst(RegExp(r' ?\.$'), '')
+      .replaceFirstMapped(
+        RegExp(r'\+ ?\( ?- ?([^()+-]+?) ?\)'),
+        (m) => '+ -${m[1]}',
+      )
+      .replaceFirstMapped(RegExp(r'^\( ?([^()]+?) ?\)$'), (m) => m[1]!);
 
   int? signed(String? sign, String? digits) {
     final value = digits == null ? 1 : parseInteger(digits);

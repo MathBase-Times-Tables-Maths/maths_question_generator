@@ -969,7 +969,7 @@ sealed class MathsStrings {
   String promptWhichTerm(String rule, String term);
 
   /// How each number of a sequence comes from the one before: [change] is
-  /// `add`, `subtract` or `multiply`, by [amount].
+  /// `add`, `subtract`, `multiply` or `divide`, by [amount].
   String stepSequenceChange(String change, String amount);
 
   /// Apply the [change] of [stepSequenceChange] to [number], the one before.
@@ -987,9 +987,13 @@ sealed class MathsStrings {
   /// The closing step: the term at [position] (such as `20th`) is [term].
   String stepTermAtIs(String position, String term);
 
-  /// The numbers go up (`add`) or down (`subtract`) by [amount], so the rule
-  /// has the [term], such as `3n`.
-  String stepRuleStart(String change, String amount, String term);
+  /// The [change] (`add` or `subtract`) is the same each time, so the rule
+  /// adds or takes away the [term], such as `3n`.
+  String stepRuleStart(String change, String term);
+
+  /// In a sequence that goes down, the rule starts from the number that would
+  /// come before the [first] one: [amount] more.
+  String stepRuleBeforeFirst(String first, String amount);
 
   /// When `n` is 1 the [term] is [value], but the [first] number is needed:
   /// take one from the other to find what to add.
@@ -2722,6 +2726,7 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepSequenceChange(String change, String amount) => switch (change) {
         'add' => 'Each number is $amount more than the one before.',
         'subtract' => 'Each number is $amount less than the one before.',
+        'divide' => 'Each number is the one before divided by $amount.',
         _ => 'Each number is $amount times the one before.',
       };
 
@@ -2730,6 +2735,7 @@ base class EnglishMathsStrings extends MathsStrings {
       switch (change) {
         'add' => 'Add $amount to $number, the number before.',
         'subtract' => 'Subtract $amount from $number, the number before.',
+        'divide' => 'Divide $number, the number before, by $amount.',
         _ => 'Multiply $number, the number before, by $amount.',
       };
 
@@ -2748,9 +2754,15 @@ base class EnglishMathsStrings extends MathsStrings {
       'So the $position term is $term.';
 
   @override
-  String stepRuleStart(String change, String amount, String term) =>
-      'The numbers go ${change == 'add' ? 'up' : 'down'} by $amount each time, '
-      'so the rule has $term in it.';
+  String stepRuleStart(String change, String term) => change == 'add'
+      ? 'The step is the same each time, so the rule has $term in it.'
+      : 'The step is the same each time and goes down, so the rule takes away '
+          '$term.';
+
+  @override
+  String stepRuleBeforeFirst(String first, String amount) =>
+      'The number before $first would be $amount more. The rule starts from '
+      'that number.';
 
   @override
   String stepRuleConstant(String term, String value, String first) =>
@@ -2784,8 +2796,8 @@ base class EnglishMathsStrings extends MathsStrings {
   String describeSequences(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy => 'The next or a missing number in a sequence that '
             'adds or subtracts up to 10 each time.',
-        Difficulty.medium => 'Bigger steps, sequences that multiply, and a '
-            'term from the nth term rule (3n + 2).',
+        Difficulty.medium => 'Bigger steps, sequences that multiply or '
+            'divide, and a term from the nth term rule (3n + 2).',
         Difficulty.hard => 'Finding the nth term rule, the 20th or 50th '
             'term, and which term a number is.',
       };

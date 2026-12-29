@@ -61,8 +61,21 @@ void main() {
     test('positions (D96)', () {
       expectMatching(
         IntegerAnswer(20),
-        accept: ['20th', 'the 20th', '20th term', '20 th', 'n = 20'],
-        reject: ['20st', '20rd', '21st', '20th cm', 'th', '-20th'],
+        accept: [
+          '20th', 'the 20th', '20th term', '20 th', 'n = 20', //
+          'term 20', 'Position 20',
+        ],
+        reject: [
+          'term 21',
+          'term',
+          'term 20th',
+          '20st',
+          '20rd',
+          '21st',
+          '20th cm',
+          'th',
+          '-20th'
+        ],
       );
       for (final (n, text) in [
         (1, '1st'), (2, '2nd'), (3, '3rd'), (11, '11th'), (12, '12th'), //
@@ -393,12 +406,15 @@ void main() {
           'n × 3 + 2', 'nx3+2', '2 + n*3',
           'nth term = 3n + 2', 'the nth term is 3n+2', 'Nth term: 3n+2',
           'Tn = 3n + 2', 'T(n) = 3n+2', 'u_n = 3n + 2', 'rule = 3n+2',
+          '3n + 2.', '(3n + 2)', 'nth term = (3n+2)', '( 3n+2 ).',
         ],
         reject: [
           '3n - 2', '2n + 3', '3n', '3n + 3', '3 + 2n', '3x + 2', '5n', //
           '3(n+1) - 1', '2n + n + 2', '3n + 1 + 1', '6n/2 + 2', '3 + 2',
           'n3 + 2', '3 2n', '3n2', '3n + 2n', '3n + 2 cm', 'n = 3n + 2',
           '3n +', '+ 2', 'n', '', '3nn + 2', '3n 2', '3.0n + 2',
+          '3n + 2..', '(3n) + 2)', '(3n + 2', '3n + (2n)', '()', '.',
+          '3(n + 2)',
           '9999999999999999n + 2', '3n + 9999999999999999',
         ],
       );
@@ -407,13 +423,34 @@ void main() {
     test('minus signs', () {
       expectMatching(
         LinearExpressionAnswer(4, -1),
-        accept: ['4n − 1', '4n - 1', '4n-1', '4n – 1', '-1 + 4n', '4n + -1'],
-        reject: ['1 - 4n', '4n + 1', '1 + 4n', '-4n - 1', '4n - -1'],
+        accept: [
+          '4n − 1', '4n - 1', '4n-1', '4n – 1', '-1 + 4n', '4n + -1', //
+          '4n + (-1)', '4n+(−1)', '(4n + (-1))',
+        ],
+        reject: [
+          '4n - (-1)',
+          '4n (-1)',
+          '1 - 4n',
+          '4n + 1',
+          '1 + 4n',
+          '-4n - 1',
+          '4n - -1'
+        ],
       );
       expectMatching(
         LinearExpressionAnswer(-3, 23),
-        accept: ['23 − 3n', '23-3n', '-3n + 23', '- 3n+23', '23 + -3n'],
-        reject: ['3n - 23', '23 + 3n', '3n + 23', '-3n - 23', '23n - 3'],
+        accept: [
+          '23 − 3n', '23-3n', '-3n + 23', '- 3n+23', '23 + -3n', //
+          '23 + (-3n)', '23+(-3n)', '23 + ( - 3n )',
+        ],
+        reject: [
+          '23 - (-3n)',
+          '3n - 23',
+          '23 + 3n',
+          '3n + 23',
+          '-3n - 23',
+          '23n - 3'
+        ],
       );
       expectMatching(
         LinearExpressionAnswer(-1, -4),
