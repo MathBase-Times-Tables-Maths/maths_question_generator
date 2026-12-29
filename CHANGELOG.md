@@ -5,6 +5,24 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## Unreleased
+
+A new topic, factors and primes. Breaking for exhaustive `switch`es over
+`Topic` (one new value); the questions for every existing topic and seed
+are the same as in 0.9.0.
+
+- New topic: **factors and primes** (`Topic.factorsAndPrimes`,
+  `FactorsAndPrimesGenerator`, D92). Easy: the highest common factor (HCF)
+  and lowest common multiple (LCM) of two numbers, and the next prime.
+  Medium: larger numbers, and how many factors a number has. Hard: three
+  numbers, numbers given as prime factors, missing powers, and stories.
+  Wrong answers come from real mistakes such as mixing up HCF and LCM, and
+  multiplying the numbers for the LCM.
+- `matches()` accepts `minutes`, `mins`, `seconds`, `secs` and similar for
+  the units `min` and `s`, and `HCF =` or `LCM =` before a number (D93).
+- `MathsStrings` gains `describeFactorsAndPrimes` and the factors and primes
+  prompts and steps.
+
 ## 0.9.0
 
 A new topic, powers and roots. Breaking for exhaustive `switch`es over

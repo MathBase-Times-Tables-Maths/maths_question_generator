@@ -78,6 +78,9 @@ const Map<String, List<String>> _unitAliases = {
   // `º` (the ordinal sign, Option+0 on a Mac) and `˚` (a ring above) are
   // often typed for the degree sign.
   '°': ['degrees', 'degree', 'degs', 'deg', '°', 'º', '˚'],
+  // Times (D93); longer spellings first.
+  'min': ['minutes', 'minute', 'mins', 'min'],
+  's': ['seconds', 'second', 'secs', 'sec', 's'],
   // Lengths and areas (D82); longer spellings first.
   'cm': [
     'centimetres',
@@ -167,6 +170,10 @@ String stripZeroDecimals(String text) =>
 /// The names of what the built-in questions ask for, which a learner may
 /// write before `=` (D89).
 const List<String> _quantityNames = [
+  'highest common factor',
+  'lowest common multiple',
+  'hcf',
+  'lcm',
   'mean',
   'median',
   'mode',

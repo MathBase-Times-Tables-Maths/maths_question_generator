@@ -858,6 +858,88 @@ sealed class MathsStrings {
   /// The closing step: the missing [power].
   String stepPowerIs(String power);
 
+  /// Asks for the highest common factor of the [numbers].
+  String promptHighestCommonFactor(List<String> numbers);
+
+  /// Asks for the lowest common multiple of the [numbers].
+  String promptLowestCommonMultiple(List<String> numbers);
+
+  /// Asks for the smallest prime number greater than [number].
+  String promptNextPrime(String number);
+
+  /// Asks how many factors [number] has.
+  String promptFactorCount(String number);
+
+  /// Asks for the highest common factor of two numbers written as prime
+  /// factors, [a] and [b], such as `2³ × 3`.
+  String promptPrimeFactorsHcf(String a, String b);
+
+  /// Asks for the lowest common multiple of two numbers written as prime
+  /// factors, [a] and [b].
+  String promptPrimeFactorsLcm(String a, String b);
+
+  /// Asks which power of [base], multiplied by the [known] factor (such as
+  /// `3²`), gives [number].
+  String promptMissingFactorPower(String number, String known, String base);
+
+  /// A [story] with the numbers [a] and [b]: `buses` and `lights` need the
+  /// lowest common multiple, `bags` and `ribbons` the highest common factor.
+  String promptFactorStory(String story, String a, String b);
+
+  /// Why a [story] of [promptFactorStory] needs the lowest common multiple or
+  /// the highest common factor of [a] and [b].
+  String stepFactorStory(String story, String a, String b);
+
+  /// The closing step of a [story] of [promptFactorStory]: its [answer], with
+  /// its unit.
+  String stepFactorStoryAnswer(String story, String answer);
+
+  /// Lists the [factors] of [number].
+  String stepFactorsOf(String number, List<String> factors);
+
+  /// Lists the common [factors].
+  String stepCommonFactors(List<String> factors);
+
+  /// The closing step: the highest common factor is [hcf].
+  String stepHcfIs(String hcf);
+
+  /// Counts up in [number]s: the [multiples] up to the answer.
+  String stepMultiplesOf(String number, List<String> multiples);
+
+  /// [multiple] is the first of those that is also a multiple of all the
+  /// other [numbers].
+  String stepFirstCommonMultiple(String multiple, List<String> numbers);
+
+  /// The closing step: the lowest common multiple is [lcm].
+  String stepLcmIs(String lcm);
+
+  /// [number] is not prime, because it can be divided by [factor].
+  String stepNotPrime(String number, String factor);
+
+  /// [number] is prime.
+  String stepIsPrime(String number);
+
+  /// Lists the factor [pairs], such as `2 × 12`, of [number].
+  String stepFactorPairs(String number, List<String> pairs);
+
+  /// The pair [root] × [root] gives only one factor.
+  String stepSquareFactorOnce(String root);
+
+  /// The closing step: [number] has [count] factors.
+  String stepFactorCount(String number, String count);
+
+  /// For the highest common factor, use the lower power of each shared prime.
+  String stepLowerPowers();
+
+  /// For the lowest common multiple, use the higher power of every prime.
+  String stepHigherPowers();
+
+  /// Divide [number] by the [known] factor, such as `3²`.
+  String stepDivideByKnownFactor(String number, String known);
+
+  /// Describes the factors and primes questions at [difficulty].
+  String describeFactorsAndPrimes(Difficulty difficulty);
+
   /// Describes the powers and roots questions at [difficulty].
   String describePowersAndRoots(Difficulty difficulty);
 
@@ -2389,6 +2471,138 @@ base class EnglishMathsStrings extends MathsStrings {
   String stepPowerIs(String power) => 'So the power is $power.';
 
   @override
+  String promptHighestCommonFactor(List<String> numbers) =>
+      'What is the highest common factor of ${formatList(numbers)}?';
+
+  @override
+  String promptLowestCommonMultiple(List<String> numbers) =>
+      'What is the lowest common multiple of ${formatList(numbers)}?';
+
+  @override
+  String promptNextPrime(String number) =>
+      'What is the smallest prime number greater than $number?';
+
+  @override
+  String promptFactorCount(String number) =>
+      'How many factors does $number have?';
+
+  @override
+  String promptPrimeFactorsHcf(String a, String b) =>
+      'A = $a and B = $b. What is the highest common factor of A and B?';
+
+  @override
+  String promptPrimeFactorsLcm(String a, String b) =>
+      'A = $a and B = $b. What is the lowest common multiple of A and B?';
+
+  @override
+  String promptMissingFactorPower(String number, String known, String base) =>
+      '$number = $known × $base to the power of what?';
+
+  @override
+  String promptFactorStory(String story, String a, String b) => switch (story) {
+        'buses' => 'Bus A leaves every $a minutes and bus B leaves every $b '
+            'minutes. They leave together now. After how many minutes will '
+            'they next leave together?',
+        'lights' => 'A red light flashes every $a seconds and a blue light '
+            'flashes every $b seconds. They flash together now. After how '
+            'many seconds will they next flash together?',
+        'bags' => '$a apples and $b oranges are shared into identical bags, '
+            'with nothing left over. What is the greatest possible number of '
+            'bags?',
+        _ => 'Two ribbons are $a cm and $b cm long. They are cut into pieces '
+            'that are all the same length, with nothing left over. What is '
+            'the greatest possible length of each piece?',
+      };
+
+  @override
+  String stepFactorStory(String story, String a, String b) => switch (story) {
+        'buses' => 'They leave together after a number of minutes that is a '
+            'multiple of $a and of $b, so find the lowest common multiple.',
+        'lights' => 'They flash together after a number of seconds that is a '
+            'multiple of $a and of $b, so find the lowest common multiple.',
+        'bags' => 'The number of bags must be a factor of $a and of $b, so '
+            'find the highest common factor.',
+        _ => 'The length of each piece must be a factor of $a and of $b, so '
+            'find the highest common factor.',
+      };
+
+  @override
+  String stepFactorStoryAnswer(String story, String answer) => switch (story) {
+        'buses' => 'So they next leave together after $answer.',
+        'lights' => 'So they next flash together after $answer.',
+        'bags' => 'So the greatest possible number of bags is $answer.',
+        _ => 'So the greatest possible length of each piece is $answer.',
+      };
+
+  @override
+  String stepFactorsOf(String number, List<String> factors) =>
+      'The factors of $number are ${formatList(factors)}.';
+
+  @override
+  String stepCommonFactors(List<String> factors) =>
+      'The factors in every list are ${formatList(factors)}.';
+
+  @override
+  String stepHcfIs(String hcf) => 'So the highest common factor is $hcf.';
+
+  @override
+  String stepMultiplesOf(String number, List<String> multiples) =>
+      'Count up in ${number}s: ${multiples.join(', ')}.';
+
+  @override
+  String stepFirstCommonMultiple(String multiple, List<String> numbers) =>
+      '$multiple is the first of these that is also a multiple of ${formatList(numbers)}.';
+
+  @override
+  String stepLcmIs(String lcm) => 'So the lowest common multiple is $lcm.';
+
+  @override
+  String stepNotPrime(String number, String factor) =>
+      '$number is not prime, because it can be divided by $factor.';
+
+  @override
+  String stepIsPrime(String number) =>
+      '$number is prime: its only factors are 1 and $number.';
+
+  @override
+  String stepFactorPairs(String number, List<String> pairs) =>
+      'Find the pairs that multiply to make $number: ${formatList(pairs)}.';
+
+  @override
+  String stepSquareFactorOnce(String root) =>
+      '$root × $root gives only one factor, $root.';
+
+  @override
+  String stepFactorCount(String number, String count) =>
+      'Count the numbers in the pairs: $number has $count factors.';
+
+  @override
+  String stepLowerPowers() =>
+      'For the highest common factor, use only the primes in both numbers, each with its lower power.';
+
+  @override
+  String stepHigherPowers() =>
+      'For the lowest common multiple, use every prime, each with its higher power.';
+
+  @override
+  String stepDivideByKnownFactor(String number, String known) =>
+      'Divide $number by $known.';
+
+  @override
+  String describeFactorsAndPrimes(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy => 'The highest common factor of two numbers up to 30, '
+            'the lowest common multiple of two numbers up to 10, and the next '
+            'prime number.',
+        Difficulty.medium => 'The highest common factor of two numbers up to '
+            '100, the lowest common multiple of two numbers up to 20, and how '
+            'many factors a number has.',
+        Difficulty.hard => 'Highest common factors and lowest common '
+            'multiples of three numbers, from prime factors (2³ × 3) and in '
+            'stories, and missing powers.',
+      };
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy => 'Squares up to 12², cubes up to 5³ and square '
             'roots up to √144.',
@@ -2912,6 +3126,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'circles' => 'Circles',
         'statistics' => 'Statistics',
         'powers_and_roots' => 'Powers and roots',
+        'factors_and_primes' => 'Factors and primes',
         _ => topicId,
       };
 
