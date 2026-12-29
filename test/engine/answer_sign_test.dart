@@ -49,6 +49,7 @@ void main() {
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
               Topic.decimals => (q.answer as DecimalAnswer).scaledValue < 0,
               Topic.negativeNumbers => true,
+              Topic.sequences => _negativeSequence(q),
               Topic.orderOfOperations =>
                 q.metadata['negative'] == true || _intAnswer(q) < 0,
               Topic.linearEquations => _intAnswer(q) < 0 ||
@@ -74,6 +75,8 @@ void main() {
                     Topic.statistics,
                     Topic.factorsAndPrimes,
                   ].contains(g.topic) &&
+                  // Zero is only believable among negative numbers.
+                  (g.topic != Topic.sequences || negative) &&
                   // Only 5⁰ may offer 0.
                   (g.topic != Topic.powersAndRoots ||
                       q.metadata['exponent'] == 0),
@@ -135,7 +138,9 @@ void main() {
           for (final q in questions) {
             // A question with no negative number in it never shows a
             // negative choice, whatever the topic.
-            final hasNegative = _involvesNegative(q) ||
+            final hasNegative = (g.topic == Topic.sequences
+                    ? _negativeSequence(q)
+                    : _involvesNegative(q)) ||
                 q.metadata['negative'] == true ||
                 (q.answer is FractionAnswer &&
                     (q.answer as FractionAnswer).numerator < 0) ||
@@ -170,3 +175,11 @@ int _intAnswer(Question q) => (q.answer as IntegerAnswer).value;
 
 List<int> _operands(Question q) =>
     (q.metadata['operands']! as List<Object>).cast<int>();
+
+/// Whether a negative choice is plausible: a number of the sequence, or the
+/// answer, is negative, and the answer is not a position.
+bool _negativeSequence(Question q) {
+  if (q.metadata['kind'] == 'which_term') return false;
+  final answer = q.answer.display;
+  return RegExp('\u2212[0-9]').hasMatch('${q.prompt} $answer');
+}

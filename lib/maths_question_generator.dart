@@ -17,6 +17,7 @@ export 'src/core/answer.dart'
         DurationAnswer,
         FractionAnswer,
         IntegerAnswer,
+        LinearExpressionAnswer,
         MoneyAnswer,
         QuotientRemainderAnswer,
         RatioAnswer;
@@ -63,6 +64,7 @@ export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/powers_and_roots_generator.dart'
     show PowersAndRootsGenerator;
 export 'src/generators/ratio_generator.dart' show RatioGenerator;
+export 'src/generators/sequences_generator.dart' show SequencesGenerator;
 export 'src/generators/statistics_generator.dart' show StatisticsGenerator;
 export 'src/generators/subtraction_generator.dart' show SubtractionGenerator;
 export 'src/generators/times_tables_generator.dart' show TimesTablesGenerator;

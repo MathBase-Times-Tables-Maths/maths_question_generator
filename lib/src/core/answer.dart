@@ -51,6 +51,11 @@ sealed class Answer {
             currency: _optionalString(json, 'currency') ?? 'GBP',
           ),
         RatioAnswer.jsonType => RatioAnswer(_intList(json, 'parts')),
+        LinearExpressionAnswer.jsonType => LinearExpressionAnswer(
+            _int(json, 'coefficient'),
+            _int(json, 'constant'),
+            variable: _optionalString(json, 'variable') ?? 'n',
+          ),
         DurationAnswer.jsonType => DurationAnswer(_int(json, 'minutes')),
         ClockTimeAnswer.jsonType => ClockTimeAnswer(
             _int(json, 'minutesSinceMidnight'),
@@ -82,6 +87,8 @@ sealed class Answer {
   String toString() => '$runtimeType($display)';
 }
 
+final RegExp _variablePattern = RegExp(r'^[a-z]$');
+
 /// A whole-number answer, optionally with a [unit] such as `g` or `%`.
 final class IntegerAnswer extends Answer {
   /// Creates a whole-number answer.
@@ -101,8 +108,6 @@ final class IntegerAnswer extends Answer {
       throw ArgumentError.value(v, 'variable', 'must be one lowercase letter');
     }
   }
-
-  static final RegExp _variablePattern = RegExp(r'^[a-z]$');
 
   /// The JSON `type` of this answer.
   static const String jsonType = 'integer';
@@ -147,6 +152,9 @@ final class IntegerAnswer extends Answer {
       if (parsePower(typed) case (final b, final e)?) {
         return b == base && e == value;
       }
+    }
+    if (unit == null) {
+      if (parseOrdinal(typed) case final position?) return position == value;
     }
     final text = stripUnit(stripEquationPrefix(typed), unit);
     return text != null && parseInteger(stripZeroDecimals(text)) == value;
@@ -439,6 +447,71 @@ bool _sameList(List<int> a, List<int> b) {
     if (a[i] != b[i]) return false;
   }
   return true;
+}
+
+/// An expression such as `3n + 2`: a number times a letter, plus or minus
+/// another number (spec D95). It is the answer to `What is the nth term of
+/// this sequence? 5, 8, 11, 14, …`.
+final class LinearExpressionAnswer extends Answer {
+  /// Creates the answer [coefficient] × [variable] + [constant].
+  ///
+  /// The [coefficient] must not be 0, and [variable] must be one lowercase
+  /// letter.
+  LinearExpressionAnswer(
+    this.coefficient,
+    this.constant, {
+    this.variable = 'n',
+  }) {
+    if (coefficient == 0) {
+      throw ArgumentError.value(coefficient, 'coefficient', 'must not be 0');
+    }
+    if (!_variablePattern.hasMatch(variable)) {
+      throw ArgumentError.value(
+        variable,
+        'variable',
+        'must be one lowercase letter',
+      );
+    }
+  }
+
+  /// The JSON `type` of this answer.
+  static const String jsonType = 'linear_expression';
+
+  /// The number in front of the [variable].
+  final int coefficient;
+
+  /// The number added; negative when it is subtracted, 0 when there is none.
+  final int constant;
+
+  /// The letter, such as `n`.
+  final String variable;
+
+  @override
+  String displayWith(MathsStrings strings) =>
+      strings.formatLinearExpression(coefficient, constant, variable);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': jsonType,
+        'coefficient': coefficient,
+        'constant': constant,
+        if (variable != 'n') 'variable': variable,
+      };
+
+  @override
+  bool matches(String userInput) =>
+      parseLinearExpression(normaliseInput(userInput), variable) ==
+      (coefficient, constant);
+
+  @override
+  bool operator ==(Object other) =>
+      other is LinearExpressionAnswer &&
+      other.coefficient == coefficient &&
+      other.constant == constant &&
+      other.variable == variable;
+
+  @override
+  int get hashCode => Object.hash(jsonType, coefficient, constant, variable);
 }
 
 final RegExp _quotientRemainder =

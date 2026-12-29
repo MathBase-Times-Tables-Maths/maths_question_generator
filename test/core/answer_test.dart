@@ -58,6 +58,22 @@ void main() {
       );
     });
 
+    test('positions (D96)', () {
+      expectMatching(
+        IntegerAnswer(20),
+        accept: ['20th', 'the 20th', '20th term', '20 th', 'n = 20'],
+        reject: ['20st', '20rd', '21st', '20th cm', 'th', '-20th'],
+      );
+      for (final (n, text) in [
+        (1, '1st'), (2, '2nd'), (3, '3rd'), (11, '11th'), (12, '12th'), //
+        (13, '13th'), (22, '22nd'), (111, '111th'), (121, '121st'),
+      ]) {
+        expect(IntegerAnswer(n).matches(text), isTrue, reason: text);
+      }
+      expect(IntegerAnswer(22).matches('22th'), isFalse);
+      expect(IntegerAnswer(20, unit: 'cm').matches('20th'), isFalse);
+    });
+
     test('after HCF or LCM (D93)', () {
       expectMatching(
         IntegerAnswer(6),
@@ -367,6 +383,92 @@ void main() {
     });
   });
 
+  group('LinearExpressionAnswer (D95)', () {
+    test('accepts every usual way of writing the rule', () {
+      expectMatching(
+        LinearExpressionAnswer(3, 2),
+        accept: [
+          '3n + 2', '3n+2', '3N+2', ' 3n  +  2 ', '+3n+2', '2 + 3n', '2+3n', //
+          '3 n + 2', '3×n+2', '3 x n + 2', '3xn+2', '3*n + 2', '3 · n + 2',
+          'n × 3 + 2', 'nx3+2', '2 + n*3',
+          'nth term = 3n + 2', 'the nth term is 3n+2', 'Nth term: 3n+2',
+          'Tn = 3n + 2', 'T(n) = 3n+2', 'u_n = 3n + 2', 'rule = 3n+2',
+        ],
+        reject: [
+          '3n - 2', '2n + 3', '3n', '3n + 3', '3 + 2n', '3x + 2', '5n', //
+          '3(n+1) - 1', '2n + n + 2', '3n + 1 + 1', '6n/2 + 2', '3 + 2',
+          'n3 + 2', '3 2n', '3n2', '3n + 2n', '3n + 2 cm', 'n = 3n + 2',
+          '3n +', '+ 2', 'n', '', '3nn + 2', '3n 2', '3.0n + 2',
+          '9999999999999999n + 2', '3n + 9999999999999999',
+        ],
+      );
+    });
+
+    test('minus signs', () {
+      expectMatching(
+        LinearExpressionAnswer(4, -1),
+        accept: ['4n − 1', '4n - 1', '4n-1', '4n – 1', '-1 + 4n', '4n + -1'],
+        reject: ['1 - 4n', '4n + 1', '1 + 4n', '-4n - 1', '4n - -1'],
+      );
+      expectMatching(
+        LinearExpressionAnswer(-3, 23),
+        accept: ['23 − 3n', '23-3n', '-3n + 23', '- 3n+23', '23 + -3n'],
+        reject: ['3n - 23', '23 + 3n', '3n + 23', '-3n - 23', '23n - 3'],
+      );
+      expectMatching(
+        LinearExpressionAnswer(-1, -4),
+        accept: ['−n − 4', '-n-4', '-1n - 4', '-4 - n'],
+        reject: ['n - 4', '4 - n', '-n + 4'],
+      );
+    });
+
+    test('no constant, 1 as the number, thousands and another letter', () {
+      expectMatching(
+        LinearExpressionAnswer(5, 0),
+        accept: ['5n', '5 × n', 'n × 5', '5n + 0'],
+        reject: ['5', 'n', '5n + 5', 'n5'],
+      );
+      expectMatching(
+        LinearExpressionAnswer(1, 6),
+        accept: ['n + 6', '1n + 6', '6 + n'],
+        reject: ['6n', 'n', '6'],
+      );
+      expectMatching(
+        LinearExpressionAnswer(1250, 1000),
+        accept: ['1,250n + 1,000', '1250n+1000', '1 250n + 1 000'],
+        reject: ['12,50n + 1,000'],
+      );
+      expectMatching(
+        LinearExpressionAnswer(3, 2, variable: 'x'),
+        accept: ['3x + 2', '3*x+2', '3 × x + 2', '2 + 3x'],
+        reject: ['3n + 2', '3xx + 2', '32'],
+      );
+    });
+
+    test('display, equality and arguments', () {
+      expect(LinearExpressionAnswer(3, 2).display, '3n + 2');
+      expect(LinearExpressionAnswer(4, -1).display, '4n − 1');
+      expect(LinearExpressionAnswer(-3, 23).display, '23 − 3n');
+      expect(LinearExpressionAnswer(-1, 5).display, '5 − n');
+      expect(LinearExpressionAnswer(-3, -2).display, '−3n − 2');
+      expect(LinearExpressionAnswer(-1, 0).display, '−n');
+      expect(LinearExpressionAnswer(1, 1250).display, 'n + 1,250');
+      for (var a = -12; a <= 12; a++) {
+        for (var b = -12; a != 0 && b <= 12; b++) {
+          final answer = LinearExpressionAnswer(a, b);
+          expect(answer.matches(answer.display), isTrue, reason: '$answer');
+        }
+      }
+      expect(LinearExpressionAnswer(3, 2), LinearExpressionAnswer(3, 2));
+      expect(LinearExpressionAnswer(3, 2), isNot(LinearExpressionAnswer(2, 3)));
+      expect(LinearExpressionAnswer(3, 2),
+          isNot(LinearExpressionAnswer(3, 2, variable: 'x')));
+      expect(() => LinearExpressionAnswer(0, 2), throwsArgumentError);
+      expect(() => LinearExpressionAnswer(3, 2, variable: 'nn'),
+          throwsArgumentError);
+    });
+  });
+
   group('RatioAnswer', () {
     test('matching', () {
       expectMatching(
@@ -582,6 +684,8 @@ void main() {
       QuotientRemainderAnswer(7, 2),
       RatioAnswer([2, 3]),
       RatioAnswer([1, 8, 4]),
+      LinearExpressionAnswer(3, 2),
+      LinearExpressionAnswer(-1, 0, variable: 'x'),
       MoneyAnswer(1250),
       MoneyAnswer(99, currency: 'EUR'),
       DurationAnswer(80),
@@ -604,6 +708,11 @@ void main() {
           {'type': 'fraction', 'numerator': 1, 'denominator': 2});
       expect(ClockTimeAnswer(1).toJson(),
           {'type': 'clock_time', 'minutesSinceMidnight': 1});
+      expect(LinearExpressionAnswer(3, -2).toJson(), {
+        'type': 'linear_expression',
+        'coefficient': 3,
+        'constant': -2,
+      });
       expect(RatioAnswer([2, 3]).toJson(), {
         'type': 'ratio',
         'parts': [2, 3],
@@ -639,6 +748,14 @@ void main() {
         },
         {'type': 'money', 'minorUnits': 1, 'currency': 'XYZ'},
         {'type': 'clock_time', 'minutesSinceMidnight': 2000},
+        {'type': 'linear_expression', 'coefficient': 3},
+        {'type': 'linear_expression', 'coefficient': 0, 'constant': 1},
+        {
+          'type': 'linear_expression',
+          'coefficient': 3,
+          'constant': 1,
+          'variable': 'nn',
+        },
         {'type': 'ratio'},
         {'type': 'ratio', 'parts': '2:3'},
         {

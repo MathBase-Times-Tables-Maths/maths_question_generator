@@ -29822,6 +29822,1419 @@
           28
         ]
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:0",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the next number in this sequence? 37, 30, 23, 16, …",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 7 less than the one before.",
+          "expression": "37 − 30 = 7",
+          "latex": "37 - 30 = 7"
+        },
+        {
+          "explanation": "Subtract 7 from 16, the number before.",
+          "expression": "16 − 7 = 9",
+          "latex": "16 - 7 = 9"
+        },
+        {
+          "explanation": "So the number is 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 23
+        },
+        {
+          "type": "integer",
+          "value": 7
+        },
+        {
+          "type": "integer",
+          "value": 2
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 37,
+        "step": -7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:1",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the missing number in this sequence? 52, 42, ?, 22, 12",
+      "answer": {
+        "type": "integer",
+        "value": 32
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 10 less than the one before.",
+          "expression": "52 − 42 = 10",
+          "latex": "52 - 42 = 10"
+        },
+        {
+          "explanation": "Subtract 10 from 42, the number before.",
+          "expression": "42 − 10 = 32",
+          "latex": "42 - 10 = 32"
+        },
+        {
+          "explanation": "So the number is 32."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 52
+        },
+        {
+          "type": "integer",
+          "value": 33
+        },
+        {
+          "type": "integer",
+          "value": 34
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": 52,
+        "step": -10,
+        "gap": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:2",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the missing number in this sequence? 3, 12, 21, ?, 39",
+      "answer": {
+        "type": "integer",
+        "value": 30
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 9 more than the one before.",
+          "expression": "12 − 3 = 9",
+          "latex": "12 - 3 = 9"
+        },
+        {
+          "explanation": "Add 9 to 21, the number before.",
+          "expression": "21 + 9 = 30",
+          "latex": "21 + 9 = 30"
+        },
+        {
+          "explanation": "So the number is 30."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 9
+        },
+        {
+          "type": "integer",
+          "value": 29
+        },
+        {
+          "type": "integer",
+          "value": 28
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": 3,
+        "step": 9,
+        "gap": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:3",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the missing number in this sequence? 1, 5, ?, 13, 17",
+      "answer": {
+        "type": "integer",
+        "value": 9
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 4 more than the one before.",
+          "expression": "5 − 1 = 4",
+          "latex": "5 - 1 = 4"
+        },
+        {
+          "explanation": "Add 4 to 5, the number before.",
+          "expression": "5 + 4 = 9",
+          "latex": "5 + 4 = 9"
+        },
+        {
+          "explanation": "So the number is 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 4
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 7
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": 1,
+        "step": 4,
+        "gap": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:4",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the missing number in this sequence? 13, 11, 9, ?, 5",
+      "answer": {
+        "type": "integer",
+        "value": 7
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 2 less than the one before.",
+          "expression": "13 − 11 = 2",
+          "latex": "13 - 11 = 2"
+        },
+        {
+          "explanation": "Subtract 2 from 9, the number before.",
+          "expression": "9 − 2 = 7",
+          "latex": "9 - 2 = 7"
+        },
+        {
+          "explanation": "So the number is 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 6
+        },
+        {
+          "type": "integer",
+          "value": 2
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": 13,
+        "step": -2,
+        "gap": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:0:neg",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the next number in this sequence? 15, 23, 31, 39, …",
+      "answer": {
+        "type": "integer",
+        "value": 47
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 8 more than the one before.",
+          "expression": "23 − 15 = 8",
+          "latex": "23 - 15 = 8"
+        },
+        {
+          "explanation": "Add 8 to 39, the number before.",
+          "expression": "39 + 8 = 47",
+          "latex": "39 + 8 = 47"
+        },
+        {
+          "explanation": "So the number is 47."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 55
+        },
+        {
+          "type": "integer",
+          "value": 8
+        },
+        {
+          "type": "integer",
+          "value": 46
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 15,
+        "step": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:1:neg",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the next number in this sequence? 18, 11, 4, −3, …",
+      "answer": {
+        "type": "integer",
+        "value": -10
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 7 less than the one before.",
+          "expression": "18 − 11 = 7",
+          "latex": "18 - 11 = 7"
+        },
+        {
+          "explanation": "Subtract 7 from −3, the number before.",
+          "expression": "−3 − 7 = −10",
+          "latex": "-3 - 7 = -10"
+        },
+        {
+          "explanation": "So the number is −10."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -17
+        },
+        {
+          "type": "integer",
+          "value": -11
+        },
+        {
+          "type": "integer",
+          "value": -20
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 18,
+        "step": -7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:2:neg",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the next number in this sequence? 22, 17, 12, 7, …",
+      "answer": {
+        "type": "integer",
+        "value": 2
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 5 less than the one before.",
+          "expression": "22 − 17 = 5",
+          "latex": "22 - 17 = 5"
+        },
+        {
+          "explanation": "Subtract 5 from 7, the number before.",
+          "expression": "7 − 5 = 2",
+          "latex": "7 - 5 = 2"
+        },
+        {
+          "explanation": "So the number is 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1
+        },
+        {
+          "type": "integer",
+          "value": 12
+        },
+        {
+          "type": "integer",
+          "value": 5
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 22,
+        "step": -5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:3:neg",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the next number in this sequence? 13, 4, −5, −14, …",
+      "answer": {
+        "type": "integer",
+        "value": -23
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 9 less than the one before.",
+          "expression": "13 − 4 = 9",
+          "latex": "13 - 4 = 9"
+        },
+        {
+          "explanation": "Subtract 9 from −14, the number before.",
+          "expression": "−14 − 9 = −23",
+          "latex": "-14 - 9 = -23"
+        },
+        {
+          "explanation": "So the number is −23."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -5
+        },
+        {
+          "type": "integer",
+          "value": -32
+        },
+        {
+          "type": "integer",
+          "value": 9
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 13,
+        "step": -9
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:easy:4:neg",
+      "topicId": "sequences",
+      "difficulty": "easy",
+      "prompt": "What is the missing number in this sequence? −18, ?, −22, −24, −26",
+      "answer": {
+        "type": "integer",
+        "value": -20
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 2 less than the one before.",
+          "expression": "−22 − (−24) = 2",
+          "latex": "-22 - (-24) = 2"
+        },
+        {
+          "explanation": "Subtract 2 from −18, the number before.",
+          "expression": "−18 − 2 = −20",
+          "latex": "-18 - 2 = -20"
+        },
+        {
+          "explanation": "So the number is −20."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": -21
+        },
+        {
+          "type": "integer",
+          "value": -22
+        },
+        {
+          "type": "integer",
+          "value": -23
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": -18,
+        "step": -2,
+        "gap": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:0",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "The nth term of a sequence is 8n + 19. What is the 8th term?",
+      "answer": {
+        "type": "integer",
+        "value": 83
+      },
+      "steps": [
+        {
+          "explanation": "Replace n with 8. Remember that a number next to n means multiply.",
+          "expression": "8 × 8 + 19",
+          "latex": "8 \\times 8 + 19"
+        },
+        {
+          "explanation": "Multiply first, then add or subtract.",
+          "expression": "64 + 19 = 83",
+          "latex": "64 + 19 = 83"
+        },
+        {
+          "explanation": "So the 8th term is 83."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 91
+        },
+        {
+          "type": "integer",
+          "value": 216
+        },
+        {
+          "type": "integer",
+          "value": 107
+        }
+      ],
+      "metadata": {
+        "kind": "term_from_rule",
+        "coefficient": 8,
+        "constant": 19,
+        "position": 8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:1",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "The nth term of a sequence is 2n − 1. What is the 28th term?",
+      "answer": {
+        "type": "integer",
+        "value": 55
+      },
+      "steps": [
+        {
+          "explanation": "Replace n with 28. Remember that a number next to n means multiply.",
+          "expression": "2 × 28 − 1",
+          "latex": "2 \\times 28 - 1"
+        },
+        {
+          "explanation": "Multiply first, then add or subtract.",
+          "expression": "56 − 1 = 55",
+          "latex": "56 - 1 = 55"
+        },
+        {
+          "explanation": "So the 28th term is 55."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 29
+        },
+        {
+          "type": "integer",
+          "value": 53
+        },
+        {
+          "type": "integer",
+          "value": 54
+        }
+      ],
+      "metadata": {
+        "kind": "term_from_rule",
+        "coefficient": 2,
+        "constant": -1,
+        "position": 28
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:2",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the missing number in this sequence? 100, ?, 72, 58, 44",
+      "answer": {
+        "type": "integer",
+        "value": 86
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 14 less than the one before.",
+          "expression": "72 − 58 = 14",
+          "latex": "72 - 58 = 14"
+        },
+        {
+          "explanation": "Subtract 14 from 100, the number before.",
+          "expression": "100 − 14 = 86",
+          "latex": "100 - 14 = 86"
+        },
+        {
+          "explanation": "So the number is 86."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 114
+        },
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 85
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": 100,
+        "step": -14,
+        "gap": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:3",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the next number in this sequence? 13, 39, 117, 351, …",
+      "answer": {
+        "type": "integer",
+        "value": 1053
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 3 times the one before.",
+          "expression": "39 ÷ 13 = 3",
+          "latex": "39 \\div 13 = 3"
+        },
+        {
+          "explanation": "Multiply 351, the number before, by 3.",
+          "expression": "351 × 3 = 1,053",
+          "latex": "351 \\times 3 = 1{,}053"
+        },
+        {
+          "explanation": "So the number is 1,053."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 585
+        },
+        {
+          "type": "integer",
+          "value": 1404
+        },
+        {
+          "type": "integer",
+          "value": 3159
+        }
+      ],
+      "metadata": {
+        "kind": "next_multiply",
+        "first": 13,
+        "ratio": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:4",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the next number in this sequence? 9, 27, 81, 243, …",
+      "answer": {
+        "type": "integer",
+        "value": 729
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 3 times the one before.",
+          "expression": "27 ÷ 9 = 3",
+          "latex": "27 \\div 9 = 3"
+        },
+        {
+          "explanation": "Multiply 243, the number before, by 3.",
+          "expression": "243 × 3 = 729",
+          "latex": "243 \\times 3 = 729"
+        },
+        {
+          "explanation": "So the number is 729."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2187
+        },
+        {
+          "type": "integer",
+          "value": 972
+        },
+        {
+          "type": "integer",
+          "value": 730
+        }
+      ],
+      "metadata": {
+        "kind": "next_multiply",
+        "first": 9,
+        "ratio": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:0:neg",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the next number in this sequence? 37, 51, 65, 79, …",
+      "answer": {
+        "type": "integer",
+        "value": 93
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 14 more than the one before.",
+          "expression": "51 − 37 = 14",
+          "latex": "51 - 37 = 14"
+        },
+        {
+          "explanation": "Add 14 to 79, the number before.",
+          "expression": "79 + 14 = 93",
+          "latex": "79 + 14 = 93"
+        },
+        {
+          "explanation": "So the number is 93."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 14
+        },
+        {
+          "type": "integer",
+          "value": 92
+        },
+        {
+          "type": "integer",
+          "value": 91
+        }
+      ],
+      "metadata": {
+        "kind": "next",
+        "first": 37,
+        "step": 14
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:1:neg",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the next number in this sequence? 20, 60, 180, 540, …",
+      "answer": {
+        "type": "integer",
+        "value": 1620
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 3 times the one before.",
+          "expression": "60 ÷ 20 = 3",
+          "latex": "60 \\div 20 = 3"
+        },
+        {
+          "explanation": "Multiply 540, the number before, by 3.",
+          "expression": "540 × 3 = 1,620",
+          "latex": "540 \\times 3 = 1{,}620"
+        },
+        {
+          "explanation": "So the number is 1,620."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 2160
+        },
+        {
+          "type": "integer",
+          "value": 4860
+        },
+        {
+          "type": "integer",
+          "value": 1630
+        }
+      ],
+      "metadata": {
+        "kind": "next_multiply",
+        "first": 20,
+        "ratio": 3
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:2:neg",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "The nth term of a sequence is 5n + 15. What is the 18th term?",
+      "answer": {
+        "type": "integer",
+        "value": 105
+      },
+      "steps": [
+        {
+          "explanation": "Replace n with 18. Remember that a number next to n means multiply.",
+          "expression": "5 × 18 + 15",
+          "latex": "5 \\times 18 + 15"
+        },
+        {
+          "explanation": "Multiply first, then add or subtract.",
+          "expression": "90 + 15 = 105",
+          "latex": "90 + 15 = 105"
+        },
+        {
+          "explanation": "So the 18th term is 105."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 38
+        },
+        {
+          "type": "integer",
+          "value": 533
+        },
+        {
+          "type": "integer",
+          "value": 110
+        }
+      ],
+      "metadata": {
+        "kind": "term_from_rule",
+        "coefficient": 5,
+        "constant": 15,
+        "position": 18
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:3:neg",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "What is the missing number in this sequence? −2, 14, ?, 46, 62",
+      "answer": {
+        "type": "integer",
+        "value": 30
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 16 more than the one before.",
+          "expression": "14 − (−2) = 16",
+          "latex": "14 - (-2) = 16"
+        },
+        {
+          "explanation": "Add 16 to 14, the number before.",
+          "expression": "14 + 16 = 30",
+          "latex": "14 + 16 = 30"
+        },
+        {
+          "explanation": "So the number is 30."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 16
+        },
+        {
+          "type": "integer",
+          "value": 29
+        },
+        {
+          "type": "integer",
+          "value": 27
+        }
+      ],
+      "metadata": {
+        "kind": "missing",
+        "first": -2,
+        "step": 16,
+        "gap": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:medium:4:neg",
+      "topicId": "sequences",
+      "difficulty": "medium",
+      "prompt": "The nth term of a sequence is 17 − 5n. What is the 15th term?",
+      "answer": {
+        "type": "integer",
+        "value": -58
+      },
+      "steps": [
+        {
+          "explanation": "Replace n with 15. Remember that a number next to n means multiply.",
+          "expression": "17 − 5 × 15",
+          "latex": "17 - 5 \\times 15"
+        },
+        {
+          "explanation": "Multiply first, then add or subtract.",
+          "expression": "17 − 75 = −58",
+          "latex": "17 - 75 = -58"
+        },
+        {
+          "explanation": "So the 15th term is −58."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 27
+        },
+        {
+          "type": "integer",
+          "value": -53
+        },
+        {
+          "type": "integer",
+          "value": -57
+        }
+      ],
+      "metadata": {
+        "kind": "term_from_rule",
+        "coefficient": -5,
+        "constant": 17,
+        "position": 15
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:0",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the nth term of this sequence? 4, 11, 18, 25, …",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 7,
+        "constant": -3
+      },
+      "steps": [
+        {
+          "explanation": "The numbers go up by 7 each time, so the rule has 7n in it.",
+          "expression": "11 − 4 = 7",
+          "latex": "11 - 4 = 7"
+        },
+        {
+          "explanation": "When n = 1, 7n is 7. The first number is 4, so find the difference: this is the number to add.",
+          "expression": "4 − 7 = −3",
+          "latex": "4 - 7 = -3"
+        },
+        {
+          "explanation": "So the nth term is 7n − 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 7,
+          "constant": 4
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 7,
+          "constant": 0
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 1,
+          "constant": 7
+        }
+      ],
+      "metadata": {
+        "kind": "nth_term",
+        "first": 4,
+        "step": 7
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:1",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the 50th term of this sequence? 11, 15, 19, 23, …",
+      "answer": {
+        "type": "integer",
+        "value": 207
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 4 more than the one before.",
+          "expression": "15 − 11 = 4",
+          "latex": "15 - 11 = 4"
+        },
+        {
+          "explanation": "The 50th number is 49 steps after the first, and each step adds 4.",
+          "expression": "49 × 4 = 196",
+          "latex": "49 \\times 4 = 196"
+        },
+        {
+          "explanation": "Add this to the first number, 11.",
+          "expression": "11 + 196 = 207",
+          "latex": "11 + 196 = 207"
+        },
+        {
+          "explanation": "So the 50th term is 207."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 211
+        },
+        {
+          "type": "integer",
+          "value": 200
+        },
+        {
+          "type": "integer",
+          "value": 550
+        }
+      ],
+      "metadata": {
+        "kind": "term_at",
+        "first": 11,
+        "step": 4,
+        "position": 50
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:2",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "The nth term of a sequence is 8n + 12. Which term is 140?",
+      "answer": {
+        "type": "integer",
+        "value": 16
+      },
+      "steps": [
+        {
+          "explanation": "Find the n that makes the rule equal to 140.",
+          "expression": "8n + 12 = 140",
+          "latex": "8n + 12 = 140"
+        },
+        {
+          "explanation": "Subtract 12 from both sides.",
+          "expression": "8n = 128",
+          "latex": "8n = 128"
+        },
+        {
+          "explanation": "Divide both sides by 8.",
+          "expression": "n = 16",
+          "latex": "n = 16"
+        },
+        {
+          "explanation": "So 140 is the 16th term."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 1132
+        },
+        {
+          "type": "integer",
+          "value": 19
+        },
+        {
+          "type": "integer",
+          "value": 15
+        }
+      ],
+      "metadata": {
+        "kind": "which_term",
+        "coefficient": 8,
+        "constant": 12,
+        "term": 140
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:3",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the nth term of this sequence? 21, 16, 11, 6, …",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": -5,
+        "constant": 26
+      },
+      "steps": [
+        {
+          "explanation": "The numbers go down by 5 each time, so the rule has −5n in it.",
+          "expression": "16 − 21 = −5",
+          "latex": "16 - 21 = -5"
+        },
+        {
+          "explanation": "When n = 1, −5n is −5. The first number is 21, so find the difference: this is the number to add.",
+          "expression": "21 − (−5) = 26",
+          "latex": "21 - (-5) = 26"
+        },
+        {
+          "explanation": "So the nth term is 26 − 5n."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": -5,
+          "constant": 21
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 1,
+          "constant": -5
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 26,
+          "constant": -5
+        }
+      ],
+      "metadata": {
+        "kind": "nth_term",
+        "first": 21,
+        "step": -5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:4",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the nth term of this sequence? 3, 8, 13, 18, …",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 5,
+        "constant": -2
+      },
+      "steps": [
+        {
+          "explanation": "The numbers go up by 5 each time, so the rule has 5n in it.",
+          "expression": "8 − 3 = 5",
+          "latex": "8 - 3 = 5"
+        },
+        {
+          "explanation": "When n = 1, 5n is 5. The first number is 3, so find the difference: this is the number to add.",
+          "expression": "3 − 5 = −2",
+          "latex": "3 - 5 = -2"
+        },
+        {
+          "explanation": "So the nth term is 5n − 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 5,
+          "constant": 3
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": -2,
+          "constant": 5
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 1,
+          "constant": 5
+        }
+      ],
+      "metadata": {
+        "kind": "nth_term",
+        "first": 3,
+        "step": 5
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:0:neg",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "The nth term of a sequence is −2n − 21. Which term is −91?",
+      "answer": {
+        "type": "integer",
+        "value": 35
+      },
+      "steps": [
+        {
+          "explanation": "Find the n that makes the rule equal to −91.",
+          "expression": "−2n − 21 = −91",
+          "latex": "-2n - 21 = -91"
+        },
+        {
+          "explanation": "Add 21 to both sides.",
+          "expression": "−2n = −70",
+          "latex": "-2n = -70"
+        },
+        {
+          "explanation": "Divide both sides by −2.",
+          "expression": "n = 35",
+          "latex": "n = 35"
+        },
+        {
+          "explanation": "So −91 is the 35th term."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 161
+        },
+        {
+          "type": "integer",
+          "value": 34
+        },
+        {
+          "type": "integer",
+          "value": 25
+        }
+      ],
+      "metadata": {
+        "kind": "which_term",
+        "coefficient": -2,
+        "constant": -21,
+        "term": -91
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:1:neg",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "The nth term of a sequence is 4n + 4. Which term is 92?",
+      "answer": {
+        "type": "integer",
+        "value": 22
+      },
+      "steps": [
+        {
+          "explanation": "Find the n that makes the rule equal to 92.",
+          "expression": "4n + 4 = 92",
+          "latex": "4n + 4 = 92"
+        },
+        {
+          "explanation": "Subtract 4 from both sides.",
+          "expression": "4n = 88",
+          "latex": "4n = 88"
+        },
+        {
+          "explanation": "Divide both sides by 4.",
+          "expression": "n = 22",
+          "latex": "n = 22"
+        },
+        {
+          "explanation": "So 92 is the 22nd term."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 372
+        },
+        {
+          "type": "integer",
+          "value": 21
+        },
+        {
+          "type": "integer",
+          "value": 12
+        }
+      ],
+      "metadata": {
+        "kind": "which_term",
+        "coefficient": 4,
+        "constant": 4,
+        "term": 92
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:2:neg",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the nth term of this sequence? −9, −3, 3, 9, …",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 6,
+        "constant": -15
+      },
+      "steps": [
+        {
+          "explanation": "The numbers go up by 6 each time, so the rule has 6n in it.",
+          "expression": "−3 − (−9) = 6",
+          "latex": "-3 - (-9) = 6"
+        },
+        {
+          "explanation": "When n = 1, 6n is 6. The first number is −9, so find the difference: this is the number to add.",
+          "expression": "−9 − 6 = −15",
+          "latex": "-9 - 6 = -15"
+        },
+        {
+          "explanation": "So the nth term is 6n − 15."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 6,
+          "constant": -9
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": -15,
+          "constant": 6
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 6,
+          "constant": -3
+        }
+      ],
+      "metadata": {
+        "kind": "nth_term",
+        "first": -9,
+        "step": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:3:neg",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "The nth term of a sequence is 5n + 12. Which term is 187?",
+      "answer": {
+        "type": "integer",
+        "value": 35
+      },
+      "steps": [
+        {
+          "explanation": "Find the n that makes the rule equal to 187.",
+          "expression": "5n + 12 = 187",
+          "latex": "5n + 12 = 187"
+        },
+        {
+          "explanation": "Subtract 12 from both sides.",
+          "expression": "5n = 175",
+          "latex": "5n = 175"
+        },
+        {
+          "explanation": "Divide both sides by 5.",
+          "expression": "n = 35",
+          "latex": "n = 35"
+        },
+        {
+          "explanation": "So 187 is the 35th term."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 947
+        },
+        {
+          "type": "integer",
+          "value": 175
+        },
+        {
+          "type": "integer",
+          "value": 34
+        }
+      ],
+      "metadata": {
+        "kind": "which_term",
+        "coefficient": 5,
+        "constant": 12,
+        "term": 187
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:sequences:hard:4:neg",
+      "topicId": "sequences",
+      "difficulty": "hard",
+      "prompt": "What is the 50th term of this sequence? 11, 15, 19, 23, …",
+      "answer": {
+        "type": "integer",
+        "value": 207
+      },
+      "steps": [
+        {
+          "explanation": "Each number is 4 more than the one before.",
+          "expression": "15 − 11 = 4",
+          "latex": "15 - 11 = 4"
+        },
+        {
+          "explanation": "The 50th number is 49 steps after the first, and each step adds 4.",
+          "expression": "49 × 4 = 196",
+          "latex": "49 \\times 4 = 196"
+        },
+        {
+          "explanation": "Add this to the first number, 11.",
+          "expression": "11 + 196 = 207",
+          "latex": "11 + 196 = 207"
+        },
+        {
+          "explanation": "So the 50th term is 207."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "integer",
+          "value": 211
+        },
+        {
+          "type": "integer",
+          "value": 200
+        },
+        {
+          "type": "integer",
+          "value": 196
+        }
+      ],
+      "metadata": {
+        "kind": "term_at",
+        "first": 11,
+        "step": 4,
+        "position": 50
+      }
     }
   ]
 }
