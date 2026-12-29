@@ -54,8 +54,8 @@ final json = q.toJson(); // and Question.fromJson(json)
 All topics are built in: arithmetic (addition, subtraction, multiplication,
 division and times tables), fractions, percentages, order of operations,
 linear equations, word problems, decimals, negative numbers, ratio, area
-and perimeter, angles, circles, statistics, powers and roots, and factors
-and primes. See
+and perimeter, angles, circles, statistics, powers and roots, factors and
+primes, and sequences. See
 [`example/example.dart`](example/example.dart) for more.
 
 ## Topics
@@ -84,6 +84,7 @@ Generated from each generator's `describe()`:
 | `statistics` | The mode or range of up to 7 numbers, or the median of 5. | The mean of 4 to 6 numbers, or the median of an even count. | A missing number from the mean, the new mean when a number is added, and the mean from frequencies. |
 | `powers_and_roots` | Squares up to 12², cubes up to 5³ and square roots up to √144. | Higher powers (2⁵), cube roots (∛64), and adding or subtracting powers and roots (3² + √16). | The index laws (2³ × 2⁴), missing powers, powers of 0 and 1, and order of operations with powers and roots. |
 | `factors_and_primes` | The highest common factor of two numbers up to 30, the lowest common multiple of two numbers up to 10, and the next prime number. | The highest common factor of two numbers up to 100, the lowest common multiple of two numbers up to 20, and how many factors a number has. | Highest common factors and lowest common multiples of three numbers, from prime factors (2³ × 3) and in stories, and missing powers. |
+| `sequences` | The next or a missing number in a sequence that adds or subtracts up to 10 each time. | Bigger steps, sequences that multiply, and a term from the nth term rule (3n + 2). | Finding the nth term rule, the 20th or 50th term, and which term a number is. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
@@ -131,7 +132,10 @@ accepted too. Circle answers use the calculator's π and are rounded to
 1 decimal place (`78.5 cm²`); typed answers must match to 1 decimal
 place, so `78.54` is marked wrong. Whole-number answers accept zeros after
 the point (`16.0` for 16), and whole-number and decimal answers accept the
-name of what was asked for (`mean = 16`).
+name of what was asked for (`mean = 16`). An nth term rule is a
+`LinearExpressionAnswer`: `3n + 2` also matches `2 + 3n`, `3×n+2` or
+`nth term = 3n + 2`, but not a rule that is not simplified, such as
+`3(n + 1) − 1`.
 
 ## Determinism
 
@@ -244,7 +248,7 @@ worksheets:
 
 | | `maths_question_generator` | `random_math_quiz` |
 |---|---|---|
-| Topics | 19, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, angles, circles, statistics, powers and roots, and factors and primes | +, −, ×, ÷ on integers, fractions and decimals |
+| Topics | 20, from times tables to linear equations, decimals, negative numbers, ratio, area and perimeter, angles, circles, statistics, powers and roots, factors and primes, and sequences | +, −, ×, ÷ on integers, fractions and decimals |
 | Worked steps for children | Yes, with LaTeX | No |
 | Multiple choice | Wrong answers from real mistakes (forgot to carry, 100-minute hour, …), with the answer evenly spread among the choices | No |
 | Same seed, same questions on every platform | Yes, its own PRNG, checked on the VM, JavaScript and Wasm | Uses `dart:math` `Random`, which does not promise that |

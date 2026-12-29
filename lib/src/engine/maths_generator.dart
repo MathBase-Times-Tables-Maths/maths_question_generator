@@ -24,6 +24,7 @@ import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
 import '../generators/powers_and_roots_generator.dart';
 import '../generators/ratio_generator.dart';
+import '../generators/sequences_generator.dart';
 import '../generators/statistics_generator.dart';
 import '../generators/subtraction_generator.dart';
 import '../generators/times_tables_generator.dart';
@@ -429,4 +430,5 @@ List<QuestionGenerator> builtInGenerators() => [
       StatisticsGenerator(),
       PowersAndRootsGenerator(),
       FactorsAndPrimesGenerator(),
+      SequencesGenerator(),
     ];

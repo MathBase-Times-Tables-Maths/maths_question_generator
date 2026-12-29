@@ -36,6 +36,8 @@ final _answers = <String, Answer>{
   'clock late': ClockTimeAnswer(1435),
   'ratio': RatioAnswer([2, 3]),
   'ratio of ones': RatioAnswer([1, 1, 1]),
+  'expression': LinearExpressionAnswer(3, 2),
+  'expression going down': LinearExpressionAnswer(-3, 1),
 };
 
 void main() {
@@ -446,6 +448,23 @@ void main() {
     expect(isNegativeAnswer(QuotientRemainderAnswer(1, 0)), isFalse);
     expect(isNegativeAnswer(DurationAnswer(5)), isFalse);
     expect(isNegativeAnswer(ClockTimeAnswer(5)), isFalse);
+    expect(isNegativeAnswer(LinearExpressionAnswer(3, -2)), isFalse);
+    expect(isNegativeAnswer(LinearExpressionAnswer(-3, 2)), isFalse,
+        reason: '2 − 3n');
+    expect(isNegativeAnswer(LinearExpressionAnswer(-3, 0)), isTrue);
+    expect(isZeroAnswer(LinearExpressionAnswer(3, 0)), isFalse);
+    expect(valueKey(LinearExpressionAnswer(3, 2)), 'ln3,2');
+    expect(
+      mirrorKey(LinearExpressionAnswer(3, 2), LinearExpressionAnswer(3, 5)),
+      valueKey(LinearExpressionAnswer(3, -1)),
+    );
+    expect(
+      mirrorKey(
+        LinearExpressionAnswer(3, 2),
+        LinearExpressionAnswer(3, 5, variable: 'x'),
+      ),
+      isNull,
+    );
     expect(isNegativeAnswer(RatioAnswer([1, 2])), isFalse);
     expect(isZeroAnswer(RatioAnswer([1, 2])), isFalse);
     expect(valueKey(RatioAnswer([1, 2])), 'r1:2');

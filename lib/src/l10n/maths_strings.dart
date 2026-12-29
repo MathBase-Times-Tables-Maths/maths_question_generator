@@ -1,3 +1,4 @@
+import '../core/answer_parsing.dart';
 import '../core/difficulty.dart';
 
 /// All user-facing text, so that other languages can be added without
@@ -939,6 +940,82 @@ sealed class MathsStrings {
 
   /// Describes the factors and primes questions at [difficulty].
   String describeFactorsAndPrimes(Difficulty difficulty);
+
+  /// An expression such as `3n + 2` or `23 − 3n`: [coefficient] times
+  /// [variable], plus [constant] (nothing when it is 0).
+  String formatLinearExpression(int coefficient, int constant, String variable);
+
+  /// [number] as a position in a list, such as `20th`.
+  String formatOrdinal(int number);
+
+  /// Asks for the number after the [terms] of a sequence.
+  String promptNextTerm(List<String> terms);
+
+  /// Asks for the missing number of a sequence; one of the [terms] is `?`.
+  String promptMissingTerm(List<String> terms);
+
+  /// Asks for the term at [position] (such as `10th`) of the sequence whose
+  /// nth term is [rule], such as `3n + 2`.
+  String promptTermFromRule(String rule, String position);
+
+  /// Asks for the nth term of the sequence that starts with [terms].
+  String promptNthTerm(List<String> terms);
+
+  /// Asks for the term at [position] (such as `20th`) of the sequence that
+  /// starts with [terms].
+  String promptTermAt(List<String> terms, String position);
+
+  /// Asks which term of the sequence whose nth term is [rule] is [term].
+  String promptWhichTerm(String rule, String term);
+
+  /// How each number of a sequence comes from the one before: [change] is
+  /// `add`, `subtract` or `multiply`, by [amount].
+  String stepSequenceChange(String change, String amount);
+
+  /// Apply the [change] of [stepSequenceChange] to [number], the one before.
+  String stepNextTerm(String change, String number, String amount);
+
+  /// The closing step: the number asked for is [term].
+  String stepTermIs(String term);
+
+  /// Put [position] in place of `n` in the rule.
+  String stepReplaceN(String position);
+
+  /// Multiply first, then add or subtract.
+  String stepMultiplyBeforeAdding();
+
+  /// The closing step: the term at [position] (such as `20th`) is [term].
+  String stepTermAtIs(String position, String term);
+
+  /// The numbers go up (`add`) or down (`subtract`) by [amount], so the rule
+  /// has the [term], such as `3n`.
+  String stepRuleStart(String change, String amount, String term);
+
+  /// When `n` is 1 the [term] is [value], but the [first] number is needed:
+  /// take one from the other to find what to add.
+  String stepRuleConstant(String term, String value, String first);
+
+  /// The closing step: the nth term is [rule].
+  String stepNthTermIs(String rule);
+
+  /// The number at [position] is this many [times] a step after the first:
+  /// one fewer than the position. Each step is to [change] (`add` or
+  /// `subtract`) the [amount].
+  String stepRepeatStep(
+      String change, String amount, String times, String position);
+
+  /// [change] (`add` or `subtract`) the whole [amount] to or from the [first]
+  /// number.
+  String stepFromFirstTerm(String change, String amount, String first);
+
+  /// Set the rule equal to [term].
+  String stepRuleEqualsTerm(String term);
+
+  /// The closing step: [term] is the one at [position], such as `20th`.
+  String stepWhichTermIs(String term, String position);
+
+  /// Describes the sequences questions at [difficulty].
+  String describeSequences(Difficulty difficulty);
 
   /// Describes the powers and roots questions at [difficulty].
   String describePowersAndRoots(Difficulty difficulty);
@@ -2603,6 +2680,117 @@ base class EnglishMathsStrings extends MathsStrings {
       };
 
   @override
+  String formatLinearExpression(
+      int coefficient, int constant, String variable) {
+    if (coefficient < 0 && constant > 0) {
+      return '${formatInteger(constant)} $minusSign ${formatTerm(-coefficient, variable)}';
+    }
+    final term = formatTerm(coefficient, variable);
+    if (constant == 0) return term;
+    return '$term ${constant < 0 ? minusSign : '+'} ${formatInteger(constant.abs())}';
+  }
+
+  @override
+  String formatOrdinal(int number) =>
+      '${formatInteger(number)}${ordinalSuffix(number)}';
+
+  @override
+  String promptNextTerm(List<String> terms) =>
+      'What is the next number in this sequence? ${terms.join(', ')}, …';
+
+  @override
+  String promptMissingTerm(List<String> terms) =>
+      'What is the missing number in this sequence? ${terms.join(', ')}';
+
+  @override
+  String promptTermFromRule(String rule, String position) =>
+      'The nth term of a sequence is $rule. What is the $position term?';
+
+  @override
+  String promptNthTerm(List<String> terms) =>
+      'What is the nth term of this sequence? ${terms.join(', ')}, …';
+
+  @override
+  String promptTermAt(List<String> terms, String position) =>
+      'What is the $position term of this sequence? ${terms.join(', ')}, …';
+
+  @override
+  String promptWhichTerm(String rule, String term) =>
+      'The nth term of a sequence is $rule. Which term is $term?';
+
+  @override
+  String stepSequenceChange(String change, String amount) => switch (change) {
+        'add' => 'Each number is $amount more than the one before.',
+        'subtract' => 'Each number is $amount less than the one before.',
+        _ => 'Each number is $amount times the one before.',
+      };
+
+  @override
+  String stepNextTerm(String change, String number, String amount) =>
+      switch (change) {
+        'add' => 'Add $amount to $number, the number before.',
+        'subtract' => 'Subtract $amount from $number, the number before.',
+        _ => 'Multiply $number, the number before, by $amount.',
+      };
+
+  @override
+  String stepTermIs(String term) => 'So the number is $term.';
+
+  @override
+  String stepReplaceN(String position) =>
+      'Replace n with $position. Remember that a number next to n means multiply.';
+
+  @override
+  String stepMultiplyBeforeAdding() => 'Multiply first, then add or subtract.';
+
+  @override
+  String stepTermAtIs(String position, String term) =>
+      'So the $position term is $term.';
+
+  @override
+  String stepRuleStart(String change, String amount, String term) =>
+      'The numbers go ${change == 'add' ? 'up' : 'down'} by $amount each time, '
+      'so the rule has $term in it.';
+
+  @override
+  String stepRuleConstant(String term, String value, String first) =>
+      'When n = 1, $term is $value. The first number is $first, so find the '
+      'difference: this is the number to add.';
+
+  @override
+  String stepNthTermIs(String rule) => 'So the nth term is $rule.';
+
+  @override
+  String stepRepeatStep(
+          String change, String amount, String times, String position) =>
+      'The $position number is $times steps after the first, and each step '
+      '${change == 'add' ? 'adds' : 'subtracts'} $amount.';
+
+  @override
+  String stepFromFirstTerm(String change, String amount, String first) =>
+      change == 'add'
+          ? 'Add this to the first number, $first.'
+          : 'Subtract this from the first number, $first.';
+
+  @override
+  String stepRuleEqualsTerm(String term) =>
+      'Find the n that makes the rule equal to $term.';
+
+  @override
+  String stepWhichTermIs(String term, String position) =>
+      'So $term is the $position term.';
+
+  @override
+  String describeSequences(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'The next or a missing number in a sequence that '
+            'adds or subtracts up to 10 each time.',
+        Difficulty.medium => 'Bigger steps, sequences that multiply, and a '
+            'term from the nth term rule (3n + 2).',
+        Difficulty.hard => 'Finding the nth term rule, the 20th or 50th '
+            'term, and which term a number is.',
+      };
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy => 'Squares up to 12², cubes up to 5³ and square '
             'roots up to √144.',
@@ -3127,6 +3315,7 @@ base class EnglishMathsStrings extends MathsStrings {
         'statistics' => 'Statistics',
         'powers_and_roots' => 'Powers and roots',
         'factors_and_primes' => 'Factors and primes',
+        'sequences' => 'Sequences',
         _ => topicId,
       };
 

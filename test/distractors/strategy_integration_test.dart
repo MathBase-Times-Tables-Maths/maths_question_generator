@@ -24,6 +24,7 @@ const _withMistakes = [
   Topic.negativeNumbers,
   Topic.ratio,
   Topic.factorsAndPrimes,
+  Topic.sequences,
 ];
 
 List<Question> _sample(
@@ -119,7 +120,8 @@ void main() {
   // subtraction 48% and 68%, division 49% (hard: remainders), times tables
   // 79% and 68%, fractions 27% and 36%, percentages 82% and 22%, order of
   // operations 47% and 44%, linear equations 31% and 32%, word problems 44%
-  // and 41%, negative numbers 43% and 54%, factors and primes 75% and 64%.
+  // and 41%, negative numbers 43% and 54%, factors and primes 75% and 64%,
+  // sequences 68% and 70%.
   // 90% for the rest (100% measured).
   const minimumPercent = {
     (Topic.addition, Difficulty.medium): 55,
@@ -143,6 +145,8 @@ void main() {
     (Topic.negativeNumbers, Difficulty.hard): 47,
     (Topic.factorsAndPrimes, Difficulty.medium): 68,
     (Topic.factorsAndPrimes, Difficulty.hard): 57,
+    (Topic.sequences, Difficulty.medium): 61,
+    (Topic.sequences, Difficulty.hard): 63,
   };
 
   group('medium and hard distractors come from mistake strategies', () {
