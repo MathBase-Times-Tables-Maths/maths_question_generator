@@ -876,6 +876,100 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
   String stepPowerIs(String power) => _w(super.stepPowerIs(power));
 
   @override
+  String promptHighestCommonFactor(List<String> numbers) =>
+      _w(super.promptHighestCommonFactor(numbers));
+
+  @override
+  String promptLowestCommonMultiple(List<String> numbers) =>
+      _w(super.promptLowestCommonMultiple(numbers));
+
+  @override
+  String promptNextPrime(String number) => _w(super.promptNextPrime(number));
+
+  @override
+  String promptFactorCount(String number) =>
+      _w(super.promptFactorCount(number));
+
+  @override
+  String promptPrimeFactorsHcf(String a, String b) =>
+      _w(super.promptPrimeFactorsHcf(a, b));
+
+  @override
+  String promptPrimeFactorsLcm(String a, String b) =>
+      _w(super.promptPrimeFactorsLcm(a, b));
+
+  @override
+  String promptMissingFactorPower(String number, String known, String base) =>
+      _w(super.promptMissingFactorPower(number, known, base));
+
+  @override
+  String promptFactorStory(String story, String a, String b) =>
+      _w(super.promptFactorStory(story, a, b));
+
+  @override
+  String stepFactorStory(String story, String a, String b) =>
+      _w(super.stepFactorStory(story, a, b));
+
+  @override
+  String stepFactorStoryAnswer(String story, String answer) =>
+      _w(super.stepFactorStoryAnswer(story, answer));
+
+  @override
+  String stepFactorsOf(String number, List<String> factors) =>
+      _w(super.stepFactorsOf(number, factors));
+
+  @override
+  String stepCommonFactors(List<String> factors) =>
+      _w(super.stepCommonFactors(factors));
+
+  @override
+  String stepHcfIs(String hcf) => _w(super.stepHcfIs(hcf));
+
+  @override
+  String stepMultiplesOf(String number, List<String> multiples) =>
+      _w(super.stepMultiplesOf(number, multiples));
+
+  @override
+  String stepFirstCommonMultiple(String multiple, List<String> numbers) =>
+      _w(super.stepFirstCommonMultiple(multiple, numbers));
+
+  @override
+  String stepLcmIs(String lcm) => _w(super.stepLcmIs(lcm));
+
+  @override
+  String stepNotPrime(String number, String factor) =>
+      _w(super.stepNotPrime(number, factor));
+
+  @override
+  String stepIsPrime(String number) => _w(super.stepIsPrime(number));
+
+  @override
+  String stepFactorPairs(String number, List<String> pairs) =>
+      _w(super.stepFactorPairs(number, pairs));
+
+  @override
+  String stepSquareFactorOnce(String root) =>
+      _w(super.stepSquareFactorOnce(root));
+
+  @override
+  String stepFactorCount(String number, String count) =>
+      _w(super.stepFactorCount(number, count));
+
+  @override
+  String stepLowerPowers() => _w(super.stepLowerPowers());
+
+  @override
+  String stepHigherPowers() => _w(super.stepHigherPowers());
+
+  @override
+  String stepDivideByKnownFactor(String number, String known) =>
+      _w(super.stepDivideByKnownFactor(number, known));
+
+  @override
+  String describeFactorsAndPrimes(Difficulty difficulty) =>
+      _w(super.describeFactorsAndPrimes(difficulty));
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) =>
       _w(super.describePowersAndRoots(difficulty));
 

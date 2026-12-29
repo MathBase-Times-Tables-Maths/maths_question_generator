@@ -45,6 +45,27 @@ void main() {
       expect(IntegerAnswer(-4, unit: '°C').display, '−4°C');
     });
 
+    test('times (D93)', () {
+      expectMatching(
+        IntegerAnswer(60, unit: 'min'),
+        accept: ['60', '60 min', '60 mins', '60 minutes', '60 Minute', '60min'],
+        reject: ['60 s', '60 seconds', '60 m', '6 min', '60 cm'],
+      );
+      expectMatching(
+        IntegerAnswer(36, unit: 's'),
+        accept: ['36', '36 s', '36s', '36 sec', '36 secs', '36 seconds'],
+        reject: ['36 min', '36 minutes', '36 cms', '35 s'],
+      );
+    });
+
+    test('after HCF or LCM (D93)', () {
+      expectMatching(
+        IntegerAnswer(6),
+        accept: ['HCF = 6', 'lcm=6', 'highest common factor = 6'],
+        reject: ['HCF = 7', 'HCF'],
+      );
+    });
+
     test('as a power (D91)', () {
       final a = IntegerAnswer(7, powerBase: 2);
       expect(a.display, '7');

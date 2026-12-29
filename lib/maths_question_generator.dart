@@ -38,6 +38,8 @@ export 'src/generators/area_and_perimeter_generator.dart'
 export 'src/generators/circles_generator.dart' show CirclesGenerator;
 export 'src/generators/decimals_generator.dart' show DecimalsGenerator;
 export 'src/generators/division_generator.dart' show DivisionGenerator;
+export 'src/generators/factors_and_primes_generator.dart'
+    show FactorsAndPrimesGenerator;
 export 'src/generators/fractions_generator.dart' show FractionsGenerator;
 export 'src/generators/linear_equations_generator.dart'
     show LinearEquationsGenerator;
