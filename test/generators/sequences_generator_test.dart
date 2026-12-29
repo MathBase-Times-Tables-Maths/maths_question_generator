@@ -276,16 +276,21 @@ void main() {
     });
 
     test('no choice is already shown in the sequence', () {
-      for (final negatives in [false, true]) {
+      for (final (negatives, count) in [
+        (false, 3),
+        (true, 3),
+        (false, GeneratorConfig.maxDistractors),
+        (true, GeneratorConfig.maxDistractors),
+      ]) {
         final gen = MathsGenerator(
           config: GeneratorConfig(
-              seed: 7, distractorCount: 3, allowNegatives: negatives),
+              seed: 7, distractorCount: count, allowNegatives: negatives),
         );
         for (final d in [Difficulty.easy, Difficulty.medium]) {
           for (final q in gen.generateMany(Topic.sequences, d, count: 400)) {
             if (_kind(q) == 'term_from_rule') continue;
             final shown = _sequence(q);
-            expect(q.distractors, hasLength(3), reason: q.prompt);
+            expect(q.distractors, hasLength(count), reason: q.prompt);
             for (final c in q.distractors) {
               expect(shown, isNot(contains(_int(c.display))), reason: q.prompt);
             }

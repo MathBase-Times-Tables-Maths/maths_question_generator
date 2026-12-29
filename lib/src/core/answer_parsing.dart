@@ -267,6 +267,10 @@ const String _number = r'\d(?:[\d, ]*\d)?';
         RegExp(r'\+ ?\( ?- ?([^()+-]+?) ?\)'),
         (m) => '+ -${m[1]}',
       )
+      .replaceFirstMapped(
+        RegExp(r'^(\( ?)?\( ?- ?([^()+-]+?) ?\)(?= ?[+-])'),
+        (m) => '${m[1] ?? ''}-${m[2]}',
+      )
       .replaceFirstMapped(RegExp(r'^\( ?([^()]+?) ?\)$'), (m) => m[1]!);
 
   int? signed(String? sign, String? digits) {

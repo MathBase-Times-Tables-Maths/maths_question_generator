@@ -557,9 +557,10 @@ final class SequencesGenerator extends QuestionGenerator {
         ]);
     }
     ctx.rng.shuffle(rest);
-    // Near misses, in case there are too few mistakes.
+    // Near misses, in case there are too few mistakes: enough of them for
+    // the most distractors, even when some are shown.
     final near = [
-      for (var d = 1; d <= 6; d++) ...[answer + d, answer - d],
+      for (var d = 1; d <= 20; d++) ...[answer + d, answer - d],
     ];
     return [
       for (final v in [...first, ...rest, ...near])
