@@ -79,8 +79,8 @@ void main() {
           _kind(q),
           switch (d) {
             Difficulty.easy => anyOf('next', 'missing'),
-            Difficulty.medium =>
-              anyOf('next', 'missing', 'next_multiply', 'term_from_rule'),
+            Difficulty.medium => anyOf('next', 'missing', 'next_multiply',
+                'next_divide', 'term_from_rule'),
             Difficulty.hard => anyOf('nth_term', 'term_at', 'which_term'),
           },
           reason: q.id,
@@ -102,6 +102,13 @@ void main() {
                 expect(known[i], known[i - 1] * ratio, reason: q.prompt);
               }
               expect(intAnswer(q), known[3] * ratio, reason: q.prompt);
+            case 'next_divide':
+              final ratio = known[0] ~/ known[1];
+              expect(ratio, inInclusiveRange(2, 5));
+              for (var i = 1; i < 4; i++) {
+                expect(known[i] * ratio, known[i - 1], reason: q.prompt);
+              }
+              expect(intAnswer(q) * ratio, known[3], reason: q.prompt);
             case 'missing':
               final gap = terms.indexOf(null);
               expect(gap, inInclusiveRange(1, 3));
@@ -165,8 +172,13 @@ void main() {
       Set<String> kinds(Difficulty d) =>
           {for (final q in sample(Topic.sequences, d)) _kind(q)};
       expect(kinds(Difficulty.easy), {'next', 'missing'});
-      expect(kinds(Difficulty.medium),
-          {'next', 'missing', 'next_multiply', 'term_from_rule'});
+      expect(kinds(Difficulty.medium), {
+        'next',
+        'missing',
+        'next_multiply',
+        'next_divide',
+        'term_from_rule'
+      });
       expect(kinds(Difficulty.hard), {'nth_term', 'term_at', 'which_term'});
     });
 
@@ -202,11 +214,24 @@ void main() {
     });
 
     test('distractors', () {
-      // 37, 31, 25, 19: going up instead gives 25.
+      // 37, 31, 25, 19: 25 is shown, so going up instead is not offered.
       final down = candidates(
           {'kind': 'next', 'first': 37, 'step': -6}, IntegerAnswer(13));
-      expect(down.first, '25');
-      expect(down.skip(1).toSet(), {'7', '14', '12', '6'});
+      expect(down.first, '7');
+      expect(down.skip(1).take(3).toSet(), {'14', '12', '6'});
+
+      // 100, 80, ?, 40, 20: the step, 20, is shown.
+      final missing = candidates(
+          {'kind': 'missing', 'first': 100, 'step': -20, 'gap': 2},
+          IntegerAnswer(60));
+      expect(missing.take(2).toSet(), {'61', '59'});
+      expect(missing, isNot(contains('20')));
+
+      // 96, 48, 24, 12: subtracting 2 gives 10.
+      final divide = candidates(
+          {'kind': 'next_divide', 'first': 96, 'ratio': 2}, IntegerAnswer(6));
+      expect(divide.first, '10');
+      expect(divide.skip(1).take(5).toSet(), {'2', '3', '4', '7', '5'});
 
       final up = candidates(
           {'kind': 'next', 'first': 4, 'step': 3}, IntegerAnswer(16));
@@ -216,7 +241,7 @@ void main() {
       final multiply = candidates(
           {'kind': 'next_multiply', 'first': 3, 'ratio': 2}, IntegerAnswer(48));
       expect(multiply.first, '36');
-      expect(multiply.skip(1).toSet(), {'26', '2', '96', '72'});
+      expect(multiply.skip(1).take(4).toSet(), {'26', '2', '96', '72'});
 
       final fromRule = candidates({
         'kind': 'term_from_rule',
@@ -237,7 +262,7 @@ void main() {
           {'kind': 'term_at', 'first': 5, 'step': 3, 'position': 20},
           IntegerAnswer(62));
       expect(far.take(2), ['65', '60']);
-      expect(far.skip(2).toSet(), {'59', '57', '100'});
+      expect(far.skip(2).take(3).toSet(), {'59', '57', '100'});
 
       final which = candidates({
         'kind': 'which_term',
@@ -245,8 +270,51 @@ void main() {
         'constant': -1,
         'term': 79,
       }, IntegerAnswer(20));
-      expect(which.first, '315');
-      expect(which, containsAll(['19', '80', '21']));
+      expect(which.take(2), ['19', '80']);
+      expect(which, contains('21'));
+      expect(which, isNot(contains('315')));
+    });
+
+    test('no choice is already shown in the sequence', () {
+      for (final (negatives, count) in [
+        (false, 3),
+        (true, 3),
+        (false, GeneratorConfig.maxDistractors),
+        (true, GeneratorConfig.maxDistractors),
+      ]) {
+        final gen = MathsGenerator(
+          config: GeneratorConfig(
+              seed: 7, distractorCount: count, allowNegatives: negatives),
+        );
+        for (final d in [Difficulty.easy, Difficulty.medium]) {
+          for (final q in gen.generateMany(Topic.sequences, d, count: 400)) {
+            if (_kind(q) == 'term_from_rule') continue;
+            final shown = _sequence(q);
+            expect(q.distractors, hasLength(count), reason: q.prompt);
+            for (final c in q.distractors) {
+              expect(shown, isNot(contains(_int(c.display))), reason: q.prompt);
+            }
+          }
+        }
+      }
+    });
+
+    test('a rule that goes down is worked out without negative numbers', () {
+      final down = [
+        for (final q in sample(Topic.sequences, Difficulty.hard))
+          if (_kind(q) == 'nth_term' && (q.metadata['step']! as int) < 0) q,
+      ];
+      expect(down, isNotEmpty);
+      for (final q in down) {
+        for (final s in q.steps) {
+          expect('${s.explanation} ${s.expression}',
+              isNot(matches(RegExp('\u2212[^ ]'))),
+              reason: q.prompt);
+        }
+        final first = q.metadata['first']! as int;
+        final size = -(q.metadata['step']! as int);
+        expect(q.steps[2].expression, '$first + $size = ${first + size}');
+      }
     });
 
     test('verify() rejects wrong answers and metadata', () {
@@ -257,6 +325,7 @@ void main() {
           IntegerAnswer(13)
         ),
         ({'kind': 'next_multiply', 'first': 3, 'ratio': 2}, IntegerAnswer(48)),
+        ({'kind': 'next_divide', 'first': 96, 'ratio': 2}, IntegerAnswer(6)),
         (
           {
             'kind': 'term_from_rule',
@@ -289,6 +358,13 @@ void main() {
         generator.verify(made(
           {'kind': 'which_term', 'coefficient': 4, 'constant': -1, 'term': 80},
           IntegerAnswer(20),
+        )),
+        isFalse,
+      );
+      expect(
+        generator.verify(made(
+          {'kind': 'next_divide', 'first': 100, 'ratio': 2},
+          IntegerAnswer(6),
         )),
         isFalse,
       );

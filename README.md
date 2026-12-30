@@ -84,7 +84,7 @@ Generated from each generator's `describe()`:
 | `statistics` | The mode or range of up to 7 numbers, or the median of 5. | The mean of 4 to 6 numbers, or the median of an even count. | A missing number from the mean, the new mean when a number is added, and the mean from frequencies. |
 | `powers_and_roots` | Squares up to 12², cubes up to 5³ and square roots up to √144. | Higher powers (2⁵), cube roots (∛64), and adding or subtracting powers and roots (3² + √16). | The index laws (2³ × 2⁴), missing powers, powers of 0 and 1, and order of operations with powers and roots. |
 | `factors_and_primes` | The highest common factor of two numbers up to 30, the lowest common multiple of two numbers up to 10, and the next prime number. | The highest common factor of two numbers up to 100, the lowest common multiple of two numbers up to 20, and how many factors a number has. | Highest common factors and lowest common multiples of three numbers, from prime factors (2³ × 3) and in stories, and missing powers. |
-| `sequences` | The next or a missing number in a sequence that adds or subtracts up to 10 each time. | Bigger steps, sequences that multiply, and a term from the nth term rule (3n + 2). | Finding the nth term rule, the 20th or 50th term, and which term a number is. |
+| `sequences` | The next or a missing number in a sequence that adds or subtracts up to 10 each time. | Bigger steps, sequences that multiply or divide, and a term from the nth term rule (3n + 2). | Finding the nth term rule, the 20th or 50th term, and which term a number is. |
 <!-- topics:end -->
 
 With `allowNegatives: true`, addition, subtraction and fraction subtraction
