@@ -5,7 +5,7 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
-## Unreleased
+## 0.11.0
 
 A new topic, sequences, with a new answer type. Breaking for exhaustive
 `switch`es over `Topic` and over `Answer` (one new value each); the questions
