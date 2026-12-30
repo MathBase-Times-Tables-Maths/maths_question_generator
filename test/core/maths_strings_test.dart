@@ -71,6 +71,7 @@ void main() {
       'Statistics',
       'Powers and roots',
       'Factors and primes',
+      'Sequences',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

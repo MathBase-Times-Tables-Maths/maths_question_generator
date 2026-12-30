@@ -24,6 +24,7 @@ const _withMistakes = [
   Topic.negativeNumbers,
   Topic.ratio,
   Topic.factorsAndPrimes,
+  Topic.sequences,
 ];
 
 List<Question> _sample(

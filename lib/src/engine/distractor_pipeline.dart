@@ -141,8 +141,8 @@ const int maxBalancedNearbyValues = 40;
 
 /// Whether [candidate] is below (negative), equal to (zero) or above
 /// (positive) [answer], or `null` when the type has no order the learner
-/// would sort by (clock times wrap round, ratios and quotients with
-/// remainders have several parts) or the types differ.
+/// would sort by (clock times wrap round; ratios, expressions and
+/// quotients with remainders have several parts) or the types differ.
 int? compareToAnswer(Answer answer, Answer candidate) =>
     switch ((answer, candidate)) {
       (IntegerAnswer(:final value), IntegerAnswer(value: final c)) =>
@@ -180,6 +180,12 @@ String? valueKey(Answer answer) => switch (answer) {
       ClockTimeAnswer(:final minutesSinceMidnight) => 'c$minutesSinceMidnight',
       FractionAnswer() => _fractionKey(answer.value),
       RatioAnswer(:final parts) => 'r${parts.join(':')}',
+      LinearExpressionAnswer(
+        :final coefficient,
+        :final constant,
+        :final variable,
+      ) =>
+        'l$variable$coefficient,$constant',
       QuotientRemainderAnswer() => null,
     };
 
@@ -214,6 +220,20 @@ String? mirrorKey(Answer answer, Answer candidate) =>
         _fractionKey(a.value + a.value - c.value),
       (RatioAnswer(:final parts), RatioAnswer(parts: final c)) =>
         _ratioMirror(parts, c),
+      (
+        LinearExpressionAnswer(
+          :final coefficient,
+          :final constant,
+          :final variable,
+        ),
+        LinearExpressionAnswer(
+          coefficient: final c,
+          constant: final k,
+          variable: final v,
+        ),
+      )
+          when v == variable =>
+        'l$variable${2 * coefficient - c},${2 * constant - k}',
       _ => null,
     };
 
@@ -253,15 +273,18 @@ bool isZeroAnswer(Answer answer) => switch (answer) {
       QuotientRemainderAnswer(:final quotient, :final remainder) =>
         quotient == 0 && remainder == 0,
       DurationAnswer(:final minutes) => minutes == 0,
-      ClockTimeAnswer() || RatioAnswer() => false,
+      ClockTimeAnswer() || RatioAnswer() || LinearExpressionAnswer() => false,
     };
 
-/// Whether [answer] is a negative value.
+/// Whether [answer] is a negative value, or an expression that starts with
+/// a minus sign, such as `−3n − 2`.
 bool isNegativeAnswer(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => value < 0,
       DecimalAnswer(:final scaledValue) => scaledValue < 0,
       FractionAnswer(:final numerator) => numerator < 0,
       MoneyAnswer(:final minorUnits) => minorUnits < 0,
+      LinearExpressionAnswer(:final coefficient, :final constant) =>
+        coefficient < 0 && constant <= 0,
       QuotientRemainderAnswer() ||
       DurationAnswer() ||
       ClockTimeAnswer() ||
@@ -324,6 +347,19 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
         (int d) => parts.last + d <= 0
             ? null
             : RatioAnswer([...parts.take(parts.length - 1), parts.last + d]),
+      ),
+    LinearExpressionAnswer(
+      :final coefficient,
+      :final constant,
+      :final variable,
+    ) =>
+      (
+        const [1, 2, 3],
+        (int d) => LinearExpressionAnswer(
+              coefficient,
+              constant + d,
+              variable: variable,
+            ),
       ),
     ClockTimeAnswer(:final minutesSinceMidnight, :final acceptBare12Hour) => (
         const [5, 10, 15, 30, 60],

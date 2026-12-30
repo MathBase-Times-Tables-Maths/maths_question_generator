@@ -970,6 +970,92 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeFactorsAndPrimes(difficulty));
 
   @override
+  String formatLinearExpression(
+          int coefficient, int constant, String variable) =>
+      _w(super.formatLinearExpression(coefficient, constant, variable));
+
+  @override
+  String formatOrdinal(int number) => _w(super.formatOrdinal(number));
+
+  @override
+  String promptNextTerm(List<String> terms) => _w(super.promptNextTerm(terms));
+
+  @override
+  String promptMissingTerm(List<String> terms) =>
+      _w(super.promptMissingTerm(terms));
+
+  @override
+  String promptTermFromRule(String rule, String position) =>
+      _w(super.promptTermFromRule(rule, position));
+
+  @override
+  String promptNthTerm(List<String> terms) => _w(super.promptNthTerm(terms));
+
+  @override
+  String promptTermAt(List<String> terms, String position) =>
+      _w(super.promptTermAt(terms, position));
+
+  @override
+  String promptWhichTerm(String rule, String term) =>
+      _w(super.promptWhichTerm(rule, term));
+
+  @override
+  String stepSequenceChange(String change, String amount) =>
+      _w(super.stepSequenceChange(change, amount));
+
+  @override
+  String stepNextTerm(String change, String number, String amount) =>
+      _w(super.stepNextTerm(change, number, amount));
+
+  @override
+  String stepTermIs(String term) => _w(super.stepTermIs(term));
+
+  @override
+  String stepReplaceN(String position) => _w(super.stepReplaceN(position));
+
+  @override
+  String stepMultiplyBeforeAdding() => _w(super.stepMultiplyBeforeAdding());
+
+  @override
+  String stepTermAtIs(String position, String term) =>
+      _w(super.stepTermAtIs(position, term));
+
+  @override
+  String stepRuleStart(String change, String term) =>
+      _w(super.stepRuleStart(change, term));
+
+  @override
+  String stepRuleBeforeFirst(String first, String amount) =>
+      _w(super.stepRuleBeforeFirst(first, amount));
+
+  @override
+  String stepRuleConstant(String term, String value, String first) =>
+      _w(super.stepRuleConstant(term, value, first));
+
+  @override
+  String stepNthTermIs(String rule) => _w(super.stepNthTermIs(rule));
+
+  @override
+  String stepRepeatStep(
+          String change, String amount, String times, String position) =>
+      _w(super.stepRepeatStep(change, amount, times, position));
+
+  @override
+  String stepFromFirstTerm(String change, String amount, String first) =>
+      _w(super.stepFromFirstTerm(change, amount, first));
+
+  @override
+  String stepRuleEqualsTerm(String term) => _w(super.stepRuleEqualsTerm(term));
+
+  @override
+  String stepWhichTermIs(String term, String position) =>
+      _w(super.stepWhichTermIs(term, position));
+
+  @override
+  String describeSequences(Difficulty difficulty) =>
+      _w(super.describeSequences(difficulty));
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) =>
       _w(super.describePowersAndRoots(difficulty));
 

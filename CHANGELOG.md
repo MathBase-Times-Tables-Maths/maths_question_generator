@@ -5,6 +5,28 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.11.0
+
+A new topic, sequences, with a new answer type. Breaking for exhaustive
+`switch`es over `Topic` and over `Answer` (one new value each); the questions
+for every existing topic and seed are the same as in 0.10.0.
+
+- New topic: **sequences** (`Topic.sequences`, `SequencesGenerator`, D94).
+  Easy: the next or a missing number when the same number is added or
+  subtracted. Medium: bigger steps, sequences that multiply or divide, and a
+  term from the nth term rule. Hard: finding the nth term rule, the 20th or 50th term,
+  and which term a number is. Wrong answers come from real mistakes such as
+  using the first number as the constant, and counting one step too many, and
+  never repeat a number the sequence shows.
+- New answer type **`LinearExpressionAnswer`** (D95, JSON type
+  `linear_expression`), displayed `3n + 2`, `4n − 1` or `23 − 3n`. It accepts
+  the parts in either order, a multiplication sign, `nth term =`, brackets
+  round the rule or a negative part (`53 + (−7n)`), and a full stop.
+- `matches()` accepts a position for whole-number answers without a unit:
+  `20th`, `the 20th`, `20th term`, `term 20` or `position 20` for 20 (D96).
+- `MathsStrings` gains `formatLinearExpression`, `formatOrdinal`,
+  `describeSequences` and the sequences prompts and steps.
+
 ## 0.10.0
 
 A new topic, factors and primes. Breaking for exhaustive `switch`es over

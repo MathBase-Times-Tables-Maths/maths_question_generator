@@ -141,6 +141,7 @@ void main() {
         Topic.statistics: 'statistics',
         Topic.powersAndRoots: 'powers_and_roots',
         Topic.factorsAndPrimes: 'factors_and_primes',
+        Topic.sequences: 'sequences',
       });
     });
 

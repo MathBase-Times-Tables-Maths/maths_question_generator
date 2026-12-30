@@ -214,3 +214,84 @@ final RegExp _typedPower = RegExp(
   );
   return base == null || exponent == null ? null : (base, exponent);
 }
+
+final RegExp _ordinal = RegExp(r'^(?:the )?(\d+) ?(st|nd|rd|th)(?: term)?$');
+final RegExp _termNumber = RegExp(r'^(?:term|position) ?(\d+)$');
+
+/// Parses a position typed as `20th`, `the 20th`, `20th term`, `term 20` or
+/// `position 20` in normalised [text], or returns `null` (D96). The ending must be the right
+/// one: `22th` is not accepted.
+int? parseOrdinal(String text) {
+  if (_termNumber.firstMatch(text) case final m?) return parseInteger(m[1]!);
+  final match = _ordinal.firstMatch(text);
+  if (match == null) return null;
+  final number = parseInteger(match[1]!);
+  return number != null && match[2] == ordinalSuffix(number) ? number : null;
+}
+
+/// The English ending of [number] as an ordinal: `st`, `nd`, `rd` or `th`.
+String ordinalSuffix(int number) => switch ((number % 100, number % 10)) {
+      (11 || 12 || 13, _) => 'th',
+      (_, 1) => 'st',
+      (_, 2) => 'nd',
+      (_, 3) => 'rd',
+      _ => 'th',
+    };
+
+/// What a learner may write before a rule such as `3n + 2`.
+final RegExp _rulePrefix = RegExp(
+  r'^(?:the )?(?:(?:nth|n-th) term|rule|[tua] ?(?:_?n|\(n\))) ?(?:=|:|is) ?',
+);
+
+const String _number = r'\d(?:[\d, ]*\d)?';
+
+/// Parses an expression with one [variable] and at most one other number,
+/// such as `3n + 2`, `2+3n`, `3 × n + 2`, `n` or `23 - 3n`, in normalised
+/// [text] into its coefficient and constant, or returns `null` (D95).
+///
+/// Brackets round the whole rule or round a negative part (`53 + (-7n)`) and
+/// a full stop at the end are allowed. Anything not simplified
+/// (`3(n + 1) - 1`, `n + 2n`) is `null`.
+(int coefficient, int constant)? parseLinearExpression(
+  String text,
+  String variable,
+) {
+  // `x` cannot be a multiplication sign when it is the letter.
+  final times = '[×*·⋅${variable == 'x' ? '' : 'x'}]';
+  final term = '(?:($_number) ?$times? ?)?$variable'
+      '|$variable ?$times ?($_number)';
+  final body = text
+      .replaceFirst(_rulePrefix, '')
+      .replaceFirst(RegExp(r' ?\.$'), '')
+      .replaceFirstMapped(
+        RegExp(r'\+ ?\( ?- ?([^()+-]+?) ?\)'),
+        (m) => '+ -${m[1]}',
+      )
+      .replaceFirstMapped(
+        RegExp(r'^(\( ?)?\( ?- ?([^()+-]+?) ?\)(?= ?[+-])'),
+        (m) => '${m[1] ?? ''}-${m[2]}',
+      )
+      .replaceFirstMapped(RegExp(r'^\( ?([^()]+?) ?\)$'), (m) => m[1]!);
+
+  int? signed(String? sign, String? digits) {
+    final value = digits == null ? 1 : parseInteger(digits);
+    // `+ -2` is minus two.
+    return value == null || !(sign ?? '').contains('-') ? value : -value;
+  }
+
+  final termFirst = RegExp(
+    '^([+-])? ?(?:$term)(?: ?(\\+ ?-|[+-]) ?($_number))?\$',
+  ).firstMatch(body);
+  if (termFirst != null) {
+    final a = signed(termFirst[1], termFirst[2] ?? termFirst[3]);
+    final b = termFirst[5] == null ? 0 : signed(termFirst[4], termFirst[5]);
+    return a == null || b == null ? null : (a, b);
+  }
+  final numberFirst = RegExp(
+    '^([+-])? ?($_number) ?(\\+ ?-|[+-]) ?(?:$term)\$',
+  ).firstMatch(body);
+  if (numberFirst == null) return null;
+  final b = signed(numberFirst[1], numberFirst[2]);
+  final a = signed(numberFirst[3], numberFirst[4] ?? numberFirst[5]);
+  return a == null || b == null ? null : (a, b);
+}

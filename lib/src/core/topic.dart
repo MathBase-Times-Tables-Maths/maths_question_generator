@@ -92,7 +92,10 @@ enum Topic implements TopicKey {
   powersAndRoots('powers_and_roots'),
 
   /// Factors, multiples and prime numbers.
-  factorsAndPrimes('factors_and_primes');
+  factorsAndPrimes('factors_and_primes'),
+
+  /// Number sequences and their nth term.
+  sequences('sequences');
 
   const Topic(this.id);
 
