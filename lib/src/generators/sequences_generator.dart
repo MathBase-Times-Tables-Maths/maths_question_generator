@@ -59,6 +59,10 @@ final class SequencesGenerator extends QuestionGenerator {
   bool zeroAnswersPossible(Question question) =>
       negativeAnswersPossible(question);
 
+  /// The engine's own nearby values could be numbers the sequence shows.
+  @override
+  bool get suppliesNearbyValues => true;
+
   @override
   String describe(Difficulty difficulty) =>
       describeWith(difficulty, const EnglishMathsStrings());
@@ -84,7 +88,8 @@ final class SequencesGenerator extends QuestionGenerator {
           final (first, step) = _steps(ctx, negative, 11, 25, 50);
           return i < 2 ? _next(ctx, first, step) : _missing(ctx, first, step);
         }
-        return i < 7 ? _nextMultiply(ctx) : _termFromRule(ctx, negative);
+        if (i >= 7) return _termFromRule(ctx, negative);
+        return rng.nextBool() ? _nextMultiply(ctx) : _nextDivide(ctx);
       case Difficulty.hard:
         final i = rng.nextInt(10);
         if (i < 4) return _nthTerm(ctx, negative);
@@ -234,6 +239,40 @@ final class SequencesGenerator extends QuestionGenerator {
     );
   }
 
+  /// `96, 48, 24, 12, …`: each number is the one before divided by 2 to 5.
+  Question _nextDivide(QuestionContext ctx) {
+    final w = StepWriter(ctx);
+    final (answer, ratio) = ctx.retry(
+      () {
+        final answer = ctx.rng.nextIntInRange(1, 40);
+        final ratio = ctx.rng.nextIntInRange(2, 5);
+        return answer * _power(ratio, _shown) <= 999 ? (answer, ratio) : null;
+      },
+      what: 'a sequence that divides',
+    );
+    // The numbers shown, the first (and biggest) one first.
+    final terms = [
+      for (var i = _shown; i > 0; i--) answer * _power(ratio, i),
+    ];
+    w
+      ..add(
+        w.strings.stepSequenceChange('divide', w.n(ratio)),
+        Expr([terms[0], Op.divide, terms[1]]).equals(ratio),
+      )
+      ..add(
+        w.strings.stepNextTerm('divide', w.n(terms.last), w.n(ratio)),
+        Expr([terms.last, Op.divide, ratio]).equals(answer),
+      )
+      ..add(w.strings.stepTermIs(w.n(answer)));
+    return _question(
+      ctx,
+      w,
+      w.strings.promptNextTerm([for (final t in terms) w.n(t)]),
+      IntegerAnswer(answer),
+      {'kind': 'next_divide', 'first': terms.first, 'ratio': ratio},
+    );
+  }
+
   static String _shownRule(StepWriter w, int a, int b) =>
       w.strings.formatLinearExpression(a, b, 'n');
 
@@ -314,17 +353,23 @@ final class SequencesGenerator extends QuestionGenerator {
     final first = down ? low + (_shown - 1) * size : low;
     final constant = first - step;
     final answer = LinearExpressionAnswer(step, constant);
-    final term = s.formatTerm(step, 'n');
-    w
-      ..add(
-        s.stepRuleStart(_change(step), w.n(size), term),
-        _difference(first, step),
-      )
-      ..add(
-        s.stepRuleConstant(term, w.n(step), w.n(first)),
-        Expr([first, Op.minus, step]).equals(constant),
-      )
-      ..add(s.stepNthTermIs(answer.displayWith(s)));
+    final term = s.formatTerm(size, 'n');
+    _addDifference(w, first, first + step);
+    w.add(s.stepRuleStart(_change(step), term));
+    if (down) {
+      // One place back, so no negative number is needed: 19 + 5, not
+      // 19 − (−5).
+      w.add(
+        s.stepRuleBeforeFirst(w.n(first), w.n(size)),
+        Expr([first, Op.plus, size]).equals(constant),
+      );
+    } else {
+      w.add(
+        s.stepRuleConstant(term, w.n(size), w.n(first)),
+        Expr([first, Op.minus, size]).equals(constant),
+      );
+    }
+    w.add(s.stepNthTermIs(answer.displayWith(s)));
     return _question(
       ctx,
       w,
@@ -333,9 +378,6 @@ final class SequencesGenerator extends QuestionGenerator {
       {'kind': 'nth_term', 'first': first, 'step': step},
     );
   }
-
-  static Expr _difference(int first, int step) =>
-      Expr([first + step, Op.minus, first]).equals(step);
 
   Question _termAt(QuestionContext ctx, bool negative) {
     final w = StepWriter(ctx);
@@ -416,11 +458,13 @@ final class SequencesGenerator extends QuestionGenerator {
   /// Mistake-based distractors (spec §9, D94), the most instructive first,
   /// then the others in a seeded order.
   ///
-  /// - Next and missing number: the wrong way in a sequence that goes down,
-  ///   or one step too many; then the step itself and 1 out.
+  /// - Next number: one step too many; then the step itself and 1 out.
+  /// - Missing number: 1 out; then the step itself.
   /// - Next number when multiplying: the last difference added again; then
   ///   the multiplier itself or added, multiplied once too often, and
   ///   multiplied by 1 more or less.
+  /// - Next number when dividing: the divisor subtracted; then the divisor
+  ///   itself, divided once too often, and divided by 1 more or less.
   /// - Term from its rule: `3n` read as 3 + n; then as the digits side by
   ///   side, the constant left out or on the wrong side, and one term out.
   /// - nth term: the first number as the constant; then the two parts
@@ -428,8 +472,11 @@ final class SequencesGenerator extends QuestionGenerator {
   ///   wrong sign, and the wrong direction.
   /// - 20th or 50th term: one step too many, and the first number left out;
   ///   then one step too few, and the first number × the position.
-  /// - Which term: the number put into the rule; then the constant added
-  ///   instead of subtracted, the division left out, and one term out.
+  /// - Which term: the constant added instead of subtracted, and the
+  ///   division left out; then the constant ignored, and one term out.
+  ///
+  /// A number that the sequence already shows is never offered: a learner
+  /// would rule it out at once.
   @override
   List<Answer> distractorCandidates(Question question, QuestionContext ctx) {
     final m = question.metadata;
@@ -438,24 +485,23 @@ final class SequencesGenerator extends QuestionGenerator {
     final answer = (correct as IntegerAnswer).value;
     final first = <int>[];
     final rest = <int>[];
+    var shown = const <int>[];
     switch (m['kind']) {
       case 'next' || 'missing':
-        final (_, step) = _progression(m);
-        final size = step.abs();
-        // The numbers either side of a missing one are already shown.
-        final next = m['kind'] == 'next';
-        first.add(
-          step < 0 ? answer - 2 * step : (next ? answer + step : answer + 1),
-        );
-        rest.addAll([
-          if (next) answer + step,
-          answer + 1,
-          answer - 1,
-          size,
-        ]);
+        final (start, step) = _progression(m);
+        shown = [
+          for (var i = 1; i <= _shown + 1; i++) _term(start, step, i),
+        ];
+        // One step from a missing number is always shown.
+        first.add(m['kind'] == 'next' ? answer + step : answer + 1);
+        rest.addAll([answer + 1, answer - 1, step.abs()]);
       case 'next_multiply':
         final ratio = m['ratio']! as int;
         final last = answer ~/ ratio;
+        shown = [
+          for (var i = 0; i < _shown; i++)
+            (m['first']! as int) * _power(ratio, i),
+        ];
         first.add(2 * last - last ~/ ratio);
         rest.addAll([
           last + ratio,
@@ -463,6 +509,21 @@ final class SequencesGenerator extends QuestionGenerator {
           answer * ratio,
           answer + last,
           if (ratio > 2) answer - last,
+        ]);
+      case 'next_divide':
+        final ratio = m['ratio']! as int;
+        final last = answer * ratio;
+        shown = [
+          for (var i = 1; i <= _shown; i++) answer * _power(ratio, i),
+        ];
+        first.add(last - ratio);
+        rest.addAll([
+          ratio,
+          if (answer % ratio == 0) answer ~/ ratio,
+          if (last % (ratio + 1) == 0) last ~/ (ratio + 1),
+          if (ratio > 2 && last % (ratio - 1) == 0) last ~/ (ratio - 1),
+          answer + 1,
+          answer - 1,
         ]);
       case 'term_from_rule':
         final (a, b) = _rule(m);
@@ -488,19 +549,22 @@ final class SequencesGenerator extends QuestionGenerator {
       default:
         final (a, b) = _rule(m);
         final term = m['term']! as int;
-        first.add(a * term + b);
+        first.addAll([(term + b) ~/ a, (term - b).abs()]);
         rest.addAll([
-          (term + b) ~/ a,
-          (term - b).abs(),
           answer + 1,
           answer - 1,
           term ~/ a,
         ]);
     }
     ctx.rng.shuffle(rest);
+    // Near misses, in case there are too few mistakes: enough of them for
+    // the most distractors, even when some are shown.
+    final near = [
+      for (var d = 1; d <= 20; d++) ...[answer + d, answer - d],
+    ];
     return [
-      for (final v in [...first, ...rest])
-        if (v != answer) IntegerAnswer(v),
+      for (final v in [...first, ...rest, ...near])
+        if (v != answer && !shown.contains(v)) IntegerAnswer(v),
     ];
   }
 
@@ -542,6 +606,14 @@ final class SequencesGenerator extends QuestionGenerator {
         var value = m['first']! as int;
         for (var i = 0; i < _shown; i++) {
           value *= m['ratio']! as int;
+        }
+        expected = IntegerAnswer(value);
+      case 'next_divide':
+        final ratio = m['ratio']! as int;
+        var value = m['first']! as int;
+        for (var i = 0; i < _shown; i++) {
+          if (value % ratio != 0) return false;
+          value ~/= ratio;
         }
         expected = IntegerAnswer(value);
       case 'term_from_rule':

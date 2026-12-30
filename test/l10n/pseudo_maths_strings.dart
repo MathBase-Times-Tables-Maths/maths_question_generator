@@ -1021,8 +1021,12 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.stepTermAtIs(position, term));
 
   @override
-  String stepRuleStart(String change, String amount, String term) =>
-      _w(super.stepRuleStart(change, amount, term));
+  String stepRuleStart(String change, String term) =>
+      _w(super.stepRuleStart(change, term));
+
+  @override
+  String stepRuleBeforeFirst(String first, String amount) =>
+      _w(super.stepRuleBeforeFirst(first, amount));
 
   @override
   String stepRuleConstant(String term, String value, String first) =>

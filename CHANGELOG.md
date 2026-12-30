@@ -13,15 +13,17 @@ for every existing topic and seed are the same as in 0.10.0.
 
 - New topic: **sequences** (`Topic.sequences`, `SequencesGenerator`, D94).
   Easy: the next or a missing number when the same number is added or
-  subtracted. Medium: bigger steps, sequences that multiply, and a term from
-  the nth term rule. Hard: finding the nth term rule, the 20th or 50th term,
+  subtracted. Medium: bigger steps, sequences that multiply or divide, and a
+  term from the nth term rule. Hard: finding the nth term rule, the 20th or 50th term,
   and which term a number is. Wrong answers come from real mistakes such as
-  using the first number as the constant, and counting one step too many.
+  using the first number as the constant, and counting one step too many, and
+  never repeat a number the sequence shows.
 - New answer type **`LinearExpressionAnswer`** (D95, JSON type
   `linear_expression`), displayed `3n + 2`, `4n − 1` or `23 − 3n`. It accepts
-  the parts in either order, a multiplication sign, and `nth term =`.
+  the parts in either order, a multiplication sign, `nth term =`, brackets
+  round the rule or a negative part (`53 + (−7n)`), and a full stop.
 - `matches()` accepts a position for whole-number answers without a unit:
-  `20th`, `the 20th` or `20th term` for 20 (D96).
+  `20th`, `the 20th`, `20th term`, `term 20` or `position 20` for 20 (D96).
 - `MathsStrings` gains `formatLinearExpression`, `formatOrdinal`,
   `describeSequences` and the sequences prompts and steps.
 
