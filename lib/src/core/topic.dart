@@ -95,7 +95,16 @@ enum Topic implements TopicKey {
   factorsAndPrimes('factors_and_primes'),
 
   /// Number sequences and their nth term.
-  sequences('sequences');
+  sequences('sequences'),
+
+  /// Expanding brackets, single and double.
+  expandingBrackets('expanding_brackets'),
+
+  /// Factorising expressions, up to quadratics.
+  factorising('factorising'),
+
+  /// Solving quadratic equations.
+  quadraticEquations('quadratic_equations');
 
   const Topic(this.id);
 

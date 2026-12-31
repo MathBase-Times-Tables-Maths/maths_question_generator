@@ -98,6 +98,11 @@
 | D94 | New topic **sequences** (`Topic.sequences`, id `sequences`, after `factorsAndPrimes`). Every sequence shows four numbers (as well as a missing one), all below 1,000. Easy: the next number, or one of the three middle numbers of five, when 2–10 is added or subtracted. Medium: the same with 11–25; the next number when each is multiplied or divided by 2–5; a term (5th to 30th) from its rule (`3n + 2`, coefficient 2–9, constant never 0). Hard: the nth term rule (coefficient 2–9, going down one time in four); the 20th or 50th term; which term a number is (8th to 40th). Terms are positive by default; with `allowNegatives` about half of the questions show or give a negative number, except in sequences that multiply or divide. The rule of a sequence that goes down is worked out from the number before the first (19 + 5 = 24, so 24 − 5n), without negative numbers. No choice is a number the sequence shows, so going the wrong way is not offered, and the topic supplies its own nearby values. No quadratic sequences. | Confirmed (0.11.0) | §8, §9 |
 | D95 | New answer type **`LinearExpressionAnswer`** (JSON type `linear_expression`; fields `coefficient`, never 0, `constant`, and `variable`, left out when `n`), displayed `3n + 2`, `4n − 1`, or `23 − 3n` when only the coefficient is negative. `matches` accepts the parts in either order, any multiplication sign, and `nth term =`, `rule =`, `Tn =`, `T(n) =` or `u_n =` first; `n = 3n + 2` is wrong. Brackets round the whole rule or a negative part (`53 + (−7n)`) and a full stop at the end are allowed. Rules that are not simplified are rejected. Its choices have no order, so D86 does not place them. | Confirmed (0.11.0) | §6.3 |
 | D96 | Whole-number answers without a unit accept a position with its right ending, since `Which term is 79?` invites `20th`: `20th`, `the 20th`, `20th term`, `term 20`, `position 20`, but not `22th`. | Confirmed (0.11.0) | §6.3 |
+| D97 | New topic **expanding brackets** (`Topic.expandingBrackets`, id `expanding_brackets`, after `sequences`). Easy: `a(bx + c)`. Medium: `ax(bx + c)`, or `a(bx + c) ± d(ex + f)` to expand and simplify. Hard: `(x + b)(x + d)`, a square (a number of 1–3 in front of x), `(x + k)(x − k)`, and `(ax + b)(cx + d)` with a from 2 to 5. Answers are `LinearExpressionAnswer`s in x or `QuadraticExpressionAnswer`s that never start with a minus sign. Numbers in brackets are taken away half the time and `allowNegatives` has no effect, here and in factorising. Steps multiply one pair at a time, then collect. Metadata `kind` and `numbers`. Distractors in §9. Existing questions for a seed do not change. | Built, for review (0.12.0) | §8, §9 |
+| D98 | New answer type **`QuadraticExpressionAnswer`** (JSON type `quadratic_expression`; `a`, never 0, `b`, `c`, and `variable`, left out when `x`), displayed `x² + 5x + 6`. `matches` accepts the parts in any order, any multiplication sign, and `x^2` or `x2` for `x²`; an expression that is not simplified is wrong. | Built, for review (0.12.0) | §6.3 |
+| D99 | New topic **factorising** (`Topic.factorising`, id `factorising`) and answer type **`FactorisedAnswer`** (JSON type `factorised`; 1 or 2 `brackets`, `factor`, `timesVariable`, `variable`). Easy: a number taken out. Medium: x taken out too, or `x² + bx + c` with only plus signs. Hard: minus signs, `(rx)² − k²`, and 2, 3 or 5 in front of x², worked by splitting the middle. Brackets are kept in a fixed order, so the order never gives an answer away. `matches` accepts the factors in any order and a square written out, but only the full factorisation, which the prompt asks for (`Factorise fully`) when there is a common factor. | Built, for review (0.12.0) | §6.3, §8, §9 |
+| D100 | New answer type **`SolutionsAnswer`** (JSON type `solutions`; `values` as fractions, `decimalPlaces` when rounded, `variable`), displayed `x = −3 or x = 2`. `matches` needs every solution, in any order, separated by `or`, `and`, a comma or a semicolon, with or without `x =`; `±7` is −7 and 7; a fraction may be typed as an equal decimal; rounded ones must be exact to their places (D85). | Built, for review (0.12.0) | §6.3 |
+| D101 | New topic **quadratic equations** (`Topic.quadraticEquations`, id `quadratic_equations`). Easy: `x² = k²` (k from 2 to 12), three in four with a number added or taken away, and `(x + q)(x + s) = 0`. Medium: `x² + bx + c = 0` that factorises (sometimes a repeated solution), and one in four `kx² + bx = 0`. Hard: a quadratic to rearrange, 2, 3 or 5 in front of x², and the formula (a from 1 to 4, b and c up to 9), rounded to 2 decimal places with whole numbers only, never a `double`; an equation too close to a rounding boundary to be sure of is not used. Solutions are often negative, so `alwaysUsesNegatives` is true. | Built, for review (0.12.0) | §8, §9 |
 
 ---
 
@@ -314,6 +319,9 @@ sealed class Answer {
 | `ClockTimeAnswer` | `int minutesSinceMidnight` (0–1439) | `clock_time` | `3:45 pm` |
 | `RatioAnswer` (D80) | `List<int> parts` (2 or 3, all positive) | `ratio` | `2:3`, `1:8:4` |
 | `LinearExpressionAnswer` (D95) | `int coefficient` (not 0), `int constant`, `String variable` (`n` default) | `linear_expression` | `3n + 2`, `23 − 3n` |
+| `QuadraticExpressionAnswer` (D98) | `int a` (not 0), `int b`, `int c`, `String variable` (`x` default) | `quadratic_expression` | `x² + 5x + 6` |
+| `FactorisedAnswer` (D99) | `List<(int, int)> brackets`, `int factor`, `bool timesVariable`, `String variable` | `factorised` | `3(2x + 5)` |
+| `SolutionsAnswer` (D100) | `List<Fraction> values`, `int? decimalPlaces`, `String variable` | `solutions` | `x = −3 or x = 2` |
 
 Notes:
 - `DecimalAnswer` exposes `double get value` for convenience only. Equality, JSON and matching all use `scaledValue`. This keeps floats out of determinism.
@@ -335,6 +343,9 @@ All types first trim the input, collapse internal whitespace, ignore case, and t
 | ClockTime | `3:45 pm`, `3:45pm`, `3.45pm`, `3:45 p.m.`, `15:45`, `15.45`. A bare 12-hour `3:45` is accepted only when the answer has no counterpart 12 hours away on the same day that the question could mean. Generators set `ambiguousBareTimeOk` in metadata (default: accept) | `3:45 am` for `15:45` |
 | Ratio (D80) | the parts in order, separated by `:`, the ratio sign `∶`, a full-width colon `：` or `to`, with any spacing: `2:3`, `2 : 3`, `2∶3`, `2 to 3`, `2to3`; parts may use thousands separators (`1,250:3`) | an equivalent ratio (`4:6` for `2:3`), the parts in another order (`3:2`), another number of parts, `2/3` |
 | LinearExpression (D95) | `3n + 2`, `3n+2`, `2 + 3n`, `3×n+2`, `3*n + 2`, `1n + 6` for `n + 6`, `(3n + 2)`, `9n + (−3)`; after `nth term =`, `rule =`, `Tn =` | rules that are not simplified (`3(n+1) − 1`, `2n + n + 2`), another letter, `n = 3n + 2` |
+| QuadraticExpression (D98) | `x² + 5x + 6`, `x^2+5x+6`, `x2 + 5x + 6`, `6 + 5x + x²` | parts not collected (`x² + 2x + 3x + 6`), brackets, another letter |
+| Factorised (D99) | `(x + 2)(x − 3)`, `(x-3)(x+2)`, `(x + 3)(x + 3)` for `(x + 3)²`, `6 × x(2x + 3)` | not fully factorised (`2(6x + 9)` for `6(2x + 3)`), expanded again |
+| Solutions (D100) | `x = −3 or x = 2`, `2, -3`, `2 and -3`, `±7`, `-1.5, 1` for `x = −3/2 or x = 1` | a solution missing or extra, no separator (`2 -3`) |
 
 `matches()` parsing is English-only in v1. `MathsStrings` controls display only.
 
@@ -655,6 +666,9 @@ Times tables and other topics can be narrowed or widened per app through options
 | **Powers and roots** (D90) | squares of 2–12, cubes of 2–5, square roots up to √144 | powers up to 10,000, cube roots up to ∛1,000, two powers or roots added or subtracted | index laws, a missing power, order of operations with a power and a square root, powers of 0 and 1 | never negative |
 | **Factors and primes** (D92) | the HCF of two numbers up to 30, the LCM of two up to 10, the next prime after 4–50 | the HCF of two numbers up to 100, the LCM of two up to 20, how many factors a number up to 100 has | the HCF or LCM of three numbers or from prime factors, a missing power in prime factors, stories | never negative |
 | **Sequences** (D94) | the next or a missing number, adding or subtracting 2–10 | steps of 11–25; multiplying or dividing by 2–5; a term from its rule | the nth term rule, the 20th or 50th term, which term a number is | terms below zero in about half of the questions |
+| **Expanding brackets** (D97) | `3(2x + 5)` | `2x(3x − 4)`; `4(2x + 3) − 2(x − 4)` | `(x + 2)(x − 3)`; `(x + 5)²`; `(2x + 1)(x − 3)` | no effect |
+| **Factorising** (D99) | `6x + 15` | `12x² + 18x`; `x² + 5x + 6` | `x² − x − 12`; `9x² − 25`; `2x² + 7x + 3` | no effect |
+| **Quadratic equations** (D101) | `x² + 5 = 41`; `(x − 2)(x + 5) = 0` | `x² + 5x + 6 = 0`; `x² − 4x = 0` | `x² = 21 − 4x`; `2x² + 7x + 3 = 0`; the formula | no effect; solutions are often negative |
 
 All divisions inside order-of-operations questions are exact. Final results satisfy |r| ≤ 1000. Questions are built forwards as expression trees with every division exact by construction (D35); bounded, deterministic retries enforce the ranges. Rejection sampling is allowed elsewhere too, but each generator should normally succeed within a few draws.
 
@@ -779,6 +793,14 @@ Distractors must look like **real mistakes**, so the multiple choice actually te
 | One step too many, or the first number left out (D94) | 20th term of 5, 8, 11, 14 → 65 or 60 | sequences |
 | 3n read as 3 + n, or as digits (D94) | 3n + 2, 10th term → 15 or 312 | sequences |
 | Constant added instead of subtracted, or not divided (D94) | 8n + 7 = 231 → 29 or 224 | sequences |
+| Only the first part of a bracket multiplied (D97) | 3(2x + 5) → 6x + 5 | expanding brackets |
+| Sign mistake with a minus outside (D97) | −2(x − 4) → −2x − 8 | expanding brackets |
+| Middle part missing (D97) | (x + 3)² → x² + 9 | expanding brackets |
+| Second part not divided, or not factorised fully (D99) | 12x + 18 → 6(2x + 18) or 2(6x + 9) | factorising |
+| Signs wrong, or numbers that multiply but do not add (D99) | x² + 5x + 6 → (x − 2)(x − 3) or (x + 1)(x + 6) | factorising |
+| Negative root or x = 0 forgotten (D101) | x² = 49 → x = 7; x² − 4x = 0 → x = 4 | quadratic equations |
+| Numbers in the brackets taken as the solutions (D101) | (x − 2)(x + 5) = 0 → x = −2 or x = 5 | quadratic equations |
+| b instead of −b in the formula, or not all divided by 2a (D101) | x² + 3x − 5 = 0 → x = −1.19 or x = 4.19 | quadratic equations |
 
 **Rules (enforced by the engine, not the strategies):**
 - A candidate is dropped if it has a different runtime type from the answer.
@@ -976,7 +998,7 @@ Complete each milestone fully, with CI green, on its own feature branch and PR b
 
 - `maths_question_widgets`: a companion Flutter package with question cards, MCQ widgets and step reveal.
 - Adaptive difficulty: suggest the next difficulty from a learner's answer history.
-- More topics (decimals arrived in 0.3.0, D76; negative numbers and ratio in 0.4.0, D77 and D79; area and perimeter and angles in 0.5.0, D81 and D83; circles in 0.7.0, D87; statistics in 0.8.0, D88; powers and roots in 0.9.0, D90; factors and primes in 0.10.0, D92; sequences in 0.11.0, D94).
+- More topics (decimals arrived in 0.3.0, D76; negative numbers and ratio in 0.4.0, D77 and D79; area and perimeter and angles in 0.5.0, D81 and D83; circles in 0.7.0, D87; statistics in 0.8.0, D88; powers and roots in 0.9.0, D90; factors and primes in 0.10.0, D92; sequences in 0.11.0, D94; expanding brackets, factorising and quadratic equations in 0.12.0, D97–D101).
 - Localisation (Hindi, Telugu, Spanish and more) through `MathsStrings`, including locale-aware `matches()` parsing.
 - `QuantityAnswer` with unit conversion.
 - Curriculum tagging (for example UK National Curriculum year groups) in question metadata.

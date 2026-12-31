@@ -72,6 +72,9 @@ void main() {
       'Powers and roots',
       'Factors and primes',
       'Sequences',
+      'Expanding brackets',
+      'Factorising',
+      'Quadratic equations',
     ]);
     expect(en.topicName('my_topic'), 'my_topic');
     expect(en.difficultyName(Difficulty.hard), 'hard');

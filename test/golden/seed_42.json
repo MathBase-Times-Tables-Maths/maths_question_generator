@@ -31247,6 +31247,7036 @@
         "step": 4,
         "position": 50
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:0",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 9(x − 9).",
+      "latex": "9(x - 9)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 9,
+        "constant": -81,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9.",
+          "expression": "9 × x = 9x",
+          "latex": "9 \\times x = 9x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9 × (−9) = −81",
+          "latex": "9 \\times (-9) = -81"
+        },
+        {
+          "explanation": "So the answer is 9x − 81."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": -9,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 81,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 10,
+          "constant": -81,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          9,
+          1,
+          -9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:1",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 9(x + 10).",
+      "latex": "9(x + 10)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 9,
+        "constant": 90,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9.",
+          "expression": "9 × x = 9x",
+          "latex": "9 \\times x = 9x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        },
+        {
+          "explanation": "So the answer is 9x + 90."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 10,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 1,
+          "constant": 90,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 19,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          9,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:2",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 6(5x + 8).",
+      "latex": "6(5x + 8)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 30,
+        "constant": 48,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 6.",
+          "expression": "6 × 5x = 30x",
+          "latex": "6 \\times 5x = 30x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        },
+        {
+          "explanation": "So the answer is 30x + 48."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 30,
+          "constant": 8,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 5,
+          "constant": 48,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 11,
+          "constant": 48,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          6,
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:3",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 6(4x − 7).",
+      "latex": "6(4x - 7)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 24,
+        "constant": -42,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 6.",
+          "expression": "6 × 4x = 24x",
+          "latex": "6 \\times 4x = 24x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "6 × (−7) = −42",
+          "latex": "6 \\times (-7) = -42"
+        },
+        {
+          "explanation": "So the answer is 24x − 42."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 24,
+          "constant": -7,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 4,
+          "constant": -42,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 10,
+          "constant": -42,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          6,
+          4,
+          -7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:4",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 3(5x + 5).",
+      "latex": "3(5x + 5)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 15,
+        "constant": 15,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 3.",
+          "expression": "3 × 5x = 15x",
+          "latex": "3 \\times 5x = 15x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "explanation": "So the answer is 15x + 15."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 5,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 8,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 5,
+          "constant": 15,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          3,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:0:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 9(x − 9).",
+      "latex": "9(x - 9)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 9,
+        "constant": -81,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9.",
+          "expression": "9 × x = 9x",
+          "latex": "9 \\times x = 9x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9 × (−9) = −81",
+          "latex": "9 \\times (-9) = -81"
+        },
+        {
+          "explanation": "So the answer is 9x − 81."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": -9,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 81,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 10,
+          "constant": -81,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          9,
+          1,
+          -9
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:1:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 9(x + 10).",
+      "latex": "9(x + 10)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 9,
+        "constant": 90,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9.",
+          "expression": "9 × x = 9x",
+          "latex": "9 \\times x = 9x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9 × 10 = 90",
+          "latex": "9 \\times 10 = 90"
+        },
+        {
+          "explanation": "So the answer is 9x + 90."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 10,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 1,
+          "constant": 90,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 19,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          9,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:2:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 6(5x + 8).",
+      "latex": "6(5x + 8)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 30,
+        "constant": 48,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 6.",
+          "expression": "6 × 5x = 30x",
+          "latex": "6 \\times 5x = 30x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "6 × 8 = 48",
+          "latex": "6 \\times 8 = 48"
+        },
+        {
+          "explanation": "So the answer is 30x + 48."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 30,
+          "constant": 8,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 5,
+          "constant": 48,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 11,
+          "constant": 48,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          6,
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:3:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 6(4x − 7).",
+      "latex": "6(4x - 7)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 24,
+        "constant": -42,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 6.",
+          "expression": "6 × 4x = 24x",
+          "latex": "6 \\times 4x = 24x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "6 × (−7) = −42",
+          "latex": "6 \\times (-7) = -42"
+        },
+        {
+          "explanation": "So the answer is 24x − 42."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 24,
+          "constant": -7,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 4,
+          "constant": -42,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 10,
+          "constant": -42,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          6,
+          4,
+          -7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:easy:4:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "easy",
+      "prompt": "Expand 3(5x + 5).",
+      "latex": "3(5x + 5)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 15,
+        "constant": 15,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 3.",
+          "expression": "3 × 5x = 15x",
+          "latex": "3 \\times 5x = 15x"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "3 × 5 = 15",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "explanation": "So the answer is 15x + 15."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 5,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 8,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 5,
+          "constant": 15,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "single",
+        "numbers": [
+          3,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:0",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 4x(4x − 2).",
+      "latex": "4x(4x - 2)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 16,
+        "b": -8,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 4x.",
+          "expression": "4x × 4x = 16x²",
+          "latex": "4x \\times 4x = 16x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "4x × (−2) = −8x",
+          "latex": "4x \\times (-2) = -8x"
+        },
+        {
+          "explanation": "So the answer is 16x² − 8x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 0,
+          "c": -2
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 0,
+          "c": -8
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 8,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          4,
+          4,
+          -2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:1",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand and simplify 2(4x − 9) + 5(x − 5).",
+      "latex": "2(4x - 9) + 5(x - 5)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 13,
+        "constant": -43,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Expand the first bracket: multiply everything inside it by 2.",
+          "expression": "2(4x − 9) = 8x − 18",
+          "latex": "2(4x - 9) = 8x - 18"
+        },
+        {
+          "explanation": "Expand the second bracket: multiply everything inside it by 5.",
+          "expression": "5(x − 5) = 5x − 25",
+          "latex": "5(x - 5) = 5x - 25"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "8x + 5x = 13x",
+          "latex": "8x + 5x = 13x"
+        },
+        {
+          "explanation": "Collect the numbers.",
+          "expression": "−18 − 25 = −43",
+          "latex": "-18 - 25 = -43"
+        },
+        {
+          "explanation": "So the answer is 13x − 43."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": 7,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": -14,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": 43,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "two_singles",
+        "numbers": [
+          2,
+          4,
+          -9,
+          5,
+          1,
+          -5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:2",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 9x(2x + 8).",
+      "latex": "9x(2x + 8)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 18,
+        "b": 72,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9x.",
+          "expression": "9x × 2x = 18x²",
+          "latex": "9x \\times 2x = 18x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9x × 8 = 72x",
+          "latex": "9x \\times 8 = 72x"
+        },
+        {
+          "explanation": "So the answer is 18x² + 72x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 0,
+          "c": 8
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 0,
+          "c": 72
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 8,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          9,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:3",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 2x(6x − 6).",
+      "latex": "2x(6x - 6)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 12,
+        "b": -12,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 2x.",
+          "expression": "2x × 6x = 12x²",
+          "latex": "2x \\times 6x = 12x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "2x × (−6) = −12x",
+          "latex": "2x \\times (-6) = -12x"
+        },
+        {
+          "explanation": "So the answer is 12x² − 12x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": 0,
+          "c": -6
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": 12,
+          "c": 0
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": -6,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          2,
+          6,
+          -6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:4",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand and simplify 3(4x + 6) + 3(x − 2).",
+      "latex": "3(4x + 6) + 3(x - 2)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 15,
+        "constant": 12,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Expand the first bracket: multiply everything inside it by 3.",
+          "expression": "3(4x + 6) = 12x + 18",
+          "latex": "3(4x + 6) = 12x + 18"
+        },
+        {
+          "explanation": "Expand the second bracket: multiply everything inside it by 3.",
+          "expression": "3(x − 2) = 3x − 6",
+          "latex": "3(x - 2) = 3x - 6"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "12x + 3x = 15x",
+          "latex": "12x + 3x = 15x"
+        },
+        {
+          "explanation": "Collect the numbers.",
+          "expression": "18 − 6 = 12",
+          "latex": "18 - 6 = 12"
+        },
+        {
+          "explanation": "So the answer is 15x + 12."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 24,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 16,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 24,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "two_singles",
+        "numbers": [
+          3,
+          4,
+          6,
+          3,
+          1,
+          -2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:0:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 4x(4x − 2).",
+      "latex": "4x(4x - 2)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 16,
+        "b": -8,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 4x.",
+          "expression": "4x × 4x = 16x²",
+          "latex": "4x \\times 4x = 16x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "4x × (−2) = −8x",
+          "latex": "4x \\times (-2) = -8x"
+        },
+        {
+          "explanation": "So the answer is 16x² − 8x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 0,
+          "c": -2
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 0,
+          "c": -8
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 16,
+          "b": 8,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          4,
+          4,
+          -2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:1:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand and simplify 2(4x − 9) + 5(x − 5).",
+      "latex": "2(4x - 9) + 5(x - 5)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 13,
+        "constant": -43,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Expand the first bracket: multiply everything inside it by 2.",
+          "expression": "2(4x − 9) = 8x − 18",
+          "latex": "2(4x - 9) = 8x - 18"
+        },
+        {
+          "explanation": "Expand the second bracket: multiply everything inside it by 5.",
+          "expression": "5(x − 5) = 5x − 25",
+          "latex": "5(x - 5) = 5x - 25"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "8x + 5x = 13x",
+          "latex": "8x + 5x = 13x"
+        },
+        {
+          "explanation": "Collect the numbers.",
+          "expression": "−18 − 25 = −43",
+          "latex": "-18 - 25 = -43"
+        },
+        {
+          "explanation": "So the answer is 13x − 43."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": 7,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": -14,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 13,
+          "constant": 43,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "two_singles",
+        "numbers": [
+          2,
+          4,
+          -9,
+          5,
+          1,
+          -5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:2:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 9x(2x + 8).",
+      "latex": "9x(2x + 8)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 18,
+        "b": 72,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 9x.",
+          "expression": "9x × 2x = 18x²",
+          "latex": "9x \\times 2x = 18x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "9x × 8 = 72x",
+          "latex": "9x \\times 8 = 72x"
+        },
+        {
+          "explanation": "So the answer is 18x² + 72x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 0,
+          "c": 8
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 0,
+          "c": 72
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 18,
+          "b": 8,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          9,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:3:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand 2x(6x − 6).",
+      "latex": "2x(6x - 6)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 12,
+        "b": -12,
+        "c": 0
+      },
+      "steps": [
+        {
+          "explanation": "Multiply everything inside the bracket by 2x.",
+          "expression": "2x × 6x = 12x²",
+          "latex": "2x \\times 6x = 12x^{2}"
+        },
+        {
+          "explanation": "Do the same with the second part, and keep its sign.",
+          "expression": "2x × (−6) = −12x",
+          "latex": "2x \\times (-6) = -12x"
+        },
+        {
+          "explanation": "So the answer is 12x² − 12x."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": 0,
+          "c": -6
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": 12,
+          "c": 0
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 12,
+          "b": -6,
+          "c": 0
+        }
+      ],
+      "metadata": {
+        "kind": "single_x",
+        "numbers": [
+          2,
+          6,
+          -6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:medium:4:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "medium",
+      "prompt": "Expand and simplify 3(4x + 6) + 3(x − 2).",
+      "latex": "3(4x + 6) + 3(x - 2)",
+      "answer": {
+        "type": "linear_expression",
+        "coefficient": 15,
+        "constant": 12,
+        "variable": "x"
+      },
+      "steps": [
+        {
+          "explanation": "Expand the first bracket: multiply everything inside it by 3.",
+          "expression": "3(4x + 6) = 12x + 18",
+          "latex": "3(4x + 6) = 12x + 18"
+        },
+        {
+          "explanation": "Expand the second bracket: multiply everything inside it by 3.",
+          "expression": "3(x − 2) = 3x − 6",
+          "latex": "3(x - 2) = 3x - 6"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "12x + 3x = 15x",
+          "latex": "12x + 3x = 15x"
+        },
+        {
+          "explanation": "Collect the numbers.",
+          "expression": "18 − 6 = 12",
+          "latex": "18 - 6 = 12"
+        },
+        {
+          "explanation": "So the answer is 15x + 12."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 24,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 15,
+          "constant": 16,
+          "variable": "x"
+        },
+        {
+          "type": "linear_expression",
+          "coefficient": 9,
+          "constant": 24,
+          "variable": "x"
+        }
+      ],
+      "metadata": {
+        "kind": "two_singles",
+        "numbers": [
+          3,
+          4,
+          6,
+          3,
+          1,
+          -2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:0",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (4x + 5)(x + 6).",
+      "latex": "(4x + 5)(x + 6)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 4,
+        "b": 29,
+        "c": 30
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "4x × x = 4x²",
+          "latex": "4x \\times x = 4x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "4x × 6 = 24x",
+          "latex": "4x \\times 6 = 24x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "5 × x = 5x",
+          "latex": "5 \\times x = 5x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "5 × 6 = 30",
+          "latex": "5 \\times 6 = 30"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "24x + 5x = 29x",
+          "latex": "24x + 5x = 29x"
+        },
+        {
+          "explanation": "So the answer is 4x² + 29x + 30."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 0,
+          "c": 30
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 30,
+          "c": 29
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 29,
+          "c": -30
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          4,
+          5,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:1",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x + 3)².",
+      "latex": "(x + 3)^{2}",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": 6,
+        "c": 9
+      },
+      "steps": [
+        {
+          "explanation": "Squaring a bracket means multiplying it by itself.",
+          "expression": "(x + 3)² = (x + 3)(x + 3)",
+          "latex": "(x + 3)^{2} = (x + 3)(x + 3)"
+        },
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × 3 = 3x",
+          "latex": "x \\times 3 = 3x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "3 × x = 3x",
+          "latex": "3 \\times x = 3x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "3 × 3 = 9",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "3x + 3x = 6x",
+          "latex": "3x + 3x = 6x"
+        },
+        {
+          "explanation": "So the answer is x² + 6x + 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": 9
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 9,
+          "c": 6
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -6,
+          "c": 9
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          3,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:2",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x − 5)(x − 4).",
+      "latex": "(x - 5)(x - 4)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": -9,
+        "c": 20
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × (−4) = −4x",
+          "latex": "x \\times (-4) = -4x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−5 × x = −5x",
+          "latex": "-5 \\times x = -5x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−5 × (−4) = 20",
+          "latex": "-5 \\times (-4) = 20"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "−4x − 5x = −9x",
+          "latex": "-4x - 5x = -9x"
+        },
+        {
+          "explanation": "So the answer is x² − 9x + 20."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": 20
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 9,
+          "c": 20
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -9,
+          "c": -20
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          -5,
+          1,
+          -4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:3",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x − 1)(x + 5).",
+      "latex": "(x - 1)(x + 5)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": 4,
+        "c": -5
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × 5 = 5x",
+          "latex": "x \\times 5 = 5x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−1 × x = −x",
+          "latex": "-1 \\times x = -x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−1 × 5 = −5",
+          "latex": "-1 \\times 5 = -5"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "5x − x = 4x",
+          "latex": "5x - x = 4x"
+        },
+        {
+          "explanation": "So the answer is x² + 4x − 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": -5
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 4,
+          "c": 5
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -4,
+          "c": -5
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          -1,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:4",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (5x − 1)(x − 3).",
+      "latex": "(5x - 1)(x - 3)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 5,
+        "b": -16,
+        "c": 3
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "5x × x = 5x²",
+          "latex": "5x \\times x = 5x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "5x × (−3) = −15x",
+          "latex": "5x \\times (-3) = -15x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−1 × x = −x",
+          "latex": "-1 \\times x = -x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−1 × (−3) = 3",
+          "latex": "-1 \\times (-3) = 3"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "−15x − x = −16x",
+          "latex": "-15x - x = -16x"
+        },
+        {
+          "explanation": "So the answer is 5x² − 16x + 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": 0,
+          "c": 3
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": -14,
+          "c": 3
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": -4,
+          "c": 3
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          5,
+          -1,
+          1,
+          -3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:0:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (4x + 5)(x + 6).",
+      "latex": "(4x + 5)(x + 6)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 4,
+        "b": 29,
+        "c": 30
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "4x × x = 4x²",
+          "latex": "4x \\times x = 4x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "4x × 6 = 24x",
+          "latex": "4x \\times 6 = 24x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "5 × x = 5x",
+          "latex": "5 \\times x = 5x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "5 × 6 = 30",
+          "latex": "5 \\times 6 = 30"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "24x + 5x = 29x",
+          "latex": "24x + 5x = 29x"
+        },
+        {
+          "explanation": "So the answer is 4x² + 29x + 30."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 0,
+          "c": 30
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 30,
+          "c": 29
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 4,
+          "b": 29,
+          "c": -30
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          4,
+          5,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:1:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x + 3)².",
+      "latex": "(x + 3)^{2}",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": 6,
+        "c": 9
+      },
+      "steps": [
+        {
+          "explanation": "Squaring a bracket means multiplying it by itself.",
+          "expression": "(x + 3)² = (x + 3)(x + 3)",
+          "latex": "(x + 3)^{2} = (x + 3)(x + 3)"
+        },
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × 3 = 3x",
+          "latex": "x \\times 3 = 3x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "3 × x = 3x",
+          "latex": "3 \\times x = 3x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "3 × 3 = 9",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "3x + 3x = 6x",
+          "latex": "3x + 3x = 6x"
+        },
+        {
+          "explanation": "So the answer is x² + 6x + 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": 9
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 9,
+          "c": 6
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -6,
+          "c": 9
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          3,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:2:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x − 5)(x − 4).",
+      "latex": "(x - 5)(x - 4)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": -9,
+        "c": 20
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × (−4) = −4x",
+          "latex": "x \\times (-4) = -4x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−5 × x = −5x",
+          "latex": "-5 \\times x = -5x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−5 × (−4) = 20",
+          "latex": "-5 \\times (-4) = 20"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "−4x − 5x = −9x",
+          "latex": "-4x - 5x = -9x"
+        },
+        {
+          "explanation": "So the answer is x² − 9x + 20."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": 20
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 9,
+          "c": 20
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -9,
+          "c": -20
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          -5,
+          1,
+          -4
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:3:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (x − 1)(x + 5).",
+      "latex": "(x - 1)(x + 5)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 1,
+        "b": 4,
+        "c": -5
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "x × x = x²",
+          "latex": "x \\times x = x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "x × 5 = 5x",
+          "latex": "x \\times 5 = 5x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−1 × x = −x",
+          "latex": "-1 \\times x = -x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−1 × 5 = −5",
+          "latex": "-1 \\times 5 = -5"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "5x − x = 4x",
+          "latex": "5x - x = 4x"
+        },
+        {
+          "explanation": "So the answer is x² + 4x − 5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 0,
+          "c": -5
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": 4,
+          "c": 5
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 1,
+          "b": -4,
+          "c": -5
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          1,
+          -1,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:expanding_brackets:hard:4:neg",
+      "topicId": "expanding_brackets",
+      "difficulty": "hard",
+      "prompt": "Expand and simplify (5x − 1)(x − 3).",
+      "latex": "(5x - 1)(x - 3)",
+      "answer": {
+        "type": "quadratic_expression",
+        "a": 5,
+        "b": -16,
+        "c": 3
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the first parts of the two brackets.",
+          "expression": "5x × x = 5x²",
+          "latex": "5x \\times x = 5x^{2}"
+        },
+        {
+          "explanation": "Multiply the two outside parts.",
+          "expression": "5x × (−3) = −15x",
+          "latex": "5x \\times (-3) = -15x"
+        },
+        {
+          "explanation": "Multiply the two inside parts.",
+          "expression": "−1 × x = −x",
+          "latex": "-1 \\times x = -x"
+        },
+        {
+          "explanation": "Multiply the last parts of the two brackets.",
+          "expression": "−1 × (−3) = 3",
+          "latex": "-1 \\times (-3) = 3"
+        },
+        {
+          "explanation": "Collect the x parts.",
+          "expression": "−15x − x = −16x",
+          "latex": "-15x - x = -16x"
+        },
+        {
+          "explanation": "So the answer is 5x² − 16x + 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": 0,
+          "c": 3
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": -14,
+          "c": 3
+        },
+        {
+          "type": "quadratic_expression",
+          "a": 5,
+          "b": -4,
+          "c": 3
+        }
+      ],
+      "metadata": {
+        "kind": "double",
+        "numbers": [
+          5,
+          -1,
+          1,
+          -3
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:0",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 45x − 81.",
+      "latex": "45x - 81",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            5,
+            -9
+          ]
+        ],
+        "factor": 9
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 45 and 81 is 9."
+        },
+        {
+          "explanation": "Write 9 outside the bracket. Divide each part by 9 to find what goes inside.",
+          "expression": "45x ÷ 9 = 5x",
+          "latex": "45x \\div 9 = 5x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−81 ÷ 9 = −9",
+          "latex": "-81 \\div 9 = -9"
+        },
+        {
+          "explanation": "So the answer is 9(5x − 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -81
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -18
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              15,
+              -27
+            ]
+          ],
+          "factor": 3
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 45,
+        "c": -81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:1",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 21x − 27.",
+      "latex": "21x - 27",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            7,
+            -9
+          ]
+        ],
+        "factor": 3
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 21 and 27 is 3."
+        },
+        {
+          "explanation": "Write 3 outside the bracket. Divide each part by 3 to find what goes inside.",
+          "expression": "21x ÷ 3 = 7x",
+          "latex": "21x \\div 3 = 7x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−27 ÷ 3 = −9",
+          "latex": "-27 \\div 3 = -9"
+        },
+        {
+          "explanation": "So the answer is 3(7x − 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              -27
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              9,
+              -7
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              9
+            ]
+          ],
+          "factor": 3
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 21,
+        "c": -27
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:2",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 36x + 81.",
+      "latex": "36x + 81",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            4,
+            9
+          ]
+        ],
+        "factor": 9
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 36 and 81 is 9."
+        },
+        {
+          "explanation": "Write 9 outside the bracket. Divide each part by 9 to find what goes inside.",
+          "expression": "36x ÷ 9 = 4x",
+          "latex": "36x \\div 9 = 4x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "81 ÷ 9 = 9",
+          "latex": "81 \\div 9 = 9"
+        },
+        {
+          "explanation": "So the answer is 9(4x + 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              4,
+              81
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              12,
+              27
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              4,
+              18
+            ]
+          ],
+          "factor": 9
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 36,
+        "c": 81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:3",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 12x + 42.",
+      "latex": "12x + 42",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            7
+          ]
+        ],
+        "factor": 6
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 12 and 42 is 6."
+        },
+        {
+          "explanation": "Write 6 outside the bracket. Divide each part by 6 to find what goes inside.",
+          "expression": "12x ÷ 6 = 2x",
+          "latex": "12x \\div 6 = 2x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So the answer is 6(2x + 7)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              42
+            ]
+          ],
+          "factor": 6
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              2
+            ]
+          ],
+          "factor": 6
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              6,
+              21
+            ]
+          ],
+          "factor": 2
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 12,
+        "c": 42
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:4",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 16x − 40.",
+      "latex": "16x - 40",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            -5
+          ]
+        ],
+        "factor": 8
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 16 and 40 is 8."
+        },
+        {
+          "explanation": "Write 8 outside the bracket. Divide each part by 8 to find what goes inside.",
+          "expression": "16x ÷ 8 = 2x",
+          "latex": "16x \\div 8 = 2x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−40 ÷ 8 = −5",
+          "latex": "-40 \\div 8 = -5"
+        },
+        {
+          "explanation": "So the answer is 8(2x − 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -40
+            ]
+          ],
+          "factor": 8
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -13
+            ]
+          ],
+          "factor": 8
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -2
+            ]
+          ],
+          "factor": 8
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 16,
+        "c": -40
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:0:neg",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 45x − 81.",
+      "latex": "45x - 81",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            5,
+            -9
+          ]
+        ],
+        "factor": 9
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 45 and 81 is 9."
+        },
+        {
+          "explanation": "Write 9 outside the bracket. Divide each part by 9 to find what goes inside.",
+          "expression": "45x ÷ 9 = 5x",
+          "latex": "45x \\div 9 = 5x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−81 ÷ 9 = −9",
+          "latex": "-81 \\div 9 = -9"
+        },
+        {
+          "explanation": "So the answer is 9(5x − 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -81
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -18
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              15,
+              -27
+            ]
+          ],
+          "factor": 3
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 45,
+        "c": -81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:1:neg",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 21x − 27.",
+      "latex": "21x - 27",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            7,
+            -9
+          ]
+        ],
+        "factor": 3
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 21 and 27 is 3."
+        },
+        {
+          "explanation": "Write 3 outside the bracket. Divide each part by 3 to find what goes inside.",
+          "expression": "21x ÷ 3 = 7x",
+          "latex": "21x \\div 3 = 7x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−27 ÷ 3 = −9",
+          "latex": "-27 \\div 3 = -9"
+        },
+        {
+          "explanation": "So the answer is 3(7x − 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              -27
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              9,
+              -7
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              9
+            ]
+          ],
+          "factor": 3
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 21,
+        "c": -27
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:2:neg",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 36x + 81.",
+      "latex": "36x + 81",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            4,
+            9
+          ]
+        ],
+        "factor": 9
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 36 and 81 is 9."
+        },
+        {
+          "explanation": "Write 9 outside the bracket. Divide each part by 9 to find what goes inside.",
+          "expression": "36x ÷ 9 = 4x",
+          "latex": "36x \\div 9 = 4x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "81 ÷ 9 = 9",
+          "latex": "81 \\div 9 = 9"
+        },
+        {
+          "explanation": "So the answer is 9(4x + 9)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              4,
+              81
+            ]
+          ],
+          "factor": 9
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              12,
+              27
+            ]
+          ],
+          "factor": 3
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              4,
+              18
+            ]
+          ],
+          "factor": 9
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 36,
+        "c": 81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:3:neg",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 12x + 42.",
+      "latex": "12x + 42",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            7
+          ]
+        ],
+        "factor": 6
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 12 and 42 is 6."
+        },
+        {
+          "explanation": "Write 6 outside the bracket. Divide each part by 6 to find what goes inside.",
+          "expression": "12x ÷ 6 = 2x",
+          "latex": "12x \\div 6 = 2x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "42 ÷ 6 = 7",
+          "latex": "42 \\div 6 = 7"
+        },
+        {
+          "explanation": "So the answer is 6(2x + 7)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              42
+            ]
+          ],
+          "factor": 6
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              2
+            ]
+          ],
+          "factor": 6
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              6,
+              21
+            ]
+          ],
+          "factor": 2
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 12,
+        "c": 42
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:easy:4:neg",
+      "topicId": "factorising",
+      "difficulty": "easy",
+      "prompt": "Factorise fully 16x − 40.",
+      "latex": "16x - 40",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            -5
+          ]
+        ],
+        "factor": 8
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 16 and 40 is 8."
+        },
+        {
+          "explanation": "Write 8 outside the bracket. Divide each part by 8 to find what goes inside.",
+          "expression": "16x ÷ 8 = 2x",
+          "latex": "16x \\div 8 = 2x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "−40 ÷ 8 = −5",
+          "latex": "-40 \\div 8 = -5"
+        },
+        {
+          "explanation": "So the answer is 8(2x − 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -40
+            ]
+          ],
+          "factor": 8
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -13
+            ]
+          ],
+          "factor": 8
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              -2
+            ]
+          ],
+          "factor": 8
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 0,
+        "b": 16,
+        "c": -40
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:0",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 7x + 10.",
+      "latex": "x^{2} + 7x + 10",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 10 and add to make 7."
+        },
+        {
+          "explanation": "They are 2 and 5.",
+          "expression": "2 + 5 = 7",
+          "latex": "2 + 5 = 7"
+        },
+        {
+          "explanation": "So the answer is (x + 2)(x + 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -5
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -5
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 7,
+        "c": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:1",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise fully 7x² + 35x.",
+      "latex": "7x^{2} + 35x",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            5
+          ]
+        ],
+        "factor": 7,
+        "timesVariable": true
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 7 and 35 is 7."
+        },
+        {
+          "explanation": "Both parts have x in them, so x goes outside the bracket."
+        },
+        {
+          "explanation": "Write 7x outside the bracket. Divide each part by 7x to find what goes inside.",
+          "expression": "7x² ÷ 7x = x",
+          "latex": "7x^{2} \\div 7x = x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "35x ÷ 7x = 5",
+          "latex": "35x \\div 7x = 5"
+        },
+        {
+          "explanation": "So the answer is 7x(x + 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              35
+            ]
+          ],
+          "factor": 7,
+          "timesVariable": true
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              1
+            ]
+          ],
+          "factor": 7,
+          "timesVariable": true
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              35
+            ]
+          ],
+          "timesVariable": true
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 7,
+        "b": 35,
+        "c": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:2",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 19x + 90.",
+      "latex": "x^{2} + 19x + 90",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 90 and add to make 19."
+        },
+        {
+          "explanation": "They are 9 and 10.",
+          "expression": "9 + 10 = 19",
+          "latex": "9 + 10 = 19"
+        },
+        {
+          "explanation": "So the answer is (x + 9)(x + 10)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              -9
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              45
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -9
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 19,
+        "c": 90
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:3",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 7x + 6.",
+      "latex": "x^{2} + 7x + 6",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 6 and add to make 7."
+        },
+        {
+          "explanation": "They are 6 and 1.",
+          "expression": "6 + 1 = 7",
+          "latex": "6 + 1 = 7"
+        },
+        {
+          "explanation": "So the answer is (x + 1)(x + 6)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -6
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -6
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              6
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 7,
+        "c": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:4",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 12x + 32.",
+      "latex": "x^{2} + 12x + 32",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 32 and add to make 12."
+        },
+        {
+          "explanation": "They are 8 and 4.",
+          "expression": "8 + 4 = 12",
+          "latex": "8 + 4 = 12"
+        },
+        {
+          "explanation": "So the answer is (x + 4)(x + 8)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              32
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 12,
+        "c": 32
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:0:neg",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 7x + 10.",
+      "latex": "x^{2} + 7x + 10",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 10 and add to make 7."
+        },
+        {
+          "explanation": "They are 2 and 5.",
+          "expression": "2 + 5 = 7",
+          "latex": "2 + 5 = 7"
+        },
+        {
+          "explanation": "So the answer is (x + 2)(x + 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -5
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -5
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 7,
+        "c": 10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:1:neg",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise fully 7x² + 35x.",
+      "latex": "7x^{2} + 35x",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            5
+          ]
+        ],
+        "factor": 7,
+        "timesVariable": true
+      },
+      "steps": [
+        {
+          "explanation": "The biggest number that goes into both 7 and 35 is 7."
+        },
+        {
+          "explanation": "Both parts have x in them, so x goes outside the bracket."
+        },
+        {
+          "explanation": "Write 7x outside the bracket. Divide each part by 7x to find what goes inside.",
+          "expression": "7x² ÷ 7x = x",
+          "latex": "7x^{2} \\div 7x = x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "35x ÷ 7x = 5",
+          "latex": "35x \\div 7x = 5"
+        },
+        {
+          "explanation": "So the answer is 7x(x + 5)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              35
+            ]
+          ],
+          "factor": 7,
+          "timesVariable": true
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              5,
+              1
+            ]
+          ],
+          "factor": 7,
+          "timesVariable": true
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              7,
+              35
+            ]
+          ],
+          "timesVariable": true
+        }
+      ],
+      "metadata": {
+        "kind": "common",
+        "a": 7,
+        "b": 35,
+        "c": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:2:neg",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 19x + 90.",
+      "latex": "x^{2} + 19x + 90",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 90 and add to make 19."
+        },
+        {
+          "explanation": "They are 9 and 10.",
+          "expression": "9 + 10 = 19",
+          "latex": "9 + 10 = 19"
+        },
+        {
+          "explanation": "So the answer is (x + 9)(x + 10)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              -9
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              45
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -9
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 19,
+        "c": 90
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:3:neg",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 7x + 6.",
+      "latex": "x^{2} + 7x + 6",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 6 and add to make 7."
+        },
+        {
+          "explanation": "They are 6 and 1.",
+          "expression": "6 + 1 = 7",
+          "latex": "6 + 1 = 7"
+        },
+        {
+          "explanation": "So the answer is (x + 1)(x + 6)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -6
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -6
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              6
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 7,
+        "c": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:medium:4:neg",
+      "topicId": "factorising",
+      "difficulty": "medium",
+      "prompt": "Factorise x² + 12x + 32.",
+      "latex": "x^{2} + 12x + 32",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 32 and add to make 12."
+        },
+        {
+          "explanation": "They are 8 and 4.",
+          "expression": "8 + 4 = 12",
+          "latex": "8 + 4 = 12"
+        },
+        {
+          "explanation": "So the answer is (x + 4)(x + 8)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              32
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 12,
+        "c": 32
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:0",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² + 6x − 40.",
+      "latex": "x^{2} + 6x - 40",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -4
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −40 and add to make 6."
+        },
+        {
+          "explanation": "They are −4 and 10.",
+          "expression": "−4 + 10 = 6",
+          "latex": "-4 + 10 = 6"
+        },
+        {
+          "explanation": "So the answer is (x − 4)(x + 10)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              20
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 6,
+        "c": -40
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:1",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² + 3x − 4.",
+      "latex": "x^{2} + 3x - 4",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −4 and add to make 3."
+        },
+        {
+          "explanation": "They are 4 and −1.",
+          "expression": "4 + (−1) = 3",
+          "latex": "4 + (-1) = 3"
+        },
+        {
+          "explanation": "So the answer is (x − 1)(x + 4)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -4
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -4
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 3,
+        "c": -4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:2",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise 2x² + 7x + 6.",
+      "latex": "2x^{2} + 7x + 6",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "2 × 6 = 12",
+          "latex": "2 \\times 6 = 12"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 12 and add to make 7."
+        },
+        {
+          "explanation": "They are 4 and 3.",
+          "expression": "4 + 3 = 7",
+          "latex": "4 + 3 = 7"
+        },
+        {
+          "explanation": "Use them to split 7x into two parts.",
+          "expression": "2x² + 3x + 4x + 6",
+          "latex": "2x^{2} + 3x + 4x + 6"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(2x + 3) + 2(2x + 3)",
+          "latex": "x(2x + 3) + 2(2x + 3)"
+        },
+        {
+          "explanation": "So the answer is (2x + 3)(x + 2)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -3
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 2,
+        "b": 7,
+        "c": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:3",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² − 121.",
+      "latex": "x^{2} - 121",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -11
+          ],
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "This is one square take away another: the square of x and the square of 11.",
+          "expression": "11 × 11 = 121",
+          "latex": "11 \\times 11 = 121"
+        },
+        {
+          "explanation": "So one bracket has a plus and the other has a minus."
+        },
+        {
+          "explanation": "So the answer is (x − 11)(x + 11)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -11
+            ],
+            [
+              1,
+              -11
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              121
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "squares",
+        "a": 1,
+        "b": 0,
+        "c": -121
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:4",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² − 19x + 88.",
+      "latex": "x^{2} - 19x + 88",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -11
+          ],
+          [
+            1,
+            -8
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 88 and add to make −19."
+        },
+        {
+          "explanation": "They are −11 and −8.",
+          "expression": "−11 + (−8) = −19",
+          "latex": "-11 + (-8) = -19"
+        },
+        {
+          "explanation": "So the answer is (x − 11)(x − 8)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -22
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": -19,
+        "c": 88
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:0:neg",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² + 6x − 40.",
+      "latex": "x^{2} + 6x - 40",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -4
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −40 and add to make 6."
+        },
+        {
+          "explanation": "They are −4 and 10.",
+          "expression": "−4 + 10 = 6",
+          "latex": "-4 + 10 = 6"
+        },
+        {
+          "explanation": "So the answer is (x − 4)(x + 10)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -10
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              20
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 6,
+        "c": -40
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:1:neg",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² + 3x − 4.",
+      "latex": "x^{2} + 3x - 4",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −4 and add to make 3."
+        },
+        {
+          "explanation": "They are 4 and −1.",
+          "expression": "4 + (−1) = 3",
+          "latex": "4 + (-1) = 3"
+        },
+        {
+          "explanation": "So the answer is (x − 1)(x + 4)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -4
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -4
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": 3,
+        "c": -4
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:2:neg",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise 2x² + 7x + 6.",
+      "latex": "2x^{2} + 7x + 6",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "2 × 6 = 12",
+          "latex": "2 \\times 6 = 12"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 12 and add to make 7."
+        },
+        {
+          "explanation": "They are 4 and 3.",
+          "expression": "4 + 3 = 7",
+          "latex": "4 + 3 = 7"
+        },
+        {
+          "explanation": "Use them to split 7x into two parts.",
+          "expression": "2x² + 3x + 4x + 6",
+          "latex": "2x^{2} + 3x + 4x + 6"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(2x + 3) + 2(2x + 3)",
+          "latex": "x(2x + 3) + 2(2x + 3)"
+        },
+        {
+          "explanation": "So the answer is (2x + 3)(x + 2)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              -3
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 2,
+        "b": 7,
+        "c": 6
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:3:neg",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² − 121.",
+      "latex": "x^{2} - 121",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -11
+          ],
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "This is one square take away another: the square of x and the square of 11.",
+          "expression": "11 × 11 = 121",
+          "latex": "11 \\times 11 = 121"
+        },
+        {
+          "explanation": "So one bracket has a plus and the other has a minus."
+        },
+        {
+          "explanation": "So the answer is (x − 11)(x + 11)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -11
+            ],
+            [
+              1,
+              -11
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              121
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "squares",
+        "a": 1,
+        "b": 0,
+        "c": -121
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:factorising:hard:4:neg",
+      "topicId": "factorising",
+      "difficulty": "hard",
+      "prompt": "Factorise x² − 19x + 88.",
+      "latex": "x^{2} - 19x + 88",
+      "answer": {
+        "type": "factorised",
+        "brackets": [
+          [
+            1,
+            -11
+          ],
+          [
+            1,
+            -8
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 88 and add to make −19."
+        },
+        {
+          "explanation": "They are −11 and −8.",
+          "expression": "−11 + (−8) = −19",
+          "latex": "-11 + (-8) = -19"
+        },
+        {
+          "explanation": "So the answer is (x − 11)(x − 8)."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -22
+            ],
+            [
+              1,
+              -4
+            ]
+          ]
+        },
+        {
+          "type": "factorised",
+          "brackets": [
+            [
+              1,
+              -8
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": -19,
+        "c": 88
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:0",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² = 100.",
+      "latex": "x^{2} = 100",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -10,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√100 = 10",
+          "latex": "\\sqrt{100} = 10"
+        },
+        {
+          "explanation": "So x = −10 or x = 10."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              10,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -100,
+              1
+            ],
+            [
+              100,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -50,
+              1
+            ],
+            [
+              50,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -100
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:1",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve (x − 3)(x + 6) = 0.",
+      "latex": "(x - 3)(x + 6) = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -6,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 3 = 0, then x = 3."
+        },
+        {
+          "explanation": "If x + 6 = 0, then x = −6."
+        },
+        {
+          "explanation": "So x = −6 or x = 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -3,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -18,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "brackets",
+        "a": 1,
+        "b": 3,
+        "c": -18
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:2",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² + 7 = 88.",
+      "latex": "x^{2} + 7 = 88",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7 from both sides.",
+          "expression": "x² = 81",
+          "latex": "x^{2} = 81"
+        },
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√81 = 9",
+          "latex": "\\sqrt{81} = 9"
+        },
+        {
+          "explanation": "So x = −9 or x = 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              81,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:3",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve (x + 5)(x + 9) = 0.",
+      "latex": "(x + 5)(x + 9) = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            -5,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 5 = 0, then x = −5."
+        },
+        {
+          "explanation": "If x + 9 = 0, then x = −9."
+        },
+        {
+          "explanation": "So x = −9 or x = −5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              5,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -9,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              14,
+              1
+            ],
+            [
+              45,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "brackets",
+        "a": 1,
+        "b": 14,
+        "c": 45
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:4",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² + 11 = 60.",
+      "latex": "x^{2} + 11 = 60",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -7,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 11 from both sides.",
+          "expression": "x² = 49",
+          "latex": "x^{2} = 49"
+        },
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√49 = 7",
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "explanation": "So x = −7 or x = 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -49,
+              1
+            ],
+            [
+              49,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -49
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:0:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² = 100.",
+      "latex": "x^{2} = 100",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -10,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√100 = 10",
+          "latex": "\\sqrt{100} = 10"
+        },
+        {
+          "explanation": "So x = −10 or x = 10."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              10,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -100,
+              1
+            ],
+            [
+              100,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -50,
+              1
+            ],
+            [
+              50,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -100
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:1:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve (x − 3)(x + 6) = 0.",
+      "latex": "(x - 3)(x + 6) = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -6,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 3 = 0, then x = 3."
+        },
+        {
+          "explanation": "If x + 6 = 0, then x = −6."
+        },
+        {
+          "explanation": "So x = −6 or x = 3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -3,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -18,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "brackets",
+        "a": 1,
+        "b": 3,
+        "c": -18
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:2:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² + 7 = 88.",
+      "latex": "x^{2} + 7 = 88",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 7 from both sides.",
+          "expression": "x² = 81",
+          "latex": "x^{2} = 81"
+        },
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√81 = 9",
+          "latex": "\\sqrt{81} = 9"
+        },
+        {
+          "explanation": "So x = −9 or x = 9."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              81,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -81
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:3:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve (x + 5)(x + 9) = 0.",
+      "latex": "(x + 5)(x + 9) = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            -5,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 5 = 0, then x = −5."
+        },
+        {
+          "explanation": "If x + 9 = 0, then x = −9."
+        },
+        {
+          "explanation": "So x = −9 or x = −5."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              5,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -9,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              14,
+              1
+            ],
+            [
+              45,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "brackets",
+        "a": 1,
+        "b": 14,
+        "c": 45
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:easy:4:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "easy",
+      "prompt": "Solve x² + 11 = 60.",
+      "latex": "x^{2} + 11 = 60",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -7,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Subtract 11 from both sides.",
+          "expression": "x² = 49",
+          "latex": "x^{2} = 49"
+        },
+        {
+          "explanation": "Take the square root of both sides. A negative number squared is positive too, so there are two answers.",
+          "expression": "√49 = 7",
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "explanation": "So x = −7 or x = 7."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -49,
+              1
+            ],
+            [
+              49,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "square",
+        "a": 1,
+        "b": 0,
+        "c": -49
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:0",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² − 15x + 56 = 0.",
+      "latex": "x^{2} - 15x + 56 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 56 and add to make −15."
+        },
+        {
+          "explanation": "They are −8 and −7.",
+          "expression": "−8 + (−7) = −15",
+          "latex": "-8 + (-7) = -15"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 8)(x − 7) = 0.",
+          "expression": "(x − 8)(x − 7) = 0",
+          "latex": "(x - 8)(x - 7) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 8 = 0, then x = 8."
+        },
+        {
+          "explanation": "If x − 7 = 0, then x = 7."
+        },
+        {
+          "explanation": "So x = 7 or x = 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -8,
+              1
+            ],
+            [
+              -7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              8,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": -15,
+        "c": 56
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:1",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 3x − 10 = 0.",
+      "latex": "x^{2} + 3x - 10 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -5,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −10 and add to make 3."
+        },
+        {
+          "explanation": "They are −2 and 5.",
+          "expression": "−2 + 5 = 3",
+          "latex": "-2 + 5 = 3"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 2)(x + 5) = 0.",
+          "expression": "(x − 2)(x + 5) = 0",
+          "latex": "(x - 2)(x + 5) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 2 = 0, then x = 2."
+        },
+        {
+          "explanation": "If x + 5 = 0, then x = −5."
+        },
+        {
+          "explanation": "So x = −5 or x = 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -5,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 3,
+        "c": -10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:2",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 13x + 36 = 0.",
+      "latex": "x^{2} + 13x + 36 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            -4,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 36 and add to make 13."
+        },
+        {
+          "explanation": "They are 4 and 9.",
+          "expression": "4 + 9 = 13",
+          "latex": "4 + 9 = 13"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 4)(x + 9) = 0.",
+          "expression": "(x + 4)(x + 9) = 0",
+          "latex": "(x + 4)(x + 9) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 4 = 0, then x = −4."
+        },
+        {
+          "explanation": "If x + 9 = 0, then x = −9."
+        },
+        {
+          "explanation": "So x = −9 or x = −4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              4,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -9,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -4,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 13,
+        "c": 36
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:3",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 12x = 0.",
+      "latex": "x^{2} + 12x = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -12,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Both parts have x in them, so x goes outside the bracket."
+        },
+        {
+          "explanation": "Write x outside the bracket. Divide each part by x to find what goes inside.",
+          "expression": "x² ÷ x = x",
+          "latex": "x^{2} \\div x = x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "12x ÷ x = 12",
+          "latex": "12x \\div x = 12"
+        },
+        {
+          "explanation": "Write it with brackets: x(x + 12) = 0.",
+          "expression": "x(x + 12) = 0",
+          "latex": "x(x + 12) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 12 = 0, then x = −12."
+        },
+        {
+          "explanation": "The x outside the bracket can be 0, so one answer is x = 0."
+        },
+        {
+          "explanation": "So x = −12 or x = 0."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -12,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -12,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              12,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "no_constant",
+        "a": 1,
+        "b": 12,
+        "c": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:5",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 10x + 16 = 0.",
+      "latex": "x^{2} + 10x + 16 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -8,
+            1
+          ],
+          [
+            -2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 16 and add to make 10."
+        },
+        {
+          "explanation": "They are 2 and 8.",
+          "expression": "2 + 8 = 10",
+          "latex": "2 + 8 = 10"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 2)(x + 8) = 0.",
+          "expression": "(x + 2)(x + 8) = 0",
+          "latex": "(x + 2)(x + 8) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 2 = 0, then x = −2."
+        },
+        {
+          "explanation": "If x + 8 = 0, then x = −8."
+        },
+        {
+          "explanation": "So x = −8 or x = −2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -8,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 10,
+        "c": 16
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:0:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² − 15x + 56 = 0.",
+      "latex": "x^{2} - 15x + 56 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 56 and add to make −15."
+        },
+        {
+          "explanation": "They are −8 and −7.",
+          "expression": "−8 + (−7) = −15",
+          "latex": "-8 + (-7) = -15"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 8)(x − 7) = 0.",
+          "expression": "(x − 8)(x − 7) = 0",
+          "latex": "(x - 8)(x - 7) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 8 = 0, then x = 8."
+        },
+        {
+          "explanation": "If x − 7 = 0, then x = 7."
+        },
+        {
+          "explanation": "So x = 7 or x = 8."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -8,
+              1
+            ],
+            [
+              -7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              8,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": -15,
+        "c": 56
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:1:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 3x − 10 = 0.",
+      "latex": "x^{2} + 3x - 10 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -5,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make −10 and add to make 3."
+        },
+        {
+          "explanation": "They are −2 and 5.",
+          "expression": "−2 + 5 = 3",
+          "latex": "-2 + 5 = 3"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 2)(x + 5) = 0.",
+          "expression": "(x − 2)(x + 5) = 0",
+          "latex": "(x - 2)(x + 5) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 2 = 0, then x = 2."
+        },
+        {
+          "explanation": "If x + 5 = 0, then x = −5."
+        },
+        {
+          "explanation": "So x = −5 or x = 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -5,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 3,
+        "c": -10
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:2:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 13x + 36 = 0.",
+      "latex": "x^{2} + 13x + 36 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -9,
+            1
+          ],
+          [
+            -4,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 36 and add to make 13."
+        },
+        {
+          "explanation": "They are 4 and 9.",
+          "expression": "4 + 9 = 13",
+          "latex": "4 + 9 = 13"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 4)(x + 9) = 0.",
+          "expression": "(x + 4)(x + 9) = 0",
+          "latex": "(x + 4)(x + 9) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 4 = 0, then x = −4."
+        },
+        {
+          "explanation": "If x + 9 = 0, then x = −9."
+        },
+        {
+          "explanation": "So x = −9 or x = −4."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              4,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -9,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -4,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 13,
+        "c": 36
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:3:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 12x = 0.",
+      "latex": "x^{2} + 12x = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -12,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Both parts have x in them, so x goes outside the bracket."
+        },
+        {
+          "explanation": "Write x outside the bracket. Divide each part by x to find what goes inside.",
+          "expression": "x² ÷ x = x",
+          "latex": "x^{2} \\div x = x"
+        },
+        {
+          "explanation": "Do the same with the second part.",
+          "expression": "12x ÷ x = 12",
+          "latex": "12x \\div x = 12"
+        },
+        {
+          "explanation": "Write it with brackets: x(x + 12) = 0.",
+          "expression": "x(x + 12) = 0",
+          "latex": "x(x + 12) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 12 = 0, then x = −12."
+        },
+        {
+          "explanation": "The x outside the bracket can be 0, so one answer is x = 0."
+        },
+        {
+          "explanation": "So x = −12 or x = 0."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -12,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -12,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              12,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "no_constant",
+        "a": 1,
+        "b": 12,
+        "c": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:medium:5:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "medium",
+      "prompt": "Solve x² + 10x + 16 = 0.",
+      "latex": "x^{2} + 10x + 16 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -8,
+            1
+          ],
+          [
+            -2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Find two numbers that multiply to make 16 and add to make 10."
+        },
+        {
+          "explanation": "They are 2 and 8.",
+          "expression": "2 + 8 = 10",
+          "latex": "2 + 8 = 10"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 2)(x + 8) = 0.",
+          "expression": "(x + 2)(x + 8) = 0",
+          "latex": "(x + 2)(x + 8) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 2 = 0, then x = −2."
+        },
+        {
+          "explanation": "If x + 8 = 0, then x = −8."
+        },
+        {
+          "explanation": "So x = −8 or x = −2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -8,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 1,
+        "b": 10,
+        "c": 16
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:0",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve x² + 3x = −2.",
+      "latex": "x^{2} + 3x = -2",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -2,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Move everything to one side, so the other side is 0.",
+          "expression": "x² + 3x + 2 = 0",
+          "latex": "x^{2} + 3x + 2 = 0"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 2 and add to make 3."
+        },
+        {
+          "explanation": "They are 1 and 2.",
+          "expression": "1 + 2 = 3",
+          "latex": "1 + 2 = 3"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 1)(x + 2) = 0.",
+          "expression": "(x + 1)(x + 2) = 0",
+          "latex": "(x + 1)(x + 2) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 1 = 0, then x = −1."
+        },
+        {
+          "explanation": "If x + 2 = 0, then x = −2."
+        },
+        {
+          "explanation": "So x = −2 or x = −1."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "rearrange",
+        "a": 1,
+        "b": 3,
+        "c": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:1",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 5x² − 4x − 12 = 0.",
+      "latex": "5x^{2} - 4x - 12 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -6,
+            5
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "5 × (−12) = −60",
+          "latex": "5 \\times (-12) = -60"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make −60 and add to make −4."
+        },
+        {
+          "explanation": "They are −10 and 6.",
+          "expression": "−10 + 6 = −4",
+          "latex": "-10 + 6 = -4"
+        },
+        {
+          "explanation": "Use them to split −4x into two parts.",
+          "expression": "5x² + 6x − 10x − 12",
+          "latex": "5x^{2} + 6x - 10x - 12"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(5x + 6) − 2(5x + 6)",
+          "latex": "x(5x + 6) - 2(5x + 6)"
+        },
+        {
+          "explanation": "Write it with brackets: (5x + 6)(x − 2) = 0.",
+          "expression": "(5x + 6)(x − 2) = 0",
+          "latex": "(5x + 6)(x - 2) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If 5x + 6 = 0, then x = −6/5."
+        },
+        {
+          "explanation": "If x − 2 = 0, then x = 2."
+        },
+        {
+          "explanation": "So x = −6/5 or x = 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -6,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              6,
+              5
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 5,
+        "b": -4,
+        "c": -12
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:2",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 4x² − 6x + 1 = 0. Give your answers to 2 decimal places.",
+      "latex": "4x^{2} - 6x + 1 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            19,
+            100
+          ],
+          [
+            131,
+            100
+          ]
+        ],
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Use the quadratic formula x = (−b ± √(b² − 4ac)) ÷ 2a, with a = 4, b = −6 and c = 1."
+        },
+        {
+          "explanation": "Work out the part under the square root, b² − 4ac.",
+          "expression": "(−6)² − 4 × 4 × 1 = 20",
+          "latex": "(-6)^{2} - 4 \\times 4 \\times 1 = 20"
+        },
+        {
+          "explanation": "Use the minus sign.",
+          "expression": "(6 − √20) ÷ 8 = 0.190…",
+          "latex": "(6 - \\sqrt{20}) \\div 8 = 0.190\\ldots"
+        },
+        {
+          "explanation": "Use the plus sign.",
+          "expression": "(6 + √20) ÷ 8 = 1.309…",
+          "latex": "(6 + \\sqrt{20}) \\div 8 = 1.309\\ldots"
+        },
+        {
+          "explanation": "Round the answers: x = 0.19 or x = 1.31."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -131,
+              100
+            ],
+            [
+              -19,
+              100
+            ]
+          ],
+          "decimalPlaces": 2
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              19,
+              25
+            ],
+            [
+              131,
+              25
+            ]
+          ],
+          "decimalPlaces": 2
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              136,
+              25
+            ],
+            [
+              164,
+              25
+            ]
+          ],
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "formula",
+        "a": 4,
+        "b": -6,
+        "c": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:3",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve x² = 16x − 60.",
+      "latex": "x^{2} = 16x - 60",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            6,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Move everything to one side, so the other side is 0.",
+          "expression": "x² − 16x + 60 = 0",
+          "latex": "x^{2} - 16x + 60 = 0"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 60 and add to make −16."
+        },
+        {
+          "explanation": "They are −10 and −6.",
+          "expression": "−10 + (−6) = −16",
+          "latex": "-10 + (-6) = -16"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 10)(x − 6) = 0.",
+          "expression": "(x − 10)(x − 6) = 0",
+          "latex": "(x - 10)(x - 6) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 10 = 0, then x = 10."
+        },
+        {
+          "explanation": "If x − 6 = 0, then x = 6."
+        },
+        {
+          "explanation": "So x = 6 or x = 10."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              -6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -6,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "rearrange",
+        "a": 1,
+        "b": -16,
+        "c": 60
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:4",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 3x² + 14x − 49 = 0.",
+      "latex": "3x^{2} + 14x - 49 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -7,
+            1
+          ],
+          [
+            7,
+            3
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "3 × (−49) = −147",
+          "latex": "3 \\times (-49) = -147"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make −147 and add to make 14."
+        },
+        {
+          "explanation": "They are 21 and −7.",
+          "expression": "21 + (−7) = 14",
+          "latex": "21 + (-7) = 14"
+        },
+        {
+          "explanation": "Use them to split 14x into two parts.",
+          "expression": "3x² − 7x + 21x − 49",
+          "latex": "3x^{2} - 7x + 21x - 49"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(3x − 7) + 7(3x − 7)",
+          "latex": "x(3x - 7) + 7(3x - 7)"
+        },
+        {
+          "explanation": "Write it with brackets: (3x − 7)(x + 7) = 0.",
+          "expression": "(3x − 7)(x + 7) = 0",
+          "latex": "(3x - 7)(x + 7) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If 3x − 7 = 0, then x = 7/3."
+        },
+        {
+          "explanation": "If x + 7 = 0, then x = −7."
+        },
+        {
+          "explanation": "So x = −7 or x = 7/3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              3
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ],
+            [
+              -7,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 3,
+        "b": 14,
+        "c": -49
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:0:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve x² + 3x = −2.",
+      "latex": "x^{2} + 3x = -2",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -2,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Move everything to one side, so the other side is 0.",
+          "expression": "x² + 3x + 2 = 0",
+          "latex": "x^{2} + 3x + 2 = 0"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 2 and add to make 3."
+        },
+        {
+          "explanation": "They are 1 and 2.",
+          "expression": "1 + 2 = 3",
+          "latex": "1 + 2 = 3"
+        },
+        {
+          "explanation": "Write it with brackets: (x + 1)(x + 2) = 0.",
+          "expression": "(x + 1)(x + 2) = 0",
+          "latex": "(x + 1)(x + 2) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x + 1 = 0, then x = −1."
+        },
+        {
+          "explanation": "If x + 2 = 0, then x = −2."
+        },
+        {
+          "explanation": "So x = −2 or x = −1."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "rearrange",
+        "a": 1,
+        "b": 3,
+        "c": 2
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:1:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 5x² − 4x − 12 = 0.",
+      "latex": "5x^{2} - 4x - 12 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -6,
+            5
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "5 × (−12) = −60",
+          "latex": "5 \\times (-12) = -60"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make −60 and add to make −4."
+        },
+        {
+          "explanation": "They are −10 and 6.",
+          "expression": "−10 + 6 = −4",
+          "latex": "-10 + 6 = -4"
+        },
+        {
+          "explanation": "Use them to split −4x into two parts.",
+          "expression": "5x² + 6x − 10x − 12",
+          "latex": "5x^{2} + 6x - 10x - 12"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(5x + 6) − 2(5x + 6)",
+          "latex": "x(5x + 6) - 2(5x + 6)"
+        },
+        {
+          "explanation": "Write it with brackets: (5x + 6)(x − 2) = 0.",
+          "expression": "(5x + 6)(x − 2) = 0",
+          "latex": "(5x + 6)(x - 2) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If 5x + 6 = 0, then x = −6/5."
+        },
+        {
+          "explanation": "If x − 2 = 0, then x = 2."
+        },
+        {
+          "explanation": "So x = −6/5 or x = 2."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -2,
+              1
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -6,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              6,
+              5
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 5,
+        "b": -4,
+        "c": -12
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:2:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 4x² − 6x + 1 = 0. Give your answers to 2 decimal places.",
+      "latex": "4x^{2} - 6x + 1 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            19,
+            100
+          ],
+          [
+            131,
+            100
+          ]
+        ],
+        "decimalPlaces": 2
+      },
+      "steps": [
+        {
+          "explanation": "Use the quadratic formula x = (−b ± √(b² − 4ac)) ÷ 2a, with a = 4, b = −6 and c = 1."
+        },
+        {
+          "explanation": "Work out the part under the square root, b² − 4ac.",
+          "expression": "(−6)² − 4 × 4 × 1 = 20",
+          "latex": "(-6)^{2} - 4 \\times 4 \\times 1 = 20"
+        },
+        {
+          "explanation": "Use the minus sign.",
+          "expression": "(6 − √20) ÷ 8 = 0.190…",
+          "latex": "(6 - \\sqrt{20}) \\div 8 = 0.190\\ldots"
+        },
+        {
+          "explanation": "Use the plus sign.",
+          "expression": "(6 + √20) ÷ 8 = 1.309…",
+          "latex": "(6 + \\sqrt{20}) \\div 8 = 1.309\\ldots"
+        },
+        {
+          "explanation": "Round the answers: x = 0.19 or x = 1.31."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -131,
+              100
+            ],
+            [
+              -19,
+              100
+            ]
+          ],
+          "decimalPlaces": 2
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              19,
+              25
+            ],
+            [
+              131,
+              25
+            ]
+          ],
+          "decimalPlaces": 2
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              136,
+              25
+            ],
+            [
+              164,
+              25
+            ]
+          ],
+          "decimalPlaces": 2
+        }
+      ],
+      "metadata": {
+        "kind": "formula",
+        "a": 4,
+        "b": -6,
+        "c": 1
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:3:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve x² = 16x − 60.",
+      "latex": "x^{2} = 16x - 60",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            6,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Move everything to one side, so the other side is 0.",
+          "expression": "x² − 16x + 60 = 0",
+          "latex": "x^{2} - 16x + 60 = 0"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make 60 and add to make −16."
+        },
+        {
+          "explanation": "They are −10 and −6.",
+          "expression": "−10 + (−6) = −16",
+          "latex": "-10 + (-6) = -16"
+        },
+        {
+          "explanation": "Write it with brackets: (x − 10)(x − 6) = 0.",
+          "expression": "(x − 10)(x − 6) = 0",
+          "latex": "(x - 10)(x - 6) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If x − 10 = 0, then x = 10."
+        },
+        {
+          "explanation": "If x − 6 = 0, then x = 6."
+        },
+        {
+          "explanation": "So x = 6 or x = 10."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              -6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -10,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -6,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "rearrange",
+        "a": 1,
+        "b": -16,
+        "c": 60
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "v1:42:quadratic_equations:hard:4:neg",
+      "topicId": "quadratic_equations",
+      "difficulty": "hard",
+      "prompt": "Solve 3x² + 14x − 49 = 0.",
+      "latex": "3x^{2} + 14x - 49 = 0",
+      "answer": {
+        "type": "solutions",
+        "values": [
+          [
+            -7,
+            1
+          ],
+          [
+            7,
+            3
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "explanation": "Multiply the number in front of the squared part by the number on its own.",
+          "expression": "3 × (−49) = −147",
+          "latex": "3 \\times (-49) = -147"
+        },
+        {
+          "explanation": "Find two numbers that multiply to make −147 and add to make 14."
+        },
+        {
+          "explanation": "They are 21 and −7.",
+          "expression": "21 + (−7) = 14",
+          "latex": "21 + (-7) = 14"
+        },
+        {
+          "explanation": "Use them to split 14x into two parts.",
+          "expression": "3x² − 7x + 21x − 49",
+          "latex": "3x^{2} - 7x + 21x - 49"
+        },
+        {
+          "explanation": "Factorise the first two parts, then the last two. The bracket is the same both times.",
+          "expression": "x(3x − 7) + 7(3x − 7)",
+          "latex": "x(3x - 7) + 7(3x - 7)"
+        },
+        {
+          "explanation": "Write it with brackets: (3x − 7)(x + 7) = 0.",
+          "expression": "(3x − 7)(x + 7) = 0",
+          "latex": "(3x - 7)(x + 7) = 0"
+        },
+        {
+          "explanation": "Two things multiply to make 0, so one of them must be 0."
+        },
+        {
+          "explanation": "If 3x − 7 = 0, then x = 7/3."
+        },
+        {
+          "explanation": "If x + 7 = 0, then x = −7."
+        },
+        {
+          "explanation": "So x = −7 or x = 7/3."
+        }
+      ],
+      "distractors": [
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              3
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              -7,
+              1
+            ],
+            [
+              -7,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "solutions",
+          "values": [
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        }
+      ],
+      "metadata": {
+        "kind": "factorise",
+        "a": 3,
+        "b": 14,
+        "c": -49
+      }
     }
   ]
 }

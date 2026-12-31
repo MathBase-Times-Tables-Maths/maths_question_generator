@@ -186,7 +186,15 @@ String? valueKey(Answer answer) => switch (answer) {
         :final variable,
       ) =>
         'l$variable$coefficient,$constant',
-      QuotientRemainderAnswer() => null,
+      QuadraticExpressionAnswer(
+        :final a,
+        :final b,
+        :final c,
+        :final variable,
+      ) =>
+        'e$variable$a,$b,$c',
+      SolutionsAnswer(:final values) => 's${values.join(',')}',
+      QuotientRemainderAnswer() || FactorisedAnswer() => null,
     };
 
 /// The [valueKey] of the value on the other side of [answer] from
@@ -234,6 +242,22 @@ String? mirrorKey(Answer answer, Answer candidate) =>
       )
           when v == variable =>
         'l$variable${2 * coefficient - c},${2 * constant - k}',
+      (
+        QuadraticExpressionAnswer(
+          :final a,
+          :final b,
+          :final c,
+          :final variable
+        ),
+        QuadraticExpressionAnswer(
+          a: final a2,
+          b: final b2,
+          c: final c2,
+          variable: final v,
+        ),
+      )
+          when v == variable =>
+        'e$variable${2 * a - a2},${2 * b - b2},${2 * c - c2}',
       _ => null,
     };
 
@@ -273,11 +297,18 @@ bool isZeroAnswer(Answer answer) => switch (answer) {
       QuotientRemainderAnswer(:final quotient, :final remainder) =>
         quotient == 0 && remainder == 0,
       DurationAnswer(:final minutes) => minutes == 0,
-      ClockTimeAnswer() || RatioAnswer() || LinearExpressionAnswer() => false,
+      SolutionsAnswer(:final values) =>
+        values.length == 1 && values.single == Fraction.zero,
+      ClockTimeAnswer() ||
+      RatioAnswer() ||
+      LinearExpressionAnswer() ||
+      QuadraticExpressionAnswer() ||
+      FactorisedAnswer() =>
+        false,
     };
 
-/// Whether [answer] is a negative value, or an expression that starts with
-/// a minus sign, such as `−3n − 2`.
+/// Whether [answer] is a negative value, has only negative solutions, or is an
+/// expression that starts with a minus sign, such as `−3n − 2`.
 bool isNegativeAnswer(Answer answer) => switch (answer) {
       IntegerAnswer(:final value) => value < 0,
       DecimalAnswer(:final scaledValue) => scaledValue < 0,
@@ -285,6 +316,9 @@ bool isNegativeAnswer(Answer answer) => switch (answer) {
       MoneyAnswer(:final minorUnits) => minorUnits < 0,
       LinearExpressionAnswer(:final coefficient, :final constant) =>
         coefficient < 0 && constant <= 0,
+      QuadraticExpressionAnswer(:final a) => a < 0,
+      FactorisedAnswer(:final factor) => factor < 0,
+      SolutionsAnswer(:final values) => values.every((v) => v.isNegative),
       QuotientRemainderAnswer() ||
       DurationAnswer() ||
       ClockTimeAnswer() ||
@@ -360,6 +394,51 @@ Iterable<Answer> nearbyValues(Answer answer, SeededRandom rng) sync* {
               constant + d,
               variable: variable,
             ),
+      ),
+    QuadraticExpressionAnswer(
+      :final a,
+      :final b,
+      :final c,
+      :final variable,
+    ) =>
+      (
+        const [1, 2, 3],
+        (int d) => QuadraticExpressionAnswer(a, b + d, c, variable: variable),
+      ),
+    // The number in the last bracket is moved.
+    FactorisedAnswer(
+      :final brackets,
+      :final factor,
+      :final timesVariable,
+      :final variable,
+    ) =>
+      (
+        const [1, 2, 3],
+        (int d) => brackets.last.$2 + d == 0
+            ? null
+            : FactorisedAnswer(
+                [
+                  ...brackets.take(brackets.length - 1),
+                  (brackets.last.$1, brackets.last.$2 + d),
+                ],
+                factor: factor,
+                timesVariable: timesVariable,
+                variable: variable,
+              ),
+      ),
+    // The largest solution is moved.
+    SolutionsAnswer(:final values, :final decimalPlaces, :final variable) => (
+        const [1, 2, 3],
+        (int d) {
+          final moved = values.last + Fraction.whole(d);
+          return values.contains(moved)
+              ? null
+              : SolutionsAnswer(
+                  [...values.take(values.length - 1), moved],
+                  decimalPlaces: decimalPlaces,
+                  variable: variable,
+                );
+        },
       ),
     ClockTimeAnswer(:final minutesSinceMidnight, :final acceptBare12Hour) => (
         const [5, 10, 15, 30, 60],

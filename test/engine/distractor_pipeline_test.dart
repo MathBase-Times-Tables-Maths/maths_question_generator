@@ -38,6 +38,11 @@ final _answers = <String, Answer>{
   'ratio of ones': RatioAnswer([1, 1, 1]),
   'expression': LinearExpressionAnswer(3, 2),
   'expression going down': LinearExpressionAnswer(-3, 1),
+  'quadratic': QuadraticExpressionAnswer(1, 5, 6),
+  'factorised': FactorisedAnswer([(1, 2), (1, -1)]),
+  'one bracket': FactorisedAnswer([(2, 5)], factor: 3, timesVariable: true),
+  'solutions': SolutionsAnswer([const Fraction.whole(-3), Fraction(1, 2)]),
+  'rounded solutions': SolutionsAnswer([Fraction(119, 100)], decimalPlaces: 2),
 };
 
 void main() {
@@ -464,6 +469,26 @@ void main() {
         LinearExpressionAnswer(3, 5, variable: 'x'),
       ),
       isNull,
+    );
+    expect(isNegativeAnswer(QuadraticExpressionAnswer(-1, 5, 6)), isTrue);
+    expect(isNegativeAnswer(QuadraticExpressionAnswer(1, -5, -6)), isFalse);
+    expect(isNegativeAnswer(FactorisedAnswer([(1, -2)], factor: 3)), isFalse);
+    expect(isNegativeAnswer(FactorisedAnswer([(1, 2)], factor: -3)), isTrue);
+    expect(isNegativeAnswer(SolutionsAnswer([Fraction(-1, 2)])), isTrue);
+    expect(isNegativeAnswer(SolutionsAnswer([Fraction.zero])), isFalse);
+    expect(isZeroAnswer(SolutionsAnswer([Fraction.zero])), isTrue);
+    expect(
+      isZeroAnswer(SolutionsAnswer([Fraction.zero, Fraction.one])),
+      isFalse,
+    );
+    expect(isZeroAnswer(QuadraticExpressionAnswer(1, 0, 0)), isFalse);
+    expect(isZeroAnswer(FactorisedAnswer([(1, 2)])), isFalse);
+    expect(
+      mirrorKey(
+        QuadraticExpressionAnswer(1, 5, 6),
+        QuadraticExpressionAnswer(1, 7, 6),
+      ),
+      valueKey(QuadraticExpressionAnswer(1, 3, 6)),
     );
     expect(isNegativeAnswer(RatioAnswer([1, 2])), isFalse);
     expect(isZeroAnswer(RatioAnswer([1, 2])), isFalse);

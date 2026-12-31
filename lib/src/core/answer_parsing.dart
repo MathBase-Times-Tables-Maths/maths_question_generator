@@ -295,3 +295,96 @@ const String _number = r'\d(?:[\d, ]*\d)?';
   final a = signed(numberFirst[3], numberFirst[4] ?? numberFirst[5]);
   return a == null || b == null ? null : (a, b);
 }
+
+/// Parses a quadratic expression in [variable], such as `x² + 5x + 6`,
+/// `6 + 5x + x^2` or `2x2 - 8x`, in normalised [text] into its numbers of
+/// x², x and 1, or returns `null` (D98).
+///
+/// The parts may come in any order, but each kind only once, so an
+/// expression that is not simplified is `null`.
+(int a, int b, int c)? parseQuadraticExpression(String text, String variable) {
+  final times = '[×*·⋅${variable == 'x' ? '' : 'x'}]';
+  final part = RegExp(
+    '^ ?([+-])? ?(?:(?:($_plainNumber) ?$times? ?)?'
+    '($variable)( ?\\^ ?2|²|2)?(?![\\d²^])|($_plainNumber))(?= ?[+-]| ?\$)',
+  );
+  var rest = text.replaceFirst(RegExp(r' ?\.$'), '');
+  final found = <int, int>{};
+  while (rest.trim().isNotEmpty) {
+    final match = part.firstMatch(rest);
+    if (match == null) return null;
+    // Every part after the first needs a sign.
+    if (found.isNotEmpty && match[1] == null) return null;
+    final power = match[3] == null ? 0 : (match[4] == null ? 1 : 2);
+    final digits = match[2] ?? match[5];
+    final value = digits == null ? 1 : parseInteger(digits);
+    if (value == null || found.containsKey(power)) return null;
+    found[power] = match[1] == '-' ? -value : value;
+    rest = rest.substring(match.end);
+  }
+  return found.isEmpty ? null : (found[2] ?? 0, found[1] ?? 0, found[0] ?? 0);
+}
+
+const String _plainNumber = r'\d+(?:,\d{3})*';
+
+/// Parses a product such as `3(2x + 5)`, `2x(x - 4)`, `(x+2)(x-3)` or
+/// `(x + 3)²` in normalised [text], or returns `null` (D99).
+///
+/// The factors may come in any order. `variables` counts how many times
+/// [variable] is a factor on its own.
+({int factor, int variables, List<(int, int)> brackets})? parseProduct(
+  String text,
+  String variable,
+) {
+  final part = RegExp(
+    '^ ?[×*·⋅]? ?(?:($_plainNumber)|($variable)(?!\\d)'
+    '|\\(([^()]*)\\)( ?\\^ ?2|²)?)',
+  );
+  var rest = text.replaceFirst(RegExp(r' ?\.$'), '');
+  var factor = 1;
+  var variables = 0;
+  final brackets = <(int, int)>[];
+  while (rest.isNotEmpty) {
+    final match = part.firstMatch(rest);
+    if (match == null) return null;
+    if (match[1] case final digits?) {
+      final value = parseInteger(digits);
+      // One number is enough: 2 × 3(x + 1) is not finished.
+      if (value == null || factor != 1) return null;
+      factor = value;
+    } else if (match[2] != null) {
+      variables++;
+    } else {
+      final bracket = parseLinearExpression(match[3]!.trim(), variable);
+      if (bracket == null) return null;
+      brackets.add(bracket);
+      if (match[4] != null) brackets.add(bracket);
+    }
+    rest = rest.substring(match.end);
+  }
+  return brackets.isEmpty
+      ? null
+      : (factor: factor, variables: variables, brackets: brackets);
+}
+
+/// Splits typed solutions such as `x = 2 or x = -3`, `2, -3` or `±7` in
+/// normalised [text] into the values, or returns `null` if one is missing
+/// (D100).
+List<String>? splitSolutions(String text, String variable) {
+  final name = RegExp('^$variable ?[12₁₂]? ?= ?');
+  final values = <String>[];
+  for (final piece in text
+      .replaceFirst(RegExp(r' ?\.$'), '')
+      .split(RegExp(r' ?(?:,|;|\bor\b|\band\b) ?'))) {
+    final value = normaliseInput(piece.replaceFirst(name, ''));
+    if (value.isEmpty) return null;
+    if (RegExp(r'^(?:±|\+/-|\+-) ?').firstMatch(value) case final sign?) {
+      final size = value.substring(sign.end);
+      if (!size.startsWith(RegExp(r'[\d.]'))) return null;
+      values.addAll([size, '-$size']);
+    } else {
+      values.add(value);
+    }
+  }
+  return values;
+}

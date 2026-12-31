@@ -89,10 +89,11 @@ final class FractionTerm {
   }
 }
 
-/// A term such as `3x` inside an [Expr]: [coefficient] times [variable].
+/// A term such as `3x` or `3x²` inside an [Expr]: [coefficient] times
+/// [variable], squared when [squared].
 final class VarTerm {
   /// Creates the term [coefficient][variable]; the coefficient is not 0.
-  VarTerm(this.coefficient, [this.variable = 'x']) {
+  VarTerm(this.coefficient, [this.variable = 'x', this.squared = false]) {
     if (coefficient == 0) {
       throw ArgumentError.value(coefficient, 'coefficient', 'must not be 0');
     }
@@ -103,6 +104,68 @@ final class VarTerm {
 
   /// The variable, such as `x`.
   final String variable;
+
+  /// Whether the variable is squared, as in `3x²`.
+  final bool squared;
+}
+
+/// A product with brackets inside an [Expr], such as `3(2x + 5)`,
+/// `2x(x − 4)` or `(x + 2)(x − 3)`. A bracket that comes twice is written
+/// once, squared, unless [writtenOut].
+final class ProductTerm {
+  /// Creates [factor] (times [variable] when [timesVariable]) times each of
+  /// the [brackets], which hold the number of [variable]s and the constant.
+  ProductTerm(
+    this.brackets, {
+    this.factor = 1,
+    this.timesVariable = false,
+    this.variable = 'x',
+    this.writtenOut = false,
+  }) {
+    if (factor == 0) {
+      throw ArgumentError.value(factor, 'factor', 'must not be 0');
+    }
+  }
+
+  /// The brackets: `(2, 5)` is `(2x + 5)`.
+  final List<(int coefficient, int constant)> brackets;
+
+  /// The number in front; carries the sign.
+  final int factor;
+
+  /// Whether the variable is in front of the brackets too.
+  final bool timesVariable;
+
+  /// The variable, such as `x`.
+  final String variable;
+
+  /// Whether a bracket that comes twice is written twice.
+  final bool writtenOut;
+
+  String _latex() {
+    final front = timesVariable
+        ? switch (factor) {
+            1 => variable,
+            -1 => '-$variable',
+            _ => '$factor$variable',
+          }
+        : switch (factor) { 1 => '', -1 => '-', _ => '$factor' };
+    String bracket((int, int) b) {
+      final (a, c) = b;
+      final term = switch (a) {
+        1 => variable,
+        -1 => '-$variable',
+        _ => '$a$variable',
+      };
+      if (a < 0 && c > 0) return '($c - ${term.substring(1)})';
+      return c == 0 ? '($term)' : '($term ${c < 0 ? '-' : '+'} ${c.abs()})';
+    }
+
+    if (!writtenOut && brackets.length == 2 && brackets[0] == brackets[1]) {
+      return '$front${bracket(brackets[0])}^{2}';
+    }
+    return '$front${brackets.map(bracket).join()}';
+  }
 }
 
 /// The square or cube root of a whole number inside an [Expr], such as
@@ -232,7 +295,7 @@ final class ClockTimeTerm {
 /// plain text through [MathsStrings] or as LaTeX.
 ///
 /// Tokens are [int]s, [Op]s, [QuotientRemainder]s, [FractionTerm]s,
-/// [DecimalTerm]s, [VarTerm]s, [PowerTerm]s, [RootTerm]s, [MoneyTerm]s, [DurationTerm]s
+/// [DecimalTerm]s, [VarTerm]s, [ProductTerm]s, [PowerTerm]s, [RootTerm]s, [MoneyTerm]s, [DurationTerm]s
 /// and [ClockTimeTerm]s. A negative number that
 /// follows an operator other than `=` or `(` is put in brackets. Brackets
 /// ([Op.open], [Op.close]) are written without spaces inside them.
@@ -246,6 +309,7 @@ final class Expr {
           t is! FractionTerm &&
           t is! DecimalTerm &&
           t is! VarTerm &&
+          t is! ProductTerm &&
           t is! PowerTerm &&
           t is! RootTerm &&
           t is! MoneyTerm &&
@@ -277,7 +341,17 @@ final class Expr {
           final text = strings.formatDecimal(x.scaledValue, x.decimalPlaces);
           return x.continues ? strings.unroundedValue(text) : text;
         },
-        term: (t) => strings.formatTerm(t.coefficient, t.variable),
+        term: (t) => strings.formatTerm(
+          t.coefficient,
+          t.squared ? strings.formatPower(t.variable, 2) : t.variable,
+        ),
+        product: (p) => strings.formatProduct(
+          p.brackets,
+          factor: p.factor,
+          timesVariable: p.timesVariable,
+          variable: p.variable,
+          writtenOut: p.writtenOut,
+        ),
         power: (p) => _outer(
             p,
             strings.formatPower(
@@ -305,11 +379,15 @@ final class Expr {
         fraction: (f) => f._latex(),
         decimal: (x) =>
             x.continues ? '${_latexDecimal(x)}\\ldots' : _latexDecimal(x),
-        term: (t) => switch (t.coefficient) {
-          1 => t.variable,
-          -1 => '-${t.variable}',
-          _ => '${_latexNumber(t.coefficient)}${t.variable}',
+        term: (t) {
+          final shown = t.squared ? '${t.variable}^{2}' : t.variable;
+          return switch (t.coefficient) {
+            1 => shown,
+            -1 => '-$shown',
+            _ => '${_latexNumber(t.coefficient)}$shown',
+          };
         },
+        product: (p) => p._latex(),
         power: (p) => _outer(
             p,
             p.base < 0
@@ -343,6 +421,7 @@ final class Expr {
     required String Function(FractionTerm) fraction,
     required String Function(DecimalTerm) decimal,
     required String Function(VarTerm) term,
+    required String Function(ProductTerm) product,
     required String Function(PowerTerm) power,
     required String Function(RootTerm) root,
     required String Function(MoneyTerm) money,
@@ -360,6 +439,7 @@ final class Expr {
         final FractionTerm f => fraction(f),
         final DecimalTerm x => decimal(x),
         final VarTerm v => term(v),
+        final ProductTerm p => product(p),
         final PowerTerm p => power(p),
         final RootTerm r => root(r),
         final MoneyTerm m => money(m),
@@ -373,6 +453,7 @@ final class Expr {
         final FractionTerm f => f.isNegative,
         final DecimalTerm x => x.scaledValue < 0,
         final VarTerm v => v.coefficient < 0,
+        final ProductTerm p => p.factor < 0,
         final MoneyTerm m => m.minorUnits < 0,
         _ => false,
       };

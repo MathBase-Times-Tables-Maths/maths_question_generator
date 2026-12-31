@@ -15,12 +15,15 @@ export 'src/core/answer.dart'
         ClockTimeAnswer,
         DecimalAnswer,
         DurationAnswer,
+        FactorisedAnswer,
         FractionAnswer,
         IntegerAnswer,
         LinearExpressionAnswer,
         MoneyAnswer,
+        QuadraticExpressionAnswer,
         QuotientRemainderAnswer,
-        RatioAnswer;
+        RatioAnswer,
+        SolutionsAnswer;
 export 'src/core/difficulty.dart' show Difficulty;
 export 'src/core/generator_config.dart' show GeneratorConfig;
 export 'src/core/question.dart' show Question;
@@ -39,6 +42,9 @@ export 'src/generators/area_and_perimeter_generator.dart'
 export 'src/generators/circles_generator.dart' show CirclesGenerator;
 export 'src/generators/decimals_generator.dart' show DecimalsGenerator;
 export 'src/generators/division_generator.dart' show DivisionGenerator;
+export 'src/generators/expanding_brackets_generator.dart'
+    show ExpandingBracketsGenerator;
+export 'src/generators/factorising_generator.dart' show FactorisingGenerator;
 export 'src/generators/factors_and_primes_generator.dart'
     show FactorsAndPrimesGenerator;
 export 'src/generators/fractions_generator.dart' show FractionsGenerator;
@@ -63,6 +69,8 @@ export 'src/generators/order_of_operations_generator.dart'
 export 'src/generators/percentages_generator.dart' show PercentagesGenerator;
 export 'src/generators/powers_and_roots_generator.dart'
     show PowersAndRootsGenerator;
+export 'src/generators/quadratic_equations_generator.dart'
+    show QuadraticEquationsGenerator;
 export 'src/generators/ratio_generator.dart' show RatioGenerator;
 export 'src/generators/sequences_generator.dart' show SequencesGenerator;
 export 'src/generators/statistics_generator.dart' show StatisticsGenerator;

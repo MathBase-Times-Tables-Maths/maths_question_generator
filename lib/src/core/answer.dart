@@ -56,6 +56,25 @@ sealed class Answer {
             _int(json, 'constant'),
             variable: _optionalString(json, 'variable') ?? 'n',
           ),
+        QuadraticExpressionAnswer.jsonType => QuadraticExpressionAnswer(
+            _int(json, 'a'),
+            _int(json, 'b'),
+            _int(json, 'c'),
+            variable: _optionalString(json, 'variable') ?? 'x',
+          ),
+        FactorisedAnswer.jsonType => FactorisedAnswer(
+            _pairList(json, 'brackets'),
+            factor: json['factor'] == null ? 1 : _int(json, 'factor'),
+            timesVariable: _optionalBool(json, 'timesVariable') ?? false,
+            variable: _optionalString(json, 'variable') ?? 'x',
+          ),
+        SolutionsAnswer.jsonType => SolutionsAnswer(
+            [for (final (n, d) in _pairList(json, 'values')) Fraction(n, d)],
+            decimalPlaces: json['decimalPlaces'] == null
+                ? null
+                : _int(json, 'decimalPlaces'),
+            variable: _optionalString(json, 'variable') ?? 'x',
+          ),
         DurationAnswer.jsonType => DurationAnswer(_int(json, 'minutes')),
         ClockTimeAnswer.jsonType => ClockTimeAnswer(
             _int(json, 'minutesSinceMidnight'),
@@ -441,7 +460,7 @@ final class RatioAnswer extends Answer {
   int get hashCode => Object.hash(jsonType, Object.hashAll(parts));
 }
 
-bool _sameList(List<int> a, List<int> b) {
+bool _sameList<T>(List<T> a, List<T> b) {
   if (a.length != b.length) return false;
   for (var i = 0; i < a.length; i++) {
     if (a[i] != b[i]) return false;
@@ -512,6 +531,299 @@ final class LinearExpressionAnswer extends Answer {
 
   @override
   int get hashCode => Object.hash(jsonType, coefficient, constant, variable);
+}
+
+void _checkVariable(String variable) {
+  if (!_variablePattern.hasMatch(variable)) {
+    throw ArgumentError.value(
+      variable,
+      'variable',
+      'must be one lowercase letter',
+    );
+  }
+}
+
+/// A quadratic expression, such as `x² + 5x + 6` or `2x² − 8x`: the result
+/// of expanding brackets (spec D98).
+///
+/// [matches] accepts the parts in any order and `x^2` (or `x2`) for `x²`,
+/// but not an expression that is not simplified, such as `x² + 2x + 3x + 6`.
+final class QuadraticExpressionAnswer extends Answer {
+  /// Creates the answer [a]`x²` + [b]`x` + [c]; [a] must not be 0.
+  QuadraticExpressionAnswer(this.a, this.b, this.c, {this.variable = 'x'}) {
+    if (a == 0) throw ArgumentError.value(a, 'a', 'must not be 0');
+    _checkVariable(variable);
+  }
+
+  /// The JSON `type` of this answer.
+  static const String jsonType = 'quadratic_expression';
+
+  /// The number of `x²`.
+  final int a;
+
+  /// The number of `x`; 0 when there is none.
+  final int b;
+
+  /// The number on its own; 0 when there is none.
+  final int c;
+
+  /// The letter, such as `x`.
+  final String variable;
+
+  @override
+  String displayWith(MathsStrings strings) =>
+      strings.formatQuadraticExpression(a, b, c, variable);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': jsonType,
+        'a': a,
+        'b': b,
+        'c': c,
+        if (variable != 'x') 'variable': variable,
+      };
+
+  @override
+  bool matches(String userInput) =>
+      parseQuadraticExpression(normaliseInput(userInput), variable) ==
+      (a, b, c);
+
+  @override
+  bool operator ==(Object other) =>
+      other is QuadraticExpressionAnswer &&
+      other.a == a &&
+      other.b == b &&
+      other.c == c &&
+      other.variable == variable;
+
+  @override
+  int get hashCode => Object.hash(jsonType, a, b, c, variable);
+}
+
+/// A factorised expression, such as `3(2x + 5)`, `2x(x − 4)` or
+/// `(x + 2)(x − 3)` (spec D99).
+///
+/// [matches] accepts the factors in any order and `(x + 3)(x + 3)` for
+/// `(x + 3)²`. It accepts only this factorisation, so `2(6x + 9)` is wrong
+/// for `6(2x + 3)`: the expression must be factorised fully.
+final class FactorisedAnswer extends Answer {
+  /// Creates [factor] (times [variable] when [timesVariable]) times each of
+  /// the [brackets], which are kept in a fixed order.
+  ///
+  /// There must be 1 or 2 brackets, and no 0 in them or in front.
+  FactorisedAnswer(
+    List<(int coefficient, int constant)> brackets, {
+    this.factor = 1,
+    this.timesVariable = false,
+    this.variable = 'x',
+  }) : brackets = sortedBrackets(brackets) {
+    if (brackets.isEmpty ||
+        brackets.length > 2 ||
+        brackets.any((b) => b.$1 == 0 || b.$2 == 0)) {
+      throw ArgumentError.value(
+        brackets,
+        'brackets',
+        'must be 1 or 2 brackets without a 0',
+      );
+    }
+    if (factor == 0) {
+      throw ArgumentError.value(factor, 'factor', 'must not be 0');
+    }
+    _checkVariable(variable);
+  }
+
+  /// The JSON `type` of this answer.
+  static const String jsonType = 'factorised';
+
+  /// The brackets, each the number of [variable]s and the constant: `(2, 5)`
+  /// is `(2x + 5)`. The most [variable]s come first, then the smallest
+  /// constant.
+  final List<(int coefficient, int constant)> brackets;
+
+  /// The number in front of the brackets; 1 when there is none.
+  final int factor;
+
+  /// Whether the [variable] is in front of the brackets too.
+  final bool timesVariable;
+
+  /// The letter, such as `x`.
+  final String variable;
+
+  @override
+  String displayWith(MathsStrings strings) => strings.formatProduct(
+        brackets,
+        factor: factor,
+        timesVariable: timesVariable,
+        variable: variable,
+      );
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': jsonType,
+        'brackets': [
+          for (final (a, b) in brackets) [a, b],
+        ],
+        if (factor != 1) 'factor': factor,
+        if (timesVariable) 'timesVariable': true,
+        if (variable != 'x') 'variable': variable,
+      };
+
+  @override
+  bool matches(String userInput) {
+    final typed = parseProduct(normaliseInput(userInput), variable);
+    return typed != null &&
+        typed.factor == factor &&
+        typed.variables == (timesVariable ? 1 : 0) &&
+        _sameList(sortedBrackets(typed.brackets), brackets);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is FactorisedAnswer &&
+      other.factor == factor &&
+      other.timesVariable == timesVariable &&
+      other.variable == variable &&
+      _sameList(other.brackets, brackets);
+
+  @override
+  int get hashCode => Object.hash(
+        jsonType,
+        factor,
+        timesVariable,
+        variable,
+        Object.hashAll(brackets),
+      );
+}
+
+/// [brackets] in the order a [FactorisedAnswer] keeps them.
+List<(int, int)> sortedBrackets(List<(int, int)> brackets) {
+  final sorted = [...brackets];
+  sorted.sort(
+    (p, q) => p.$1 == q.$1 ? p.$2.compareTo(q.$2) : q.$1.compareTo(p.$1),
+  );
+  return List.unmodifiable(sorted);
+}
+
+List<Fraction> _ascending(List<Fraction> values) =>
+    [...values]..sort((a, b) => a.compareTo(b));
+
+/// Every solution of an equation, such as `x = −3 or x = 2` (spec D100).
+///
+/// [matches] accepts the solutions in any order, with or without `x =`,
+/// separated by `or`, `and` or a comma, and `±7` for −7 and 7. All of them
+/// are needed.
+final class SolutionsAnswer extends Answer {
+  /// Creates an answer with these [values] (at least one, all different),
+  /// kept smallest first.
+  ///
+  /// With [decimalPlaces] (1 to 6) the values are rounded decimals: they are
+  /// shown, and must be typed, to that many places.
+  SolutionsAnswer(
+    List<Fraction> values, {
+    this.decimalPlaces,
+    this.variable = 'x',
+  }) : values = List<Fraction>.unmodifiable(
+          _ascending(values),
+        ) {
+    if (values.isEmpty || values.toSet().length != values.length) {
+      throw ArgumentError.value(
+          values, 'values', 'must be different, not empty');
+    }
+    if (decimalPlaces case final places?) {
+      if (places < 1 || places > 6) {
+        throw ArgumentError.value(places, 'decimalPlaces', 'must be 1 to 6');
+      }
+      if (values.any((v) => _power10(places) % v.denominator != 0)) {
+        throw ArgumentError.value(
+          values,
+          'values',
+          'must have at most $places decimal places',
+        );
+      }
+    }
+    _checkVariable(variable);
+  }
+
+  /// The JSON `type` of this answer.
+  static const String jsonType = 'solutions';
+
+  /// The solutions, smallest first.
+  final List<Fraction> values;
+
+  /// How many decimal places the solutions are rounded to, or `null` when
+  /// they are exact.
+  final int? decimalPlaces;
+
+  /// The letter, such as `x`.
+  final String variable;
+
+  static int _power10(int exponent) {
+    var value = 1;
+    for (var i = 0; i < exponent; i++) {
+      value *= 10;
+    }
+    return value;
+  }
+
+  static int _scaled(Fraction value, int places) =>
+      value.numerator * (_power10(places) ~/ value.denominator);
+
+  @override
+  String displayWith(MathsStrings strings) => strings.formatSolutions([
+        for (final v in values)
+          strings.formatVariableValue(
+            variable,
+            switch (decimalPlaces) {
+              null => strings.formatFraction(v.numerator, v.denominator),
+              final places => strings.formatDecimal(_scaled(v, places), places),
+            },
+          ),
+      ]);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': jsonType,
+        'values': [
+          for (final v in values) [v.numerator, v.denominator],
+        ],
+        if (decimalPlaces != null) 'decimalPlaces': decimalPlaces,
+        if (variable != 'x') 'variable': variable,
+      };
+
+  /// Whether [text], one typed solution, is [value].
+  bool _isValue(String text, Fraction value) {
+    if (decimalPlaces case final places?) {
+      return parseScaledDecimal(text, places) == _scaled(value, places);
+    }
+    if (FractionAnswer.of(value).matches(text)) return true;
+    // A fraction may be typed as a decimal, when it is one exactly: 0.5.
+    final decimal = parseScaledDecimal(text, 6);
+    return decimal != null && Fraction(decimal, 1000000) == value;
+  }
+
+  @override
+  bool matches(String userInput) {
+    final typed = splitSolutions(normaliseInput(userInput), variable);
+    if (typed == null) return false;
+    final found = <Fraction>{};
+    for (final text in typed) {
+      final value = values.where((v) => _isValue(text, v)).firstOrNull;
+      if (value == null) return false;
+      found.add(value);
+    }
+    return found.length == values.length;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is SolutionsAnswer &&
+      other.decimalPlaces == decimalPlaces &&
+      other.variable == variable &&
+      _sameList(other.values, values);
+
+  @override
+  int get hashCode =>
+      Object.hash(jsonType, decimalPlaces, variable, Object.hashAll(values));
 }
 
 final RegExp _quotientRemainder =
@@ -826,6 +1138,16 @@ List<int> _intList(Map<String, dynamic> json, String key) {
   final value = json[key];
   if (value is List && value.every((v) => v is int)) return value.cast<int>();
   throw FormatException('Field "$key" must be a list of integers, got $value');
+}
+
+List<(int, int)> _pairList(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is List &&
+      value.every(
+          (v) => v is List && v.length == 2 && v.every((n) => n is int))) {
+    return [for (final v in value) ((v as List)[0] as int, v[1] as int)];
+  }
+  throw FormatException('Field "$key" must be a list of pairs, got $value');
 }
 
 String? _optionalString(Map<String, dynamic> json, String key) {
