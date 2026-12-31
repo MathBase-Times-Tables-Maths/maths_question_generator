@@ -22,7 +22,7 @@ void forAll(String description, void Function(SeededRandom rng) body) {
 }
 
 /// A random answer of any type, for the type-independent properties.
-Answer randomAnswer(SeededRandom rng) => switch (rng.nextInt(7)) {
+Answer randomAnswer(SeededRandom rng) => switch (rng.nextInt(10)) {
       0 => IntegerAnswer(
           rng.nextIntInRange(-1000000, 1000000),
           unit: rng.nextBool() ? null : rng.pick(['g', 'kg', 'cm', 'ml', '%']),
@@ -46,6 +46,26 @@ Answer randomAnswer(SeededRandom rng) => switch (rng.nextInt(7)) {
           currency: rng.pick(['GBP', 'GBP', 'EUR', 'USD']),
         ),
       5 => DurationAnswer(rng.nextIntInRange(0, 10000)),
+      6 => QuadraticExpressionAnswer(
+          rng.nextIntInRange(1, 2000) * (rng.nextBool() ? 1 : -1),
+          rng.nextIntInRange(-2000, 2000),
+          rng.nextIntInRange(-2000, 2000),
+        ),
+      7 => FactorisedAnswer(
+          [
+            for (var i = rng.nextInt(2); i >= 0; i--)
+              (rng.nextIntInRange(1, 20), rng.nextIntInRange(1, 40) - 41),
+            if (rng.nextInt(4) == 0) (3, 1250),
+          ].take(2).toList(),
+          factor: rng.nextIntInRange(1, 12),
+          timesVariable: rng.nextBool(),
+        ),
+      8 => SolutionsAnswer(
+          {
+            Fraction(rng.nextIntInRange(-90, 90), rng.nextIntInRange(1, 9)),
+            if (rng.nextBool()) Fraction.whole(rng.nextIntInRange(-90, 90)),
+          }.toList(),
+        ),
       _ => ClockTimeAnswer(
           rng.nextIntInRange(0, 1439),
           acceptBare12Hour: rng.nextBool(),

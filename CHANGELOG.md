@@ -5,6 +5,31 @@ All notable changes to this package are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, any change to the
 questions generated for a given seed is breaking and bumps the minor version.
 
+## 0.12.0
+
+Three algebra topics, with three new answer types. Breaking for exhaustive
+`switch`es over `Topic` and over `Answer` (three new values each); the
+questions for every existing topic and seed are the same as in 0.11.0.
+
+- New topic: **expanding brackets** (`Topic.expandingBrackets`,
+  `ExpandingBracketsGenerator`, D97). Easy: `3(2x + 5)`. Medium: `2x(3x − 4)`,
+  and two brackets to expand and simplify. Hard: `(x + 2)(x − 3)`, a bracket
+  squared, and brackets with a number in front of x.
+- New topic: **factorising** (`Topic.factorising`, `FactorisingGenerator`,
+  D99). Easy: `6x + 15`. Medium: `12x² + 18x` and `x² + 5x + 6`. Hard: minus
+  signs, the difference of two squares, and a number in front of x².
+- New topic: **quadratic equations** (`Topic.quadraticEquations`,
+  `QuadraticEquationsGenerator`, D101). Easy: `x² = 49` and equations already
+  in brackets. Medium: factorising to solve. Hard: a number in front of x²,
+  equations to rearrange first, and the quadratic formula.
+- New answer types: **`QuadraticExpressionAnswer`** (`x² + 5x + 6`; also
+  accepts `x^2`, D98), **`FactorisedAnswer`** (`3(2x + 5)`,
+  `(x + 2)(x − 3)`; the factors in any order, D99) and **`SolutionsAnswer`**
+  (`x = −3 or x = 2`; also accepts `2, -3` and `±7`, D100).
+- `MathsStrings` gains `formatQuadraticExpression`, `formatProduct`,
+  `formatSolutions` and the prompts, steps and descriptions of the three
+  topics.
+
 ## 0.11.0
 
 A new topic, sequences, with a new answer type. Breaking for exhaustive

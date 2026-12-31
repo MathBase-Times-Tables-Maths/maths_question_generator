@@ -508,6 +508,177 @@ void main() {
     });
   });
 
+  group('QuadraticExpressionAnswer (D98)', () {
+    test('accepts the parts in any order', () {
+      expectMatching(
+        QuadraticExpressionAnswer(1, 5, 6),
+        accept: [
+          'x² + 5x + 6', 'x^2+5x+6', 'X^2 + 5X + 6', 'x2 + 5x + 6', //
+          '1x² + 5x + 6', '6 + 5x + x²', '5x + x^2 + 6', '+x² + 5 x + 6',
+          'x ^ 2 + 5×x + 6', 'x² + 5*x + 6.',
+        ],
+        reject: [
+          'x² + 6x + 5', 'x² + 5x', 'x² + 6', '5x + 6', 'x² + 2x + 3x + 6', //
+          'x² − 5x + 6', '2x² + 5x + 6', '(x + 2)(x + 3)', 'n² + 5n + 6',
+          'x³ + 5x + 6', 'x^3 + 5x + 6', 'x^22 + 5x + 6', 'x² 5x 6', '',
+          'x² + 5x + 6 +', 'x² ++ 5x + 6', 'x²2 + 5x + 6', '.',
+          'x² + 5x + 6 cm',
+          '9999999999999999x² + 5x + 6',
+        ],
+      );
+      expectMatching(
+        QuadraticExpressionAnswer(2, -8, 0),
+        accept: ['2x² − 8x', '2x^2-8x', '-8x + 2x²', '2x² - 8x + 0'],
+        reject: ['2x² + 8x', '2x² − 8', '2x(x − 4)', '2x²'],
+      );
+      expectMatching(
+        QuadraticExpressionAnswer(-1, 1, -1250),
+        accept: ['−x² + x − 1,250', '-x^2 + x - 1250'],
+        reject: ['x² + x − 1250'],
+      );
+    });
+
+    test('display and arguments', () {
+      expect(QuadraticExpressionAnswer(1, -1, 0).display, 'x² − x');
+      expect(QuadraticExpressionAnswer(4, 0, -9).display, '4x² − 9');
+      expect(
+          QuadraticExpressionAnswer(3, 12, 1000).display, '3x² + 12x + 1,000');
+      expect(QuadraticExpressionAnswer(1, 2, 3, variable: 'y').display,
+          'y² + 2y + 3');
+      expect(() => QuadraticExpressionAnswer(0, 1, 2), throwsArgumentError);
+      expect(() => QuadraticExpressionAnswer(1, 1, 2, variable: 'X'),
+          throwsArgumentError);
+    });
+  });
+
+  group('FactorisedAnswer (D99)', () {
+    test('accepts the factors in any order', () {
+      expectMatching(
+        FactorisedAnswer([(1, 2), (1, -3)]),
+        accept: [
+          '(x + 2)(x − 3)', '(x-3)(x+2)', '(x + 2) (x - 3)', //
+          '(x + 2) × (x − 3)', '(x+2)*(x-3)', '(2 + x)(x − 3)',
+          '(X+2)(X-3)', '1(x + 2)(x − 3)', '(x + 2)(x − 3).',
+          '( x + 2 )( x - 3 )',
+        ],
+        reject: [
+          '(x − 2)(x + 3)', '(x + 2)', '(x + 2)(x + 3)', 'x² − x − 6', //
+          '(x + 2)(x − 3', 'x + 2(x − 3)', '2(x + 2)(x − 3)', '',
+          '(x + 2)(x − 3) = 0', '()(x − 3)', '(x + 2)² (x − 3)', '(5)(x)',
+          '(n + 2)(n − 3)',
+        ],
+      );
+      expectMatching(
+        FactorisedAnswer([(2, 3)], factor: 6, timesVariable: true),
+        accept: [
+          '6x(2x + 3)', '6x(2x+3)', '6 × x × (2x + 3)', '(2x + 3)6x', //
+          'x(2x+3)6', '6x(3 + 2x)', '6 x (2x + 3)',
+        ],
+        reject: [
+          '3x(4x + 6)', '6(2x + 3)', '6x(2x − 3)', 'x(12x + 18)', //
+          '2 × 3x(2x + 3)', '12x² + 18x', '6xx(2x + 3)', 'x6(2x + 3)',
+        ],
+      );
+      expectMatching(
+        FactorisedAnswer([(1, 3), (1, 3)]),
+        accept: ['(x + 3)²', '(x+3)^2', '(x+3)(x+3)', '(x + 3) ^ 2'],
+        reject: ['(x + 3)', '(x − 3)²', '(x + 3)2', '(x + 3)²²'],
+      );
+    });
+
+    test('display, order and arguments', () {
+      expect(FactorisedAnswer([(2, 5)], factor: 3).display, '3(2x + 5)');
+      expect(
+          FactorisedAnswer([(1, 4)], timesVariable: true).display, 'x(x + 4)');
+      expect(FactorisedAnswer([(1, 4)], factor: -1).display, '−(x + 4)');
+      expect(FactorisedAnswer([(1, 3), (2, -1)]).display, '(2x − 1)(x + 3)');
+      expect(FactorisedAnswer([(1, 3), (1, -2)]),
+          FactorisedAnswer([(1, -2), (1, 3)]));
+      expect(FactorisedAnswer([(1, 3)]),
+          isNot(FactorisedAnswer([(1, 3), (1, 3)])));
+      expect(FactorisedAnswer([(1, 3)]), isNot(FactorisedAnswer([(1, 4)])));
+      for (final brackets in [
+        <(int, int)>[],
+        [(0, 1)],
+        [(1, 0)],
+        [(1, 1), (1, 2), (1, 3)],
+      ]) {
+        expect(() => FactorisedAnswer(brackets), throwsArgumentError);
+      }
+      expect(() => FactorisedAnswer([(1, 1)], factor: 0), throwsArgumentError);
+    });
+  });
+
+  group('SolutionsAnswer (D100)', () {
+    test('needs every solution, in any order', () {
+      expectMatching(
+        SolutionsAnswer([const Fraction.whole(2), const Fraction.whole(-3)]),
+        accept: [
+          'x = −3 or x = 2', 'x = 2 or x = -3', '2, -3', '-3,2', '2 and -3', //
+          'x=2, x=-3', 'x = 2 or -3', 'X = 2; X = - 3', 'x1 = 2, x2 = -3',
+          '2 or -3.', '2.0, -3',
+        ],
+        reject: [
+          'x = 2', '2', '-3', '2, 3', '-2, 3', '2, -3, 4', '2 -3', '', //
+          'or', '2 or', '2,,−3', 'y = 2 or y = −3', '±2', '±', '±-3',
+        ],
+      );
+    });
+
+    test('plus or minus', () {
+      expectMatching(
+        SolutionsAnswer([const Fraction.whole(7), const Fraction.whole(-7)]),
+        accept: ['±7', 'x = ±7', 'x = ± 7', '+/-7', '+-7', '7 and −7', '7, -7'],
+        reject: ['7', '-7', '±6', '7, 7'],
+      );
+    });
+
+    test('one solution and fractions', () {
+      expectMatching(
+        SolutionsAnswer([const Fraction.whole(-6)]),
+        accept: ['x = −6', '-6', '−6 or −6'],
+        reject: ['6', '±6'],
+      );
+      expectMatching(
+        SolutionsAnswer([Fraction(-3, 2), const Fraction.whole(1)]),
+        accept: ['x = −3/2 or x = 1', '-1.5, 1', '1, -1 1/2', '-6/4, 1'],
+        reject: ['3/2, 1', '-2/3, 1', '-1.6, 1'],
+      );
+      expectMatching(
+        SolutionsAnswer([Fraction(1, 3), Fraction.zero]),
+        accept: ['0, 1/3'],
+        reject: ['0, 0.33', '0, 0.333333'],
+      );
+    });
+
+    test('rounded solutions', () {
+      final rounded = SolutionsAnswer(
+        [Fraction(119, 100), Fraction(-450, 100)],
+        decimalPlaces: 2,
+      );
+      expect(rounded.display, 'x = −4.50 or x = 1.19');
+      expectMatching(
+        rounded,
+        accept: ['1.19, -4.50', '1.19 or -4.5', 'x = 1.190, x = -4.5'],
+        reject: ['1.2, -4.5', '1.193, -4.5', '1.19', '119/100, -4.5'],
+      );
+    });
+
+    test('arguments and equality', () {
+      expect(() => SolutionsAnswer([]), throwsArgumentError);
+      expect(() => SolutionsAnswer([Fraction.one, Fraction(2, 2)]),
+          throwsArgumentError);
+      expect(() => SolutionsAnswer([Fraction(1, 3)], decimalPlaces: 2),
+          throwsArgumentError);
+      expect(() => SolutionsAnswer([Fraction.one], decimalPlaces: 0),
+          throwsArgumentError);
+      expect(SolutionsAnswer([Fraction.one, Fraction.zero]),
+          SolutionsAnswer([Fraction.zero, Fraction.one]));
+      expect(SolutionsAnswer([Fraction.one]),
+          isNot(SolutionsAnswer([Fraction.one], decimalPlaces: 2)));
+    });
+  });
+
   group('RatioAnswer', () {
     test('matching', () {
       expectMatching(
@@ -725,6 +896,12 @@ void main() {
       RatioAnswer([1, 8, 4]),
       LinearExpressionAnswer(3, 2),
       LinearExpressionAnswer(-1, 0, variable: 'x'),
+      QuadraticExpressionAnswer(1, -5, 6),
+      QuadraticExpressionAnswer(2, 0, -8, variable: 'y'),
+      FactorisedAnswer([(1, 2), (3, -5)]),
+      FactorisedAnswer([(2, 5)], factor: 3, timesVariable: true, variable: 'y'),
+      SolutionsAnswer([Fraction(-1, 2), const Fraction.whole(3)]),
+      SolutionsAnswer([Fraction(119, 100)], decimalPlaces: 2, variable: 'y'),
       MoneyAnswer(1250),
       MoneyAnswer(99, currency: 'EUR'),
       DurationAnswer(80),
@@ -794,6 +971,30 @@ void main() {
           'coefficient': 3,
           'constant': 1,
           'variable': 'nn',
+        },
+        {'type': 'quadratic_expression', 'a': 0, 'b': 1, 'c': 1},
+        {'type': 'quadratic_expression', 'a': 1, 'b': 1},
+        {'type': 'factorised'},
+        {'type': 'factorised', 'brackets': <Object>[]},
+        {
+          'type': 'factorised',
+          'brackets': [
+            [1, 2, 3],
+          ],
+        },
+        {
+          'type': 'factorised',
+          'brackets': [
+            [1, 'x'],
+          ],
+        },
+        {'type': 'solutions', 'values': <Object>[]},
+        {
+          'type': 'solutions',
+          'values': [
+            [1, 3],
+          ],
+          'decimalPlaces': 2,
         },
         {'type': 'ratio'},
         {'type': 'ratio', 'parts': '2:3'},

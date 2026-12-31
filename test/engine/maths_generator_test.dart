@@ -550,6 +550,9 @@ void main() {
         'powers_and_roots',
         'factors_and_primes',
         'sequences',
+        'expanding_brackets',
+        'factorising',
+        'quadratic_equations',
       ];
       expect(builtInGenerators().map((g) => g.topic.id), available);
       expect(MathsGenerator().registry.topicIds, available);

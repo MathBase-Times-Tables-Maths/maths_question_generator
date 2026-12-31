@@ -48,7 +48,7 @@ void main() {
                 _involvesNegative(q),
               Topic.fractions => (q.answer as FractionAnswer).numerator < 0,
               Topic.decimals => (q.answer as DecimalAnswer).scaledValue < 0,
-              Topic.negativeNumbers => true,
+              Topic.negativeNumbers || Topic.quadraticEquations => true,
               Topic.sequences => _negativeSequence(q),
               Topic.orderOfOperations =>
                 q.metadata['negative'] == true || _intAnswer(q) < 0,
@@ -74,6 +74,9 @@ void main() {
                     Topic.circles,
                     Topic.statistics,
                     Topic.factorsAndPrimes,
+                    Topic.expandingBrackets,
+                    Topic.factorising,
+                    Topic.quadraticEquations,
                   ].contains(g.topic) &&
                   // Zero is only believable among negative numbers.
                   (g.topic != Topic.sequences || negative) &&
@@ -142,6 +145,7 @@ void main() {
                     ? _negativeSequence(q)
                     : _involvesNegative(q)) ||
                 q.metadata['negative'] == true ||
+                g.topic == Topic.quadraticEquations ||
                 (q.answer is FractionAnswer &&
                     (q.answer as FractionAnswer).numerator < 0) ||
                 (q.answer is DecimalAnswer &&

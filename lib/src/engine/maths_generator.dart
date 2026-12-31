@@ -15,6 +15,8 @@ import '../generators/area_and_perimeter_generator.dart';
 import '../generators/circles_generator.dart';
 import '../generators/decimals_generator.dart';
 import '../generators/division_generator.dart';
+import '../generators/expanding_brackets_generator.dart';
+import '../generators/factorising_generator.dart';
 import '../generators/factors_and_primes_generator.dart';
 import '../generators/fractions_generator.dart';
 import '../generators/linear_equations_generator.dart';
@@ -23,6 +25,7 @@ import '../generators/negative_numbers_generator.dart';
 import '../generators/order_of_operations_generator.dart';
 import '../generators/percentages_generator.dart';
 import '../generators/powers_and_roots_generator.dart';
+import '../generators/quadratic_equations_generator.dart';
 import '../generators/ratio_generator.dart';
 import '../generators/sequences_generator.dart';
 import '../generators/statistics_generator.dart';
@@ -431,4 +434,7 @@ List<QuestionGenerator> builtInGenerators() => [
       PowersAndRootsGenerator(),
       FactorsAndPrimesGenerator(),
       SequencesGenerator(),
+      const ExpandingBracketsGenerator(),
+      const FactorisingGenerator(),
+      const QuadraticEquationsGenerator(),
     ];

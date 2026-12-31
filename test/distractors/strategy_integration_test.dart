@@ -25,6 +25,9 @@ const _withMistakes = [
   Topic.ratio,
   Topic.factorsAndPrimes,
   Topic.sequences,
+  Topic.expandingBrackets,
+  Topic.factorising,
+  Topic.quadraticEquations,
 ];
 
 List<Question> _sample(

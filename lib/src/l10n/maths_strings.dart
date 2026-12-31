@@ -1021,6 +1021,135 @@ sealed class MathsStrings {
   /// Describes the sequences questions at [difficulty].
   String describeSequences(Difficulty difficulty);
 
+  /// A quadratic expression such as `x² − 5x + 6`: [a] times [variable]², plus
+  /// [b] times [variable], plus [c]. Parts that are 0 are left out.
+  String formatQuadraticExpression(int a, int b, int c, String variable);
+
+  /// A product with brackets such as `3(2x + 5)` or `(x + 2)(x − 3)`: [factor],
+  /// then [variable] when [timesVariable], then the [brackets]. A bracket that
+  /// comes twice is squared unless [writtenOut].
+  String formatProduct(List<(int coefficient, int constant)> brackets,
+      {int factor = 1,
+      bool timesVariable = false,
+      String variable = 'x',
+      bool writtenOut = false});
+
+  /// Every one of the [solutions] of an equation, such as `x = 2` and `x = 3`.
+  String formatSolutions(List<String> solutions);
+
+  /// Asks to expand the brackets of [expression], and to [simplify] when there
+  /// are parts to collect.
+  String promptExpand(String expression, {required bool simplify});
+
+  /// Asks to factorise [expression]; [fully] when it could be left half done.
+  String promptFactorise(String expression, {required bool fully});
+
+  /// Asks to solve [equation], giving answers to [decimalPlaces] places.
+  String promptSolveRounded(String equation, int decimalPlaces);
+
+  /// Multiply every part of a bracket by what is [outside] it, such as `3`.
+  String stepMultiplyBracket(String outside);
+
+  /// Multiply the second part of the bracket in the same way.
+  String stepMultiplySecondPart();
+
+  /// Expand the `first` or `second` bracket ([position]) by multiplying it by
+  /// what is [outside] it, with its sign.
+  String stepExpandBracket(String position, String outside);
+
+  /// Squaring a bracket means multiplying it by itself.
+  String stepSquareBracket();
+
+  /// Multiply the `first`, `outside`, `inside` or `last` [parts] of two
+  /// brackets.
+  String stepMultiplyParts(String parts);
+
+  /// Collect the parts with [variable] in them.
+  String stepCollectTerms(String variable);
+
+  /// Collect the numbers.
+  String stepCollectNumbers();
+
+  /// The closing step: the answer is [expression].
+  String stepExpressionIs(String expression);
+
+  /// [factor] is the highest common factor of [a] and [b].
+  String stepCommonNumber(String factor, String a, String b);
+
+  /// Both parts have [variable] in them, so it can go outside too.
+  String stepCommonVariable(String variable);
+
+  /// Put the common factor [outside] the bracket and divide each part by it to
+  /// find what goes inside.
+  String stepDivideParts(String outside);
+
+  /// Divide the second part by the common factor in the same way.
+  String stepDivideSecondPart();
+
+  /// Find two numbers with this [product] and [sum].
+  String stepFindTwoNumbers(String product, String sum);
+
+  /// The two numbers of [stepFindTwoNumbers] are [first] and [second].
+  String stepTwoNumbersAre(String first, String second);
+
+  /// The two numbers of [stepFindTwoNumbers] are both [number].
+  String stepSameNumberTwice(String number);
+
+  /// Both parts are squares, of [first] and [second], and one is taken from
+  /// the other.
+  String stepDifferenceOfSquares(String first, String second);
+
+  /// A difference of two squares gives one bracket with + and one with −.
+  String stepPlusAndMinus();
+
+  /// Multiply the number of x² by the number on its own.
+  String stepMultiplyEnds();
+
+  /// Use the two numbers to split the [middle] part, such as `7x`, in two.
+  String stepSplitMiddle(String middle);
+
+  /// Factorise the first two parts, then the last two; the bracket is the same.
+  String stepFactorisePairs();
+
+  /// Write the expression as [brackets].
+  String stepWriteBrackets(String brackets);
+
+  /// Take the square root of both sides, remembering the negative one.
+  String stepSquareRootBothSides();
+
+  /// When two things multiply to make 0, one of them is 0.
+  String stepProductIsZero();
+
+  /// Solve [equation], one part equal to 0, giving [solution].
+  String stepPartIsZero(String equation, String solution);
+
+  /// The [variable] itself is one of the parts, giving [solution].
+  String stepVariableIsZero(String variable, String solution);
+
+  /// Move everything to one side, so the other side is 0.
+  String stepMakeOneSideZero();
+
+  /// Use the quadratic formula with these values of [a], [b] and [c].
+  String stepQuadraticFormula(String a, String b, String c);
+
+  /// Work out the part of the formula under the square root.
+  String stepDiscriminant();
+
+  /// Work out the formula with the `plus` or `minus` [sign].
+  String stepFormulaRoot(String sign);
+
+  /// The closing step: the [solutions], [rounded] when they are not exact.
+  String stepSolutionsAre(String solutions, {bool rounded = false});
+
+  /// Describes the expanding brackets questions at [difficulty].
+  String describeExpandingBrackets(Difficulty difficulty);
+
+  /// Describes the factorising questions at [difficulty].
+  String describeFactorising(Difficulty difficulty);
+
+  /// Describes the quadratic equations questions at [difficulty].
+  String describeQuadraticEquations(Difficulty difficulty);
+
   /// Describes the powers and roots questions at [difficulty].
   String describePowersAndRoots(Difficulty difficulty);
 
@@ -2803,6 +2932,206 @@ base class EnglishMathsStrings extends MathsStrings {
       };
 
   @override
+  String formatQuadraticExpression(int a, int b, int c, String variable) {
+    final parts = StringBuffer(formatTerm(a, formatPower(variable, 2)));
+    for (final (value, text) in [
+      (b, b == 0 ? '' : formatTerm(b.abs(), variable)),
+      (c, formatInteger(c.abs())),
+    ]) {
+      if (value != 0) parts.write(' ${value < 0 ? minusSign : '+'} $text');
+    }
+    return '$parts';
+  }
+
+  @override
+  String formatProduct(
+    List<(int coefficient, int constant)> brackets, {
+    int factor = 1,
+    bool timesVariable = false,
+    String variable = 'x',
+    bool writtenOut = false,
+  }) {
+    final front = timesVariable
+        ? formatTerm(factor, variable)
+        : switch (factor) {
+            1 => '',
+            -1 => minusSign,
+            _ => formatInteger(factor),
+          };
+    final shown = [
+      for (final (a, b) in brackets)
+        '(${formatLinearExpression(a, b, variable)})',
+    ];
+    if (!writtenOut && brackets.length == 2 && brackets[0] == brackets[1]) {
+      return '$front${formatPower(shown[0], 2)}';
+    }
+    return '$front${shown.join()}';
+  }
+
+  @override
+  String formatSolutions(List<String> solutions) => solutions.join(' or ');
+
+  @override
+  String promptExpand(String expression, {required bool simplify}) =>
+      simplify ? 'Expand and simplify $expression.' : 'Expand $expression.';
+
+  @override
+  String promptFactorise(String expression, {required bool fully}) =>
+      fully ? 'Factorise fully $expression.' : 'Factorise $expression.';
+
+  @override
+  String promptSolveRounded(String equation, int decimalPlaces) =>
+      'Solve $equation. Give your answers to $decimalPlaces decimal places.';
+
+  @override
+  String stepMultiplyBracket(String outside) =>
+      'Multiply everything inside the bracket by $outside.';
+
+  @override
+  String stepMultiplySecondPart() =>
+      'Do the same with the second part, and keep its sign.';
+
+  @override
+  String stepExpandBracket(String position, String outside) =>
+      'Expand the $position bracket: multiply everything inside it by $outside.';
+
+  @override
+  String stepSquareBracket() =>
+      'Squaring a bracket means multiplying it by itself.';
+
+  @override
+  String stepMultiplyParts(String parts) => switch (parts) {
+        'first' => 'Multiply the first parts of the two brackets.',
+        'outside' => 'Multiply the two outside parts.',
+        'inside' => 'Multiply the two inside parts.',
+        _ => 'Multiply the last parts of the two brackets.',
+      };
+
+  @override
+  String stepCollectTerms(String variable) => 'Collect the $variable parts.';
+
+  @override
+  String stepCollectNumbers() => 'Collect the numbers.';
+
+  @override
+  String stepExpressionIs(String expression) => 'So the answer is $expression.';
+
+  @override
+  String stepCommonNumber(String factor, String a, String b) =>
+      'The biggest number that goes into both $a and $b is $factor.';
+
+  @override
+  String stepCommonVariable(String variable) =>
+      'Both parts have $variable in them, so $variable goes outside the bracket.';
+
+  @override
+  String stepDivideParts(String outside) =>
+      'Write $outside outside the bracket. Divide each part by $outside to find what goes inside.';
+
+  @override
+  String stepDivideSecondPart() => 'Do the same with the second part.';
+
+  @override
+  String stepFindTwoNumbers(String product, String sum) =>
+      'Find two numbers that multiply to make $product and add to make $sum.';
+
+  @override
+  String stepTwoNumbersAre(String first, String second) =>
+      'They are $first and $second.';
+
+  @override
+  String stepSameNumberTwice(String number) => 'They are both $number.';
+
+  @override
+  String stepDifferenceOfSquares(String first, String second) =>
+      'This is one square take away another: the square of $first and the square of $second.';
+
+  @override
+  String stepPlusAndMinus() =>
+      'So one bracket has a plus and the other has a minus.';
+
+  @override
+  String stepMultiplyEnds() =>
+      'Multiply the number in front of the squared part by the number on its own.';
+
+  @override
+  String stepSplitMiddle(String middle) =>
+      'Use them to split $middle into two parts.';
+
+  @override
+  String stepFactorisePairs() =>
+      'Factorise the first two parts, then the last two. The bracket is the same both times.';
+
+  @override
+  String stepWriteBrackets(String brackets) =>
+      'Write it with brackets: $brackets.';
+
+  @override
+  String stepSquareRootBothSides() =>
+      'Take the square root of both sides. A negative number squared is positive too, so there are two answers.';
+
+  @override
+  String stepProductIsZero() =>
+      'Two things multiply to make 0, so one of them must be 0.';
+
+  @override
+  String stepPartIsZero(String equation, String solution) =>
+      'If $equation, then $solution.';
+
+  @override
+  String stepVariableIsZero(String variable, String solution) =>
+      'The $variable outside the bracket can be 0, so one answer is $solution.';
+
+  @override
+  String stepMakeOneSideZero() =>
+      'Move everything to one side, so the other side is 0.';
+
+  @override
+  String stepQuadraticFormula(String a, String b, String c) =>
+      'Use the quadratic formula x = (${minusSign}b ± √(b² $minusSign 4ac)) ÷ 2a, with a = $a, b = $b and c = $c.';
+
+  @override
+  String stepDiscriminant() =>
+      'Work out the part under the square root, b² $minusSign 4ac.';
+
+  @override
+  String stepFormulaRoot(String sign) => 'Use the $sign sign.';
+
+  @override
+  String stepSolutionsAre(String solutions, {bool rounded = false}) =>
+      rounded ? 'Round the answers: $solutions.' : 'So $solutions.';
+
+  @override
+  String describeExpandingBrackets(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy => 'One bracket with a number outside (3(2x + 5)).',
+        Difficulty.medium =>
+          'One bracket with an x outside (2x(3x − 4)), and two brackets to expand and simplify.',
+        Difficulty.hard =>
+          'Two brackets multiplied ((x + 2)(x − 3)), a bracket squared, and brackets with a number in front of x.',
+      };
+
+  @override
+  String describeFactorising(Difficulty difficulty) => switch (difficulty) {
+        Difficulty.easy => 'Taking out a number (6x + 15).',
+        Difficulty.medium =>
+          'Taking out an x as well (12x² + 18x), and quadratics with only plus signs (x² + 5x + 6).',
+        Difficulty.hard =>
+          'Quadratics with minus signs, the difference of two squares, and quadratics with a number in front of x².',
+      };
+
+  @override
+  String describeQuadraticEquations(Difficulty difficulty) =>
+      switch (difficulty) {
+        Difficulty.easy =>
+          'Square roots (x² = 49) and equations already in brackets.',
+        Difficulty.medium =>
+          'Factorising to solve x² + 5x + 6 = 0 and x² − 4x = 0.',
+        Difficulty.hard =>
+          'A number in front of x², equations to rearrange first, and the quadratic formula to 2 decimal places.',
+      };
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) => switch (difficulty) {
         Difficulty.easy => 'Squares up to 12², cubes up to 5³ and square '
             'roots up to √144.',
@@ -3328,6 +3657,9 @@ base class EnglishMathsStrings extends MathsStrings {
         'powers_and_roots' => 'Powers and roots',
         'factors_and_primes' => 'Factors and primes',
         'sequences' => 'Sequences',
+        'expanding_brackets' => 'Expanding brackets',
+        'factorising' => 'Factorising',
+        'quadratic_equations' => 'Quadratic equations',
         _ => topicId,
       };
 

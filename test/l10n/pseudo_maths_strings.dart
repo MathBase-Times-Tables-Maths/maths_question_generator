@@ -1056,6 +1056,155 @@ final class PseudoMathsStrings extends EnglishMathsStrings {
       _w(super.describeSequences(difficulty));
 
   @override
+  String formatQuadraticExpression(int a, int b, int c, String variable) =>
+      _w(super.formatQuadraticExpression(a, b, c, variable));
+
+  @override
+  String formatProduct(List<(int coefficient, int constant)> brackets,
+          {int factor = 1,
+          bool timesVariable = false,
+          String variable = 'x',
+          bool writtenOut = false}) =>
+      _w(super.formatProduct(brackets,
+          factor: factor,
+          timesVariable: timesVariable,
+          variable: variable,
+          writtenOut: writtenOut));
+
+  @override
+  String formatSolutions(List<String> solutions) =>
+      _w(super.formatSolutions(solutions));
+
+  @override
+  String promptExpand(String expression, {required bool simplify}) =>
+      _w(super.promptExpand(expression, simplify: simplify));
+
+  @override
+  String promptFactorise(String expression, {required bool fully}) =>
+      _w(super.promptFactorise(expression, fully: fully));
+
+  @override
+  String promptSolveRounded(String equation, int decimalPlaces) =>
+      _w(super.promptSolveRounded(equation, decimalPlaces));
+
+  @override
+  String stepMultiplyBracket(String outside) =>
+      _w(super.stepMultiplyBracket(outside));
+
+  @override
+  String stepExpandBracket(String position, String outside) =>
+      _w(super.stepExpandBracket(position, outside));
+
+  @override
+  String stepSquareBracket() => _w(super.stepSquareBracket());
+
+  @override
+  String stepMultiplyParts(String parts) => _w(super.stepMultiplyParts(parts));
+
+  @override
+  String stepCollectTerms(String variable) =>
+      _w(super.stepCollectTerms(variable));
+
+  @override
+  String stepCollectNumbers() => _w(super.stepCollectNumbers());
+
+  @override
+  String stepExpressionIs(String expression) =>
+      _w(super.stepExpressionIs(expression));
+
+  @override
+  String stepCommonNumber(String factor, String a, String b) =>
+      _w(super.stepCommonNumber(factor, a, b));
+
+  @override
+  String stepCommonVariable(String variable) =>
+      _w(super.stepCommonVariable(variable));
+
+  @override
+  String stepDivideParts(String outside) => _w(super.stepDivideParts(outside));
+
+  @override
+  String stepFindTwoNumbers(String product, String sum) =>
+      _w(super.stepFindTwoNumbers(product, sum));
+
+  @override
+  String stepTwoNumbersAre(String first, String second) =>
+      _w(super.stepTwoNumbersAre(first, second));
+
+  @override
+  String stepSameNumberTwice(String number) =>
+      _w(super.stepSameNumberTwice(number));
+
+  @override
+  String stepDifferenceOfSquares(String first, String second) =>
+      _w(super.stepDifferenceOfSquares(first, second));
+
+  @override
+  String stepPlusAndMinus() => _w(super.stepPlusAndMinus());
+
+  @override
+  String stepMultiplyEnds() => _w(super.stepMultiplyEnds());
+
+  @override
+  String stepSplitMiddle(String middle) => _w(super.stepSplitMiddle(middle));
+
+  @override
+  String stepFactorisePairs() => _w(super.stepFactorisePairs());
+
+  @override
+  String stepWriteBrackets(String brackets) =>
+      _w(super.stepWriteBrackets(brackets));
+
+  @override
+  String stepSquareRootBothSides() => _w(super.stepSquareRootBothSides());
+
+  @override
+  String stepProductIsZero() => _w(super.stepProductIsZero());
+
+  @override
+  String stepPartIsZero(String equation, String solution) =>
+      _w(super.stepPartIsZero(equation, solution));
+
+  @override
+  String stepMakeOneSideZero() => _w(super.stepMakeOneSideZero());
+
+  @override
+  String stepQuadraticFormula(String a, String b, String c) =>
+      _w(super.stepQuadraticFormula(a, b, c));
+
+  @override
+  String stepDiscriminant() => _w(super.stepDiscriminant());
+
+  @override
+  String stepFormulaRoot(String sign) => _w(super.stepFormulaRoot(sign));
+
+  @override
+  String stepSolutionsAre(String solutions, {bool rounded = false}) =>
+      _w(super.stepSolutionsAre(solutions, rounded: rounded));
+
+  @override
+  String stepMultiplySecondPart() => _w(super.stepMultiplySecondPart());
+
+  @override
+  String stepDivideSecondPart() => _w(super.stepDivideSecondPart());
+
+  @override
+  String stepVariableIsZero(String variable, String solution) =>
+      _w(super.stepVariableIsZero(variable, solution));
+
+  @override
+  String describeExpandingBrackets(Difficulty difficulty) =>
+      _w(super.describeExpandingBrackets(difficulty));
+
+  @override
+  String describeFactorising(Difficulty difficulty) =>
+      _w(super.describeFactorising(difficulty));
+
+  @override
+  String describeQuadraticEquations(Difficulty difficulty) =>
+      _w(super.describeQuadraticEquations(difficulty));
+
+  @override
   String describePowersAndRoots(Difficulty difficulty) =>
       _w(super.describePowersAndRoots(difficulty));
 

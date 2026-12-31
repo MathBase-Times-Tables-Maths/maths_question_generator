@@ -142,6 +142,9 @@ void main() {
         Topic.powersAndRoots: 'powers_and_roots',
         Topic.factorsAndPrimes: 'factors_and_primes',
         Topic.sequences: 'sequences',
+        Topic.expandingBrackets: 'expanding_brackets',
+        Topic.factorising: 'factorising',
+        Topic.quadraticEquations: 'quadratic_equations',
       });
     });
 
